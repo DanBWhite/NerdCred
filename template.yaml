@@ -1,0 +1,108 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  NerdCred - a single EC2 instance (Ubuntu 22.04 + Node 20 + pm2) that runs the
+  Next.js standalone server on port 3000. The site itself is pushed to the
+  instance over SSH by .github/workflows/deploy.yml.
+
+Parameters:
+  KeyPairName:
+    Type: AWS::EC2::KeyPair::KeyName
+    Description: Name of an existing EC2 key pair. Its private key goes in the EC2_SSH_KEY GitHub secret.
+  InstanceType:
+    Type: String
+    Default: t3.micro
+    AllowedValues: [t3.micro, t3.small, t3.medium]
+    Description: The app is built in GitHub Actions, so a micro instance is enough to run it.
+  SshCidr:
+    Type: String
+    Default: 0.0.0.0/0
+    Description: >
+      Who may connect on port 22. GitHub-hosted runners use changing IP
+      addresses, so this has to stay open to the internet for SSH deploys.
+  AppPort:
+    Type: Number
+    Default: 3000
+  AmiId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/canonical/ubuntu/server/22.04/stable/current/amd64/hvm/ebs-gp2/ami-id
+    Description: Latest Ubuntu 22.04 AMI, looked up automatically.
+
+Resources:
+  WebSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: NerdCred - SSH for deploys, app port for visitors
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: !Ref SshCidr
+          Description: SSH (deploys from GitHub Actions)
+        - IpProtocol: tcp
+          FromPort: !Ref AppPort
+          ToPort: !Ref AppPort
+          CidrIp: 0.0.0.0/0
+          Description: Website
+      Tags:
+        - Key: Name
+          Value: nerdcred-web
+
+  WebInstance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref AmiId
+      InstanceType: !Ref InstanceType
+      KeyName: !Ref KeyPairName
+      SecurityGroupIds:
+        - !GetAtt WebSecurityGroup.GroupId
+      MetadataOptions:
+        HttpTokens: required
+      BlockDeviceMappings:
+        - DeviceName: /dev/sda1
+          Ebs:
+            VolumeSize: 16
+            VolumeType: gp3
+            Encrypted: true
+      Tags:
+        - Key: Name
+          Value: nerdcred-web
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          set -euxo pipefail
+          export DEBIAN_FRONTEND=noninteractive
+          # Node.js 20 + pm2
+          curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+          apt-get install -y nodejs rsync
+          npm install -g pm2
+          # App folder owned by the ubuntu user
+          mkdir -p /home/ubuntu/nerdcred
+          chown -R ubuntu:ubuntu /home/ubuntu/nerdcred
+          # Restart the app automatically after a reboot
+          env PATH=$PATH:/usr/bin pm2 startup systemd -u ubuntu --hp /home/ubuntu
+          # Marker the deploy workflow waits for
+          touch /var/lib/nerdcred-ready
+
+  WebElasticIp:
+    Type: AWS::EC2::EIP
+    Properties:
+      Domain: vpc
+      Tags:
+        - Key: Name
+          Value: nerdcred-web
+
+  WebElasticIpAssociation:
+    Type: AWS::EC2::EIPAssociation
+    Properties:
+      AllocationId: !GetAtt WebElasticIp.AllocationId
+      InstanceId: !Ref WebInstance
+
+Outputs:
+  InstanceId:
+    Value: !Ref WebInstance
+  PublicIp:
+    Description: Fixed public IP of the web server
+    Value: !Ref WebElasticIp
+  WebsiteUrl:
+    Value: !Sub http://${WebElasticIp}:${AppPort}

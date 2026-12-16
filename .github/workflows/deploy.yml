@@ -1,0 +1,136 @@
+name: Deploy to EC2
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # lets the workflow sign in to AWS with OIDC
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+  STACK_NAME: nerdcred
+  APP_DIR: /home/ubuntu/nerdcred
+  SSH_USER: ubuntu
+
+jobs:
+  infrastructure:
+    name: SAM deploy (EC2 instance)
+    runs-on: ubuntu-latest
+    outputs:
+      public_ip: ${{ steps.outputs.outputs.public_ip }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check required settings
+        run: |
+          missing=0
+          [ -n "${{ vars.AWS_ROLE_ARN }}" ] || { echo "::error::Repository variable AWS_ROLE_ARN is not set"; missing=1; }
+          [ -n "${{ vars.EC2_KEY_PAIR }}" ] || { echo "::error::Repository variable EC2_KEY_PAIR is not set"; missing=1; }
+          exit $missing
+
+      - uses: aws-actions/setup-sam@v2
+        with:
+          use-installer: true
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: sam deploy
+        run: |
+          sam validate --region "$AWS_REGION"
+          sam deploy \
+            --stack-name "$STACK_NAME" \
+            --region "$AWS_REGION" \
+            --no-confirm-changeset \
+            --no-fail-on-empty-changeset \
+            --parameter-overrides "KeyPairName=${{ vars.EC2_KEY_PAIR }}" "InstanceType=${{ vars.EC2_INSTANCE_TYPE || 't3.micro' }}"
+
+      - name: Read stack outputs
+        id: outputs
+        run: |
+          ip=$(aws cloudformation describe-stacks --stack-name "$STACK_NAME" \
+                 --query "Stacks[0].Outputs[?OutputKey=='PublicIp'].OutputValue" --output text)
+          echo "public_ip=$ip" >> "$GITHUB_OUTPUT"
+          echo "Instance public IP: $ip"
+
+  website:
+    name: Build and push site over SSH
+    needs: infrastructure
+    runs-on: ubuntu-latest
+    env:
+      HOST: ${{ needs.infrastructure.outputs.public_ip }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build Next.js (standalone)
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+          npm run build
+          # Standalone server expects static assets and public/ beside server.js
+          mkdir -p .next/standalone/.next
+          cp -r .next/static .next/standalone/.next/static
+          if [ -d public ]; then cp -r public .next/standalone/public; fi
+
+      - name: Set up SSH key
+        env:
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+        run: |
+          [ -n "$EC2_SSH_KEY" ] || { echo "::error::Repository secret EC2_SSH_KEY is not set"; exit 1; }
+          mkdir -p ~/.ssh
+          printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/ec2_key
+          chmod 600 ~/.ssh/ec2_key
+          echo "SSH_OPTS=-i $HOME/.ssh/ec2_key -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10" >> "$GITHUB_ENV"
+
+      - name: Wait for the instance to finish first-boot setup
+        run: |
+          for i in $(seq 1 60); do
+            if ssh $SSH_OPTS "$SSH_USER@$HOST" 'test -f /var/lib/nerdcred-ready && command -v pm2' >/dev/null 2>&1; then
+              echo "Instance is ready"; exit 0
+            fi
+            echo "Waiting for instance ($i/60)..."; sleep 10
+          done
+          echo "::error::Instance at $HOST was not ready after 10 minutes"; exit 1
+
+      - name: Copy site to the instance
+        run: |
+          rsync -az --delete -e "ssh $SSH_OPTS" .next/standalone/ "$SSH_USER@$HOST:$APP_DIR/"
+
+      - name: Restart app
+        run: |
+          ssh $SSH_OPTS "$SSH_USER@$HOST" bash -s <<EOF
+            set -e
+            cd "$APP_DIR"
+            if pm2 describe nerdcred >/dev/null 2>&1; then
+              PORT=3000 HOSTNAME=0.0.0.0 pm2 restart nerdcred --update-env
+            else
+              PORT=3000 HOSTNAME=0.0.0.0 pm2 start server.js --name nerdcred
+            fi
+            pm2 save
+          EOF
+
+      - name: Smoke test
+        run: |
+          for i in $(seq 1 12); do
+            if curl -fsS -o /dev/null "http://$HOST:3000/"; then
+              echo "Site is up at http://$HOST:3000"; exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Site did not respond at http://$HOST:3000"; exit 1
+
+      - name: Remove SSH key
+        if: always()
+        run: rm -f ~/.ssh/ec2_key

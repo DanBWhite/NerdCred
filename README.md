@@ -14,7 +14,26 @@ npm run dev
 ```
 Open http://localhost:3000
 
-## Deploy to EC2 (build locally → push)
+## Automated deploy (GitHub Actions + AWS SAM)
+
+Every push to `main` runs `.github/workflows/deploy.yml`, which:
+1. Runs `sam deploy` on `template.yaml` to create or update the EC2 instance (Ubuntu 22.04, Node 20, pm2, fixed Elastic IP, ports 22 and 3000 open).
+2. Builds the Next.js standalone app on the GitHub runner.
+3. rsyncs it to the instance over SSH and restarts it with pm2, then checks the site responds.
+
+### One-time setup
+1. **EC2 key pair**: in the EC2 console, create a key pair (e.g. `nerdcred-deploy`) and download the `.pem` file.
+2. **AWS sign-in for GitHub**: in the CloudFormation console, create a stack from `infra/github-oidc-role.yaml`. Set `CreateOidcProvider` to `false` if your account already has the GitHub identity provider. Copy the `RoleArn` output.
+3. **GitHub repo settings → Secrets and variables → Actions**:
+   - Secret `EC2_SSH_KEY`: the full contents of the `.pem` file
+   - Variable `AWS_ROLE_ARN`: the role ARN from step 2
+   - Variable `EC2_KEY_PAIR`: the key pair name from step 1
+   - Optional variables: `AWS_REGION` (default `us-east-1`), `EC2_INSTANCE_TYPE` (default `t3.micro`)
+4. Push to `main`, or run the workflow by hand from the Actions tab. The site URL is printed in the run log.
+
+To tear everything down: `sam delete --stack-name nerdcred`.
+
+## Deploy to EC2 manually (build locally → push)
 
 ### One-time on EC2
 ```bash
