@@ -89,7 +89,9 @@ Resources:
               - Sid: NerdCredConfigParams
                 Effect: Allow
                 Action: ssm:*
-                Resource: !Sub arn:aws:ssm:*:${AWS::AccountId}:parameter/nerdcred/config/*
+                Resource:
+                  - !Sub arn:aws:ssm:*:${AWS::AccountId}:parameter/nerdcred/config/*
+                  - !Sub arn:aws:ssm:*:${AWS::AccountId}:parameter/nerdcred/preview/config
               - Sid: LatestUbuntuImage
                 Effect: Allow
                 Action: [ssm:GetParameter, ssm:GetParameters]

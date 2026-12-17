@@ -21,7 +21,7 @@ env:
   AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
   DATA_STACK: nerdcred-data
   APP_STACK: nerdcred-app
-  SITE_DOMAIN: ${{ vars.SITE_DOMAIN || 'nerdcred.com' }}
+  SITE_DOMAIN: ${{ vars.SITE_DOMAIN || 'nerdcred.app' }}
   INSTANCE_TYPE: ${{ vars.EC2_INSTANCE_TYPE || 't4g.micro' }}
 
 jobs:
@@ -122,4 +122,14 @@ jobs:
           aws ssm get-command-invocation --command-id "$cmd_id" --instance-id "$INSTANCE_ID" \
             --query StandardErrorContent --output text
           [ "$status" = "Success" ] || { echo "::error::Deploy on the server ended with status $status"; exit 1; }
-          echo "Deployed ${GITHUB_SHA::7} - https://$SITE_DOMAIN"
+          echo "::notice title=NerdCred is live::https://$SITE_DOMAIN"
+          echo ""
+          echo "  Production is live:  https://$SITE_DOMAIN"
+          echo ""
+          {
+            echo "## 🚀 Production is live"
+            echo ""
+            echo "**[https://$SITE_DOMAIN](https://$SITE_DOMAIN)**"
+            echo ""
+            echo "Commit \`${GITHUB_SHA::7}\`"
+          } >> "$GITHUB_STEP_SUMMARY"

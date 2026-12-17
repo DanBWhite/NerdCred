@@ -1,0 +1,138 @@
+name: Tear down preview
+
+# Run from the Actions tab (works on the GitHub mobile app):
+#   Actions -> Tear down preview -> Run workflow -> pick the branch -> choose what to tear down -> Run
+# Also runs by itself:
+#   - when a branch is deleted (removes that branch's preview)
+#   - every night at about 11 PM Eastern (turns the preview server off)
+
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: What to tear down
+        type: choice
+        default: this-branch-preview
+        options:
+          - this-branch-preview     # remove the selected branch's preview
+          - turn-off-preview-server # stop the server (keeps previews; Deploy preview turns it back on)
+          - delete-preview-server   # delete the whole preview server and every preview
+  delete:
+  schedule:
+    - cron: '0 4 * * *'   # 04:00 UTC = 11 PM EST / midnight EDT
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: preview-server
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+  PREVIEW_STACK: nerdcred-preview
+  SITE_DOMAIN: ${{ vars.SITE_DOMAIN || 'nerdcred.app' }}
+
+jobs:
+  teardown:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: github.event_name != 'delete' || github.event.ref_type == 'branch'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Decide what to do
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_WHAT: ${{ inputs.what }}
+          DELETED_REF: ${{ github.event.ref }}
+          SELECTED_REF: ${{ github.ref_name }}
+        run: |
+          case "$EVENT" in
+            schedule) mode=turn-off-preview-server; branch="" ;;
+            delete)   mode=this-branch-preview; branch="$DELETED_REF" ;;
+            *)        mode="$INPUT_WHAT"; branch="$SELECTED_REF" ;;
+          esac
+          slug=$(printf '%s' "$branch" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//' | cut -c1-40 | sed -E 's/-+$//')
+          echo "MODE=$mode" >> "$GITHUB_ENV"
+          echo "BRANCH=$branch" >> "$GITHUB_ENV"
+          echo "SLUG=$slug" >> "$GITHUB_ENV"
+          echo "PREVIEW_HOST=$slug.$SITE_DOMAIN" >> "$GITHUB_ENV"
+          echo "Mode: $mode ${branch:+(branch $branch -> $slug.$SITE_DOMAIN)}"
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/nerdcred-github-deploy
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Find the preview server
+        run: |
+          id=$(aws cloudformation describe-stacks --stack-name "$PREVIEW_STACK" \
+                 --query "Stacks[0].Outputs[?OutputKey=='InstanceId'].OutputValue" --output text 2>/dev/null || true)
+          if [ -z "$id" ] || [ "$id" = "None" ]; then
+            echo "No preview server exists - nothing to do."
+            echo "NO_SERVER=1" >> "$GITHUB_ENV"
+            echo "### Nothing to tear down - there's no preview server." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          state=$(aws ec2 describe-instances --instance-ids "$id" --query "Reservations[0].Instances[0].State.Name" --output text)
+          echo "INSTANCE_ID=$id" >> "$GITHUB_ENV"
+          echo "STATE=$state" >> "$GITHUB_ENV"
+          echo "Preview server $id is $state"
+
+      - name: Turn off the preview server
+        if: env.NO_SERVER != '1' && env.MODE == 'turn-off-preview-server'
+        run: |
+          if [ "$STATE" = "running" ] || [ "$STATE" = "pending" ]; then
+            aws ec2 stop-instances --instance-ids "$INSTANCE_ID" >/dev/null
+            aws ec2 wait instance-stopped --instance-ids "$INSTANCE_ID"
+            msg="Preview server turned off. Previews are kept; run **Deploy preview** to bring it back."
+          else
+            msg="Preview server was already off."
+          fi
+          echo "$msg"
+          echo "### 💤 $msg" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove this branch's preview
+        if: env.NO_SERVER != '1' && env.MODE == 'this-branch-preview'
+        run: |
+          [ -n "$SLUG" ] || { echo "::error::No branch selected"; exit 1; }
+          if [ "$STATE" != "running" ]; then
+            [ "$STATE" = "stopping" ] && aws ec2 wait instance-stopped --instance-ids "$INSTANCE_ID"
+            aws ec2 start-instances --instance-ids "$INSTANCE_ID" >/dev/null
+            aws ec2 wait instance-running --instance-ids "$INSTANCE_ID"
+            echo "RESTOP=1" >> "$GITHUB_ENV"
+          fi
+          for i in $(seq 1 60); do
+            s=$(aws ssm describe-instance-information --filters "Key=InstanceIds,Values=$INSTANCE_ID" \
+                  --query "InstanceInformationList[0].PingStatus" --output text 2>/dev/null || true)
+            [ "$s" = "Online" ] && break; sleep 10
+          done
+          db="preview_${SLUG//-/_}"
+          commands=$(jq -nc --arg slug "$SLUG" --arg db "$db" '[
+            ("sudo -u ubuntu -H pm2 delete preview-" + $slug + " || true"),
+            "sudo -u ubuntu -H pm2 save || true",
+            ("rm -f /etc/nginx/previews/" + $slug + ".conf"),
+            "systemctl reload nginx",
+            ("sudo -u ubuntu dropdb --if-exists " + $db),
+            ("rm -rf /opt/previews/" + $slug),
+            ("echo Removed preview " + $slug)
+          ]')
+          cmd_id=$(aws ssm send-command --instance-ids "$INSTANCE_ID" --document-name AWS-RunShellScript \
+                     --parameters "{\"commands\":$commands}" --query Command.CommandId --output text)
+          aws ssm wait command-executed --command-id "$cmd_id" --instance-id "$INSTANCE_ID" || true
+          aws ssm get-command-invocation --command-id "$cmd_id" --instance-id "$INSTANCE_ID" --query StandardOutputContent --output text
+          bash scripts/preview-callback.sh remove "$PREVIEW_HOST"
+          if [ "${RESTOP:-}" = "1" ]; then aws ec2 stop-instances --instance-ids "$INSTANCE_ID" >/dev/null; fi
+          echo "### 🧹 Removed the preview for \`$BRANCH\` (https://$PREVIEW_HOST)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Delete the whole preview server
+        if: env.NO_SERVER != '1' && env.MODE == 'delete-preview-server'
+        run: |
+          aws cloudformation delete-stack --stack-name "$PREVIEW_STACK"
+          aws cloudformation wait stack-delete-complete --stack-name "$PREVIEW_STACK"
+          bash scripts/preview-callback.sh reset
+          echo "### 🗑️ Preview server deleted. The next **Deploy preview** run creates a fresh one." >> "$GITHUB_STEP_SUMMARY"

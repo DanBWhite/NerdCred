@@ -10,7 +10,7 @@ Description: >
 Parameters:
   SiteDomain:
     Type: String
-    Default: nerdcred.com
+    Default: nerdcred.app
     Description: Public hostname served through the Cloudflare Tunnel (used for sign-in redirects).
   AvailabilityZone:
     Type: String
@@ -197,6 +197,87 @@ Resources:
       InstanceProfileName: nerdcred-instance-profile
       Roles: [!Ref InstanceRole]
 
+  # ---------- Branch previews (shared preview server) ----------
+  PreviewUserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: nerdcred-preview-users
+      UsernameAttributes: [email]
+      AutoVerifiedAttributes: [email]
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireLowercase: false
+          RequireUppercase: false
+          RequireNumbers: false
+          RequireSymbols: false
+
+  PreviewUserPoolDomain:
+    Type: AWS::Cognito::UserPoolDomain
+    Properties:
+      UserPoolId: !Ref PreviewUserPool
+      Domain: !Sub nerdcred-preview-${AWS::AccountId}
+
+  # Each preview's sign-in address is added/removed by the preview workflows.
+  PreviewUserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref PreviewUserPool
+      ClientName: nerdcred-preview
+      GenerateSecret: true
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthFlows: [code]
+      AllowedOAuthScopes: [openid, email, profile]
+      SupportedIdentityProviders: [COGNITO]
+      CallbackURLs: [http://localhost:3000/api/auth/callback/cognito]
+      LogoutURLs: [http://localhost:3000/]
+      ExplicitAuthFlows: [ALLOW_REFRESH_TOKEN_AUTH, ALLOW_USER_SRP_AUTH]
+
+  PreviewInstanceRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: nerdcred-preview-role
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ec2.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+      Policies:
+        - PolicyName: nerdcred-preview
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              # Preview servers run unreviewed branch code, so they can only read preview settings
+              - Effect: Allow
+                Action: [ssm:GetParameter, ssm:GetParameters]
+                Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/nerdcred/preview/*
+              - Effect: Allow
+                Action: cognito-idp:DescribeUserPoolClient
+                Resource: !GetAtt PreviewUserPool.Arn
+
+  PreviewInstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      InstanceProfileName: nerdcred-preview-profile
+      Roles: [!Ref PreviewInstanceRole]
+
+  PreviewConfig:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /nerdcred/preview/config
+      Type: String
+      Value: !Sub |
+        {
+          "region": "${AWS::Region}",
+          "baseDomain": "${SiteDomain}",
+          "cognitoUserPoolId": "${PreviewUserPool}",
+          "cognitoClientId": "${PreviewUserPoolClient}",
+          "cognitoDomain": "https://nerdcred-preview-${AWS::AccountId}.auth.${AWS::Region}.amazoncognito.com"
+        }
+
   # ---------- Config the server reads at deploy time ----------
   ConfigParams:
     Type: AWS::SSM::Parameter
@@ -227,6 +308,13 @@ Outputs:
   AvailabilityZone:
     Value: !GetAtt DbVolume.AvailabilityZone
     Export: { Name: !Sub '${AWS::StackName}-AvailabilityZone' }
+  PreviewInstanceProfileName:
+    Value: !Ref PreviewInstanceProfile
+    Export: { Name: !Sub '${AWS::StackName}-PreviewInstanceProfileName' }
+  PreviewUserPoolId:
+    Value: !Ref PreviewUserPool
+  PreviewClientId:
+    Value: !Ref PreviewUserPoolClient
   UserPoolId:
     Value: !Ref UserPool
   SignInDomain:

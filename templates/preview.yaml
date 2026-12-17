@@ -1,0 +1,93 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  NerdCred - shared preview server (stack "nerdcred-preview"). Runs a copy of
+  each test branch at https://<branch>.nerdcred.app, each with its own test
+  database. Separate from production, with no open ports (Cloudflare Tunnel
+  only). It is stopped every night and can be deleted at any time.
+
+Parameters:
+  DataStackName:
+    Type: String
+    Default: nerdcred-data
+  InstanceType:
+    Type: String
+    Default: t4g.small
+    AllowedValues: [t4g.micro, t4g.small, t4g.medium]
+    Description: t4g.small (2 GB) runs several branches side by side.
+  AmiId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/canonical/ubuntu/server/22.04/stable/current/arm64/hvm/ebs-gp2/ami-id
+
+Resources:
+  PreviewServer:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref AmiId
+      InstanceType: !Ref InstanceType
+      IamInstanceProfile:
+        Fn::ImportValue: !Sub ${DataStackName}-PreviewInstanceProfileName
+      SecurityGroupIds:
+        - Fn::ImportValue: !Sub ${DataStackName}-AppSecurityGroupId
+      MetadataOptions:
+        HttpTokens: required
+      BlockDeviceMappings:
+        - DeviceName: /dev/sda1
+          Ebs:
+            VolumeSize: 20
+            VolumeType: gp3
+            Encrypted: true
+      Tags:
+        - Key: Name
+          Value: nerdcred-preview
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          set -euxo pipefail
+          export DEBIAN_FRONTEND=noninteractive
+          export AWS_DEFAULT_REGION=${AWS::Region}
+
+          if [ ! -f /swapfile ]; then
+            fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+            echo '/swapfile none swap sw 0 0' >> /etc/fstab
+          fi
+
+          apt-get update
+          apt-get install -y git jq curl ca-certificates postgresql nginx openssl
+          curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+          apt-get install -y nodejs
+          npm install -g pm2
+          snap install aws-cli --classic || true
+          curl -fsSL -o /tmp/cloudflared.deb https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-arm64.deb
+          dpkg -i /tmp/cloudflared.deb
+
+          # Postgres: previews connect as "ubuntu" over the local socket, one database per branch
+          systemctl enable --now postgresql
+          sudo -u postgres psql -tAc "SELECT 1 FROM pg_roles WHERE rolname='ubuntu'" | grep -q 1 || sudo -u postgres createuser --createdb ubuntu
+
+          # Router: the Cloudflare Tunnel sends every *.nerdcred.app request to port 8080,
+          # and nginx passes it to the branch's app by subdomain.
+          rm -f /etc/nginx/sites-enabled/default
+          mkdir -p /etc/nginx/previews
+          cat > /etc/nginx/sites-enabled/previews <<'NGINX'
+          server {
+            listen 127.0.0.1:8080 default_server;
+            default_type text/plain;
+            return 404 "No preview is deployed at this address. Run the 'Deploy preview' action for the branch.\n";
+          }
+          include /etc/nginx/previews/*.conf;
+          NGINX
+          systemctl enable --now nginx
+          systemctl reload nginx
+
+          mkdir -p /opt/previews
+          openssl rand -hex 32 > /opt/previews/auth-secret
+          chown -R ubuntu:ubuntu /opt/previews
+          chmod 600 /opt/previews/auth-secret
+
+          env PATH=$PATH:/usr/bin pm2 startup systemd -u ubuntu --hp /home/ubuntu
+          touch /var/lib/nerdcred-ready
+
+Outputs:
+  InstanceId:
+    Value: !Ref PreviewServer
