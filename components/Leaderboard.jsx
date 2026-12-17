@@ -1,59 +1,52 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { LEADERBOARD_SCOPES } from '@/lib/data'
 
-const PLATFORMS = ['all', 'playstation', 'steam', 'retro']
-
-export default function Leaderboard() {
-  const [platform, setPlatform] = useState('all')
-  const [data, setData] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
+export default function Leaderboard({ initialScope = 'friends', initialRows = [] }) {
+  const [scope, setScope] = useState(initialScope)
+  const [rows, setRows] = useState(initialRows)
+  const [error, setError] = useState(false)
 
   useEffect(() => {
+    if (scope === initialScope) { setRows(initialRows); setError(false); return }
     let cancelled = false
-    setLoading(true)
-    setError(null)
-    fetch(`/api/leaderboard?platform=${platform}`)
-      .then(r => {
-        if (!r.ok) throw new Error(r.statusText)
-        return r.json()
-      })
-      .then(json => { if (!cancelled) setData(json) })
-      .catch(e => { if (!cancelled) setError(e.message) })
-      .finally(() => { if (!cancelled) setLoading(false) })
+    setError(false)
+    fetch(`/api/leaderboard?scope=${scope}`)
+      .then(r => { if (!r.ok) throw new Error(r.statusText); return r.json() })
+      .then(json => { if (!cancelled) setRows(json) })
+      .catch(() => { if (!cancelled) setError(true) })
     return () => { cancelled = true }
-  }, [platform])
+  }, [scope, initialScope, initialRows])
 
   return (
-    <section className="section">
-      <h2>Leaderboard</h2>
-      <div className="tabs">
-        {PLATFORMS.map(p => (
+    <section className="card lb">
+      <h3>Leaderboard <span>This month</span></h3>
+      <div className="tabs" role="tablist">
+        {LEADERBOARD_SCOPES.map(s => (
           <button
-            key={p}
-            className={platform === p ? 'tab active' : 'tab'}
-            onClick={() => setPlatform(p)}
+            key={s.id}
+            role="tab"
+            aria-selected={scope === s.id}
+            className={scope === s.id ? 'tab on' : 'tab'}
+            onClick={() => setScope(s.id)}
           >
-            {p === 'all' ? 'All' : p.charAt(0).toUpperCase() + p.slice(1)}
+            {s.label}
           </button>
         ))}
       </div>
-      {loading && <p>Loading…</p>}
-      {error && <p>Could not load leaderboard.</p>}
-      {data && (
-        <ul className="leaderboard">
-          {data.map((row, i) => (
-            <li key={row.userId || i} className="lb-row">
-              <span className="rank">{i + 1}</span>
-              <span className="platform-icon" data-platform={row.platform || platform} />
-              <span className="username">{row.username}</span>
-              <span className="points">{row.points.toLocaleString()}</span>
-              <span className="rarity">{row.avgRarity?.toFixed(1)}% avg</span>
-            </li>
-          ))}
-        </ul>
-      )}
+      {error && <p className="muted">Couldn't load this leaderboard.</p>}
+      {rows.map(r => (
+        <div className={`lrow${r.isMe ? ' me' : ''}${r.rank <= 3 ? ` r${r.rank}` : ''}`} key={`${scope}-${r.username}`}>
+          <span className="rank">{r.rank}</span>
+          <i className="pic" style={{ background: `linear-gradient(135deg, ${r.avatar[0]}, ${r.avatar[1]})` }} />
+          <div className="who">
+            <div className="nm">{r.username}</div>
+            <div className="lv">Lvl {r.level} · {r.title}</div>
+          </div>
+          <span className="pts2">{r.cred.toLocaleString()}</span>
+        </div>
+      ))}
     </section>
   )
 }
