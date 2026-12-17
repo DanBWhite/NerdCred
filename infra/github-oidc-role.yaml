@@ -1,7 +1,7 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Description: >
   ONE-TIME SETUP (stack name: nerdcred-github). Lets GitHub Actions in
-  DanBWhite/NerdCred, main branch only, sign in to this AWS account without
+  DanBWhite/NerdCred (branches matching BranchPattern) sign in to this AWS account without
   stored keys and deploy the nerdcred-data and nerdcred-app stacks.
   Create it once in the CloudFormation console. Tearing down the app stack
   never touches this.
@@ -10,9 +10,10 @@ Parameters:
   GitHubRepo:
     Type: String
     Default: DanBWhite/NerdCred
-  Branch:
+  BranchPattern:
     Type: String
-    Default: main
+    Default: '*'
+    Description: Which branches may deploy. '*' = any branch, 'main' = main only, 'test-*' = branches starting with test-.
   CreateOidcProvider:
     Type: String
     Default: 'true'
@@ -46,7 +47,8 @@ Resources:
             Condition:
               StringEquals:
                 token.actions.githubusercontent.com:aud: sts.amazonaws.com
-                token.actions.githubusercontent.com:sub: !Sub repo:${GitHubRepo}:ref:refs/heads/${Branch}
+              StringLike:
+                token.actions.githubusercontent.com:sub: !Sub repo:${GitHubRepo}:ref:refs/heads/${BranchPattern}
       Policies:
         - PolicyName: deploy-nerdcred
           PolicyDocument:
