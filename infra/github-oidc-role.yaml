@@ -84,7 +84,7 @@ Resources:
                 Resource: '*'
               - Sid: EncryptedStorage
                 Effect: Allow
-                Action: [kms:DescribeKey, kms:CreateGrant, kms:Decrypt, kms:GenerateDataKey]
+                Action: [kms:DescribeKey, kms:CreateGrant, kms:Decrypt, kms:GenerateDataKey, kms:GenerateDataKeyWithoutPlaintext, kms:ReEncrypt*]
                 Resource: '*'
               - Sid: NerdCredConfigParams
                 Effect: Allow

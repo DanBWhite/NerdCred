@@ -6,6 +6,11 @@ name: Deploy preview
 
 on:
   workflow_dispatch:
+    inputs:
+      copy_production_data:
+        description: Replace this preview's database with a copy of production (from the latest nightly backup)
+        type: boolean
+        default: false
 
 permissions:
   id-token: write
@@ -128,6 +133,55 @@ jobs:
           aws ssm get-command-invocation --command-id "$cmd_id" --instance-id "$INSTANCE_ID" --query StandardErrorContent --output text
           [ "$status" = "Success" ] || { echo "::error::Preview deploy ended with status $status"; exit 1; }
 
+      - name: Copy production data (from the latest nightly backup)
+        if: inputs.copy_production_data
+        run: |
+          vol_prod=$(aws cloudformation describe-stacks --stack-name "$DATA_STACK" \
+                       --query "Stacks[0].Outputs[?OutputKey=='DbVolumeId'].OutputValue" --output text)
+          snap=$(aws ec2 describe-snapshots --owner-ids self \
+                   --filters "Name=volume-id,Values=$vol_prod" "Name=status,Values=completed" \
+                   --query 'sort_by(Snapshots,&StartTime)[-1].SnapshotId' --output text)
+          if [ -z "$snap" ] || [ "$snap" = "None" ]; then
+            echo "::warning::No nightly backup of production exists yet (the first one is taken at 07:00 UTC). Preview kept its own data."
+            echo "COPY_NOTE=No production backup existed yet, so the preview kept its own data." >> "$GITHUB_ENV"
+            exit 0
+          fi
+          snap_time=$(aws ec2 describe-snapshots --snapshot-ids "$snap" --query 'Snapshots[0].StartTime' --output text)
+          az=$(aws ec2 describe-instances --instance-ids "$INSTANCE_ID" \
+                 --query 'Reservations[0].Instances[0].Placement.AvailabilityZone' --output text)
+          echo "Using backup $snap from $snap_time"
+
+          copy=$(aws ec2 create-volume --snapshot-id "$snap" --availability-zone "$az" --volume-type gp3 \
+                   --tag-specifications "ResourceType=volume,Tags=[{Key=Name,Value=nerdcred-preview-prod-copy}]" \
+                   --query VolumeId --output text)
+          cleanup() {
+            aws ec2 detach-volume --volume-id "$copy" >/dev/null 2>&1 || true
+            aws ec2 wait volume-available --volume-ids "$copy" || true
+            aws ec2 delete-volume --volume-id "$copy" && echo "Temporary copy disk $copy deleted"
+          }
+          trap cleanup EXIT
+          aws ec2 wait volume-available --volume-ids "$copy"
+          aws ec2 attach-volume --volume-id "$copy" --instance-id "$INSTANCE_ID" --device /dev/sdg >/dev/null
+          aws ec2 wait volume-in-use --volume-ids "$copy"
+
+          commands=$(jq -nc --arg slug "$SLUG" --arg vol "$copy" '[
+            ("bash /opt/previews/" + $slug + "/src/scripts/preview-restore.sh " + $slug + " " + $vol)
+          ]')
+          cmd_id=$(aws ssm send-command --instance-ids "$INSTANCE_ID" --document-name AWS-RunShellScript \
+                     --comment "Copy production data into $SLUG" \
+                     --parameters "{\"commands\":$commands,\"executionTimeout\":[\"2400\"]}" \
+                     --query Command.CommandId --output text)
+          while true; do
+            sleep 10
+            status=$(aws ssm get-command-invocation --command-id "$cmd_id" --instance-id "$INSTANCE_ID" \
+                       --query Status --output text 2>/dev/null || echo Pending)
+            case "$status" in Pending|InProgress|Delayed) continue ;; *) break ;; esac
+          done
+          aws ssm get-command-invocation --command-id "$cmd_id" --instance-id "$INSTANCE_ID" --query StandardOutputContent --output text
+          aws ssm get-command-invocation --command-id "$cmd_id" --instance-id "$INSTANCE_ID" --query StandardErrorContent --output text
+          [ "$status" = "Success" ] || { echo "::error::Copying production data failed ($status)"; exit 1; }
+          echo "COPY_NOTE=Database copied from the production backup taken $snap_time." >> "$GITHUB_ENV"
+
       - name: Preview link
         run: |
           url="https://$PREVIEW_HOST"
@@ -141,4 +195,7 @@ jobs:
             echo "**[$url]($url)**"
             echo ""
             echo "Branch \`$BRANCH\` at commit \`${GITHUB_SHA::7}\`. The preview server turns off every night; run this action again to bring it back."
+            [ -n "${COPY_NOTE:-}" ] && { echo ""; echo "$COPY_NOTE"; }
+            echo ""
+            echo "Admin login: \`admin@nerdcred.app\` (password in AWS Secrets Manager → \`nerdcred/admin\`)"
           } >> "$GITHUB_STEP_SUMMARY"

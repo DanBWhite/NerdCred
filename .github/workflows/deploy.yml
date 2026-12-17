@@ -60,6 +60,27 @@ jobs:
           aws cloudformation update-termination-protection \
             --stack-name "$DATA_STACK" --enable-termination-protection >/dev/null
 
+      - name: Make sure the admin login exists (production and previews)
+        run: |
+          out() { aws cloudformation describe-stacks --stack-name "$DATA_STACK" \
+                    --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue" --output text; }
+          secret=$(aws secretsmanager get-secret-value --secret-id "$(out AdminSecretArn)" --query SecretString --output text)
+          user=$(echo "$secret" | jq -r .username)
+          pass=$(echo "$secret" | jq -r .password)
+          echo "::add-mask::$pass"
+          for pool in "$(out UserPoolId)" "$(out PreviewUserPoolId)"; do
+            if ! aws cognito-idp admin-get-user --user-pool-id "$pool" --username "$user" >/dev/null 2>&1; then
+              aws cognito-idp admin-create-user --user-pool-id "$pool" --username "$user" \
+                --user-attributes Name=email,Value="$user" Name=email_verified,Value=true \
+                --message-action SUPPRESS >/dev/null
+              echo "Created $user in $pool"
+            fi
+            aws cognito-idp admin-set-user-password --user-pool-id "$pool" --username "$user" \
+              --password "$pass" --permanent
+            aws cognito-idp admin-add-user-to-group --user-pool-id "$pool" --username "$user" --group-name admins
+          done
+          echo "Admin login $user is ready (password is in Secrets Manager: nerdcred/admin)"
+
       - name: Deploy app stack (web server)
         run: |
           sam deploy \
@@ -132,4 +153,6 @@ jobs:
             echo "**[https://$SITE_DOMAIN](https://$SITE_DOMAIN)**"
             echo ""
             echo "Commit \`${GITHUB_SHA::7}\`"
+            echo ""
+            echo "Admin login: \`admin@nerdcred.app\` (password in AWS Secrets Manager → \`nerdcred/admin\`)"
           } >> "$GITHUB_STEP_SUMMARY"
