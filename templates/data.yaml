@@ -1,0 +1,459 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  NerdCred - long-lived resources (stack "nerdcred-data"). Holds everything
+  that must survive a teardown of the web server: the disk the Postgres
+  database lives on (with daily snapshots), user sign-in (Cognito), secrets,
+  network rules and the server's AWS role. The disk, user pool and secrets are
+  kept even if this stack is deleted.
+
+Parameters:
+  SiteDomain:
+    Type: String
+    Default: nerdcred.app
+    Description: Public hostname served through the Cloudflare Tunnel (used for sign-in redirects).
+  AvailabilityZone:
+    Type: String
+    Default: ''
+    Description: Zone for the database disk and server. Leave blank to use the region's first zone. Don't change it after the first deploy.
+  DbDiskSizeGiB:
+    Type: Number
+    Default: 10
+    MinValue: 5
+    Description: Size of the database disk. Can be increased later, never decreased.
+  SnapshotsToKeep:
+    Type: Number
+    Default: 7
+    Description: Daily snapshots of the database disk to keep.
+  MonthlyBudgetUSD:
+    Type: Number
+    Default: 25
+    Description: If this account's actual spend this month passes this amount, every NerdCred server is stopped.
+
+Conditions:
+  PickFirstZone: !Equals [!Ref AvailabilityZone, '']
+
+Resources:
+  # ---------- Network rules (default VPC) ----------
+  AppSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: NerdCred web server - NO inbound rules. Visitors arrive through the Cloudflare Tunnel (outbound only).
+      Tags:
+        - Key: Name
+          Value: nerdcred-app
+
+  # ---------- Database disk ----------
+  DbVolume:
+    Type: AWS::EC2::Volume
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Snapshot
+    Properties:
+      AvailabilityZone: !If [PickFirstZone, !Select [0, !GetAZs ''], !Ref AvailabilityZone]
+      Size: !Ref DbDiskSizeGiB
+      VolumeType: gp3
+      Encrypted: true
+      Tags:
+        - Key: Name
+          Value: nerdcred-db-data
+        - Key: nerdcred-backup
+          Value: daily
+
+  SnapshotRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: nerdcred-dlm-role
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: dlm.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSDataLifecycleManagerServiceRole
+
+  DailySnapshots:
+    Type: AWS::DLM::LifecyclePolicy
+    Properties:
+      Description: NerdCred database disk - daily snapshots
+      State: ENABLED
+      ExecutionRoleArn: !GetAtt SnapshotRole.Arn
+      PolicyDetails:
+        ResourceTypes: [VOLUME]
+        TargetTags:
+          - Key: nerdcred-backup
+            Value: daily
+        Schedules:
+          - Name: daily
+            CopyTags: true
+            CreateRule:
+              Interval: 24
+              IntervalUnit: HOURS
+              Times: ['07:00']
+            RetainRule:
+              Count: !Ref SnapshotsToKeep
+
+  # ---------- Secrets ----------
+  AuthSecret:
+    Type: AWS::SecretsManager::Secret
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Name: nerdcred/auth-secret
+      Description: Signs NerdCred session cookies. Stable across server rebuilds so users stay signed in.
+      GenerateSecretString:
+        PasswordLength: 64
+        ExcludePunctuation: true
+
+  AdminSecret:
+    Type: AWS::SecretsManager::Secret
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Name: nerdcred/admin
+      Description: NerdCred admin login (works on production and previews). Copy it into your password manager.
+      GenerateSecretString:
+        SecretStringTemplate: '{"username":"admin@nerdcred.app"}'
+        GenerateStringKey: password
+        PasswordLength: 24
+        RequireEachIncludedType: true
+        ExcludeCharacters: '"\'' `/@'
+
+  # ---------- Sign-in (Cognito) ----------
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      UserPoolName: nerdcred-users
+      DeletionProtection: ACTIVE
+      UsernameAttributes: [email]
+      AutoVerifiedAttributes: [email]
+      AccountRecoverySetting:
+        RecoveryMechanisms:
+          - Name: verified_email
+            Priority: 1
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 10
+          RequireLowercase: true
+          RequireUppercase: true
+          RequireNumbers: true
+          RequireSymbols: false
+      MfaConfiguration: OPTIONAL
+      EnabledMfas: [SOFTWARE_TOKEN_MFA]
+      Schema:
+        - Name: email
+          Required: true
+          Mutable: true
+
+  UserPoolDomain:
+    Type: AWS::Cognito::UserPoolDomain
+    Properties:
+      UserPoolId: !Ref UserPool
+      Domain: !Sub nerdcred-${AWS::AccountId}
+
+  UserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref UserPool
+      ClientName: nerdcred-web
+      GenerateSecret: true
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthFlows: [code]
+      AllowedOAuthScopes: [openid, email, profile]
+      SupportedIdentityProviders: [COGNITO]
+      CallbackURLs:
+        - !Sub https://${SiteDomain}/api/auth/callback/cognito
+        - http://localhost:3000/api/auth/callback/cognito
+      LogoutURLs:
+        - !Sub https://${SiteDomain}/
+        - http://localhost:3000/
+      PreventUserExistenceErrors: ENABLED
+      ExplicitAuthFlows: [ALLOW_REFRESH_TOKEN_AUTH, ALLOW_USER_SRP_AUTH]
+
+  AdminsGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties:
+      UserPoolId: !Ref UserPool
+      GroupName: admins
+      Description: NerdCred administrators
+
+  # ---------- Role the web server runs as ----------
+  InstanceRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: nerdcred-instance-role
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ec2.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore   # lets GitHub Actions run deploys via Systems Manager
+      Policies:
+        - PolicyName: nerdcred-app
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [ssm:GetParameter, ssm:GetParameters, ssm:GetParametersByPath]
+                Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/nerdcred/*
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource: !Ref AuthSecret
+              - Effect: Allow
+                Action: cognito-idp:DescribeUserPoolClient
+                Resource: !GetAtt UserPool.Arn
+              - Sid: AttachTheDatabaseDisk
+                Effect: Allow
+                Action: ec2:AttachVolume
+                Resource:
+                  - !Sub arn:aws:ec2:${AWS::Region}:${AWS::AccountId}:volume/${DbVolume}
+                  - !Sub arn:aws:ec2:${AWS::Region}:${AWS::AccountId}:instance/*
+              - Effect: Allow
+                Action: ec2:DescribeVolumes
+                Resource: '*'
+
+  InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      InstanceProfileName: nerdcred-instance-profile
+      Roles: [!Ref InstanceRole]
+
+  # ---------- Branch previews (shared preview server) ----------
+  PreviewUserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: nerdcred-preview-users
+      UsernameAttributes: [email]
+      AutoVerifiedAttributes: [email]
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireLowercase: false
+          RequireUppercase: false
+          RequireNumbers: false
+          RequireSymbols: false
+
+  PreviewUserPoolDomain:
+    Type: AWS::Cognito::UserPoolDomain
+    Properties:
+      UserPoolId: !Ref PreviewUserPool
+      Domain: !Sub nerdcred-preview-${AWS::AccountId}
+
+  # Each preview's sign-in address is added/removed by the preview workflows.
+  PreviewUserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref PreviewUserPool
+      ClientName: nerdcred-preview
+      GenerateSecret: true
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthFlows: [code]
+      AllowedOAuthScopes: [openid, email, profile]
+      SupportedIdentityProviders: [COGNITO]
+      CallbackURLs: [http://localhost:3000/api/auth/callback/cognito]
+      LogoutURLs: [http://localhost:3000/]
+      ExplicitAuthFlows: [ALLOW_REFRESH_TOKEN_AUTH, ALLOW_USER_SRP_AUTH]
+
+  PreviewAdminsGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties:
+      UserPoolId: !Ref PreviewUserPool
+      GroupName: admins
+      Description: NerdCred administrators (previews)
+
+  PreviewInstanceRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: nerdcred-preview-role
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ec2.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+      Policies:
+        - PolicyName: nerdcred-preview
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              # Preview servers run unreviewed branch code, so they can only read preview settings
+              - Effect: Allow
+                Action: [ssm:GetParameter, ssm:GetParameters]
+                Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/nerdcred/preview/*
+              - Effect: Allow
+                Action: cognito-idp:DescribeUserPoolClient
+                Resource: !GetAtt PreviewUserPool.Arn
+
+  PreviewInstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      InstanceProfileName: nerdcred-preview-profile
+      Roles: [!Ref PreviewInstanceRole]
+
+  PreviewConfig:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /nerdcred/preview/config
+      Type: String
+      Value: !Sub |
+        {
+          "region": "${AWS::Region}",
+          "baseDomain": "${SiteDomain}",
+          "cognitoUserPoolId": "${PreviewUserPool}",
+          "cognitoClientId": "${PreviewUserPoolClient}",
+          "cognitoDomain": "https://nerdcred-preview-${AWS::AccountId}.auth.${AWS::Region}.amazoncognito.com"
+        }
+
+  # ---------- Budget kill switch ----------
+  # When actual spend this month passes MonthlyBudgetUSD, AWS Budgets notifies
+  # this topic and the function below stops every NerdCred server. AWS cost data
+  # can lag several hours, so it trips a little late. Running a deploy (or
+  # starting the server in the EC2 console) turns things back on.
+  BudgetStopTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: nerdcred-budget-stop
+
+  BudgetStopTopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics: [!Ref BudgetStopTopic]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: budgets.amazonaws.com }
+            Action: SNS:Publish
+            Resource: !Ref BudgetStopTopic
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+
+  BudgetStopRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: nerdcred-budget-stop-role
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: stop-nerdcred-servers
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ec2:DescribeInstances
+                Resource: '*'
+              - Effect: Allow
+                Action: ec2:StopInstances
+                Resource: '*'
+                Condition:
+                  StringEquals:
+                    ec2:ResourceTag/Name: [nerdcred-web, nerdcred-preview]
+
+  BudgetStopFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: nerdcred-budget-stop
+      Description: Stops every NerdCred server when the monthly budget is exceeded
+      Runtime: python3.12
+      Handler: index.handler
+      Timeout: 60
+      Role: !GetAtt BudgetStopRole.Arn
+      InlineCode: |
+        import json
+        import boto3
+
+        ec2 = boto3.client("ec2")
+
+        def handler(event, context):
+            found = ec2.describe_instances(Filters=[
+                {"Name": "tag:Name", "Values": ["nerdcred-web", "nerdcred-preview"]},
+                {"Name": "instance-state-name", "Values": ["pending", "running"]},
+            ])
+            ids = [i["InstanceId"] for r in found["Reservations"] for i in r["Instances"]]
+            if ids:
+                ec2.stop_instances(InstanceIds=ids)
+            print(json.dumps({"budget_exceeded": True, "stopped": ids}))
+            return {"stopped": ids}
+      Events:
+        BudgetExceeded:
+          Type: SNS
+          Properties:
+            Topic: !Ref BudgetStopTopic
+
+  MonthlyBudget:
+    Type: AWS::Budgets::Budget
+    DependsOn: BudgetStopTopicPolicy
+    Properties:
+      Budget:
+        BudgetName: nerdcred-kill-switch
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit:
+          Amount: !Ref MonthlyBudgetUSD
+          Unit: USD
+      NotificationsWithSubscribers:
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 100
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: SNS
+              Address: !Ref BudgetStopTopic
+
+  # ---------- Config the server reads at deploy time ----------
+  ConfigParams:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /nerdcred/config/app
+      Type: String
+      Description: Non-secret NerdCred settings (JSON). Secrets stay in Secrets Manager.
+      Value: !Sub |
+        {
+          "region": "${AWS::Region}",
+          "siteDomain": "${SiteDomain}",
+          "authSecretArn": "${AuthSecret}",
+          "cognitoUserPoolId": "${UserPool}",
+          "cognitoClientId": "${UserPoolClient}",
+          "cognitoDomain": "https://nerdcred-${AWS::AccountId}.auth.${AWS::Region}.amazoncognito.com"
+        }
+
+Outputs:
+  AppSecurityGroupId:
+    Value: !GetAtt AppSecurityGroup.GroupId
+    Export: { Name: !Sub '${AWS::StackName}-AppSecurityGroupId' }
+  InstanceProfileName:
+    Value: !Ref InstanceProfile
+    Export: { Name: !Sub '${AWS::StackName}-InstanceProfileName' }
+  DbVolumeId:
+    Value: !Ref DbVolume
+    Export: { Name: !Sub '${AWS::StackName}-DbVolumeId' }
+  AvailabilityZone:
+    Value: !GetAtt DbVolume.AvailabilityZone
+    Export: { Name: !Sub '${AWS::StackName}-AvailabilityZone' }
+  PreviewInstanceProfileName:
+    Value: !Ref PreviewInstanceProfile
+    Export: { Name: !Sub '${AWS::StackName}-PreviewInstanceProfileName' }
+  PreviewUserPoolId:
+    Value: !Ref PreviewUserPool
+  AdminSecretArn:
+    Value: !Ref AdminSecret
+  PreviewClientId:
+    Value: !Ref PreviewUserPoolClient
+  UserPoolId:
+    Value: !Ref UserPool
+  SignInDomain:
+    Value: !Sub https://nerdcred-${AWS::AccountId}.auth.${AWS::Region}.amazoncognito.com

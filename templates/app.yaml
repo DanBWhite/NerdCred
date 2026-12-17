@@ -1,0 +1,127 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  NerdCred - web server (stack "nerdcred-app"). Safe to delete and rebuild at
+  any time: the database disk, users and secrets live in the "nerdcred-data"
+  stack and are re-attached on boot. The server has NO open inbound ports.
+  Visitors reach it through a Cloudflare Tunnel, and GitHub Actions deploys
+  to it through AWS Systems Manager.
+
+Parameters:
+  DataStackName:
+    Type: String
+    Default: nerdcred-data
+  InstanceType:
+    Type: String
+    Default: t4g.micro
+    AllowedValues: [t4g.nano, t4g.micro, t4g.small]
+    Description: ARM (Graviton) sizes. t4g.micro (1 GB) is the smallest that comfortably builds the site and runs Postgres.
+  RepoUrl:
+    Type: String
+    Default: https://github.com/DanBWhite/NerdCred.git
+  AmiId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/canonical/ubuntu/server/22.04/stable/current/arm64/hvm/ebs-gp2/ami-id
+    Description: Latest Ubuntu 22.04 ARM image. A new image replaces the server on the next deploy; the database disk moves over.
+
+Resources:
+  WebServer:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref AmiId
+      InstanceType: !Ref InstanceType
+      AvailabilityZone:
+        Fn::ImportValue: !Sub ${DataStackName}-AvailabilityZone
+      IamInstanceProfile:
+        Fn::ImportValue: !Sub ${DataStackName}-InstanceProfileName
+      SecurityGroupIds:
+        - Fn::ImportValue: !Sub ${DataStackName}-AppSecurityGroupId
+      MetadataOptions:
+        HttpTokens: required
+      BlockDeviceMappings:
+        - DeviceName: /dev/sda1
+          Ebs:
+            VolumeSize: 12
+            VolumeType: gp3
+            Encrypted: true
+      Tags:
+        - Key: Name
+          Value: nerdcred-web
+      UserData:
+        Fn::Base64: !Sub
+          - |
+            #!/bin/bash
+            # First-boot setup. The app itself is installed by scripts/instance-deploy.sh.
+            set -euxo pipefail
+            export DEBIAN_FRONTEND=noninteractive
+            export AWS_DEFAULT_REGION=${AWS::Region}
+            VOL=${DbVolumeId}
+            DB_MOUNT=/var/lib/nerdcred-db
+
+            # 2 GB swap so a small server can run "next build"
+            if [ ! -f /swapfile ]; then
+              fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+              echo '/swapfile none swap sw 0 0' >> /etc/fstab
+            fi
+
+            apt-get update
+            apt-get install -y git jq curl ca-certificates postgresql
+            systemctl stop postgresql
+            curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+            apt-get install -y nodejs
+            npm install -g pm2
+            snap install aws-cli --classic || true
+            AWS=$(command -v aws || echo /snap/bin/aws)
+
+            # Cloudflare Tunnel client (connected by the deploy script)
+            curl -fsSL -o /tmp/cloudflared.deb https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-arm64.deb
+            dpkg -i /tmp/cloudflared.deb
+
+            # ---- Attach the database disk. On a rebuild the old server may still
+            # hold it for a few minutes, so keep trying.
+            IMDS=$(curl -fsS -X PUT http://169.254.169.254/latest/api/token -H 'X-aws-ec2-metadata-token-ttl-seconds: 300')
+            IID=$(curl -fsS -H "X-aws-ec2-metadata-token: $IMDS" http://169.254.169.254/latest/meta-data/instance-id)
+            for i in $(seq 1 120); do
+              state=$($AWS ec2 describe-volumes --volume-ids $VOL --query 'Volumes[0].Attachments[0].InstanceId' --output text)
+              if [ "$state" = "$IID" ]; then break; fi
+              $AWS ec2 attach-volume --volume-id $VOL --instance-id $IID --device /dev/sdf || true
+              sleep 10
+            done
+            DEV=/dev/disk/by-id/nvme-Amazon_Elastic_Block_Store_${!VOL//-/}
+            for i in $(seq 1 60); do [ -e $DEV ] && break; sleep 5; done
+            test -e $DEV
+
+            # Format only if the disk is brand new
+            blkid $DEV || mkfs.ext4 -L nerdcred-db $DEV
+            mkdir -p $DB_MOUNT
+            UUID=$(blkid -s UUID -o value $DEV)
+            grep -q "$UUID" /etc/fstab || echo "UUID=$UUID $DB_MOUNT ext4 defaults,nofail 0 2" >> /etc/fstab
+            mount -a
+
+            # ---- Postgres with its data on the persistent disk
+            PGV=$(ls /usr/lib/postgresql | sort -V | tail -1)
+            PGDATA=$DB_MOUNT/pg$PGV
+            if [ ! -f $PGDATA/PG_VERSION ]; then
+              mkdir -p $PGDATA && chown postgres:postgres $PGDATA && chmod 700 $PGDATA
+              sudo -u postgres /usr/lib/postgresql/$PGV/bin/initdb -D $PGDATA --encoding=UTF8 --locale=C.UTF-8
+            fi
+            sed -i "s|^data_directory.*|data_directory = '$PGDATA'|" /etc/postgresql/$PGV/main/postgresql.conf
+            systemctl start postgresql
+            systemctl enable postgresql
+            # App connects over the local socket as the "ubuntu" user - no password, no network port
+            sudo -u postgres psql -tAc "SELECT 1 FROM pg_roles WHERE rolname='ubuntu'" | grep -q 1 || sudo -u postgres createuser ubuntu
+            sudo -u postgres psql -tAc "SELECT 1 FROM pg_database WHERE datname='nerdcred'" | grep -q 1 || sudo -u postgres createdb -O ubuntu nerdcred
+
+            # ---- App code
+            mkdir -p /opt/nerdcred
+            git clone --depth 1 ${RepoUrl} /opt/nerdcred/src
+            chown -R ubuntu:ubuntu /opt/nerdcred
+
+            env PATH=$PATH:/usr/bin pm2 startup systemd -u ubuntu --hp /home/ubuntu
+            touch /var/lib/nerdcred-ready
+          - DbVolumeId:
+              Fn::ImportValue: !Sub ${DataStackName}-DbVolumeId
+
+Outputs:
+  InstanceId:
+    Value: !Ref WebServer

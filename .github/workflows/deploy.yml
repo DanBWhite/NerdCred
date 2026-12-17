@@ -1,0 +1,169 @@
+name: Deploy NerdCred
+
+# Every merge to main: update the data stack (database disk, sign-in - kept forever), update or rebuild
+# the web server stack, then deploy the new code to the server through AWS
+# Systems Manager. No SSH, no open ports, no AWS keys stored in GitHub.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # sign in to AWS with OIDC
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+  DATA_STACK: nerdcred-data
+  APP_STACK: nerdcred-app
+  SITE_DOMAIN: ${{ vars.SITE_DOMAIN || 'nerdcred.app' }}
+  INSTANCE_TYPE: ${{ vars.EC2_INSTANCE_TYPE || 't4g.micro' }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check settings
+        run: |
+          if [ -z "${{ vars.AWS_ACCOUNT_ID }}" ]; then
+            echo "::error::Set the repository variable AWS_ACCOUNT_ID (your 12-digit AWS account ID). See README."
+            exit 1
+          fi
+
+      - uses: aws-actions/setup-sam@v2
+        with:
+          use-installer: true
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/nerdcred-github-deploy
+          aws-region: ${{ env.AWS_REGION }}
+          role-duration-seconds: 7200
+
+      - name: Deploy data stack (database disk, sign-in, secrets - never deleted)
+        run: |
+          sam deploy \
+            --template-file templates/data.yaml \
+            --stack-name "$DATA_STACK" \
+            --region "$AWS_REGION" \
+            --capabilities CAPABILITY_NAMED_IAM \
+            --no-confirm-changeset --no-fail-on-empty-changeset \
+            --parameter-overrides "SiteDomain=$SITE_DOMAIN"
+          aws cloudformation update-termination-protection \
+            --stack-name "$DATA_STACK" --enable-termination-protection >/dev/null
+
+      - name: Make sure the admin login exists (production and previews)
+        run: |
+          out() { aws cloudformation describe-stacks --stack-name "$DATA_STACK" \
+                    --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue" --output text; }
+          secret=$(aws secretsmanager get-secret-value --secret-id "$(out AdminSecretArn)" --query SecretString --output text)
+          user=$(echo "$secret" | jq -r .username)
+          pass=$(echo "$secret" | jq -r .password)
+          echo "::add-mask::$pass"
+          for pool in "$(out UserPoolId)" "$(out PreviewUserPoolId)"; do
+            if ! aws cognito-idp admin-get-user --user-pool-id "$pool" --username "$user" >/dev/null 2>&1; then
+              aws cognito-idp admin-create-user --user-pool-id "$pool" --username "$user" \
+                --user-attributes Name=email,Value="$user" Name=email_verified,Value=true \
+                --message-action SUPPRESS >/dev/null
+              echo "Created $user in $pool"
+            fi
+            aws cognito-idp admin-set-user-password --user-pool-id "$pool" --username "$user" \
+              --password "$pass" --permanent
+            aws cognito-idp admin-add-user-to-group --user-pool-id "$pool" --username "$user" --group-name admins
+          done
+          echo "Admin login $user is ready (password is in Secrets Manager: nerdcred/admin)"
+
+      - name: Deploy app stack (web server)
+        run: |
+          sam deploy \
+            --template-file templates/app.yaml \
+            --stack-name "$APP_STACK" \
+            --region "$AWS_REGION" \
+            --no-confirm-changeset --no-fail-on-empty-changeset \
+            --parameter-overrides "DataStackName=$DATA_STACK" "InstanceType=$INSTANCE_TYPE"
+          id=$(aws cloudformation describe-stacks --stack-name "$APP_STACK" \
+                 --query "Stacks[0].Outputs[?OutputKey=='InstanceId'].OutputValue" --output text)
+          echo "INSTANCE_ID=$id" >> "$GITHUB_ENV"
+          echo "Web server: $id"
+
+      - name: Start the server if it was stopped (e.g. by the budget kill switch)
+        run: |
+          state=$(aws ec2 describe-instances --instance-ids "$INSTANCE_ID" --query "Reservations[0].Instances[0].State.Name" --output text)
+          echo "Server is $state"
+          if [ "$state" = "stopping" ]; then aws ec2 wait instance-stopped --instance-ids "$INSTANCE_ID"; state=stopped; fi
+          if [ "$state" = "stopped" ]; then
+            echo "::warning::The production server was stopped (possibly by the budget kill switch). Starting it again."
+            aws ec2 start-instances --instance-ids "$INSTANCE_ID" >/dev/null
+            aws ec2 wait instance-running --instance-ids "$INSTANCE_ID"
+          fi
+
+      - name: Wait for the server to check in with Systems Manager
+        run: |
+          for i in $(seq 1 60); do
+            status=$(aws ssm describe-instance-information \
+                       --filters "Key=InstanceIds,Values=$INSTANCE_ID" \
+                       --query "InstanceInformationList[0].PingStatus" --output text 2>/dev/null || true)
+            if [ "$status" = "Online" ]; then echo "Server is online"; exit 0; fi
+            echo "Waiting for server ($i/60, status: ${status:-none})..."; sleep 10
+          done
+          echo "::error::Server $INSTANCE_ID never came online in Systems Manager"; exit 1
+
+      - name: Deploy code to the server
+        run: |
+          commands=$(jq -nc --arg sha "$GITHUB_SHA" --arg region "$AWS_REGION" '[
+            "set -e",
+            "for i in $(seq 1 150); do [ -f /var/lib/nerdcred-ready ] && break; echo waiting for first-boot setup; sleep 10; done",
+            "test -f /var/lib/nerdcred-ready",
+            "cd /opt/nerdcred/src",
+            ("sudo -u ubuntu git fetch --depth 1 origin " + $sha),
+            "sudo -u ubuntu git checkout -f FETCH_HEAD",
+            ("bash scripts/instance-deploy.sh " + $region)
+          ]')
+          cmd_id=$(aws ssm send-command \
+                     --instance-ids "$INSTANCE_ID" \
+                     --document-name AWS-RunShellScript \
+                     --comment "NerdCred deploy ${GITHUB_SHA::7}" \
+                     --timeout-seconds 600 \
+                     --parameters "{\"commands\":$commands,\"executionTimeout\":[\"3600\"]}" \
+                     --query Command.CommandId --output text)
+          echo "Systems Manager command: $cmd_id"
+
+          while true; do
+            sleep 15
+            status=$(aws ssm get-command-invocation --command-id "$cmd_id" --instance-id "$INSTANCE_ID" \
+                       --query Status --output text 2>/dev/null || echo Pending)
+            echo "Status: $status"
+            case "$status" in
+              Pending|InProgress|Delayed) continue ;;
+              *) break ;;
+            esac
+          done
+
+          echo "----- server output -----"
+          aws ssm get-command-invocation --command-id "$cmd_id" --instance-id "$INSTANCE_ID" \
+            --query StandardOutputContent --output text
+          echo "----- server errors -----"
+          aws ssm get-command-invocation --command-id "$cmd_id" --instance-id "$INSTANCE_ID" \
+            --query StandardErrorContent --output text
+          [ "$status" = "Success" ] || { echo "::error::Deploy on the server ended with status $status"; exit 1; }
+          echo "::notice title=NerdCred is live::https://$SITE_DOMAIN"
+          echo ""
+          echo "  Production is live:  https://$SITE_DOMAIN"
+          echo ""
+          {
+            echo "## 🚀 Production is live"
+            echo ""
+            echo "**[https://$SITE_DOMAIN](https://$SITE_DOMAIN)**"
+            echo ""
+            echo "Commit \`${GITHUB_SHA::7}\`"
+            echo ""
+            echo "Admin login: \`admin@nerdcred.app\` (password in AWS Secrets Manager → \`nerdcred/admin\`)"
+          } >> "$GITHUB_STEP_SUMMARY"

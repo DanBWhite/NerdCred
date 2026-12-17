@@ -1,0 +1,149 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  ONE-TIME SETUP (stack name: nerdcred-github). Lets GitHub Actions in
+  DanBWhite/NerdCred (branches matching BranchPattern) sign in to this AWS account without
+  stored keys and deploy the nerdcred-data and nerdcred-app stacks.
+  Create it once in the CloudFormation console. Tearing down the app stack
+  never touches this.
+
+Parameters:
+  GitHubRepo:
+    Type: String
+    Default: DanBWhite/NerdCred
+  BranchPattern:
+    Type: String
+    Default: '*'
+    Description: Which branches may deploy. '*' = any branch, 'main' = main only, 'test-*' = branches starting with test-.
+  CreateOidcProvider:
+    Type: String
+    Default: 'true'
+    AllowedValues: ['true', 'false']
+    Description: Set to false if this account already has the token.actions.githubusercontent.com identity provider.
+
+Conditions:
+  MakeProvider: !Equals [!Ref CreateOidcProvider, 'true']
+
+Resources:
+  GitHubOidcProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: MakeProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+      ThumbprintList: [6938fd4d98bab03faadb97b34396831e3780aea1]
+
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: nerdcred-github-deploy
+      MaxSessionDuration: 7200
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !Sub arn:aws:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+              StringLike:
+                token.actions.githubusercontent.com:sub: !Sub repo:${GitHubRepo}:ref:refs/heads/${BranchPattern}
+      Policies:
+        - PolicyName: deploy-nerdcred
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Sid: OwnStacks
+                Effect: Allow
+                Action: cloudformation:*
+                Resource: !Sub arn:aws:cloudformation:*:${AWS::AccountId}:stack/nerdcred-*/*
+              - Sid: SamTransformAndReads
+                Effect: Allow
+                Action:
+                  - cloudformation:CreateChangeSet
+                  - cloudformation:GetTemplateSummary
+                  - cloudformation:ValidateTemplate
+                  - cloudformation:DescribeStacks
+                  - cloudformation:ListExports
+                Resource: '*'
+              - Sid: ServicesTheStacksUse
+                Effect: Allow
+                Action:
+                  - ec2:*
+                  - dlm:*
+                  - cognito-idp:*
+                  - lambda:*
+                  - sns:*
+                  - budgets:*
+                Resource: '*'
+              - Sid: NerdCredSecrets
+                Effect: Allow
+                Action: secretsmanager:*
+                Resource: !Sub arn:aws:secretsmanager:*:${AWS::AccountId}:secret:nerdcred/*
+              - Sid: GeneratePasswords
+                Effect: Allow
+                Action: secretsmanager:GetRandomPassword
+                Resource: '*'
+              - Sid: EncryptedStorage
+                Effect: Allow
+                Action: [kms:DescribeKey, kms:CreateGrant, kms:Decrypt, kms:GenerateDataKey, kms:GenerateDataKeyWithoutPlaintext, kms:ReEncrypt*]
+                Resource: '*'
+              - Sid: NerdCredConfigParams
+                Effect: Allow
+                Action: ssm:*
+                Resource:
+                  - !Sub arn:aws:ssm:*:${AWS::AccountId}:parameter/nerdcred/config/*
+                  - !Sub arn:aws:ssm:*:${AWS::AccountId}:parameter/nerdcred/preview/config
+              - Sid: LatestUbuntuImage
+                Effect: Allow
+                Action: [ssm:GetParameter, ssm:GetParameters]
+                Resource: arn:aws:ssm:*::parameter/aws/service/canonical/*
+              - Sid: RunDeployOnServer
+                Effect: Allow
+                Action: ssm:SendCommand
+                Resource:
+                  - arn:aws:ssm:*::document/AWS-RunShellScript
+                  - !Sub arn:aws:ec2:*:${AWS::AccountId}:instance/*
+              - Sid: WatchDeploy
+                Effect: Allow
+                Action:
+                  - ssm:GetCommandInvocation
+                  - ssm:ListCommandInvocations
+                  - ssm:DescribeInstanceInformation
+                Resource: '*'
+              - Sid: NerdCredRoles
+                Effect: Allow
+                Action:
+                  - iam:CreateRole
+                  - iam:DeleteRole
+                  - iam:GetRole
+                  - iam:TagRole
+                  - iam:UntagRole
+                  - iam:UpdateRole
+                  - iam:UpdateAssumeRolePolicy
+                  - iam:PutRolePolicy
+                  - iam:GetRolePolicy
+                  - iam:DeleteRolePolicy
+                  - iam:AttachRolePolicy
+                  - iam:DetachRolePolicy
+                  - iam:ListRolePolicies
+                  - iam:ListAttachedRolePolicies
+                  - iam:PassRole
+                  - iam:CreateInstanceProfile
+                  - iam:DeleteInstanceProfile
+                  - iam:GetInstanceProfile
+                  - iam:TagInstanceProfile
+                  - iam:AddRoleToInstanceProfile
+                  - iam:RemoveRoleFromInstanceProfile
+                Resource:
+                  - !Sub arn:aws:iam::${AWS::AccountId}:role/nerdcred-*
+                  - !Sub arn:aws:iam::${AWS::AccountId}:instance-profile/nerdcred-*
+              - Sid: FirstTimeServiceRoles
+                Effect: Allow
+                Action: iam:CreateServiceLinkedRole
+                Resource: !Sub arn:aws:iam::${AWS::AccountId}:role/aws-service-role/*
+
+Outputs:
+  RoleArn:
+    Value: !GetAtt DeployRole.Arn
