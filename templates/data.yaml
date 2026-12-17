@@ -25,6 +25,10 @@ Parameters:
     Type: Number
     Default: 7
     Description: Daily snapshots of the database disk to keep.
+  MonthlyBudgetUSD:
+    Type: Number
+    Default: 25
+    Description: If this account's actual spend this month passes this amount, every NerdCred server is stopped.
 
 Conditions:
   PickFirstZone: !Equals [!Ref AvailabilityZone, '']
@@ -305,6 +309,110 @@ Resources:
           "cognitoClientId": "${PreviewUserPoolClient}",
           "cognitoDomain": "https://nerdcred-preview-${AWS::AccountId}.auth.${AWS::Region}.amazoncognito.com"
         }
+
+  # ---------- Budget kill switch ----------
+  # When actual spend this month passes MonthlyBudgetUSD, AWS Budgets notifies
+  # this topic and the function below stops every NerdCred server. AWS cost data
+  # can lag several hours, so it trips a little late. Running a deploy (or
+  # starting the server in the EC2 console) turns things back on.
+  BudgetStopTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: nerdcred-budget-stop
+
+  BudgetStopTopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics: [!Ref BudgetStopTopic]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: budgets.amazonaws.com }
+            Action: SNS:Publish
+            Resource: !Ref BudgetStopTopic
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+
+  BudgetStopRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: nerdcred-budget-stop-role
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: stop-nerdcred-servers
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ec2:DescribeInstances
+                Resource: '*'
+              - Effect: Allow
+                Action: ec2:StopInstances
+                Resource: '*'
+                Condition:
+                  StringEquals:
+                    ec2:ResourceTag/Name: [nerdcred-web, nerdcred-preview]
+
+  BudgetStopFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: nerdcred-budget-stop
+      Description: Stops every NerdCred server when the monthly budget is exceeded
+      Runtime: python3.12
+      Handler: index.handler
+      Timeout: 60
+      Role: !GetAtt BudgetStopRole.Arn
+      InlineCode: |
+        import json
+        import boto3
+
+        ec2 = boto3.client("ec2")
+
+        def handler(event, context):
+            found = ec2.describe_instances(Filters=[
+                {"Name": "tag:Name", "Values": ["nerdcred-web", "nerdcred-preview"]},
+                {"Name": "instance-state-name", "Values": ["pending", "running"]},
+            ])
+            ids = [i["InstanceId"] for r in found["Reservations"] for i in r["Instances"]]
+            if ids:
+                ec2.stop_instances(InstanceIds=ids)
+            print(json.dumps({"budget_exceeded": True, "stopped": ids}))
+            return {"stopped": ids}
+      Events:
+        BudgetExceeded:
+          Type: SNS
+          Properties:
+            Topic: !Ref BudgetStopTopic
+
+  MonthlyBudget:
+    Type: AWS::Budgets::Budget
+    DependsOn: BudgetStopTopicPolicy
+    Properties:
+      Budget:
+        BudgetName: nerdcred-kill-switch
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit:
+          Amount: !Ref MonthlyBudgetUSD
+          Unit: USD
+      NotificationsWithSubscribers:
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 100
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: SNS
+              Address: !Ref BudgetStopTopic
 
   # ---------- Config the server reads at deploy time ----------
   ConfigParams:

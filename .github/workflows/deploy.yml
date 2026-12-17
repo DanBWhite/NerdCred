@@ -94,6 +94,17 @@ jobs:
           echo "INSTANCE_ID=$id" >> "$GITHUB_ENV"
           echo "Web server: $id"
 
+      - name: Start the server if it was stopped (e.g. by the budget kill switch)
+        run: |
+          state=$(aws ec2 describe-instances --instance-ids "$INSTANCE_ID" --query "Reservations[0].Instances[0].State.Name" --output text)
+          echo "Server is $state"
+          if [ "$state" = "stopping" ]; then aws ec2 wait instance-stopped --instance-ids "$INSTANCE_ID"; state=stopped; fi
+          if [ "$state" = "stopped" ]; then
+            echo "::warning::The production server was stopped (possibly by the budget kill switch). Starting it again."
+            aws ec2 start-instances --instance-ids "$INSTANCE_ID" >/dev/null
+            aws ec2 wait instance-running --instance-ids "$INSTANCE_ID"
+          fi
+
       - name: Wait for the server to check in with Systems Manager
         run: |
           for i in $(seq 1 60); do

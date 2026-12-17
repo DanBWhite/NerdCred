@@ -65,6 +65,9 @@ All actions work from the GitHub mobile app.
 
 None of this needs redoing when a server is torn down.
 
+## Budget kill switch
+The data stack creates a monthly budget for this AWS account (default **$25**, parameter `MonthlyBudgetUSD`). When actual spend passes it, a small function stops every NerdCred server (production and preview). Data is untouched. AWS cost figures can lag several hours, so it trips a little late. To turn things back on, run **Deploy NerdCred** (it starts a stopped server) or start the server in the EC2 console.
+
 ## Rough monthly cost (us-east-1, on-demand)
 - Production: EC2 t4g.micro ~$6.13, server disk ~$0.96, database disk ~$0.80, snapshots ~$0.25, public IPv4 ~$3.65, secrets $0.80 → **about $12.50**
 - Preview server: t4g.small ~$0.017/hour plus public IPv4 ~$0.005/hour only while it's on; its 20 GB disk ~$1.60/month always. With the nightly shutoff and a few hours of testing a week, **about $2–4**. Left on all month: ~$17.

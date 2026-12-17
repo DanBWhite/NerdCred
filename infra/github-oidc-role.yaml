@@ -73,6 +73,9 @@ Resources:
                   - ec2:*
                   - dlm:*
                   - cognito-idp:*
+                  - lambda:*
+                  - sns:*
+                  - budgets:*
                 Resource: '*'
               - Sid: NerdCredSecrets
                 Effect: Allow
