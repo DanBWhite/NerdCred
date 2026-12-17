@@ -14,24 +14,44 @@ npm run dev
 ```
 Open http://localhost:3000
 
-## Automated deploy (GitHub Actions + AWS SAM)
+## How it runs on AWS
 
-Every push to `main` runs `.github/workflows/deploy.yml`, which:
-1. Runs `sam deploy` on `template.yaml` to create or update the EC2 instance (Ubuntu 22.04, Node 20, pm2, fixed Elastic IP, ports 22 and 3000 open).
-2. Builds the Next.js standalone app on the GitHub runner.
-3. rsyncs it to the instance over SSH and restarts it with pm2, then checks the site responds.
+```
+Visitors ─▶ Cloudflare (your domain, HTTPS) ─▶ Cloudflare Tunnel ─▶ EC2 web server (no open ports)
+                                                                    ├─ Next.js app (pm2)
+                                                                    └─ Postgres, data on its own disk
+Sign-in: Amazon Cognito
+```
+
+Two SAM templates, deployed by `.github/workflows/deploy.yml` on every merge to `main`:
+
+| Stack | Template | What's in it | Teardown |
+|---|---|---|---|
+| `nerdcred-data` | `templates/data.yaml` | The database disk (with 7 days of daily snapshots), Cognito user pool (sign-in), session secret, security group, the server's IAM role | Never. Termination protection is on; the disk, users and secret are kept even if the stack is deleted. |
+| `nerdcred-app` | `templates/app.yaml` | The EC2 web server (Ubuntu ARM, Node 20, Postgres, cloudflared) | Any time: `aws cloudformation delete-stack --stack-name nerdcred-app`. The next push (or a manual run from the Actions tab) rebuilds it, re-attaches the database disk and reconnects the tunnel, with no other setup. |
+
+Postgres runs on the web server but keeps its data on a separate disk owned by the data stack, so rebuilding the server never loses data. The app connects over Postgres's local socket, so there's no database password and no database port.
+
+The workflow deploys the code through AWS Systems Manager: the server pulls the exact commit from GitHub, builds it (`scripts/instance-deploy.sh`), restarts it with pm2 and checks `/api/health` (which also tests the database connection). No SSH, no keys, no inbound ports.
 
 ### One-time setup
-1. **EC2 key pair**: in the EC2 console, create a key pair (e.g. `nerdcred-deploy`) and download the `.pem` file.
-2. **AWS sign-in for GitHub**: in the CloudFormation console, create a stack from `infra/github-oidc-role.yaml`. Set `CreateOidcProvider` to `false` if your account already has the GitHub identity provider. Copy the `RoleArn` output.
-3. **GitHub repo settings → Secrets and variables → Actions**:
-   - Secret `EC2_SSH_KEY`: the full contents of the `.pem` file
-   - Variable `AWS_ROLE_ARN`: the role ARN from step 2
-   - Variable `EC2_KEY_PAIR`: the key pair name from step 1
-   - Optional variables: `AWS_REGION` (default `us-east-1`), `EC2_INSTANCE_TYPE` (default `t3.micro`)
-4. Push to `main`, or run the workflow by hand from the Actions tab. The site URL is printed in the run log.
+1. **AWS account**: the account needs full ("advanced") features, not the simplified free-plan view, so you can create IAM roles.
+2. **GitHub permission in AWS**: in the CloudFormation console, create a stack named `nerdcred-github` from `infra/github-oidc-role.yaml`. Set `CreateOidcProvider` to `false` only if the account already has the GitHub identity provider.
+3. **Cloudflare Tunnel**: in the Cloudflare dashboard (Zero Trust → Networks → Tunnels), create a tunnel, add a public hostname (e.g. `nerdcred.com`) pointing to `http://localhost:3000`, and copy the tunnel token. Then in AWS CloudShell:
+   ```bash
+   aws ssm put-parameter --name /nerdcred/cloudflare-tunnel-token --type SecureString --value '<TOKEN>'
+   ```
+4. **GitHub repo → Settings → Secrets and variables → Actions → Variables**:
+   - `AWS_ACCOUNT_ID`: your 12-digit AWS account ID (not a secret)
+   - optional: `SITE_DOMAIN` (default `nerdcred.com`), `AWS_REGION` (default `us-east-1`), `EC2_INSTANCE_TYPE` (default `t4g.micro`)
 
-To tear everything down: `sam delete --stack-name nerdcred`.
+None of these need redoing when the web server is torn down.
+
+### Settings the app receives
+`scripts/instance-deploy.sh` writes these environment variables for the app on each deploy: `DATABASE_URL`, `AUTH_SECRET`, `AUTH_URL`, `SITE_URL`, `COGNITO_USER_POOL_ID`, `COGNITO_CLIENT_ID`, `COGNITO_CLIENT_SECRET`, `COGNITO_ISSUER`, `COGNITO_DOMAIN`.
+
+### Rough monthly cost (us-east-1, on-demand)
+EC2 t4g.micro ~$6.13, server disk 12 GB ~$0.96, database disk 10 GB ~$0.80, snapshots ~$0.25, public IPv4 address ~$3.65, session secret $0.40. About $12/month. Cognito is free up to 10,000 monthly users, Cloudflare Tunnel is free, and Systems Manager deploys are free.
 
 ## Deploy to EC2 manually (build locally → push)
 

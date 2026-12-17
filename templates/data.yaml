@@ -1,0 +1,233 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  NerdCred - long-lived resources (stack "nerdcred-data"). Holds everything
+  that must survive a teardown of the web server: the disk the Postgres
+  database lives on (with daily snapshots), user sign-in (Cognito), secrets,
+  network rules and the server's AWS role. The disk, user pool and secrets are
+  kept even if this stack is deleted.
+
+Parameters:
+  SiteDomain:
+    Type: String
+    Default: nerdcred.com
+    Description: Public hostname served through the Cloudflare Tunnel (used for sign-in redirects).
+  AvailabilityZone:
+    Type: String
+    Default: ''
+    Description: Zone for the database disk and server. Leave blank to use the region's first zone. Don't change it after the first deploy.
+  DbDiskSizeGiB:
+    Type: Number
+    Default: 10
+    MinValue: 5
+    Description: Size of the database disk. Can be increased later, never decreased.
+  SnapshotsToKeep:
+    Type: Number
+    Default: 7
+    Description: Daily snapshots of the database disk to keep.
+
+Conditions:
+  PickFirstZone: !Equals [!Ref AvailabilityZone, '']
+
+Resources:
+  # ---------- Network rules (default VPC) ----------
+  AppSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: NerdCred web server - NO inbound rules. Visitors arrive through the Cloudflare Tunnel (outbound only).
+      Tags:
+        - Key: Name
+          Value: nerdcred-app
+
+  # ---------- Database disk ----------
+  DbVolume:
+    Type: AWS::EC2::Volume
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Snapshot
+    Properties:
+      AvailabilityZone: !If [PickFirstZone, !Select [0, !GetAZs ''], !Ref AvailabilityZone]
+      Size: !Ref DbDiskSizeGiB
+      VolumeType: gp3
+      Encrypted: true
+      Tags:
+        - Key: Name
+          Value: nerdcred-db-data
+        - Key: nerdcred-backup
+          Value: daily
+
+  SnapshotRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: nerdcred-dlm-role
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: dlm.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSDataLifecycleManagerServiceRole
+
+  DailySnapshots:
+    Type: AWS::DLM::LifecyclePolicy
+    Properties:
+      Description: NerdCred database disk - daily snapshots
+      State: ENABLED
+      ExecutionRoleArn: !GetAtt SnapshotRole.Arn
+      PolicyDetails:
+        ResourceTypes: [VOLUME]
+        TargetTags:
+          - Key: nerdcred-backup
+            Value: daily
+        Schedules:
+          - Name: daily
+            CopyTags: true
+            CreateRule:
+              Interval: 24
+              IntervalUnit: HOURS
+              Times: ['07:00']
+            RetainRule:
+              Count: !Ref SnapshotsToKeep
+
+  # ---------- Secrets ----------
+  AuthSecret:
+    Type: AWS::SecretsManager::Secret
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Name: nerdcred/auth-secret
+      Description: Signs NerdCred session cookies. Stable across server rebuilds so users stay signed in.
+      GenerateSecretString:
+        PasswordLength: 64
+        ExcludePunctuation: true
+
+  # ---------- Sign-in (Cognito) ----------
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      UserPoolName: nerdcred-users
+      DeletionProtection: ACTIVE
+      UsernameAttributes: [email]
+      AutoVerifiedAttributes: [email]
+      AccountRecoverySetting:
+        RecoveryMechanisms:
+          - Name: verified_email
+            Priority: 1
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 10
+          RequireLowercase: true
+          RequireUppercase: true
+          RequireNumbers: true
+          RequireSymbols: false
+      MfaConfiguration: OPTIONAL
+      EnabledMfas: [SOFTWARE_TOKEN_MFA]
+      Schema:
+        - Name: email
+          Required: true
+          Mutable: true
+
+  UserPoolDomain:
+    Type: AWS::Cognito::UserPoolDomain
+    Properties:
+      UserPoolId: !Ref UserPool
+      Domain: !Sub nerdcred-${AWS::AccountId}
+
+  UserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref UserPool
+      ClientName: nerdcred-web
+      GenerateSecret: true
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthFlows: [code]
+      AllowedOAuthScopes: [openid, email, profile]
+      SupportedIdentityProviders: [COGNITO]
+      CallbackURLs:
+        - !Sub https://${SiteDomain}/api/auth/callback/cognito
+        - http://localhost:3000/api/auth/callback/cognito
+      LogoutURLs:
+        - !Sub https://${SiteDomain}/
+        - http://localhost:3000/
+      PreventUserExistenceErrors: ENABLED
+      ExplicitAuthFlows: [ALLOW_REFRESH_TOKEN_AUTH, ALLOW_USER_SRP_AUTH]
+
+  # ---------- Role the web server runs as ----------
+  InstanceRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: nerdcred-instance-role
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ec2.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore   # lets GitHub Actions run deploys via Systems Manager
+      Policies:
+        - PolicyName: nerdcred-app
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [ssm:GetParameter, ssm:GetParameters, ssm:GetParametersByPath]
+                Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/nerdcred/*
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource: !Ref AuthSecret
+              - Effect: Allow
+                Action: cognito-idp:DescribeUserPoolClient
+                Resource: !GetAtt UserPool.Arn
+              - Sid: AttachTheDatabaseDisk
+                Effect: Allow
+                Action: ec2:AttachVolume
+                Resource:
+                  - !Sub arn:aws:ec2:${AWS::Region}:${AWS::AccountId}:volume/${DbVolume}
+                  - !Sub arn:aws:ec2:${AWS::Region}:${AWS::AccountId}:instance/*
+              - Effect: Allow
+                Action: ec2:DescribeVolumes
+                Resource: '*'
+
+  InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      InstanceProfileName: nerdcred-instance-profile
+      Roles: [!Ref InstanceRole]
+
+  # ---------- Config the server reads at deploy time ----------
+  ConfigParams:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /nerdcred/config/app
+      Type: String
+      Description: Non-secret NerdCred settings (JSON). Secrets stay in Secrets Manager.
+      Value: !Sub |
+        {
+          "region": "${AWS::Region}",
+          "siteDomain": "${SiteDomain}",
+          "authSecretArn": "${AuthSecret}",
+          "cognitoUserPoolId": "${UserPool}",
+          "cognitoClientId": "${UserPoolClient}",
+          "cognitoDomain": "https://nerdcred-${AWS::AccountId}.auth.${AWS::Region}.amazoncognito.com"
+        }
+
+Outputs:
+  AppSecurityGroupId:
+    Value: !GetAtt AppSecurityGroup.GroupId
+    Export: { Name: !Sub '${AWS::StackName}-AppSecurityGroupId' }
+  InstanceProfileName:
+    Value: !Ref InstanceProfile
+    Export: { Name: !Sub '${AWS::StackName}-InstanceProfileName' }
+  DbVolumeId:
+    Value: !Ref DbVolume
+    Export: { Name: !Sub '${AWS::StackName}-DbVolumeId' }
+  AvailabilityZone:
+    Value: !GetAtt DbVolume.AvailabilityZone
+    Export: { Name: !Sub '${AWS::StackName}-AvailabilityZone' }
+  UserPoolId:
+    Value: !Ref UserPool
+  SignInDomain:
+    Value: !Sub https://nerdcred-${AWS::AccountId}.auth.${AWS::Region}.amazoncognito.com
