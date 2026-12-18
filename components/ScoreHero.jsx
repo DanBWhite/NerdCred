@@ -1,0 +1,29 @@
+import { PROFILE } from '@/lib/data'
+
+export default function ScoreHero() {
+  const p = PROFILE
+  return (
+    <section className="card hero">
+      <div className="score">
+        <div className="label">Total Nerd Cred</div>
+        <div className="big">{p.totalCred.toLocaleString()}<em>.</em></div>
+        <div className="sub">Rank <b>#{p.worldRank}</b> worldwide · <b>#{p.friendRank}</b> among friends</div>
+      </div>
+      <div className="lvl">
+        <div className="lvl-row">
+          <span>Level <b>{p.level} · {p.levelTitle}</b></span>
+          <span><b>{p.credToNextLevel.toLocaleString()}</b> cred to Level {p.level + 1}</span>
+        </div>
+        <div className="bar"><i style={{ width: `${Math.round(p.levelProgress * 100)}%` }} /></div>
+        <div className="chips">
+          {p.stats.map(s => (
+            <div className="chip" key={s.label}>
+              <div className="n">{s.value.toLocaleString()}</div>
+              <div className="t">{s.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
