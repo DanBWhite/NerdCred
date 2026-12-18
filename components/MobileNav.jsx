@@ -1,0 +1,78 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import { MenuIcon, SearchIcon, CloseIcon, HomeIcon, CompassIcon, TrophyIcon, GamepadIcon, CheckIcon, LinkIcon, ShieldIcon } from './Icons'
+
+// Phone/tablet nav pieces (Humble-style): ☰ menu drawer + search icon on the left. Hidden on desktop by CSS.
+export function MenuButton({ user, canSignIn, active }) {
+  const [open, setOpen] = useState(false)
+  useEffect(() => {
+    if (!open) return
+    const onKey = e => e.key === 'Escape' && setOpen(false)
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = '' }
+  }, [open])
+
+  const link = (href, Icon, label, key) => (
+    <a href={href} className={active === key ? 'on' : ''} onClick={() => setOpen(false)}><Icon size={18} />{label}</a>
+  )
+  return (
+    <>
+      <button className="mnav-btn" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(true)}><MenuIcon size={22} /></button>
+      {open && <div className="drawer-scrim" onClick={() => setOpen(false)} />}
+      <aside className={`drawer${open ? ' open' : ''}`} aria-hidden={!open} aria-label="Pages">
+        <div className="drawer-head">
+          <a className="logo" href={user ? '/explore' : '/'}>nerd<b>cred</b></a>
+          <button className="mnav-btn" aria-label="Close menu" onClick={() => setOpen(false)}><CloseIcon size={22} /></button>
+        </div>
+        {user ? (
+          <>
+            <div className="drawer-label">You</div>
+            {link('/', HomeIcon, 'My cred', 'dashboard')}
+            {link('/me/achievements', TrophyIcon, 'Achievements', 'achievements')}
+            {link('/me/games', GamepadIcon, 'Games', 'library')}
+            {link('/me/games?show=completed', CheckIcon, '100% completions', 'completed')}
+            {link('/me/platforms', LinkIcon, 'Platforms', 'platforms')}
+            <div className="drawer-label">Discover</div>
+            {link('/explore', CompassIcon, 'Explore', 'explore')}
+          </>
+        ) : (
+          <>
+            <div className="drawer-label">Discover</div>
+            {link('/', CompassIcon, 'Explore', 'explore')}
+            <a href="/#how" onClick={() => setOpen(false)}><HomeIcon size={18} />How it works</a>
+          </>
+        )}
+        <div className="drawer-label">Categories</div>
+        <div className="drawer-cats">
+          <span className="cat on">Games</span>
+          <span className="cat">Books <span className="soon">· soon</span></span>
+          <span className="cat">Movies <span className="soon">· soon</span></span>
+        </div>
+        <div className="drawer-foot">
+          <a href="/privacy" onClick={() => setOpen(false)}><ShieldIcon size={16} />Privacy &amp; your data</a>
+          {!user && canSignIn && <a className="btn-primary drawer-signin" href="/api/auth/login">Sign in free</a>}
+        </div>
+      </aside>
+    </>
+  )
+}
+
+export function SearchButton() {
+  const [open, setOpen] = useState(false)
+  const input = useRef(null)
+  useEffect(() => { if (open) input.current?.focus() }, [open])
+  return (
+    <>
+      <button className="mnav-btn" aria-label="Search" aria-expanded={open} onClick={() => setOpen(o => !o)}><SearchIcon size={21} /></button>
+      {open && (
+        <div className="msearch">
+          <input ref={input} className="search" placeholder="Search games, franchises, friends…" aria-label="Search"
+            onKeyDown={e => e.key === 'Escape' && setOpen(false)} />
+          <button className="mnav-btn" aria-label="Close search" onClick={() => setOpen(false)}><CloseIcon size={20} /></button>
+        </div>
+      )}
+    </>
+  )
+}

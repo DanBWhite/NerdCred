@@ -4,7 +4,7 @@
 
 | Component | Type | Key features | Data / calls | Used by |
 |---|---|---|---|---|
-| **Nav** | server | Logo (→ `/explore` when signed in), **My cred** (home) / Explore / Library links with icons and `active` underline (icons only on narrow screens), category pills, search box, ProfileMenu or Sign in | props `user`, `canSignIn`, `active` | every page |
+| **Nav** | server | Desktop: logo (→ `/explore` when signed in), **My cred** (home) / Explore / Library links with icons and `active` underline (icons only 900–1180px), category pills, search box, ProfileMenu or Sign in. **Phones/tablets (≤900px), Humble-style:** ☰ menu + 🔍 on the left, logo centred, profile (or Sign in) on the right. The rest of this row: category pills, search box, ProfileMenu or Sign in | props `user`, `canSignIn`, `active` | every page |
 | **ProfileMenu** | client | Avatar dropdown: **your pages** (My cred, Achievements, Games, 100% completions, Platforms, Explore), Light/Dark switch, accent colour picker (auto/steam/xbox/playstation/gog), Founding badge, privacy link, sign out | localStorage `nerdcred-theme`, `nerdcred-accent` | Nav |
 | **AccentSync** | client | Saves your main platform so "auto" accent matches it | localStorage `nerdcred-main` | dashboard, explore |
 | **CredSummary** | server | Compact cred card: welcome + Founding badge, cred, level/title, rank, main platform, progress bar, 3 stat links, dashboard + invite buttons (same size, `.cs-btn`) | `dashboardFor().profile` | Explore |
@@ -22,7 +22,8 @@
 | **Rail** | client | Horizontal scroller with arrow buttons | children | Landing |
 | **GameArt** | client | Image with fallback chain (header → capsule → icon → placeholder) | `sources` | many |
 | **MeShell** | server | Layout for `/me/*` (Nav active=library, back link, title, Footer) | — | /me pages |
-| **Icons** (new) | server | Small line icons (Home, Compass, Library, Trophy, Gamepad, Check, Link) using `currentColor` | — | Nav, ProfileMenu |
+| **MobileNav** (new) | client | `MenuButton`: slide-in drawer from the left with your pages (My cred, Achievements, Games, 100% completions, Platforms), Explore, categories, privacy, Sign in when signed out; closes on Esc, tap outside or a link. `SearchButton`: search icon that opens a full-width search bar under the nav | — | Nav |
+| **Icons** | server | Small line icons (Home, Compass, Library, Trophy, Gamepad, Check, Link, Menu, Search, Close, Shield) using `currentColor` | — | Nav, ProfileMenu |
 | **Footer** | server | Credits (Steam/Valve, PlayStation/Sony), privacy + delete links | — | all pages |
 
 Styles for all of these live in `app/globals.css`, grouped by `/* ==== Section ==== */` headers. Platform accents use `[data-accent=steam|xbox|playstation|gog]`.
