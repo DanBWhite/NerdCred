@@ -41,7 +41,7 @@ export default async function Achievements({ searchParams }) {
               <div className="ach-main">
                 <div className="ach-name">{a.name}</div>
                 {a.description && <div className="ach-desc">{a.description}</div>}
-                <a className="ach-game" href={`/me/achievements?game=${a.gameId}`}>{a.game}</a>
+                <a className="ach-game" href={a.gameHref}>{a.game}</a>
               </div>
               <div className="ach-side">
                 <div className="ach-cred">+{a.cred} cred</div>

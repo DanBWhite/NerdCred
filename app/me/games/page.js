@@ -38,7 +38,7 @@ export default async function Games({ searchParams }) {
       ) : (
         <div className="game-grid">
           {games.map(g => (
-            <a className={`game-card card${g.complete ? ' complete' : ''}`} key={g.id} href={`/me/achievements?game=${g.id}`}>
+            <a className={`game-card card${g.complete ? ' complete' : ''}`} key={g.id} href={g.href}>
               <div className="game-art">
                 {g.art ? <GameArt sources={[g.art.header, g.art.capsule]} alt={g.name} className="game-img" />
                        : <div className="art-fallback game-img"><span>{g.name}</span></div>}

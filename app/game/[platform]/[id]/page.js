@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import GameArt from '@/components/GameArt'
+import GameAchievements from '@/components/GameAchievements'
 import { currentUser } from '@/lib/users'
 import { authConfigured } from '@/lib/session'
 import { gamePage } from '@/lib/gamepage'
@@ -9,21 +10,30 @@ import { gamePage } from '@/lib/gamepage'
 export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }) {
-  return { title: 'Game · NerdCred' }
+  const { platform, id } = await params
+  const g = await gamePage(platform, decodeURIComponent(id), null).catch(() => null)
+  return { title: g ? `${g.name} · NerdCred` : 'Game · NerdCred' }
 }
 
+// Game page: breadcrumb → header (art, progress) → your achievements → on sale / where to buy.
 export default async function GamePage({ params }) {
   const { platform, id } = await params
   const user = await currentUser()
   const g = await gamePage(platform, decodeURIComponent(id), user?.id)
   if (!g) notFound()
   const p = g.progress
+  const crumbs = user
+    ? [['My cred', '/'], [g.owned ? 'Library' : 'Explore', g.owned ? '/me/games' : '/explore']]
+    : [['Explore', '/']]
 
   return (
     <>
-      <Nav user={user} canSignIn={authConfigured()} active={user ? 'dashboard' : 'explore'} />
+      <Nav user={user} canSignIn={authConfigured()} active={g.owned ? 'library' : 'explore'} />
       <main className="game-page">
-        <a className="back" href="/">← {user ? 'Back to my dashboard' : 'Home'}</a>
+        <nav className="crumbs" aria-label="Breadcrumb">
+          {crumbs.map(([label, href]) => <span key={href}><a href={href}>{label}</a><i>›</i></span>)}
+          <b aria-current="page">{g.name}</b>
+        </nav>
 
         <section className="gp-hero card">
           <div className="gp-art">
@@ -46,13 +56,26 @@ export default async function GamePage({ params }) {
             ) : (
               <p className="gp-not-owned">{user ? 'Not in your library yet.' : 'Sign in to see your progress.'}</p>
             )}
+            {g.price && (
+              <a className="gp-price-chip" href="#sale">
+                {g.price.discount ? <span className="disc">-{g.price.discount}%</span> : null}
+                <b>{g.price.now}</b>{g.price.discount ? <s>{g.price.regular}</s> : null}<span>Where to buy ↓</span>
+              </a>
+            )}
           </div>
         </section>
 
-        <div className="gp-grid">
-          <section className="card gp-buy">
-            <h3>Where to buy</h3>
-            {g.price && (
+        {p && g.achievements.length > 0 && <GameAchievements items={g.achievements} />}
+        {p && g.achievements.length === 0 && (
+          <section className="card"><p className="empty">This game has no achievements to track.</p></section>
+        )}
+
+        <section className="card gp-buy" id="sale">
+          <div className="gp-sec-head">
+            <h3>{g.price?.discount ? 'On sale now' : 'Where to buy'}</h3>
+          </div>
+          <div className="gp-buy-grid">
+            {g.price ? (
               <div className="gp-price">
                 {g.price.discount ? <span className="disc big">-{g.price.discount}%</span> : null}
                 <div>
@@ -61,7 +84,7 @@ export default async function GamePage({ params }) {
                     : <div className="gp-was">{g.price.free ? 'Free to play on Steam' : 'Regular price on Steam'}</div>}
                 </div>
               </div>
-            )}
+            ) : <p className="gp-was">No price available yet — check the stores.</p>}
             <ul className="stores">
               {g.stores.map(s => (
                 <li key={s.store}>
@@ -71,25 +94,9 @@ export default async function GamePage({ params }) {
                 </li>
               ))}
             </ul>
-            <p className="muted small">Prices from the Steam store (US). Deals from more stores are coming soon.</p>
-          </section>
-
-          {p && (
-            <section className="card gp-left">
-              <h3>Easiest achievements left <span>Most players have these</span></h3>
-              {g.remaining.length === 0 ? <p className="empty">You’ve got them all. 🏆</p> : (
-                <ul className="ach-left">
-                  {g.remaining.map(a => (
-                    <li key={a.name}>
-                      <div><b>{a.name}</b>{a.description && <span>{a.description}</span>}</div>
-                      <div className="al-meta">{a.percent != null && <em>{a.percent.toFixed(1)}%</em>}<b>+{a.cred}</b></div>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
-          )}
-        </div>
+          </div>
+          <p className="muted small">Prices from the Steam store (US). Deals from more stores are coming soon.</p>
+        </section>
       </main>
       <Footer signedIn={Boolean(user)} />
     </>
