@@ -23,8 +23,8 @@ export default function CredSummary({ name, profile: p, inviteUrl, topPlatform }
         ))}
       </div>
       <div className="cs-actions">
-        <a className="btn-primary" href="/">My dashboard</a>
-        {inviteUrl && <InviteButton url={inviteUrl} compact />}
+        <a className="cs-btn primary" href="/">My dashboard</a>
+        {inviteUrl && <InviteButton url={inviteUrl} className="cs-btn ghost" />}
       </div>
     </section>
   )

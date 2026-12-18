@@ -4,7 +4,7 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 
 ## `/` — `app/page.js`
 - **Signed out:** the public landing page (`Landing` + `Footer`) built from `landingData()`.
-- **Signed in:** the dashboard — `ScoreHero`, `Platforms`, `FranchiseCreds`, `NextUp`, `Leaderboard`, `Trending`, `Notice`, `AccentSync`.
+- **Signed in:** the dashboard — `ScoreHero`, `Platforms`, `FranchiseCreds` (your detected series), `NextUp` (three tabs of recommendations), `Leaderboard`, `Trending`, `Notice`, `AccentSync`.
 - **Queries:** `dashboardFor(user)` and `leaderboard('friends')` from `lib/dashboard.js`; `landingData()` from `lib/landing.js`.
 - **Structure:** reads the session with `currentUser()`, picks one of the two layouts. Search params (`?friend=added`, `?steam=linked`, `?psn=linked`, …) drive the `Notice` banner.
 
@@ -24,6 +24,11 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 ## `/link/playstation` — `app/link/playstation/page.js` (new, Beta)
 - **Key features:** explains how PlayStation linking works and hosts the 2-step **PsnLinkFlow**. Shows "not switched on yet" when no PSN token is configured.
 - **Queries:** none directly; `psnConfigured()` checks `PSN_NPSSO`.
+
+## `/game/[platform]/[id]` — `app/game/[platform]/[id]/page.js` (new)
+- **Key features:** opened by clicking any recommendation. Game art, platform, Steam most-played rank, genres. If you own it: achievements done, % complete, cred earned and **cred left**, plus the 12 easiest achievements you're missing (most common first). **Where to buy:** Steam's current price, regular price and % off, then store links (Steam, Humble, Fanatical, Green Man Gaming; PlayStation Store for PS games). Links are plain for now; affiliate IDs get added in `lib/store.js`.
+- **Queries:** `gamePage()` in `lib/gamepage.js` → `games`, `user_game_progress`, `user_games`, `achievements`, `user_achievements`, `steam_store` (fetches Steam `appdetails` on demand if missing or older than a day).
+- **Structure:** `platform` is `steam` (id = app id) or `playstation` (id = npCommunicationId). 404 for anything else or unknown games.
 
 ## `/privacy` — `app/privacy/page.js`
 - **Key features:** what we collect (account, Steam, PlayStation), what's public, deletion (button posts to `/api/account/delete`), Steam and PlayStation trademark notices.

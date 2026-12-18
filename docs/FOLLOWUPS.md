@@ -5,14 +5,21 @@ Things we've decided to come back to. Newest first within each category.
 ## AI
 - **AI-powered recommendations** (deferred 2026-12-18). Use an LLM to suggest what to play or chase next from a member's library, franchises and play style. For now, recommendations come from database queries only (see `lib/dashboard.js` → recommendations).
 
+## Store prices & affiliates
+- **Affiliate links** (deferred 2026-12-18). Apply to Humble, Fanatical, Green Man Gaming, Epic Support-A-Creator, Amazon Associates (console copies). Once approved, add the IDs in `storeLinks()` in `lib/store.js` and a "we may earn a commission" note on the game page. Affiliate IDs aren't secret.
+- **IsThereAnyDeal prices** (needs a free API key → save as SecureString `/nerdcred/itad-api-key`). Adds prices across ~30 stores and the historical low, for a real "% off vs market" on the game page. Today only Steam's own price and sale % are shown.
+
 ## Platforms
 - Xbox (via OpenXBL or the official Xbox APIs)
 - GOG
+- **PlayStation: make the About me code optional** (deferred 2026-12-18). Type your PSN name and see your trophies straight away as "unverified"; only ask for the About me code when you want onto the leaderboard.
+- **PlayStation token** (needs action): create a separate NerdCred PSN account, save its NPSSO as SecureString `/nerdcred/psn-npsso`, redeploy. Renew about every 2 months.
 - PlayStation: move out of Beta once linking and syncing have run reliably for a while; consider a friend-request based verify as an alternative to the About me code.
+- **IGDB** (needs a free Twitch developer key): complete series/franchise lists so "Finish the series" knows every game in a series, not just ones in our cache.
 
 ## Product
 - Books and movies categories (the nav already shows them as "soon")
-- Franchise creds backed by real data (currently sample)
+- Franchise creds: earn a badge for finishing a whole series (series are detected by name today; IGDB would make them exact)
 - Shareable cred cards (image for social posts)
 - Discord bot
 - Marketing plan from the research session (communities, share loops, 30-day plan)

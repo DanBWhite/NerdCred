@@ -33,7 +33,7 @@ export default async function Home({ searchParams }) {
 
   let data = null
   try {
-    data = { ...(await dashboardFor(user)), franchises: [] }
+    data = await dashboardFor(user)
   } catch (err) {
     console.error('[dashboard] failed to load', err)
   }
@@ -49,7 +49,7 @@ export default async function Home({ searchParams }) {
             <ScoreHero profile={data.profile} />
             <Platforms platforms={data.platforms} lastSynced={data.lastSynced} signedIn />
             <FranchiseCreds franchises={data.franchises} />
-            <NextUp recommendations={data.recommendations} signedIn />
+            <NextUp groups={data.recommendations} />
           </div>
           <aside className="stack">
             <Leaderboard

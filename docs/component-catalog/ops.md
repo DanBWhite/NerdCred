@@ -1,7 +1,7 @@
 # Jobs, deploys & infrastructure
 
 ## Background jobs
-- **steam-refresh** (nightly systemd timer → `POST /api/jobs/steam-refresh` with `x-job-token`). Re-syncs linked Steam and PlayStation accounts. Installed by `scripts/install-job-timers.sh`; enabled when a Steam key or PSN token exists. Can be run by hand with the **Run job** GitHub Action.
+- **steam-refresh** (nightly systemd timer → `POST /api/jobs/steam-refresh` with `x-job-token`). Re-syncs linked Steam and PlayStation accounts, then refreshes Steam store info (genres, prices, most played) used for recommendations and the game page. Installed by `scripts/install-job-timers.sh`; enabled when a Steam key or PSN token exists. Can be run by hand with the **Run job** GitHub Action.
 
 ## GitHub Actions (`.github/workflows/`)
 | Workflow | Trigger | Does |
