@@ -402,3 +402,66 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .hero-stats { gap: 18px; }
 }
 .capsule .art-fallback span, .wide .art-fallback span { display: none; }
+
+/* ============ Platform accents (whole site tints to your main platform) ============ */
+[data-accent="steam"] { --accent: #66c0f4; --accent-dim: rgba(102,192,244,.14); --accent-line: rgba(102,192,244,.42); --on-accent: #0b1a2a; --bar: linear-gradient(90deg, #1a9fff, #66c0f4); --hero-glow: rgba(102,192,244,.14); }
+[data-accent="xbox"] { --accent: #3bd16f; --accent-dim: rgba(59,209,111,.14); --accent-line: rgba(59,209,111,.42); --on-accent: #06140b; --bar: linear-gradient(90deg, #107c10, #3bd16f); --hero-glow: rgba(59,209,111,.13); }
+[data-accent="playstation"] { --accent: #3d8bff; --accent-dim: rgba(61,139,255,.16); --accent-line: rgba(61,139,255,.45); --on-accent: #ffffff; --bar: linear-gradient(90deg, #0050b5, #3d8bff); --hero-glow: rgba(61,139,255,.15); }
+[data-accent="gog"] { --accent: #b06bff; --accent-dim: rgba(176,107,255,.15); --accent-line: rgba(176,107,255,.45); --on-accent: #ffffff; --bar: linear-gradient(90deg, #6c2bd9, #c08bff); --hero-glow: rgba(176,107,255,.14); }
+[data-theme="light"][data-accent="steam"] { --accent: #1a7bbf; --accent-dim: rgba(26,123,191,.10); --accent-line: rgba(26,123,191,.35); --on-accent: #ffffff; }
+[data-theme="light"][data-accent="xbox"] { --accent: #107c10; --accent-dim: rgba(16,124,16,.10); --accent-line: rgba(16,124,16,.35); --on-accent: #ffffff; }
+[data-theme="light"][data-accent="playstation"] { --accent: #0063c4; --accent-dim: rgba(0,99,196,.10); --accent-line: rgba(0,99,196,.35); --on-accent: #ffffff; }
+[data-theme="light"][data-accent="gog"] { --accent: #7a2fb3; --accent-dim: rgba(122,47,179,.10); --accent-line: rgba(122,47,179,.35); --on-accent: #ffffff; }
+.avatar { background: var(--bar); }
+
+.accent-picker { position: relative; }
+.accent-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent-line); display: block; }
+.accent-menu {
+  position: absolute; right: 0; top: 44px; z-index: 20; min-width: 230px; padding: 6px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.35);
+}
+.accent-menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border-radius: 8px; color: var(--text); font-size: 13px; text-align: left; }
+.accent-menu button:hover { background: var(--panel2); }
+.accent-menu button.on { background: var(--accent-dim); color: var(--accent); font-weight: 700; }
+.accent-menu i { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+
+/* ============ Friends, invites, founding hunters ============ */
+.founding-badge {
+  margin-left: 10px; padding: 3px 8px; border-radius: 999px; font-size: 10px; letter-spacing: .8px;
+  color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); background: color-mix(in srgb, var(--gold) 10%, transparent);
+  vertical-align: middle;
+}
+.founding-star { color: var(--gold); margin-left: 6px; font-size: 12px; }
+.founding-note { color: var(--text); }
+.invite { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.invite-btn {
+  height: 40px; border-radius: 10px; font-weight: 800; font-size: 13px;
+  background: var(--accent); color: var(--on-accent); box-shadow: 0 6px 20px var(--accent-line);
+}
+.invite-btn:hover { filter: brightness(1.08); }
+.lb-note { margin-top: 12px; color: var(--dim); font-size: 12px; }
+
+/* ============ Rare challenges rail ============ */
+.challenge {
+  flex: 0 0 300px; border-radius: 16px; overflow: hidden; scroll-snap-align: start;
+  background: var(--panel); border: 1px solid var(--line); display: flex; flex-direction: column;
+}
+.challenge-art, .challenge .art-fallback { width: 100%; aspect-ratio: 460 / 215; object-fit: cover; display: flex; }
+.challenge .art-fallback span { display: none; }
+.challenge-body { display: flex; gap: 12px; padding: 14px 14px 8px; align-items: center; }
+.challenge-icon { width: 48px; height: 48px; border-radius: 10px; flex: none; box-shadow: 0 0 0 2px var(--gold); }
+.challenge-pct { color: var(--gold); font-weight: 900; font-size: 12px; text-transform: uppercase; letter-spacing: .6px; }
+.challenge-name { font-weight: 800; margin-top: 2px; }
+.challenge-game { color: var(--muted); font-size: 12px; }
+.challenge-cta { margin: auto 14px 14px; color: var(--accent); font-weight: 700; font-size: 13px; }
+
+/* ============ Legal pages ============ */
+.legal { max-width: 760px; margin: 0 auto; padding: 40px 24px 24px; line-height: 1.6; }
+.legal h1 { font-size: 34px; letter-spacing: -1px; }
+.legal h2 { font-size: 18px; margin: 28px 0 8px; }
+.legal p, .legal li { color: var(--text); }
+.legal ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.legal a { color: var(--accent); }
+.delete-form { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.danger-btn { padding: 10px 16px; border-radius: 10px; font-weight: 800; color: #fff; background: #d64545; }
+.footer-small a { color: var(--accent); }

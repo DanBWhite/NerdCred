@@ -1,4 +1,5 @@
 import ThemeToggle from './ThemeToggle'
+import AccentPicker from './AccentPicker'
 
 export default function Nav({ user, canSignIn }) {
   const initial = (user?.display_name || '?').charAt(0).toUpperCase()
@@ -17,6 +18,7 @@ export default function Nav({ user, canSignIn }) {
         <span className="cat">Movies <span className="soon">· soon</span></span>
       </div>
       <input className="search" placeholder="Search games, franchises, friends…" aria-label="Search" />
+      <AccentPicker />
       <ThemeToggle />
       {user ? (
         <div className="account">

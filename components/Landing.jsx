@@ -1,10 +1,10 @@
 import GameArt from './GameArt'
 import Rail from './Rail'
 
-const fmt = n => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}K` : String(n))
+const fmt = n => (n >= 999500 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}K` : String(n))
 
 export default function Landing({ data, canSignIn }) {
-  const { popular, trending, rarest, hunters, stats } = data
+  const { popular, challenges = [], trending, rarest, hunters, stats } = data
   const heroArt = popular.games.slice(0, 6)
   const cta = canSignIn ? '/api/auth/login' : '#'
 
@@ -52,6 +52,26 @@ export default function Landing({ data, canSignIn }) {
         ))}
       </Rail>
 
+      {/* ---------- Rare achievement challenges (Steam-wide, anonymous stats) ---------- */}
+      {challenges.length > 0 && (
+        <Rail title="Can you get these?" subtitle="The rarest achievement in each of Steam’s most-played games">
+          {challenges.map(c => (
+            <article className="challenge" key={c.appid}>
+              <GameArt sources={[c.header, c.capsule]} alt={c.game} className="challenge-art" />
+              <div className="challenge-body">
+                {c.icon && <GameArt sources={[c.icon]} alt="" className="challenge-icon" />}
+                <div className="challenge-text">
+                  <div className="challenge-pct">Only {c.percent < 1 ? c.percent.toFixed(2) : c.percent.toFixed(1)}% of players</div>
+                  <div className="challenge-name">{c.achievement}</div>
+                  <div className="challenge-game">{c.game}</div>
+                </div>
+              </div>
+              <a className="challenge-cta" href={cta}>Do you have it? →</a>
+            </article>
+          ))}
+        </Rail>
+      )}
+
       {/* ---------- Trending on NerdCred ---------- */}
       {trending.length > 0 && (
         <Rail title="Trending on NerdCred" subtitle="Most achievements unlocked by hunters this week">
@@ -74,7 +94,7 @@ export default function Landing({ data, canSignIn }) {
       <section className="nudge" id="how">
         <div>
           <h2>Where do <span>you</span> rank?</h2>
-          <p>Sign in, connect Steam, and your whole library is scored in about a minute. Free, and no passwords shared with us.</p>
+          <p>Sign in, connect Steam, and your whole library is scored in about a minute. Free, and no passwords shared with us. <b className="founding-note">The first 100 members get a permanent Founding Hunter badge.</b></p>
         </div>
         <ol className="steps">
           <li><b>1</b>Sign in</li>
