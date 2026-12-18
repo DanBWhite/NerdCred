@@ -465,3 +465,39 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .delete-form { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 .danger-btn { padding: 10px 16px; border-radius: 10px; font-weight: 800; color: #fff; background: #d64545; }
 .footer-small a { color: var(--accent); }
+
+/* ============ Profile menu ============ */
+.profile-menu { position: relative; }
+.avatar-btn {
+  display: grid; place-items: center; font-weight: 800; color: var(--on-accent); cursor: pointer;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--accent-line);
+}
+.avatar-btn:hover { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--accent); }
+.pm-panel {
+  position: absolute; right: 0; top: 46px; z-index: 30; width: 290px; padding: 8px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.4);
+}
+.pm-head { display: flex; gap: 12px; align-items: center; padding: 10px 10px 14px; border-bottom: 1px solid var(--line); }
+.pm-avatar { width: 42px; height: 42px; display: grid; place-items: center; font-weight: 800; color: var(--on-accent); font-size: 16px; }
+.pm-who { min-width: 0; }
+.pm-name { font-weight: 800; }
+.pm-email { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pm-founding { color: var(--gold); font-size: 11px; font-weight: 700; margin-top: 2px; }
+.pm-section { padding: 12px 6px 4px; }
+.pm-label { color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; font-weight: 700; margin: 0 4px 8px; }
+.pm-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--line); }
+.pm-seg button { display: flex; align-items: center; justify-content: center; gap: 6px; height: 34px; border-radius: 7px; color: var(--muted); font-weight: 600; font-size: 13px; }
+.pm-seg button.on { background: var(--panel); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.25), 0 0 0 1px var(--accent-line); }
+.pm-seg button.on svg { color: var(--accent); }
+.pm-accents { display: flex; flex-direction: column; }
+.pm-accents button { display: flex; align-items: center; gap: 10px; padding: 8px 8px; border-radius: 8px; color: var(--text); font-size: 13px; text-align: left; }
+.pm-accents button:hover { background: var(--panel2); }
+.pm-accents button.on { background: var(--accent-dim); font-weight: 700; }
+.pm-accents i { width: 16px; height: 16px; border-radius: 50%; flex: none; }
+.pm-check { margin-left: auto; color: var(--accent); }
+.pm-links { display: flex; justify-content: space-between; padding: 12px 10px 6px; margin-top: 8px; border-top: 1px solid var(--line); font-size: 13px; }
+.pm-links a { color: var(--muted); }
+.pm-links a:hover { color: var(--text); }
+.pm-signout { color: var(--accent) !important; font-weight: 700; }
+@media (max-width: 720px) { .pm-panel { position: fixed; left: 12px; right: 12px; top: 72px; width: auto; } }
