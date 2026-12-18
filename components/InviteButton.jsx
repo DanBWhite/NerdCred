@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-export default function InviteButton({ url, compact = false }) {
+export default function InviteButton({ url, compact = false, className }) {
   const [copied, setCopied] = useState(false)
   async function invite() {
     const text = 'Think you out-nerd me? See how your achievements stack up on NerdCred.'
@@ -18,7 +18,7 @@ export default function InviteButton({ url, compact = false }) {
     }
   }
   return (
-    <button className={compact ? 'invite-btn compact' : 'invite-btn'} onClick={invite}>
+    <button className={className || (compact ? 'invite-btn compact' : 'invite-btn')} onClick={invite}>
       {copied ? '✓ Link copied' : '+ Invite friends'}
     </button>
   )

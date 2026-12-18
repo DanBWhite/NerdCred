@@ -1,5 +1,7 @@
 'use client'
 
+import { HomeIcon, TrophyIcon, GamepadIcon, CheckIcon, LinkIcon, CompassIcon } from './Icons'
+
 import { useEffect, useRef, useState } from 'react'
 
 const ACCENTS = [
@@ -88,6 +90,17 @@ export default function ProfileMenu({ user, founding = false }) {
                 {founding && <div className="pm-founding">★ Founding Hunter</div>}
               </div>
             </div>
+          )}
+
+          {user && (
+            <nav className="pm-nav" aria-label="Your pages">
+              <a href="/"><HomeIcon size={16} />My cred</a>
+              <a href="/me/achievements"><TrophyIcon size={16} />Achievements</a>
+              <a href="/me/games"><GamepadIcon size={16} />Games</a>
+              <a href="/me/games?show=completed"><CheckIcon size={16} />100% completions</a>
+              <a href="/me/platforms"><LinkIcon size={16} />Platforms</a>
+              <a href="/explore"><CompassIcon size={16} />Explore</a>
+            </nav>
           )}
 
           <div className="pm-section">

@@ -621,3 +621,78 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .invite-btn.compact { height: 38px; padding: 0 16px; box-shadow: none; background: transparent; color: var(--accent); border: 1px solid var(--accent-line); }
 a.logo { color: var(--text); }
 @media (max-width: 1180px) { .cred-summary { grid-template-columns: 1fr; } .cs-actions { flex-direction: row; } }
+
+/* ============ Nav icons + profile menu pages ============ */
+.nav-links a { display: inline-flex; align-items: center; gap: 7px; }
+.nav-links a svg { opacity: .8; }
+.nav-links a.on svg { color: var(--accent); opacity: 1; }
+.pm-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 8px 2px; border-bottom: 1px solid var(--line); }
+.pm-nav a { display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--text); }
+.pm-nav a svg { color: var(--accent); flex: none; }
+.pm-nav a:hover { background: var(--panel2); }
+@media (max-width: 1180px) {
+  .nav-links { display: flex !important; gap: 6px; }
+  .nav-links a span { display: none; }
+  .nav-links a { width: 38px; height: 38px; justify-content: center; border-radius: 10px; }
+  .nav-links a.on { background: var(--accent-dim); }
+  .nav-links .on::after { display: none; }
+}
+
+/* Cred summary buttons: same size, side by side */
+.cs-actions { display: grid; grid-template-rows: 1fr 1fr; gap: 10px; min-width: 190px; }
+.cs-btn { height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; font-weight: 700; font-size: 14px; padding: 0 18px; width: 100%; }
+.cs-btn.primary { background: var(--accent); color: var(--on-accent); }
+.cs-btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent-line); cursor: pointer; }
+.cs-btn:hover { filter: brightness(1.08); }
+@media (max-width: 1180px) { .cs-actions { grid-template-rows: none; grid-template-columns: 1fr 1fr; } }
+
+/* ============ Next up (grouped recommendations) ============ */
+.nu-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.nu-head h3 { margin: 0; }
+.nu-tabs { display: flex; gap: 4px; padding: 3px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--line); }
+.nu-tabs button { height: 30px; padding: 0 12px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.nu-tabs button.on { background: var(--panel); color: var(--text); box-shadow: 0 0 0 1px var(--accent-line); }
+.nu-tabs i { font-style: normal; font-size: 10px; background: var(--accent-dim); color: var(--accent); border-radius: 8px; padding: 1px 6px; }
+a.rec { display: block; color: inherit; transition: border-color .15s ease, transform .15s ease; }
+a.rec:hover { border-color: var(--accent-line); transform: translateY(-2px); }
+.rec-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 8px; }
+.rec-foot .pts { margin-top: 0; }
+.price { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+.price s { color: var(--dim); }
+.price b { color: var(--text); }
+.disc { background: #3bd16f; color: #062b14; font-weight: 800; border-radius: 5px; padding: 1px 5px; font-size: 11px; }
+.disc.big { font-size: 20px; padding: 6px 10px; border-radius: 10px; }
+
+/* ============ Game page ============ */
+.game-page { max-width: 1180px; margin: 0 auto; padding: 24px 28px 60px; display: flex; flex-direction: column; gap: 18px; }
+.gp-hero { display: grid; grid-template-columns: 420px 1fr; gap: 26px; align-items: center; }
+.gp-art { aspect-ratio: 460 / 215; border-radius: 12px; overflow: hidden; background: var(--rec-art); }
+.gp-art .art-img { width: 100%; height: 100%; object-fit: cover; }
+.gp-plat { color: var(--accent); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.gp-info h1 { font-size: 34px; letter-spacing: -1px; margin: 4px 0 8px; }
+.gp-genres { display: flex; flex-wrap: wrap; gap: 6px; }
+.gp-genres span { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--line); color: var(--muted); }
+.gp-progress { margin-top: 16px; }
+.gp-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 10px; }
+.gp-nums b { display: block; font-size: 20px; font-weight: 800; }
+.gp-nums b.accent { color: var(--accent); }
+.gp-nums span { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .8px; }
+.gp-not-owned { color: var(--muted); margin-top: 14px; }
+.gp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.gp-price { display: flex; align-items: center; gap: 14px; margin: 4px 0 14px; }
+.gp-now { font-size: 30px; font-weight: 800; letter-spacing: -.5px; }
+.gp-was { color: var(--muted); font-size: 13px; }
+.stores { list-style: none; padding: 0; margin: 0 0 10px; display: flex; flex-direction: column; gap: 8px; }
+.stores li { display: grid; grid-template-columns: 1fr auto 90px; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--line); }
+.st-name { font-weight: 700; }
+.st-price { color: var(--muted); font-size: 13px; }
+.st-go { text-align: center; height: 32px; line-height: 32px; border-radius: 8px; font-weight: 700; font-size: 13px; color: var(--accent); border: 1px solid var(--accent-line); }
+.st-go:hover { background: var(--accent-dim); }
+.ach-left { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.ach-left li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 12px; border-radius: 10px; background: var(--panel2); }
+.ach-left li > div:first-child { min-width: 0; }
+.ach-left li span { display: block; color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.al-meta { display: flex; gap: 10px; align-items: center; white-space: nowrap; }
+.al-meta em { color: var(--dim); font-style: normal; font-size: 12px; }
+.al-meta b { color: var(--accent); font-size: 13px; }
+@media (max-width: 900px) { .gp-hero, .gp-grid { grid-template-columns: 1fr; } .gp-nums { grid-template-columns: repeat(2, 1fr); } }
