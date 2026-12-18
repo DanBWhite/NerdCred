@@ -16,7 +16,12 @@ export default function ScoreHero({ profile: p }) {
         </div>
         <div className="bar"><i style={{ width: `${Math.round(p.levelProgress * 100)}%` }} /></div>
         <div className="chips">
-          {p.stats.map(s => (
+          {p.stats.map(s => s.href ? (
+            <a className="chip chip-link" href={s.href} key={s.label}>
+              <div className="n">{s.value.toLocaleString()}</div>
+              <div className="t">{s.label} <span className="chip-arrow">→</span></div>
+            </a>
+          ) : (
             <div className="chip" key={s.label}>
               <div className="n">{s.value.toLocaleString()}</div>
               <div className="t">{s.label}</div>
