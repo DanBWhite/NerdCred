@@ -1,0 +1,20 @@
+# Jobs, deploys & infrastructure
+
+## Background jobs
+- **steam-refresh** (nightly systemd timer → `POST /api/jobs/steam-refresh` with `x-job-token`). Re-syncs linked Steam and PlayStation accounts. Installed by `scripts/install-job-timers.sh`; enabled when a Steam key or PSN token exists. Can be run by hand with the **Run job** GitHub Action.
+
+## GitHub Actions (`.github/workflows/`)
+| Workflow | Trigger | Does |
+|---|---|---|
+| `deploy.yml` | push to `main` | Deploys `nerdcred-data` + `nerdcred-app` stacks, then the code over SSM (`scripts/instance-deploy.sh`), health check |
+| `preview-deploy.yml` | manual | Branch preview at `<branch>.nerdcred.app`, optional copy of production data |
+| `preview-teardown.yml` | manual, branch delete, nightly | Removes previews / stops or deletes the preview server |
+| `run-job.yml` | manual | Runs a background job on production |
+
+## Scripts (`scripts/`)
+- **instance-deploy.sh** — on the server: tunnel, config, reads secrets from Parameter Store (`/nerdcred/steam-api-key`, optional `/nerdcred/psn-npsso`), writes env file, builds, restarts pm2, installs timers, health check.
+- **preview-deploy.sh / preview-restore.sh / preview-callback.sh** — preview equivalents (PSN token at `/nerdcred/preview/psn-npsso`).
+- **install-job-timers.sh** — systemd timer for the nightly refresh.
+
+## AWS stacks
+See the README table: `nerdcred-data` (kept: database disk + snapshots, Cognito, secrets, budget kill switch), `nerdcred-app` (production server), `nerdcred-preview`, `nerdcred-github` (OIDC deploy role).

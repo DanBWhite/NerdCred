@@ -1,4 +1,4 @@
-import SteamSync from './SteamSync'
+import SyncButton from './SyncButton'
 
 export default function Platforms({ platforms, lastSynced, signedIn }) {
   const shown = signedIn ? platforms : platforms.filter(p => p.linked)
@@ -10,21 +10,21 @@ export default function Platforms({ platforms, lastSynced, signedIn }) {
           if (signedIn && !pl.linked) {
             return (
               <div className="plat add" key={pl.id}>
-                <div className="name"><i className="dot" style={{ background: pl.color }} />{pl.name}</div>
+                <div className="name"><i className="dot" style={{ background: pl.color }} />{pl.name}{pl.beta && <span className="beta">Beta</span>}</div>
                 {pl.available
-                  ? <a className="connect" href={`/api/link/${pl.id}`}>+ Connect</a>
+                  ? <a className="connect" href={pl.id === 'playstation' ? '/link/playstation' : `/api/link/${pl.id}`}>+ Connect</a>
                   : <span className="soon-label">Coming soon</span>}
               </div>
             )
           }
           return (
             <div className="plat" key={pl.id}>
-              <div className="name"><i className="dot" style={{ background: pl.color }} />{pl.name}</div>
+              <div className="name"><i className="dot" style={{ background: pl.color }} />{pl.name}{pl.beta && <span className="beta">Beta</span>}</div>
               <div className="n">{pl.count.toLocaleString()}</div>
               <div className="t">{pl.unit} · {pl.games} games</div>
               <div className="bar thin"><i style={{ width: `${Math.round(pl.progress * 100)}%` }} /></div>
-              {signedIn && pl.id === 'steam' && (
-                <SteamSync initialStatus={pl.syncStatus} initialMessage={pl.syncMessage} />
+              {signedIn && (pl.id === 'steam' || pl.id === 'playstation') && (
+                <SyncButton platform={pl.id} initialStatus={pl.syncStatus} initialMessage={pl.syncMessage} />
               )}
             </div>
           )

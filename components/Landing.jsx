@@ -3,13 +3,14 @@ import Rail from './Rail'
 
 const fmt = n => (n >= 999500 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}K` : String(n))
 
-export default function Landing({ data, canSignIn }) {
+export default function Landing({ data, canSignIn, signedIn = false, summary = null }) {
   const { popular, challenges = [], trending, rarest, hunters, stats } = data
   const heroArt = popular.games.slice(0, 6)
-  const cta = canSignIn ? '/api/auth/login' : '#'
+  const cta = signedIn ? '/' : canSignIn ? '/api/auth/login' : '#'
 
   return (
     <div className="landing">
+      {summary}
       {/* ---------- Hero ---------- */}
       <section className="hero-x">
         <div className="hero-collage" aria-hidden="true">
@@ -18,9 +19,9 @@ export default function Landing({ data, canSignIn }) {
         <div className="hero-x-inner">
           <div className="eyebrow">Achievement hunters, assemble</div>
           <h1>Every achievement.<br />Every platform.<br /><span>One score.</span></h1>
-          <p>Link your Steam account and NerdCred turns every unlock into cred — rarer achievements are worth more. Climb the leaderboard and see what to chase next.</p>
+          <p>Link Steam or PlayStation and NerdCred turns every unlock into cred — rarer achievements are worth more. Climb the leaderboard and see what to chase next.</p>
           <div className="hero-actions">
-            <a className="btn-primary" href={cta}>Sign in free</a>
+            <a className="btn-primary" href={cta}>{signedIn ? 'Go to my dashboard' : 'Sign in free'}</a>
             {hunters.length > 0
               ? <a className="btn-ghost" href="#hunters">See the leaderboard</a>
               : <a className="btn-ghost" href="#how">How it works</a>}
@@ -66,7 +67,7 @@ export default function Landing({ data, canSignIn }) {
                   <div className="challenge-game">{c.game}</div>
                 </div>
               </div>
-              <a className="challenge-cta" href={cta}>Do you have it? →</a>
+              <a className="challenge-cta" href={signedIn ? '/me/achievements?sort=rarest' : cta}>{signedIn ? 'See my rarest →' : 'Do you have it? →'}</a>
             </article>
           ))}
         </Rail>
@@ -91,7 +92,7 @@ export default function Landing({ data, canSignIn }) {
       )}
 
       {/* ---------- Sign-in nudge ---------- */}
-      <section className="nudge" id="how">
+      {!signedIn && <section className="nudge" id="how">
         <div>
           <h2>Where do <span>you</span> rank?</h2>
           <p>Sign in, connect Steam, and your whole library is scored in about a minute. Free, and no passwords shared with us. <b className="founding-note">The first 100 members get a permanent Founding Hunter badge.</b></p>
@@ -102,7 +103,7 @@ export default function Landing({ data, canSignIn }) {
           <li><b>3</b>See your cred</li>
         </ol>
         <a className="btn-primary" href={cta}>Get my cred</a>
-      </section>
+      </section>}
 
       {/* ---------- Rarest unlocks + top hunters ---------- */}
       {(rarest.length > 0 || hunters.length > 0) && (
@@ -135,21 +136,23 @@ export default function Landing({ data, canSignIn }) {
                   <span className="pts2">{h.cred.toLocaleString()}</span>
                 </div>
               ))}
-              <a className="lrow me cta-row" href={cta}>
+              {!signedIn && <a className="lrow me cta-row" href={cta}>
                 <span className="rank">?</span>
                 <div className="who"><div className="nm">Could this be you?</div><div className="lv">Sign in to find out</div></div>
                 <span className="pts2">→</span>
-              </a>
+              </a>}
             </div>
           )}
         </section>
       )}
 
-      <section className="final-cta">
-        <h2>Your trophies deserve an audience.</h2>
-        <a className="btn-primary" href={cta}>Sign in free</a>
-        <p>Xbox, PlayStation and more platforms are on the way.</p>
-      </section>
+      {!signedIn && (
+        <section className="final-cta">
+          <h2>Your trophies deserve an audience.</h2>
+          <a className="btn-primary" href={cta}>Sign in free</a>
+          <p>Xbox, GOG and more platforms are on the way.</p>
+        </section>
+      )}
     </div>
   )
 }

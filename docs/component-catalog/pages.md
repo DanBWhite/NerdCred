@@ -1,0 +1,35 @@
+# Pages (`app/`)
+
+All pages are server components with `dynamic = 'force-dynamic'` (rendered per request) unless noted.
+
+## `/` — `app/page.js`
+- **Signed out:** the public landing page (`Landing` + `Footer`) built from `landingData()`.
+- **Signed in:** the dashboard — `ScoreHero`, `Platforms`, `FranchiseCreds`, `NextUp`, `Leaderboard`, `Trending`, `Notice`, `AccentSync`.
+- **Queries:** `dashboardFor(user)` and `leaderboard('friends')` from `lib/dashboard.js`; `landingData()` from `lib/landing.js`.
+- **Structure:** reads the session with `currentUser()`, picks one of the two layouts. Search params (`?friend=added`, `?steam=linked`, `?psn=linked`, …) drive the `Notice` banner.
+
+## `/explore` — `app/explore/page.js` (new)
+- **Key features:** the public landing page, reachable while signed in. Signed-in members get a **CredSummary** card on top (cred, level/title, rank, progress bar, top 3 stats, dashboard + invite buttons). Sign-in calls to action become "Go to my dashboard" / "See my rarest"; the sign-in nudge and final CTA are hidden.
+- **Queries:** `landingData()` and, if signed in, `dashboardFor(user)` (in parallel; summary failure doesn't break the page).
+- **Structure:** `Nav active="explore"` → `AccentSync` → `Landing summary={<CredSummary/>}` → `Footer`. The logo links here when signed in.
+
+## `/me/achievements`, `/me/games`, `/me/platforms` — `app/me/*/page.js`
+- **Key features:** library views behind the dashboard's stat chips.
+  - Achievements: sort recent/rarest, filter by game, 100 per page.
+  - Games: show all / in progress / completed; sort by progress, playtime, recent, name.
+  - Platforms: each linked account, sync status, **SyncButton**, PlayStation Beta tag and PSNProfiles link.
+- **Queries:** `myAchievements`, `myGames`, `myPlatforms` in `lib/library.js`.
+- **Structure:** each wraps its content in `MeShell` (Nav with Library active, back link, heading, footer). Redirects to sign-in if signed out.
+
+## `/link/playstation` — `app/link/playstation/page.js` (new, Beta)
+- **Key features:** explains how PlayStation linking works and hosts the 2-step **PsnLinkFlow**. Shows "not switched on yet" when no PSN token is configured.
+- **Queries:** none directly; `psnConfigured()` checks `PSN_NPSSO`.
+
+## `/privacy` — `app/privacy/page.js`
+- **Key features:** what we collect (account, Steam, PlayStation), what's public, deletion (button posts to `/api/account/delete`), Steam and PlayStation trademark notices.
+
+## `/invite/[code]` — `app/invite/[code]/route.js`
+- Route handler, not a page. Signed in: accepts the invite (`acceptInvite`) and redirects `/?friend=added`. Signed out: stores the code in the `nc_invite` cookie and sends you to sign in; the Cognito callback accepts it afterwards.
+
+## `app/layout.js`
+- Global HTML shell. An inline script applies `nerdcred-theme`, `nerdcred-accent` and `nerdcred-main` from localStorage before paint (no flash). Loads `globals.css`.

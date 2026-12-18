@@ -42,6 +42,11 @@ STEAM_API_KEY=$($AWS ssm get-parameter --name /nerdcred/steam-api-key --with-dec
 [ -f $APP/job-token ] || (umask 077; openssl rand -hex 32 > $APP/job-token)
 JOB_TOKEN=$(cat $APP/job-token)
 
+# Optional: NerdCred's own PlayStation sign-in token (SecureString). Without it, PlayStation linking is hidden.
+PSN_NPSSO=$($AWS ssm get-parameter --name /nerdcred/psn-npsso --with-decryption \
+              --query Parameter.Value --output text 2>/dev/null || true)
+[ -n "$PSN_NPSSO" ] && echo "PlayStation token found" || echo "No PlayStation token at /nerdcred/psn-npsso - PlayStation linking disabled"
+
 umask 027
 cat > "$ENV_FILE" <<EOF
 NODE_ENV=production
@@ -56,6 +61,7 @@ COGNITO_CLIENT_SECRET=$CLIENT_SECRET
 COGNITO_ISSUER=https://cognito-idp.$REGION.amazonaws.com/$(cfg cognitoUserPoolId)
 COGNITO_DOMAIN=$(cfg cognitoDomain)
 STEAM_API_KEY=$STEAM_API_KEY
+PSN_NPSSO=$PSN_NPSSO
 NERDCRED_JOB_TOKEN=$JOB_TOKEN
 EOF
 chown root:ubuntu "$ENV_FILE"
@@ -85,7 +91,7 @@ sudo -u ubuntu -H bash -c "
 "
 
 echo "=== Leaderboard jobs ==="
-bash "$SRC/scripts/install-job-timers.sh" "$([ -n "$STEAM_API_KEY" ] && echo enable || echo disable)"
+bash "$SRC/scripts/install-job-timers.sh" "$([ -n "$STEAM_API_KEY$PSN_NPSSO" ] && echo enable || echo disable)"
 
 echo "=== Health check ==="
 for i in $(seq 1 20); do

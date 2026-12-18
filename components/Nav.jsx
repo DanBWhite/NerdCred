@@ -1,14 +1,19 @@
 import ProfileMenu from './ProfileMenu'
 
-export default function Nav({ user, canSignIn }) {
+export default function Nav({ user, canSignIn, active = 'dashboard' }) {
   return (
     <nav className="nav">
-      <div className="logo">nerd<b>cred</b></div>
+      <a className="logo" href={user ? '/explore' : '/'}>nerd<b>cred</b></a>
       <div className="nav-links">
-        <a href="/" className="on">Dashboard</a>
-        <a href="#">Leaderboard</a>
-        <a href="#">Library</a>
-        <a href="#">Friends</a>
+        {user ? (
+          <>
+            <a href="/" className={active === 'dashboard' ? 'on' : ''}>Dashboard</a>
+            <a href="/explore" className={active === 'explore' ? 'on' : ''}>Explore</a>
+            <a href="/me/games" className={active === 'library' ? 'on' : ''}>Library</a>
+          </>
+        ) : (
+          <a href="/" className="on">Explore</a>
+        )}
       </div>
       <div className="cats">
         <span className="cat on">Games</span>
