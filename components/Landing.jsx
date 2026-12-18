@@ -21,7 +21,9 @@ export default function Landing({ data, canSignIn }) {
           <p>Link your Steam account and NerdCred turns every unlock into cred — rarer achievements are worth more. Climb the leaderboard and see what to chase next.</p>
           <div className="hero-actions">
             <a className="btn-primary" href={cta}>Sign in free</a>
-            <a className="btn-ghost" href="#hunters">See the leaderboard</a>
+            {hunters.length > 0
+              ? <a className="btn-ghost" href="#hunters">See the leaderboard</a>
+              : <a className="btn-ghost" href="#how">How it works</a>}
           </div>
           {stats && stats.unlocks > 0 && (
             <div className="hero-stats">
@@ -69,7 +71,7 @@ export default function Landing({ data, canSignIn }) {
       )}
 
       {/* ---------- Sign-in nudge ---------- */}
-      <section className="nudge">
+      <section className="nudge" id="how">
         <div>
           <h2>Where do <span>you</span> rank?</h2>
           <p>Sign in, connect Steam, and your whole library is scored in about a minute. Free, and no passwords shared with us.</p>
