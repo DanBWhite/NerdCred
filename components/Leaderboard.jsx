@@ -1,9 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { LEADERBOARD_SCOPES } from '@/lib/data'
 
-export default function Leaderboard({ initialScope = 'friends', initialRows = [] }) {
+export default function Leaderboard({ scopes, initialScope, initialRows = [] }) {
   const [scope, setScope] = useState(initialScope)
   const [rows, setRows] = useState(initialRows)
   const [error, setError] = useState(false)
@@ -12,7 +11,7 @@ export default function Leaderboard({ initialScope = 'friends', initialRows = []
     if (scope === initialScope) { setRows(initialRows); setError(false); return }
     let cancelled = false
     setError(false)
-    fetch(`/api/leaderboard?scope=${scope}`)
+    fetch(`/api/leaderboard?scope=${scope}`, { cache: 'no-store' })
       .then(r => { if (!r.ok) throw new Error(r.statusText); return r.json() })
       .then(json => { if (!cancelled) setRows(json) })
       .catch(() => { if (!cancelled) setError(true) })
@@ -21,9 +20,9 @@ export default function Leaderboard({ initialScope = 'friends', initialRows = []
 
   return (
     <section className="card lb">
-      <h3>Leaderboard <span>This month</span></h3>
+      <h3>Leaderboard <span>All time</span></h3>
       <div className="tabs" role="tablist">
-        {LEADERBOARD_SCOPES.map(s => (
+        {scopes.map(s => (
           <button
             key={s.id}
             role="tab"
@@ -36,8 +35,9 @@ export default function Leaderboard({ initialScope = 'friends', initialRows = []
         ))}
       </div>
       {error && <p className="muted">Couldn't load this leaderboard.</p>}
+      {!error && rows.length === 0 && <p className="empty">Nobody's on the board yet. Sync Steam to claim #1.</p>}
       {rows.map(r => (
-        <div className={`lrow${r.isMe ? ' me' : ''}${r.rank <= 3 ? ` r${r.rank}` : ''}`} key={`${scope}-${r.username}`}>
+        <div className={`lrow${r.isMe ? ' me' : ''}${r.rank <= 3 ? ` r${r.rank}` : ''}`} key={`${scope}-${r.rank}-${r.username}`}>
           <span className="rank">{r.rank}</span>
           <i className="pic" style={{ background: `linear-gradient(135deg, ${r.avatar[0]}, ${r.avatar[1]})` }} />
           <div className="who">
