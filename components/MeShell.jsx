@@ -11,7 +11,7 @@ const TABS = [
 export default function MeShell({ user, active, title, subtitle, children }) {
   return (
     <>
-      <Nav user={user} canSignIn />
+      <Nav user={user} canSignIn active="library" />
       <main className="me">
         <a className="back" href="/">← Dashboard</a>
         <div className="me-head">

@@ -1,18 +1,27 @@
-# Nerdcred — Next.js Version (Round 1)
+# NerdCred
 
-Rewritten in **Next.js 15** (App Router) with the same Round 1 features:
-- Leaderboard (platform tabs)
-- Popular with hunters (recommendations)
-- Trending unlocks (last 7 days)
+**https://nerdcred.app** · one score ("cred") for every achievement you unlock, across platforms.
 
-Sample data lives in `lib/data.js` and is served via API routes (`/api/leaderboard`, `/api/recommendations`, `/api/trending`).
+- Sign in (Amazon Cognito), link **Steam** and **PlayStation (Beta)**, and your unlocks become cred. Rarer unlocks are worth more; finishing a game to 100% adds a bonus.
+- Levels and titles (Newbie → Mythic Nerd), leaderboards with friends (global boards open at 50 members), invite links, Founding Hunter badge for the first 100 members.
+- Library pages for your achievements, games and platforms; a public Explore page that also shows your own cred summary when you're signed in.
+
+Built with **Next.js 15** (App Router, standalone output), **Postgres**, and deployed to AWS with SAM + GitHub Actions behind Cloudflare Tunnels.
+
+## Documentation
+
+| Doc | What's in it |
+|---|---|
+| [Component catalog](docs/component-catalog/README.md) | Every page, API route, UI component, library module, job and script: what it does, what it queries, how it's structured |
+| [Follow-ups](docs/FOLLOWUPS.md) | Ideas and work we've parked for later |
+| [CLAUDE.md](CLAUDE.md) | Working rules for changes (including keeping the catalog up to date) |
 
 ## Local development
 ```bash
 npm install
 npm run dev
 ```
-Open http://localhost:3000
+Open http://localhost:3000. Without `DATABASE_URL` and the Cognito settings, signed-in features are hidden and the public page shows sample/live Steam data.
 
 ## How it runs on AWS
 
@@ -73,37 +82,11 @@ The data stack creates a monthly budget for this AWS account (default **$25**, p
 - Preview server: t4g.small ~$0.017/hour plus public IPv4 ~$0.005/hour only while it's on; its 20 GB disk ~$1.60/month always. With the nightly shutoff and a few hours of testing a week, **about $2–4**. Left on all month: ~$17.
 - Cognito free up to 10,000 monthly users; Cloudflare Tunnel and Access (up to 50 users) free; Systems Manager deploys free.
 
-## Deploy to EC2 manually (build locally → push)
+## Optional secrets (Parameter Store, SecureString)
+| Parameter | Turns on |
+|---|---|
+| `/nerdcred/steam-api-key` | Steam linking and syncing |
+| `/nerdcred/psn-npsso` | PlayStation linking (Beta). The NPSSO token of a separate NerdCred PlayStation account; renew about every 2 months |
+| `/nerdcred/preview/psn-npsso` | Same, for previews |
 
-### One-time on EC2
-```bash
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
-sudo apt-get install -y nodejs
-sudo npm install -g pm2
-mkdir -p ~/nerdcred
-```
-Open port **3000** in the security group.
-
-### Deploy
-```bash
-chmod +x deploy.sh
-./deploy.sh ubuntu@YOUR_EC2_IP
-```
-
-The script:
-1. Builds the Next.js app locally (`next build` with `output: 'standalone'`)
-2. rsyncs the standalone output to the instance
-3. Restarts with pm2
-
-After deploy, visit `http://<EC2-IP>:3000`.
-
-### Manual alternative
-```bash
-npm install && npm run build
-# Then rsync .next/standalone, .next/static, etc. and run `node server.js` on the server
-```
-
-## Notes
-- Uses Next.js standalone output for a simple Node process on EC2 (no need for a separate reverse proxy for Round 1).
-- Images are unoptimized to keep the EC2 setup minimal.
-- All interactive parts are client components; data is fetched from the co-located API routes.
+Redeploy after adding or changing one.

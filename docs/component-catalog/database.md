@@ -1,0 +1,25 @@
+# Database (Postgres)
+
+Migrations live in `lib/schema.js` and run automatically on app start (advisory lock, recorded in `schema_migrations`).
+
+| # | Name | Adds |
+|---|---|---|
+| 1 | core | `users`, `linked_accounts`, `games`, `achievements`, `user_games`, `user_achievements`; function `achievement_cred(pct)`; views `user_game_progress`, `user_cred` |
+| 2 | jobs | `job_runs` (plus discovery tables later removed) |
+| 3 | members-only | Removes non-members; drops opt-out tables; adds `users.invite_code`, `users.founding`, `friendships` |
+| 4 | playstation link requests | `psn_link_requests(user_id PK, online_id, account_id, avatar_url, code, created_at)` |
+
+## Main tables
+- **users** — `id`, `cognito_sub`, `email`, `display_name`, `is_admin`, `invite_code`, `founding`.
+- **linked_accounts** — one per (user, platform): `external_id` (Steam ID / PSN account ID), `display_name`, `avatar_url`, `sync_status` (`never|running|done|private|error`), `sync_message`, `last_synced_at`.
+- **games** — `(platform, external_id)` unique: Steam app id or PSN `npCommunicationId`; `name`, `icon_url`, schema refresh time.
+- **achievements** — per game: `api_name` (Steam api name / PSN trophy id), `name`, `description`, `global_percent`.
+- **user_games** — playtime, last played; **user_achievements** — `(user_id, achievement_id, unlocked_at)`.
+- **friendships** — both directions stored.
+- **psn_link_requests** — pending PlayStation verifications (1 day).
+
+## Views
+- **user_game_progress** — per user × game: total, unlocked, platform, icon, last played.
+- **user_cred** — per user: cred, achievements, games, completions.
+
+All user data cascades on `DELETE FROM users`.
