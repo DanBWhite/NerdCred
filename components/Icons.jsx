@@ -9,3 +9,7 @@ export const TrophyIcon = p => <I {...p}><path d="M8 4h8v5a4 4 0 0 1-8 0z" /><pa
 export const GamepadIcon = p => <I {...p}><rect x="3" y="7" width="18" height="11" rx="4" /><path d="M8 11v3M6.5 12.5h3" /><circle cx="15.5" cy="11.5" r=".8" /><circle cx="17.5" cy="13.5" r=".8" /></I>
 export const CheckIcon = p => <I {...p}><circle cx="12" cy="12" r="9" /><path d="M8 12.5l2.5 2.5L16 9.5" /></I>
 export const LinkIcon = p => <I {...p}><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></I>
+export const MenuIcon = p => <I {...p}><path d="M4 7h16M4 12h16M4 17h16" /></I>
+export const SearchIcon = p => <I {...p}><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></I>
+export const CloseIcon = p => <I {...p}><path d="M6 6l12 12M18 6L6 18" /></I>
+export const ShieldIcon = p => <I {...p}><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" /></I>
