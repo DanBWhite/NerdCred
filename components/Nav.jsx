@@ -1,8 +1,6 @@
-import ThemeToggle from './ThemeToggle'
-import AccentPicker from './AccentPicker'
+import ProfileMenu from './ProfileMenu'
 
 export default function Nav({ user, canSignIn }) {
-  const initial = (user?.display_name || '?').charAt(0).toUpperCase()
   return (
     <nav className="nav">
       <div className="logo">nerd<b>cred</b></div>
@@ -18,18 +16,8 @@ export default function Nav({ user, canSignIn }) {
         <span className="cat">Movies <span className="soon">· soon</span></span>
       </div>
       <input className="search" placeholder="Search games, franchises, friends…" aria-label="Search" />
-      <AccentPicker />
-      <ThemeToggle />
-      {user ? (
-        <div className="account">
-          <div className="avatar" title={user.email || user.display_name}>{initial}</div>
-          <a className="signout" href="/api/auth/logout">Sign out</a>
-        </div>
-      ) : canSignIn ? (
-        <a className="signin" href="/api/auth/login">Sign in</a>
-      ) : (
-        <div className="avatar" aria-hidden="true" />
-      )}
+      {!user && canSignIn && <a className="signin" href="/api/auth/login">Sign in</a>}
+      <ProfileMenu user={user} founding={Boolean(user?.founding)} />
     </nav>
   )
 }
