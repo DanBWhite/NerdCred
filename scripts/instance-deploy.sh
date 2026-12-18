@@ -38,6 +38,10 @@ STEAM_API_KEY=$($AWS ssm get-parameter --name /nerdcred/steam-api-key --with-dec
                   --query Parameter.Value --output text 2>/dev/null || true)
 [ -n "$STEAM_API_KEY" ] && echo "Steam API key found" || echo "No Steam API key at /nerdcred/steam-api-key - Steam syncing disabled"
 
+# Token that lets this server's own timers start background jobs (stays on the server)
+[ -f $APP/job-token ] || (umask 077; openssl rand -hex 32 > $APP/job-token)
+JOB_TOKEN=$(cat $APP/job-token)
+
 umask 027
 cat > "$ENV_FILE" <<EOF
 NODE_ENV=production
@@ -52,6 +56,7 @@ COGNITO_CLIENT_SECRET=$CLIENT_SECRET
 COGNITO_ISSUER=https://cognito-idp.$REGION.amazonaws.com/$(cfg cognitoUserPoolId)
 COGNITO_DOMAIN=$(cfg cognitoDomain)
 STEAM_API_KEY=$STEAM_API_KEY
+NERDCRED_JOB_TOKEN=$JOB_TOKEN
 EOF
 chown root:ubuntu "$ENV_FILE"
 chmod 640 "$ENV_FILE"
@@ -78,6 +83,9 @@ sudo -u ubuntu -H bash -c "
     --node-args='--env-file=$ENV_FILE' --update-env
   pm2 save
 "
+
+echo "=== Leaderboard jobs ==="
+bash "$SRC/scripts/install-job-timers.sh" "$([ -n "$STEAM_API_KEY" ] && echo enable || echo disable)"
 
 echo "=== Health check ==="
 for i in $(seq 1 20); do

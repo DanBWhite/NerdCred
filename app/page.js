@@ -61,6 +61,10 @@ export default async function Dashboard({ searchParams }) {
       </main>
       <footer className="footer">
         {user ? 'NerdCred · your real data' : 'NerdCred · sample data, sign in to see your own'}
+        <div className="footer-small">
+          Leaderboards include public Steam profiles. On it and want off?{' '}
+          <a href="/api/optout/steam">Remove me</a>
+        </div>
       </footer>
     </>
   )
