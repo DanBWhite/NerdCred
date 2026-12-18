@@ -1,13 +1,13 @@
-import { PROFILE } from '@/lib/data'
-
-export default function ScoreHero() {
-  const p = PROFILE
+export default function ScoreHero({ profile: p }) {
   return (
     <section className="card hero">
       <div className="score">
         <div className="label">Total Nerd Cred</div>
         <div className="big">{p.totalCred.toLocaleString()}<em>.</em></div>
-        <div className="sub">Rank <b>#{p.worldRank}</b> worldwide · <b>#{p.friendRank}</b> among friends</div>
+        <div className="sub">
+          {p.worldRank ? <>Rank <b>#{p.worldRank.toLocaleString()}</b> worldwide</> : 'Unranked — earn some cred to join the board'}
+          {p.friendRank ? <> · <b>#{p.friendRank}</b> among friends</> : null}
+        </div>
       </div>
       <div className="lvl">
         <div className="lvl-row">

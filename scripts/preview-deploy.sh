@@ -46,6 +46,11 @@ sudo -u ubuntu psql -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='$
 echo "=== App settings ==="
 CLIENT_SECRET=$($AWS cognito-idp describe-user-pool-client --user-pool-id "$(cfg cognitoUserPoolId)" \
                   --client-id "$(cfg cognitoClientId)" --query UserPoolClient.ClientSecret --output text)
+# Optional: Steam Web API key (SecureString in Parameter Store). Without it, Steam linking is hidden.
+STEAM_API_KEY=$($AWS ssm get-parameter --name /nerdcred/preview/steam-api-key --with-decryption \
+                  --query Parameter.Value --output text 2>/dev/null || true)
+[ -n "$STEAM_API_KEY" ] && echo "Steam API key found" || echo "No Steam API key at /nerdcred/preview/steam-api-key - Steam syncing disabled"
+
 umask 027
 cat > "$BASE/app.env" <<EOF
 NODE_ENV=production
@@ -58,6 +63,7 @@ COGNITO_CLIENT_ID=$(cfg cognitoClientId)
 COGNITO_CLIENT_SECRET=$CLIENT_SECRET
 COGNITO_ISSUER=https://cognito-idp.$REGION.amazonaws.com/$(cfg cognitoUserPoolId)
 COGNITO_DOMAIN=$(cfg cognitoDomain)
+STEAM_API_KEY=$STEAM_API_KEY
 NERDCRED_PREVIEW=$SLUG
 EOF
 chown root:ubuntu "$BASE/app.env"

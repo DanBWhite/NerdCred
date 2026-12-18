@@ -223,3 +223,33 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .fr, .next { grid-template-columns: 1fr; }
   .card h3 { flex-direction: column; gap: 4px; }
 }
+
+/* ============ Accounts, notices, sync ============ */
+.signin {
+  padding: 8px 16px; border-radius: 10px; font-weight: 700; font-size: 13px;
+  background: var(--accent); color: var(--on-accent);
+}
+.account { display: flex; align-items: center; gap: 10px; }
+.account .avatar { display: grid; place-items: center; font-weight: 800; color: #0b0d12; }
+.signout { color: var(--muted); font-size: 12px; }
+.signout:hover { color: var(--text); }
+.notice {
+  max-width: 1440px; margin: 20px auto 0; padding: 12px 18px; width: calc(100% - 80px);
+  border-radius: 12px; border: 1px solid var(--accent-line); background: var(--accent-dim); color: var(--text); font-size: 13px;
+}
+.notice.warn { border-color: rgba(255, 170, 60, .45); background: rgba(255, 170, 60, .12); }
+.notice-cta { color: var(--accent); font-weight: 700; }
+.empty { color: var(--muted); font-size: 13px; }
+.plat.add { flex-direction: column; gap: 10px; }
+.plat.add .name { opacity: .8; }
+.connect { color: var(--accent); font-weight: 700; }
+.soon-label { color: var(--dim); font-size: 12px; font-weight: 600; }
+.sync { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.sync-msg { color: var(--muted); font-size: 11px; line-height: 1.35; }
+.sync-msg.warn { color: #e0995e; }
+.sync-btn {
+  align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 7px;
+  border: 1px solid var(--accent-line); color: var(--accent);
+}
+.sync-btn:disabled { opacity: .6; cursor: default; }
+@media (max-width: 720px) { .notice { width: calc(100% - 32px); margin-top: 16px; } }
