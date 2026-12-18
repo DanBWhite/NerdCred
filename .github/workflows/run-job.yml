@@ -3,7 +3,7 @@ name: Run leaderboard job
 # Run from the Actions tab (works on the GitHub mobile app):
 #   Actions -> Run leaderboard job -> Run workflow -> pick the job -> Run
 # The same jobs also run by themselves on the production server:
-#   steam-discover every Sunday 09:00 UTC, steam-refresh every night 08:00 UTC.
+#   steam-refresh every night at 08:00 UTC.
 
 on:
   workflow_dispatch:
@@ -11,10 +11,9 @@ on:
       job:
         description: Which job to run
         type: choice
-        default: steam-discover
+        default: steam-refresh
         options:
-          - steam-discover   # find new public Steam players for the leaderboard
-          - steam-refresh    # re-sync players whose data is oldest
+          - steam-refresh    # re-sync members' Steam data, oldest first
 
 permissions:
   id-token: write

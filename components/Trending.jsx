@@ -1,10 +1,10 @@
 import GameArt from './GameArt'
 
-export default function Trending({ items }) {
+export default function Trending({ items, subtitle = 'Last 7 days' }) {
   return (
     <section className="card feed">
-      <h3>Trending unlocks <span>Last 7 days</span></h3>
-      {items.length === 0 && <p className="empty">No unlocks this week yet. Go earn one.</p>}
+      <h3>Recent unlocks <span>{subtitle}</span></h3>
+      {items.length === 0 && <p className="empty">No unlocks from you or your friends this week yet. Go earn one.</p>}
       {items.map(t => (
         <div className="it" key={t.id}>
           {t.art

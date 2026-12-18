@@ -2,7 +2,7 @@ export default function ScoreHero({ profile: p }) {
   return (
     <section className="card hero">
       <div className="score">
-        <div className="label">Total Nerd Cred</div>
+        <div className="label">Total Nerd Cred{p.founding && <span className="founding-badge" title="One of NerdCred's first 100 members">★ Founding Hunter</span>}</div>
         <div className="big">{p.totalCred.toLocaleString()}<em>.</em></div>
         <div className="sub">
           {p.worldRank ? <>Rank <b>#{p.worldRank.toLocaleString()}</b> worldwide</> : 'Unranked — earn some cred to join the board'}

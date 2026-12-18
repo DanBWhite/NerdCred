@@ -1,8 +1,9 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import InviteButton from './InviteButton'
 
-export default function Leaderboard({ scopes, initialScope, initialRows = [] }) {
+export default function Leaderboard({ scopes, initialScope, initialRows = [], inviteUrl, members, membersForGlobal }) {
   const [scope, setScope] = useState(initialScope)
   const [rows, setRows] = useState(initialRows)
   const [error, setError] = useState(false)
@@ -18,35 +19,45 @@ export default function Leaderboard({ scopes, initialScope, initialRows = [] }) 
     return () => { cancelled = true }
   }, [scope, initialScope, initialRows])
 
+  const lonely = scope === 'friends' && rows.length <= 1
+  const globalLocked = members != null && membersForGlobal != null && members < membersForGlobal
+
   return (
     <section className="card lb">
-      <h3>Leaderboard <span>All time</span></h3>
-      <div className="tabs" role="tablist">
-        {scopes.map(s => (
-          <button
-            key={s.id}
-            role="tab"
-            aria-selected={scope === s.id}
-            className={scope === s.id ? 'tab on' : 'tab'}
-            onClick={() => setScope(s.id)}
-          >
-            {s.label}
-          </button>
-        ))}
-      </div>
+      <h3>Leaderboard <span>{scope === 'friends' ? 'You and your friends' : 'All time'}</span></h3>
+      {scopes.length > 1 && (
+        <div className="tabs" role="tablist">
+          {scopes.map(s => (
+            <button key={s.id} role="tab" aria-selected={scope === s.id}
+              className={scope === s.id ? 'tab on' : 'tab'} onClick={() => setScope(s.id)}>
+              {s.label}
+            </button>
+          ))}
+        </div>
+      )}
       {error && <p className="muted">Couldn't load this leaderboard.</p>}
-      {!error && rows.length === 0 && <p className="empty">Nobody's on the board yet. Sync Steam to claim #1.</p>}
       {rows.map(r => (
-        <div className={`lrow${r.isMe ? ' me' : ''}${r.rank <= 3 ? ` r${r.rank}` : ''}`} key={`${scope}-${r.rank}-${r.username}`}>
+        <div className={`lrow${r.isMe ? ' me' : ''}${r.rank <= 3 && !lonely ? ` r${r.rank}` : ''}`} key={`${scope}-${r.rank}-${r.username}`}>
           <span className="rank">{r.rank}</span>
           <i className="pic" style={{ background: `linear-gradient(135deg, ${r.avatar[0]}, ${r.avatar[1]})` }} />
           <div className="who">
-            <div className="nm">{r.username}</div>
+            <div className="nm">{r.username}{r.founding && <span className="founding-star" title="Founding Hunter">★</span>}</div>
             <div className="lv">Lvl {r.level} · {r.title}</div>
           </div>
           <span className="pts2">{r.cred.toLocaleString()}</span>
         </div>
       ))}
+      {scope === 'friends' && inviteUrl && (
+        <div className="invite">
+          {lonely && <p className="empty">It's lonely at the top. Invite friends and see who's the bigger nerd.</p>}
+          <InviteButton url={inviteUrl} />
+        </div>
+      )}
+      {globalLocked && (
+        <p className="lb-note">
+          The global leaderboard opens at {membersForGlobal} members — {Math.max(0, membersForGlobal - members)} to go.
+        </p>
+      )}
     </section>
   )
 }

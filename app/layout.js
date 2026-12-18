@@ -10,6 +10,8 @@ const themeScript = `
 try {
   var t = localStorage.getItem('nerdcred-theme');
   if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+  var a = localStorage.getItem('nerdcred-accent');
+  if (a && a !== 'auto' && a !== 'nerdcred') document.documentElement.dataset.accent = a;
 } catch (e) {}
 `
 
