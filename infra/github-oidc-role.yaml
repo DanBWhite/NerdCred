@@ -10,6 +10,14 @@ Parameters:
   GitHubRepo:
     Type: String
     Default: DanBWhite/NerdCred
+    Description: Repository as owner/name (GitHub's older token format).
+  GitHubRepoWithIds:
+    Type: String
+    Default: DanBWhite@7484240/NerdCred@1465842998
+    Description: >
+      Same repository in GitHub's newer token format, owner@ownerId/name@repoId.
+      The IDs never change, so a deleted-and-recreated repo with the same name
+      can't sign in. Find them in a failed AssumeRoleWithWebIdentity event in CloudTrail.
   BranchPattern:
     Type: String
     Default: '*'
@@ -48,7 +56,10 @@ Resources:
               StringEquals:
                 token.actions.githubusercontent.com:aud: sts.amazonaws.com
               StringLike:
-                token.actions.githubusercontent.com:sub: !Sub repo:${GitHubRepo}:ref:refs/heads/${BranchPattern}
+                # GitHub may send either format, so trust both
+                token.actions.githubusercontent.com:sub:
+                  - !Sub repo:${GitHubRepo}:ref:refs/heads/${BranchPattern}
+                  - !Sub repo:${GitHubRepoWithIds}:ref:refs/heads/${BranchPattern}
       Policies:
         - PolicyName: deploy-nerdcred
           PolicyDocument:
