@@ -1,3 +1,5 @@
+import GameArt from './GameArt'
+
 export default function NextUp({ recommendations, signedIn }) {
   return (
     <section className="card">
@@ -8,7 +10,10 @@ export default function NextUp({ recommendations, signedIn }) {
         <div className="next">
           {recommendations.map(r => (
             <article className="rec" key={r.id}>
-              <div className="art"><span className="tag">{r.tag}</span></div>
+              <div className="art">
+                {r.art && <GameArt sources={[r.art.header]} alt={r.gameName} className="art-img" />}
+                <span className="tag">{r.tag}</span>
+              </div>
               <div className="body">
                 <div className="ti">{r.gameName}</div>
                 <div className="de">{r.reason}</div>

@@ -1,0 +1,133 @@
+import GameArt from './GameArt'
+import Rail from './Rail'
+
+const fmt = n => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}K` : String(n))
+
+export default function Landing({ data, canSignIn }) {
+  const { popular, trending, rarest, hunters, stats } = data
+  const heroArt = popular.games.slice(0, 6)
+  const cta = canSignIn ? '/api/auth/login' : '#'
+
+  return (
+    <div className="landing">
+      {/* ---------- Hero ---------- */}
+      <section className="hero-x">
+        <div className="hero-collage" aria-hidden="true">
+          {heroArt.map(g => <GameArt key={g.appid} sources={[g.header]} alt="" className="collage-img" />)}
+        </div>
+        <div className="hero-x-inner">
+          <div className="eyebrow">Achievement hunters, assemble</div>
+          <h1>Every achievement.<br />Every platform.<br /><span>One score.</span></h1>
+          <p>Link your Steam account and NerdCred turns every unlock into cred — rarer achievements are worth more. Climb the leaderboard and see what to chase next.</p>
+          <div className="hero-actions">
+            <a className="btn-primary" href={cta}>Sign in free</a>
+            <a className="btn-ghost" href="#hunters">See the leaderboard</a>
+          </div>
+          {stats && stats.unlocks > 0 && (
+            <div className="hero-stats">
+              <div><b>{fmt(stats.hunters)}</b><span>hunters</span></div>
+              <div><b>{fmt(stats.unlocks)}</b><span>achievements tracked</span></div>
+              <div><b>{fmt(stats.games)}</b><span>games</span></div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ---------- Most played ---------- */}
+      <Rail
+        title="Most played on Steam right now"
+        subtitle={popular.live ? 'Live from Steam’s charts · updated hourly' : 'Fan favourites on Steam'}
+      >
+        {popular.games.map(g => (
+          <article className="capsule" key={g.appid}>
+            <GameArt sources={[g.capsule, g.header]} alt={g.name} className="capsule-img" />
+            <span className="capsule-rank">#{g.rank}</span>
+            <div className="capsule-info">
+              <div className="capsule-name">{g.name}</div>
+              {g.players ? <div className="capsule-meta"><i className="live-dot" />{fmt(g.players)} playing</div> : null}
+            </div>
+          </article>
+        ))}
+      </Rail>
+
+      {/* ---------- Trending on NerdCred ---------- */}
+      {trending.length > 0 && (
+        <Rail title="Trending on NerdCred" subtitle="Most achievements unlocked by hunters this week">
+          {trending.map((g, i) => (
+            <article className="wide" key={g.appid}>
+              <GameArt sources={[g.header, g.capsule]} alt={g.name} className="wide-img" />
+              <div className="wide-info">
+                <span className="wide-rank">{i + 1}</span>
+                <div>
+                  <div className="wide-name">{g.name}</div>
+                  <div className="wide-meta">{g.unlocks.toLocaleString()} unlocks · {g.hunters.toLocaleString()} hunters</div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </Rail>
+      )}
+
+      {/* ---------- Sign-in nudge ---------- */}
+      <section className="nudge">
+        <div>
+          <h2>Where do <span>you</span> rank?</h2>
+          <p>Sign in, connect Steam, and your whole library is scored in about a minute. Free, and no passwords shared with us.</p>
+        </div>
+        <ol className="steps">
+          <li><b>1</b>Sign in</li>
+          <li><b>2</b>Connect Steam</li>
+          <li><b>3</b>See your cred</li>
+        </ol>
+        <a className="btn-primary" href={cta}>Get my cred</a>
+      </section>
+
+      {/* ---------- Rarest unlocks + top hunters ---------- */}
+      {(rarest.length > 0 || hunters.length > 0) && (
+        <section className="duo" id="hunters">
+          {rarest.length > 0 && (
+            <div className="card">
+              <h3>Rarest unlocks this week <span>% of players who have it</span></h3>
+              {rarest.map((r, i) => (
+                <div className="rare" key={i}>
+                  <GameArt sources={[r.header]} alt={r.game} className="rare-img" />
+                  <div className="rare-text">
+                    <div className="rare-title">{r.achievement}</div>
+                    <div className="rare-meta">{r.game} · <b>{r.who}</b></div>
+                  </div>
+                  <span className="rare-pct">{r.percent < 1 ? r.percent.toFixed(2) : r.percent.toFixed(1)}%</span>
+                </div>
+              ))}
+            </div>
+          )}
+          {hunters.length > 0 && (
+            <div className="card">
+              <h3>Top hunters <span>All time</span></h3>
+              {hunters.map(h => (
+                <div className={`lrow${h.rank <= 3 ? ` r${h.rank}` : ''}`} key={h.rank}>
+                  <span className="rank">{h.rank}</span>
+                  <div className="who">
+                    <div className="nm">{h.name}</div>
+                    <div className="lv">{h.achievements.toLocaleString()} achievements · {h.completions} at 100%</div>
+                  </div>
+                  <span className="pts2">{h.cred.toLocaleString()}</span>
+                </div>
+              ))}
+              <a className="lrow me cta-row" href={cta}>
+                <span className="rank">?</span>
+                <div className="who"><div className="nm">Could this be you?</div><div className="lv">Sign in to find out</div></div>
+                <span className="pts2">→</span>
+              </a>
+            </div>
+          )}
+        </section>
+      )}
+
+      <section className="final-cta">
+        <h2>Your trophies deserve an audience.</h2>
+        <a className="btn-primary" href={cta}>Sign in free</a>
+        <p>Xbox, PlayStation and more platforms are on the way.</p>
+      </section>
+    </div>
+  )
+}

@@ -6,6 +6,8 @@ import NextUp from '@/components/NextUp'
 import Leaderboard from '@/components/Leaderboard'
 import Trending from '@/components/Trending'
 import Notice from '@/components/Notice'
+import Landing from '@/components/Landing'
+import { landingData } from '@/lib/landing'
 import * as sample from '@/lib/data'
 import { currentUser } from '@/lib/users'
 import { dashboardFor } from '@/lib/dashboard'
@@ -36,6 +38,23 @@ export default async function Dashboard({ searchParams }) {
       console.error('[dashboard] failed to load', err)
       loadError = true
     }
+  }
+
+  if (!user) {
+    return (
+      <>
+        <Nav user={null} canSignIn={authConfigured()} />
+        {Object.keys(params).length > 0 && <Notice user={null} params={params} canSignIn={authConfigured()} hideDefault />}
+        <Landing data={await landingData()} canSignIn={authConfigured()} />
+        <footer className="footer">
+          NerdCred · game art and player counts from Steam
+          <div className="footer-small">
+            Leaderboards include public Steam profiles. On it and want off?{' '}
+            <a href="/api/optout/steam">Remove me</a>
+          </div>
+        </footer>
+      </>
+    )
   }
 
   return (

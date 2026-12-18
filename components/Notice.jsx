@@ -11,7 +11,7 @@ const MESSAGES = {
   'auth=unavailable': ['warn', "Sign-in isn't set up on this server yet."],
 }
 
-export default function Notice({ user, params, loadError, canSignIn }) {
+export default function Notice({ user, params, loadError, canSignIn, hideDefault }) {
   const key = Object.keys(MESSAGES).find(k => {
     const [name, value] = k.split('=')
     return params?.[name] === value
@@ -23,7 +23,7 @@ export default function Notice({ user, params, loadError, canSignIn }) {
     const [tone, text] = MESSAGES[key]
     return <div className={`notice ${tone}`}>{text}</div>
   }
-  if (!user) {
+  if (!user && !hideDefault) {
     return (
       <div className="notice">
         You're looking at sample data.
