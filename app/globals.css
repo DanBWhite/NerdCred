@@ -767,3 +767,14 @@ a.rec:hover { border-color: var(--accent-line); transform: translateY(-2px); }
   .gp-ach-list .ach-icon { width: 40px; height: 40px; }
   .ga-side { grid-column: 2; flex-direction: row; gap: 10px; text-align: left; align-items: baseline; }
 }
+
+/* Where to buy: collapsible */
+details.gp-buy > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+details.gp-buy > summary::-webkit-details-marker { display: none; }
+details.gp-buy > summary h3 { margin: 0; }
+.gp-sum { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+.gp-sum s { color: var(--dim); font-size: 12px; }
+.gp-sum em { font-style: normal; color: var(--muted); font-size: 12px; }
+.gp-sum .chev { font-style: normal; color: var(--accent); font-size: 18px; line-height: 1; transition: transform .15s ease; margin-top: -4px; }
+details.gp-buy[open] .chev { transform: rotate(180deg); margin-top: 4px; }
+details.gp-buy[open] > summary { margin-bottom: 14px; }

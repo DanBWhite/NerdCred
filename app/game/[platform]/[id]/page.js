@@ -15,7 +15,7 @@ export async function generateMetadata({ params }) {
   return { title: g ? `${g.name} · NerdCred` : 'Game · NerdCred' }
 }
 
-// Game page: breadcrumb → header (art, progress) → your achievements → on sale / where to buy.
+// Game page: breadcrumb → header (art, progress) → where to buy (collapsible) → your achievements.
 export default async function GamePage({ params }) {
   const { platform, id } = await params
   const user = await currentUser()
@@ -56,24 +56,20 @@ export default async function GamePage({ params }) {
             ) : (
               <p className="gp-not-owned">{user ? 'Not in your library yet.' : 'Sign in to see your progress.'}</p>
             )}
-            {g.price && (
-              <a className="gp-price-chip" href="#sale">
-                {g.price.discount ? <span className="disc">-{g.price.discount}%</span> : null}
-                <b>{g.price.now}</b>{g.price.discount ? <s>{g.price.regular}</s> : null}<span>Where to buy ↓</span>
-              </a>
-            )}
           </div>
         </section>
 
-        {p && g.achievements.length > 0 && <GameAchievements items={g.achievements} />}
-        {p && g.achievements.length === 0 && (
-          <section className="card"><p className="empty">This game has no achievements to track.</p></section>
-        )}
-
-        <section className="card gp-buy" id="sale">
-          <div className="gp-sec-head">
+        <details className="card gp-buy" id="sale">
+          <summary>
             <h3>{g.price?.discount ? 'On sale now' : 'Where to buy'}</h3>
-          </div>
+            <span className="gp-sum">
+              {g.price?.discount ? <span className="disc">-{g.price.discount}%</span> : null}
+              {g.price && <b>{g.price.now}</b>}
+              {g.price?.discount ? <s>{g.price.regular}</s> : null}
+              <em>{g.stores.length} store{g.stores.length === 1 ? '' : 's'}</em>
+              <i className="chev" aria-hidden="true">⌄</i>
+            </span>
+          </summary>
           <div className="gp-buy-grid">
             {g.price ? (
               <div className="gp-price">
@@ -96,7 +92,13 @@ export default async function GamePage({ params }) {
             </ul>
           </div>
           <p className="muted small">Prices from the Steam store (US). Deals from more stores are coming soon.</p>
-        </section>
+        </details>
+
+        {p && g.achievements.length > 0 && <GameAchievements items={g.achievements} />}
+        {p && g.achievements.length === 0 && (
+          <section className="card"><p className="empty">This game has no achievements to track.</p></section>
+        )}
+
       </main>
       <Footer signedIn={Boolean(user)} />
     </>
