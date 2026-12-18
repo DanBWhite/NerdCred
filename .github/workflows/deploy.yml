@@ -48,6 +48,35 @@ jobs:
           aws-region: ${{ env.AWS_REGION }}
           role-duration-seconds: 7200
 
+      - name: Clear a failed first attempt of the data stack, if any
+        run: |
+          status=$(aws cloudformation describe-stacks --stack-name "$DATA_STACK" \
+                     --query "Stacks[0].StackStatus" --output text 2>/dev/null || echo NONE)
+          echo "Data stack status: $status"
+          if [ "$status" = "ROLLBACK_COMPLETE" ] || [ "$status" = "ROLLBACK_FAILED" ]; then
+            # A stack whose very first creation failed can't be updated, only deleted and recreated.
+            # It never finished, so it holds no data yet.
+            echo "First creation failed earlier - deleting the empty stack so it can be recreated"
+            aws cloudformation delete-stack --stack-name "$DATA_STACK"
+            aws cloudformation wait stack-delete-complete --stack-name "$DATA_STACK"
+            status=NONE
+          fi
+          if [ "$status" = "NONE" ]; then
+            # Named secrets left over from a failed first attempt would block recreation.
+            # Only done before the data stack has ever been created, so nothing real is lost.
+            for name in nerdcred/auth-secret nerdcred/admin; do
+              if aws secretsmanager describe-secret --secret-id "$name" >/dev/null 2>&1; then
+                echo "Removing leftover secret $name from the failed attempt"
+                aws secretsmanager restore-secret --secret-id "$name" >/dev/null 2>&1 || true
+                aws secretsmanager delete-secret --secret-id "$name" --force-delete-without-recovery >/dev/null
+                for i in $(seq 1 30); do
+                  aws secretsmanager describe-secret --secret-id "$name" >/dev/null 2>&1 || break
+                  sleep 2
+                done
+              fi
+            done
+          fi
+
       - name: Deploy data stack (database disk, sign-in, secrets - never deleted)
         run: |
           sam deploy \

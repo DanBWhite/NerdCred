@@ -442,7 +442,7 @@ Outputs:
     Value: !Ref DbVolume
     Export: { Name: !Sub '${AWS::StackName}-DbVolumeId' }
   AvailabilityZone:
-    Value: !GetAtt DbVolume.AvailabilityZone
+    Value: !If [PickFirstZone, !Select [0, !GetAZs ''], !Ref AvailabilityZone]
     Export: { Name: !Sub '${AWS::StackName}-AvailabilityZone' }
   PreviewInstanceProfileName:
     Value: !Ref PreviewInstanceProfile
