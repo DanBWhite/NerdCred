@@ -8,6 +8,7 @@ export default function AccentSync({ mainPlatform }) {
     const root = document.documentElement
     if (mainPlatform) root.dataset.main = mainPlatform
     else delete root.dataset.main
+    try { mainPlatform ? localStorage.setItem('nerdcred-main', mainPlatform) : localStorage.removeItem('nerdcred-main') } catch {}
     let chosen = null
     try { chosen = localStorage.getItem('nerdcred-accent') } catch {}
     if (!chosen || chosen === 'auto') {
