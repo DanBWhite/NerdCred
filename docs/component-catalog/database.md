@@ -8,6 +8,7 @@ Migrations live in `lib/schema.js` and run automatically on app start (advisory 
 | 2 | jobs | `job_runs` (plus discovery tables later removed) |
 | 3 | members-only | Removes non-members; drops opt-out tables; adds `users.invite_code`, `users.founding`, `friendships` |
 | 4 | playstation link requests | `psn_link_requests(user_id PK, online_id, account_id, avatar_url, code, created_at)` |
+| 7 | wish list | `wishlist(user_id, platform, external_id, name, added_at)`, PK on all three ids |
 | 6 | guides | `guide_videos(achievement_id PK, video_id, title, channel, source live/nightly, searched_at)`; `api_quota(day, api, used)` for rate-limited APIs |
 | 5 | steam store info | `steam_store(appid PK, name, genres text[], is_free, currency, price_initial, price_final, discount_pct, popular_rank, fetched_at)` — public store facts, no personal data |
 
