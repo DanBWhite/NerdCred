@@ -56,6 +56,11 @@ PSN_NPSSO=$($AWS ssm get-parameter --name /nerdcred/preview/psn-npsso --with-dec
               --query Parameter.Value --output text 2>/dev/null || true)
 [ -n "$PSN_NPSSO" ] && echo "PlayStation token found" || echo "No PlayStation token at /nerdcred/preview/psn-npsso - PlayStation linking disabled"
 
+# Optional: YouTube Data API key for achievement guide videos (SecureString). Without it, guides show links only.
+YOUTUBE_API_KEY=$($AWS ssm get-parameter --name /nerdcred/preview/youtube-api-key --with-decryption \
+              --query Parameter.Value --output text 2>/dev/null || true)
+[ -n "$YOUTUBE_API_KEY" ] && echo "YouTube API key found" || echo "No YouTube API key at /nerdcred/preview/youtube-api-key - guide videos disabled"
+
 umask 027
 cat > "$BASE/app.env" <<EOF
 NODE_ENV=production
@@ -70,6 +75,7 @@ COGNITO_ISSUER=https://cognito-idp.$REGION.amazonaws.com/$(cfg cognitoUserPoolId
 COGNITO_DOMAIN=$(cfg cognitoDomain)
 STEAM_API_KEY=$STEAM_API_KEY
 PSN_NPSSO=$PSN_NPSSO
+YOUTUBE_API_KEY=$YOUTUBE_API_KEY
 NERDCRED_PREVIEW=$SLUG
 EOF
 chown root:ubuntu "$BASE/app.env"

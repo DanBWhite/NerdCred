@@ -14,5 +14,6 @@
 | `/api/account/delete` | POST | member | Deletes the user (cascades to everything they own), clears session, 303 to `/?account=deleted` | `users` |
 | `/api/jobs/[job]` | POST | `x-job-token` header | Runs a background job (`steam-refresh`) | `lib/jobs.js` |
 | `/api/search?q=` | GET | — | Game search (2+ characters): NerdCred's catalogue first (incl. synced PlayStation games), then Steam's store search. Up to 8 results with link, image, platform, achievement count, price/% off. Cached 10 min per term | `games`, `achievements`, `user_games`; Steam `store.steampowered.com/api/storesearch` (no key) |
+| `/api/guides/[achievementId]` | GET | — | One achievement's guide: the saved YouTube video, or a live search if none is saved and today's quota allows; always returns free search links. `busy: true` when out of quota | `guide_videos`, `achievements`, `games`, `api_quota`; YouTube Data API `search.list` |
 | `/api/health` | GET | — | `{ok, db}` for the deploy health check | `SELECT 1` |
 | `/api/recommendations`, `/api/trending` | GET | — | **Legacy** sample data from `lib/data.js`; unused by the UI (see Follow-ups) | — |

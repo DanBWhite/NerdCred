@@ -1,16 +1,46 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import GameArt from './GameArt'
 
 const pct = p => p == null ? '' : `${p < 1 ? p.toFixed(2) : p.toFixed(1)}% of players`
 const day = d => d ? new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''
 
+function Guide({ id }) {
+  const [state, setState] = useState({ loading: true })
+  useEffect(() => {
+    let live = true
+    fetch(`/api/guides/${id}`).then(r => r.json()).then(j => live && setState(j)).catch(() => live && setState({ error: true }))
+    return () => { live = false }
+  }, [id])
+  if (state.loading) return <div className="guide"><p className="muted small">Finding a guide…</p></div>
+  const v = state.video
+  return (
+    <div className="guide">
+      {v ? (
+        <>
+          <div className="guide-video">
+            <iframe src={`https://www.youtube-nocookie.com/embed/${v.videoId}`} title={v.title || 'Achievement guide'} loading="lazy"
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+          </div>
+          <p className="muted small">{v.title} · {v.channel}</p>
+        </>
+      ) : (
+        <p className="muted small">{state.busy ? 'We’ve hit today’s video lookups — try again tomorrow, or use the links below.' : 'No video guide found yet.'}</p>
+      )}
+      <div className="guide-links">
+        {(state.links || []).map(l => <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer">{l.label} ↗</a>)}
+      </div>
+    </div>
+  )
+}
+
 function AchList({ list }) {
+  const [openId, setOpenId] = useState(null)
   return (
       <ul className="gp-ach-list">
         {list.map((a, i) => (
-          <li key={`${a.name}-${i}`} className={a.unlocked ? '' : 'locked'}>
+          <li key={`${a.name}-${i}`} className={`${a.unlocked ? '' : 'locked'}${openId === a.id ? ' open' : ''}`}>
             {a.icon ? <GameArt sources={[a.icon]} alt="" className="ach-icon" /> : <div className="ach-icon art-fallback" />}
             <div className="ga-main">
               <b>{a.name}</b>
@@ -20,7 +50,12 @@ function AchList({ list }) {
               <b>+{a.cred}</b>
               <em>{pct(a.percent)}</em>
               {a.unlocked && <i>{day(a.unlockedAt)}</i>}
+              {!a.unlocked && a.id && (
+                <button type="button" className="guide-btn" aria-expanded={openId === a.id}
+                  onClick={() => setOpenId(openId === a.id ? null : a.id)}>{openId === a.id ? 'Hide guide' : '▶ Guide'}</button>
+              )}
             </div>
+            {openId === a.id && <Guide id={a.id} />}
           </li>
         ))}
       </ul>

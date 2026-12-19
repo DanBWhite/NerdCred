@@ -1,7 +1,7 @@
 # Jobs, deploys & infrastructure
 
 ## Background jobs
-- **steam-refresh** (nightly systemd timer → `POST /api/jobs/steam-refresh` with `x-job-token`). Re-syncs linked Steam and PlayStation accounts, then refreshes Steam store info (genres, prices, most played) used for recommendations and the game page. Installed by `scripts/install-job-timers.sh`; enabled when a Steam key or PSN token exists. Can be run by hand with the **Run job** GitHub Action.
+- **steam-refresh** (nightly systemd timer → `POST /api/jobs/steam-refresh` with `x-job-token`). Re-syncs linked Steam and PlayStation accounts, then refreshes Steam store info (genres, prices, most played) used for recommendations and the game page, then spends the day's leftover YouTube searches on guide videos. Installed by `scripts/install-job-timers.sh`; enabled when a Steam key or PSN token exists. Can be run by hand with the **Run job** GitHub Action.
 
 ## GitHub Actions (`.github/workflows/`)
 | Workflow | Trigger | Does |
@@ -12,7 +12,7 @@
 | `run-job.yml` | manual | Runs a background job on production |
 
 ## Scripts (`scripts/`)
-- **instance-deploy.sh** — on the server: tunnel, config, reads secrets from Parameter Store (`/nerdcred/steam-api-key`, optional `/nerdcred/psn-npsso`), writes env file, builds, restarts pm2, installs timers, health check.
+- **instance-deploy.sh** — on the server: tunnel, config, reads secrets from Parameter Store (`/nerdcred/steam-api-key`, optional `/nerdcred/psn-npsso`, optional `/nerdcred/youtube-api-key`), writes env file, builds, restarts pm2, installs timers, health check.
 - **preview-deploy.sh / preview-restore.sh / preview-callback.sh** — preview equivalents (PSN token at `/nerdcred/preview/psn-npsso`).
 - **install-job-timers.sh** — systemd timer for the nightly refresh.
 
