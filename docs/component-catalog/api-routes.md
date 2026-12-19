@@ -18,5 +18,10 @@
 | `/api/wishlist` | GET / POST / DELETE | member | GET your list; POST `{platform, externalId, name}` adds; DELETE `{platform, externalId}` removes | `wishlist` (+ `steam_store` for prices) |
 | `/ads/preview` | GET | — | Turns grey ad placeholders on for this browser (cookie, 30 days) and opens Deals; `?off=1` turns them off | — |
 | `/ads.txt` | GET | — | AdSense authorised-seller line once `ADSENSE_CLIENT` is set | env |
+| `/api/community/rules` | POST `{over13, rules}` | member | Records that you're 13+ and accept the rules (required to post) | `users.community_ok_at` |
+| `/api/community/threads` | POST `{gameId?, title, body}` | member + linked account + rules | New thread on the Hunting board or an open game board; filter, link and rate limits apply | `forum_threads`, `forum_posts` |
+| `/api/community/threads/[id]/posts` | POST `{body}` | same | Reply | `forum_posts`, `forum_threads` |
+| `/api/community/report` | POST `{postId}` | member | One report per member; 3 hide the post (and its thread if it's the first post) | `forum_reports`, `forum_posts` |
+| `/api/community/moderate` | POST `{postId, action}` | admin | `restore` or `delete` | same |
 | `/api/health` | GET | — | `{ok, db}` for the deploy health check | `SELECT 1` |
 | `/api/recommendations`, `/api/trending` | GET | — | **Legacy** sample data from `lib/data.js`; unused by the UI (see Follow-ups) | — |

@@ -34,6 +34,7 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
   1. **Breadcrumb**: My cred › Library › *Game* (or › Explore when you don't own it; Explore › *Game* when signed out).
   2. **Header**: art, platform, Steam most-played rank, genres, **♡ wish list button** (hidden if you own the game; sign-in link when signed out); if you own it, achievements done, % complete, cred earned, **cred left** and a progress bar.
   3. **On sale now / Where to buy** (`#sale`): a collapsed box (`<details>`) whose bar shows the % off, current price, regular price and number of stores; tap to open Steam's price and the store links (Steam, Humble, Fanatical, Green Man Gaming; PlayStation Store for PS games). Plain links for now; affiliate IDs get added in `lib/store.js`.
+  5. **Community** (`GameCommunity`, `#community`): most-watched YouTube videos (saved per game), a Reddit search link, and the game's discussion board, which opens at 20 NerdCred players (progress bar until then).
   4. **Achievements** (`GameAchievements`): if you own it, tabs Unlocked / Still to get (easiest first) / All, with icon, description, cred, % of players and unlock date. If you don't (or you're signed out), the game's full list easiest first, with the total cred available. Hidden for games with no achievements.
 - **Queries:** `gamePage()` in `lib/gamepage.js` → `games`, `user_game_progress`, `user_games`, `achievements` LEFT JOIN `user_achievements` (up to 500), `steam_store` (fetches Steam `appdetails` on demand if missing or older than a day).
 - **Structure:** `platform` is `steam` (id = app id) or `playstation` (id = npCommunicationId). 404 for anything else or unknown games. Page title is the game name.
@@ -41,6 +42,17 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 ## `/deals` — `app/deals/page.js` (new)
 - **Key features:** games on sale (Steam for now; PlayStation, Xbox, Nintendo and GOG shown as "soon"). Without filters: rows for **Biggest discounts**, **Popular games on sale** (Steam most-played + NerdCred members' games and wish lists) and **Critics' picks** (Metacritic 80+). Then **All deals** with sorts (biggest discount, most popular, best rated, lowest price) and filters (discount %, price, critic score, genre) as plain links, so filtered views can be shared. Cards show art, % off, old/new price, Metacritic, genres, and a ♡ wish list button when signed in. Linked from the nav (tag icon) and the phone menu.
 - **Queries:** `dealsPage(filters)` in `lib/deals.js` → `steam_store` (+ `wishlist`, `user_games` for popularity); your `wishlist` for hearts.
+
+## `/community` — `app/community/page.js` (new)
+- **Key features:** the site-wide **Hunting board** (threads, newest activity first, + New thread), list of open **game boards** (games with 20+ NerdCred players), collapsible community rules. Shows a gate instead of the post box when you can't post yet (sign in / link a platform / accept rules + 13+).
+- **Queries:** `listThreads(null)`, `openGameBoards()`, `posterStatus()` in `lib/community.js`.
+
+## `/community/t/[id]` — thread page (new)
+- **Key features:** breadcrumb (Community › game board › thread), posts with author, Founding badge, time, **Report** (tap twice); reply box or the gate. Admins also see hidden posts.
+- **Queries:** `getThread()`, `posterStatus()`.
+
+## `/admin/community` — moderation (new, admins only, 404 for others)
+- Reported and hidden posts with **Restore** (clears reports, unhides) and **Delete** (removes the post, or the whole thread if it's the first post).
 
 ## `/about` — `app/about/page.js` (new)
 - **Key features:** the pitch ("the one-stop shop for nerds": games, movies and books in one place, trends, recommendations, achievement hunting, showing off to friends), what is coming, who is behind it (independent, self-funded, founded December 2026 in the US), how data is handled, contact email `hello@nerdcred.app`, and a sign-in / dashboard button. Linked from the footer, the mobile menu and the profile menu.

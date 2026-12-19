@@ -34,6 +34,9 @@
 | **AdSlot** (new) | server | One labelled ad spot: `rail` (desktop ≥1280px, 300×600, sticky), `footer` (728×90 desktop / 320×100 phone, on every page via Footer), `inline` (phones only, 300×250, after Where to buy on game pages and after the rows on Deals). Real AdSense when configured, otherwise `AdPreview` | `lib/ads.js` | Footer, game page, Deals |
 | **AdPreview** (new) | client | Grey striped placeholder boxes with sizes, only in browsers that opened `/ads/preview` | `nc_adpreview` cookie | AdSlot |
 | **AdUnit** (new) | client | The actual `<ins class="adsbygoogle">` unit | Google AdSense | AdSlot |
+| **GameCommunity** (new) | server | Community section on the game page: videos, Reddit link, board or "opens at 20 players" progress | props from `lib/community.js` | game page |
+| **ThreadList** (new) | server | Thread rows (title, author, posts, last activity) | — | community pages, game page |
+| **CommunityForms** (new) | client | `PostGate` (sign in / link / rules + 13+), `NewThreadForm`, `ReplyForm`, `ReportButton` (tap twice), `ModButtons`, `RULES` | `/api/community/*` | community pages, game page |
 | **Icons** | server | Small line icons (Home, Compass, Library, Trophy, Gamepad, Check, Link, Menu, Search, Close, Shield, Heart) and the `Chevron` used by collapsible boxes using `currentColor` | — | Nav, ProfileMenu |
 | **Footer** | server | Footer ad slot, then credits (Steam/Valve, PlayStation/Sony), About, Contact (mailto), privacy + delete links | — | all pages |
 
