@@ -28,5 +28,6 @@
 | `/api/admin/seen` | POST `{area}` | moderator/admin | Clears the `errors` or `flags` dot | `admin_seen` |
 | `/api/admin/members` | POST `{userId, action, role?, reason?}` | admin | `role` (member/moderator/admin), `ban`, `unban` | `users` |
 | `/api/art/steam/[appid]` | GET | — | 302 to the header image Steam's store reports for a game (saved in `steam_store.header_image`, fetched once if missing). Backup for newer games whose art lives at hashed URLs | `steam_store`; Steam `appdetails` |
+| `/api/profile` | POST `{title?, avatar?}` | member | Wear an earned title (`title` key or null) and/or set the avatar (`{type:'nerd', costume}` from earned outfits, `{type:'icon', achievementId}` from your unlocked achievements, or null). Everything is checked against what you've earned | `users`, achievements |
 | `/api/health` | GET | — | `{ok, db}` for the deploy health check | `SELECT 1` |
 | `/api/recommendations`, `/api/trending` | GET | — | **Legacy** sample data from `lib/data.js`; unused by the UI (see Follow-ups) | — |

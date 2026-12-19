@@ -46,7 +46,7 @@ export default async function Home({ searchParams }) {
       {data && (
         <main className="grid">
           <div className="stack">
-            <ScoreHero profile={data.profile} />
+            <ScoreHero profile={data.profile} user={user} />
             <Platforms platforms={data.platforms} lastSynced={data.lastSynced} signedIn />
             <FranchiseCreds franchises={data.franchises} />
             <NextUp groups={data.recommendations} />

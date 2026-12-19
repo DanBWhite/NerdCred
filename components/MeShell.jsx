@@ -2,6 +2,7 @@ import Nav from './Nav'
 import Footer from './Footer'
 
 const TABS = [
+  { id: 'profile', label: 'Profile', href: '/me/profile' },
   { id: 'achievements', label: 'Achievements', href: '/me/achievements' },
   { id: 'games', label: 'Games', href: '/me/games' },
   { id: 'completed', label: '100% completions', href: '/me/games?show=completed' },

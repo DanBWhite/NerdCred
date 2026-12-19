@@ -66,9 +66,9 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 - **Key features:** the pitch ("the one-stop shop for nerds": games, movies and books in one place, trends, recommendations, achievement hunting, showing off to friends), what is coming, who is behind it (independent, self-funded, founded December 2026 in the US), how data is handled, contact email `hello@nerdcred.app`, and a sign-in / dashboard button. Linked from the footer, the mobile menu and the profile menu.
 - **Queries:** `currentUser()` only.
 
-## `/mockup/titles` — `app/mockup/titles/page.js` (mockup, sample data)
-- **Key features:** preview of earnable titles: your profile with the equipped title and mascot, earned titles (tap to wear), titles you're closest to with progress, and how titles are given out (Level, Genre, Series, Game, Rarity). Not indexed by search engines; nothing is saved.
-- **Queries:** `currentUser()` only.
+## `/me/profile` — Profile & titles (new; replaces the old /mockup/titles)
+- **Key features:** preview of your avatar and worn title; **Your titles** (tap to wear); **Avatar** tabs: *Pixel nerd* (the classic nerd plus every earned title's outfit) or *Achievement icons* (any unlocked achievement's icon, rarest first); **Almost there** (titles you're closest to, with progress). Linked from the profile menu, the phone menu, the library tabs and the dashboard hero.
+- **Queries:** `titlesFor()`, `iconChoices()` in `lib/titles.js`; saves via `/api/profile`.
 
 ## `/privacy` — `app/privacy/page.js`
 - **Key features:** what we collect (account, Steam, PlayStation), what's public, deletion (button posts to `/api/account/delete`), Steam and PlayStation trademark notices.

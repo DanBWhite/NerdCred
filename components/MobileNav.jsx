@@ -31,6 +31,7 @@ export function MenuButton({ user, canSignIn, active }) {
           <>
             <div className="drawer-label">You</div>
             {link('/', HomeIcon, 'My cred', 'dashboard')}
+            {link('/me/profile', TrophyIcon, 'Profile & titles', 'profile')}
             {link('/me/achievements', TrophyIcon, 'Achievements', 'achievements')}
             {link('/me/games', GamepadIcon, 'Games', 'library')}
             {link('/me/games?show=completed', CheckIcon, '100% completions', 'completed')}
