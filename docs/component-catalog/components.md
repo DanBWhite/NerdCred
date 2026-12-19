@@ -9,7 +9,7 @@
 | **AccentSync** | client | Saves your main platform so "auto" accent matches it | localStorage `nerdcred-main` | dashboard, explore |
 | **CredSummary** | server | Compact cred card: welcome + Founding badge, cred, level/title, rank, main platform, progress bar, 3 stat links, dashboard + invite buttons (same size, `.cs-btn`) | `dashboardFor().profile` | Explore |
 | **ScoreHero** | server | Big cred number, level bar, stat chips that link to `/me/*` | `dashboardFor().profile` | dashboard |
-| **Platforms** | server | Card per platform: linked/connect, counts, progress, sync status, **SyncButton**, Beta tag for PlayStation; PlayStation connect → `/link/playstation` | `dashboardFor().platforms` | dashboard |
+| **Platforms** | server | Card per platform (Steam, Xbox, PlayStation Beta, GOG, RetroAchievements coming soon, Apple): linked/connect, counts, progress, sync status, **SyncButton**, Beta tag for PlayStation; PlayStation connect → `/link/playstation` | `dashboardFor().platforms` | dashboard |
 | **SyncButton** (was SteamSync) | client | "Sync now" for any platform; polls status every 3s; reloads when done | `/api/sync/[platform]` | Platforms, /me/platforms |
 | **PsnLinkFlow** (new) | client | Step 1 enter PSN Online ID → step 2 show code (tap to copy) + where to paste it → Check → linked | `/api/link/playstation/start`, `/verify` | /link/playstation |
 | **FranchiseCreds** | server | Your series (2+ owned games with the same series name): finished count and cred; gold medal when all are 100% | `dashboardFor().franchises` | dashboard |

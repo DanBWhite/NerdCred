@@ -24,6 +24,7 @@ Deals launched Steam-only (Dec 2026). To add:
 - **IsThereAnyDeal prices** (needs a free API key → save as SecureString `/nerdcred/itad-api-key`). Adds prices across ~30 stores and the historical low, for a real "% off vs market" on the game page. Today only Steam's own price and sale % are shown.
 
 ## Platforms
+- **RetroAchievements** (shown as "coming soon" since 2026-12-19): fan-made achievements for classic consoles (NES, SNES, N64, Game Boy, DS, Sega, PlayStation 1/2 and more), earned through emulators like RetroArch. Free public API at retroachievements.org: members link by RetroAchievements username plus their personal Web API key, or we use our own key with their username (check RA's API terms first). Unique angle, since modern Nintendo (Switch, Switch 2) has no achievements at all.
 - Xbox (via OpenXBL or the official Xbox APIs)
 - GOG
 - **PlayStation: make the About me code optional** (deferred 2026-12-18). Type your PSN name and see your trophies straight away as "unverified"; only ask for the About me code when you want onto the leaderboard.
