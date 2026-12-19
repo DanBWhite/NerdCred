@@ -16,5 +16,7 @@
 | `/api/search?q=` | GET | — | Game search (2+ characters): NerdCred's catalogue first (incl. synced PlayStation games), then Steam's store search. Up to 8 results with link, image, platform, achievement count, price/% off. Cached 10 min per term | `games`, `achievements`, `user_games`; Steam `store.steampowered.com/api/storesearch` (no key) |
 | `/api/guides/[achievementId]` | GET | — | One achievement's guide: the saved YouTube video, or a live search if none is saved and today's quota allows; always returns free search links. `busy: true` when out of quota | `guide_videos`, `achievements`, `games`, `api_quota`; YouTube Data API `search.list` |
 | `/api/wishlist` | GET / POST / DELETE | member | GET your list; POST `{platform, externalId, name}` adds; DELETE `{platform, externalId}` removes | `wishlist` (+ `steam_store` for prices) |
+| `/ads/preview` | GET | — | Turns grey ad placeholders on for this browser (cookie, 30 days) and opens Deals; `?off=1` turns them off | — |
+| `/ads.txt` | GET | — | AdSense authorised-seller line once `ADSENSE_CLIENT` is set | env |
 | `/api/health` | GET | — | `{ok, db}` for the deploy health check | `SELECT 1` |
 | `/api/recommendations`, `/api/trending` | GET | — | **Legacy** sample data from `lib/data.js`; unused by the UI (see Follow-ups) | — |

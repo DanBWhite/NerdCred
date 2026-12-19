@@ -2,6 +2,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import GameArt from '@/components/GameArt'
 import WishButton from '@/components/WishButton'
+import AdSlot from '@/components/AdSlot'
 import { currentUser } from '@/lib/users'
 import { authConfigured } from '@/lib/session'
 import { dealsPage, SORTS, PLATFORMS } from '@/lib/deals'
@@ -56,6 +57,7 @@ export default async function Deals({ searchParams }) {
   return (
     <>
       <Nav user={user} canSignIn={authConfigured()} active="deals" />
+      <div className="with-rail">
       <main className="deals-page">
         <div className="me-head">
           <h1>Deals</h1>
@@ -76,6 +78,8 @@ export default async function Deals({ searchParams }) {
             </div>
           </section>
         ))}
+
+        <AdSlot kind="inline" />
 
         <section className="deal-all" id="all">
           <div className="deal-all-head">
@@ -106,6 +110,8 @@ export default async function Deals({ searchParams }) {
           <p className="muted small">Prices from the Steam store (US). PlayStation, Xbox, Nintendo and GOG deals are coming.</p>
         </section>
       </main>
+      <aside className="rail"><AdSlot kind="rail" /></aside>
+      </div>
       <Footer signedIn={Boolean(user)} />
     </>
   )

@@ -31,7 +31,10 @@
 | **WishButton** (new) | client | Heart toggle for the wish list (optimistic, rolls back on error); `compact` round version on cards; sign-in link when signed out | `/api/wishlist` | game page, wish list page |
 | **NerdAvatar** (new) | server | NerdCred's original pixel-art mascot drawn in code on a 24×24 grid, with genre costumes (`nerd`, `wizard`, `space`, `detective`, `racer`, `knight`, `sports`, `crown`) and a tinted frame | — | titles mockup |
 | **TitlesMockup** (new) | client | Sample-data titles screen: equip a title, earned grid, progress to next titles, rules | — | /mockup/titles |
+| **AdSlot** (new) | server | One labelled ad spot: `rail` (desktop ≥1280px, 300×600, sticky), `footer` (728×90 desktop / 320×100 phone, on every page via Footer), `inline` (phones only, 300×250, after Where to buy on game pages and after the rows on Deals). Real AdSense when configured, otherwise `AdPreview` | `lib/ads.js` | Footer, game page, Deals |
+| **AdPreview** (new) | client | Grey striped placeholder boxes with sizes, only in browsers that opened `/ads/preview` | `nc_adpreview` cookie | AdSlot |
+| **AdUnit** (new) | client | The actual `<ins class="adsbygoogle">` unit | Google AdSense | AdSlot |
 | **Icons** | server | Small line icons (Home, Compass, Library, Trophy, Gamepad, Check, Link, Menu, Search, Close, Shield, Heart) and the `Chevron` used by collapsible boxes using `currentColor` | — | Nav, ProfileMenu |
-| **Footer** | server | Credits (Steam/Valve, PlayStation/Sony), About, Contact (mailto), privacy + delete links | — | all pages |
+| **Footer** | server | Footer ad slot, then credits (Steam/Valve, PlayStation/Sony), About, Contact (mailto), privacy + delete links | — | all pages |
 
 Styles for all of these live in `app/globals.css`, grouped by `/* ==== Section ==== */` headers. Platform accents use `[data-accent=steam|xbox|playstation|gog]`.

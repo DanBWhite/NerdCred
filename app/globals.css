@@ -950,3 +950,27 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .deal-row h3 span { margin-left: 10px; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: none; letter-spacing: 0; }
 .nav-links a { white-space: nowrap; }
 @media (max-width: 1360px) { .nav .cats { display: none; } }
+
+/* ============ Ad slots (grey boxes until AdSense is live) ============ */
+.ad-slot { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 8px auto; }
+.ad-tag { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); }
+.ad-box { display: grid; place-items: center; border-radius: 8px; background: repeating-linear-gradient(45deg, #2a2f3a, #2a2f3a 10px, #30353f 10px, #30353f 20px); border: 1px dashed #4a5060; overflow: hidden; }
+.ad-box span { color: #9aa3b5; font-size: 12px; font-weight: 700; }
+[data-theme="light"] .ad-box { background: repeating-linear-gradient(45deg, #e3e6ec, #e3e6ec 10px, #eceff4 10px, #eceff4 20px); border-color: #b9c0cc; }
+[data-theme="light"] .ad-box span { color: #6b7280; }
+.ad-footer { padding: 18px 16px 0; }
+.ad-footer .ad-mob { display: none; }
+.with-rail > main { min-width: 0; }
+.rail { display: none; }
+.ad-inline { display: none; }
+@media (min-width: 1280px) {
+  .with-rail { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; max-width: 1560px; margin: 0 auto; padding-right: 28px; }
+  .with-rail > main { margin: 0; max-width: none; width: 100%; }
+  .rail { display: block; padding-top: 24px; }
+  .rail .ad-slot { position: sticky; top: 84px; margin: 0; }
+}
+@media (max-width: 900px) {
+  .ad-inline { display: flex; }
+  .ad-footer .ad-desk { display: none; }
+  .ad-footer .ad-mob { display: grid; }
+}

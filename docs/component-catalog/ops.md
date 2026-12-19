@@ -12,7 +12,7 @@
 | `run-job.yml` | manual | Runs a background job on production |
 
 ## Scripts (`scripts/`)
-- **instance-deploy.sh** — on the server: tunnel, config, reads secrets from Parameter Store (`/nerdcred/steam-api-key`, optional `/nerdcred/psn-npsso`, optional `/nerdcred/youtube-api-key`), writes env file, builds, restarts pm2, installs timers, health check.
+- **instance-deploy.sh** — on the server: tunnel, config, reads secrets from Parameter Store (`/nerdcred/steam-api-key`, optional `/nerdcred/psn-npsso`, optional `/nerdcred/youtube-api-key`; optional plain parameters `/nerdcred/adsense-client` and `/nerdcred/adsense-slot`), writes env file, builds, restarts pm2, installs timers, health check.
 - **preview-deploy.sh / preview-restore.sh / preview-callback.sh** — preview equivalents (PSN token at `/nerdcred/preview/psn-npsso`).
 - **install-job-timers.sh** — systemd timer for the nightly refresh.
 
