@@ -27,5 +27,6 @@
 | `/api/admin/alerts` | GET | moderator/admin | New errors (admins) and flagged posts since you last looked (drives the red dot) | `error_log`, `forum_posts`, `forum_reports`, `admin_seen` |
 | `/api/admin/seen` | POST `{area}` | moderator/admin | Clears the `errors` or `flags` dot | `admin_seen` |
 | `/api/admin/members` | POST `{userId, action, role?, reason?}` | admin | `role` (member/moderator/admin), `ban`, `unban` | `users` |
+| `/api/art/steam/[appid]` | GET | — | 302 to the header image Steam's store reports for a game (saved in `steam_store.header_image`, fetched once if missing). Backup for newer games whose art lives at hashed URLs | `steam_store`; Steam `appdetails` |
 | `/api/health` | GET | — | `{ok, db}` for the deploy health check | `SELECT 1` |
 | `/api/recommendations`, `/api/trending` | GET | — | **Legacy** sample data from `lib/data.js`; unused by the UI (see Follow-ups) | — |
