@@ -51,6 +51,7 @@ export function MenuButton({ user, canSignIn, active }) {
           <span className="cat">Movies <span className="soon">· soon</span></span>
         </div>
         <div className="drawer-foot">
+          <a href="/about" onClick={() => setOpen(false)}><CompassIcon size={16} />About NerdCred</a>
           <a href="/privacy" onClick={() => setOpen(false)}><ShieldIcon size={16} />Privacy &amp; your data</a>
           {!user && canSignIn && <a className="btn-primary drawer-signin" href="/api/auth/login">Sign in free</a>}
         </div>

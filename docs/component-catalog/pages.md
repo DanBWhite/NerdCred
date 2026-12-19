@@ -34,6 +34,10 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 - **Queries:** `gamePage()` in `lib/gamepage.js` → `games`, `user_game_progress`, `user_games`, `achievements` LEFT JOIN `user_achievements` (up to 500), `steam_store` (fetches Steam `appdetails` on demand if missing or older than a day).
 - **Structure:** `platform` is `steam` (id = app id) or `playstation` (id = npCommunicationId). 404 for anything else or unknown games. Page title is the game name.
 
+## `/about` — `app/about/page.js` (new)
+- **Key features:** what NerdCred is, why it exists, who's behind it (independent, self-funded, founded December 2026 in the US), how data is handled, contact email `hello@nerdcred.app`, and a sign-in / dashboard button. Linked from the footer, the mobile menu and the profile menu.
+- **Queries:** `currentUser()` only.
+
 ## `/privacy` — `app/privacy/page.js`
 - **Key features:** what we collect (account, Steam, PlayStation), what's public, deletion (button posts to `/api/account/delete`), Steam and PlayStation trademark notices.
 
