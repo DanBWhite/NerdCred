@@ -10,7 +10,7 @@ export const metadata = { title: 'Moderation · NerdCred', robots: { index: fals
 
 export default async function Moderation() {
   const user = await currentUser()
-  if (!user?.is_admin) notFound()
+  if (!user?.is_mod) notFound()
   const queue = await moderationQueue()
   return (
     <>

@@ -4,7 +4,8 @@
 2. **Ask before changing anything.** Editing files, running commands that change things, committing, pushing, merging, deploying or changing cloud resources each need an explicit yes. One yes covers one change.
 3. **Secrets never go in chat or in the repo.** They live in AWS Parameter Store (SecureString) or Secrets Manager.
 4. **Keep the docs current — every PR.** Any PR that adds, removes or changes a page, API route, component, `lib/` module, migration, job, workflow or script must update:
-   - the matching file in [`docs/component-catalog/`](docs/component-catalog/README.md) (key features, what it queries, how it's structured), and
+   - the matching file in [`docs/component-catalog/`](docs/component-catalog/README.md) (key features, what it queries, how it's structured),
+   - [`docs/component-catalog/FEATURES.md`](docs/component-catalog/FEATURES.md) (the feature in plain words: rules, limits, admin controls), and
    - `README.md` if setup, secrets, costs or the overall feature list changed.
    - Parked ideas go in [`docs/FOLLOWUPS.md`](docs/FOLLOWUPS.md).
 5. **Platform data rules.** Only fetch data about people who linked their own account (Steam Web API terms §2). Members only on leaderboards.

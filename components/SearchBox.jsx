@@ -52,7 +52,7 @@ export default function SearchBox({ className = '', autoFocus = false, onEscape 
         <ul className="search-results" id="search-results" role="listbox">
           {results.map((r, i) => (
             <li key={`${r.platform}:${r.externalId}`} role="option" aria-selected={i === active}>
-              <a href={r.href} className={i === active ? 'on' : ''} onMouseEnter={() => setActive(i)}>
+              <a href={r.href} data-track="search result" className={i === active ? 'on' : ''} onMouseEnter={() => setActive(i)}>
                 {r.image ? <img src={r.image} alt="" loading="lazy" onError={e => { e.currentTarget.style.visibility = 'hidden' }} /> : <span className="sr-img" />}
                 <span className="sr-main">
                   <b>{r.name}</b>

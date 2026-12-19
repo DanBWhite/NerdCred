@@ -52,7 +52,7 @@ function AchList({ list }) {
               <em>{pct(a.percent)}</em>
               {a.unlocked && <i>{day(a.unlockedAt)}</i>}
               {!a.unlocked && a.id && (
-                <button type="button" className="guide-btn" aria-expanded={openId === a.id}
+                <button type="button" data-track="guide" className="guide-btn" aria-expanded={openId === a.id}
                   onClick={() => setOpenId(openId === a.id ? null : a.id)}>{openId === a.id ? 'Hide guide' : '▶ Guide'}</button>
               )}
             </div>

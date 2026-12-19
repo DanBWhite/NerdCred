@@ -69,6 +69,12 @@ export default async function Privacy() {
           <p>Sign in, then come back to this page to delete your data. You can also unlink Steam or PlayStation at any time by deleting your data.</p>
         )}
 
+        <h2>Site analytics</h2>
+        <p>
+          We count page views and clicks on our own servers to see which features people use. Your browser keeps a random
+          visitor number (not linked to your name or email) so we can count unique visitors; we don't use third-party analytics
+          or tracking cookies for this. Browser errors are logged so we can fix them. This data is deleted after 120 days.
+        </p>
         <h2>Community</h2>
         <p>
           You must be 13 or older to post. Posts on the Hunting board and game boards are public and show your display name.

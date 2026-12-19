@@ -13,7 +13,7 @@ export const metadata = { title: 'Thread · NerdCred Community' }
 export default async function Thread({ params }) {
   const { id } = await params
   const user = await currentUser()
-  const t = await getThread(id, { includeHidden: Boolean(user?.is_admin) })
+  const t = await getThread(id, { includeHidden: Boolean(user?.is_mod) })
   if (!t) notFound()
   const st = await posterStatus(user)
   const board = t.game_id

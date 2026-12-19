@@ -32,6 +32,7 @@ export async function GET(request) {
     res.cookies.delete(OAUTH_COOKIE)
     return res
   } catch (err) {
+    if (err.banned) return fail('banned')
     console.error('[auth] sign-in failed', err)
     return fail('failed')
   }

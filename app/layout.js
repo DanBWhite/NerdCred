@@ -1,6 +1,7 @@
 import './globals.css'
 import { cookies } from 'next/headers'
 import { adsenseClient } from '@/lib/ads'
+import Tracker from '@/components/Tracker'
 
 export const metadata = {
   title: 'NerdCred',
@@ -34,7 +35,7 @@ export default async function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {adsenseClient() && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient()}`} crossOrigin="anonymous" />}
       </head>
-      <body>{children}</body>
+      <body>{children}<Tracker /></body>
     </html>
   )
 }

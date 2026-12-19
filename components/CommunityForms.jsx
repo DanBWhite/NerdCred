@@ -44,7 +44,7 @@ export function NewThreadForm({ gameId = null, placeholder = 'What’s on your m
   const [body, setBody] = useState('')
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState(null)
-  if (!open) return <button className="btn-primary" onClick={() => setOpen(true)}>+ New thread</button>
+  if (!open) return <button className="btn-primary" data-track="new thread" onClick={() => setOpen(true)}>+ New thread</button>
   return (
     <form className="post-form card" onSubmit={async e => {
       e.preventDefault(); setBusy(true); setErr(null)

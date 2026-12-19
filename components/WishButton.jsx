@@ -21,7 +21,7 @@ export default function WishButton({ platform, externalId, name, initial = false
     } catch { setWished(!next) } finally { setBusy(false) }
   }
   return (
-    <button type="button" className={`wish-btn${wished ? ' on' : ''}${compact ? ' compact' : ''}`} onClick={toggle} disabled={busy}
+    <button type="button" data-track={wished ? 'wish list: remove' : 'wish list: add'} className={`wish-btn${wished ? ' on' : ''}${compact ? ' compact' : ''}`} onClick={toggle} disabled={busy}
       aria-pressed={wished} title={wished ? 'Remove from wish list' : 'Add to wish list'}>
       <HeartIcon size={18} filled={wished} />{!compact && (wished ? 'On your wish list' : 'Add to wish list')}
     </button>

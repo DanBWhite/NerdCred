@@ -51,7 +51,15 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 - **Key features:** breadcrumb (Community › game board › thread), posts with author, Founding badge, time, **Report** (tap twice); reply box or the gate. Admins also see hidden posts.
 - **Queries:** `getThread()`, `posterStatus()`.
 
-## `/admin/community` — moderation (new, admins only, 404 for others)
+## `/admin` — admin dashboard (new, admins only, 404 for others)
+- **Key features:** alert strip (new flagged posts, new errors, "Mark seen"); stat tiles (members, new this week, visitors/views today and 7 days, errors 24h, reported posts, banned); visitors chart (daily 30 days or weekly 12 weeks: bars = unique visitors, line = page views); most viewed games, most clicked things, top pages (7 days); flagged posts; errors grouped by message with stack traces.
+- **Queries:** `overview`, `traffic`, `topGames`, `topClicks`, `topPages`, `recentErrors`, `alerts` in `lib/analytics.js`; `moderationQueue` in `lib/community.js`.
+
+## `/admin/members` — members (new, admins only)
+- **Key features:** search by name/email; each member shows email, join date, cred, posts, platforms; change role (Member / Moderator / Admin); Ban (optional reason) / Unban. You can't change your own account; Cognito-group admins can't be banned here.
+- **Queries:** `listMembers`, `updateMember` (via `/api/admin/members`).
+
+## `/admin/community` — moderation (admins and moderators, 404 for others)
 - Reported and hidden posts with **Restore** (clears reports, unhides) and **Delete** (removes the post, or the whole thread if it's the first post).
 
 ## `/about` — `app/about/page.js` (new)

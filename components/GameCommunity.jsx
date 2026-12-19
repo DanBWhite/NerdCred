@@ -5,13 +5,13 @@ import { NewThreadForm, PostGate } from './CommunityForms'
 export default function GameCommunity({ game, videos, reddit, board, threads, poster }) {
   return (
     <section className="card gp-community" id="community">
-      <div className="gp-sec-head"><h3>Community</h3><a className="chip reddit" href={reddit} target="_blank" rel="noopener noreferrer">Find it on Reddit ↗</a></div>
+      <div className="gp-sec-head"><h3>Community</h3><a className="chip reddit" data-track="reddit" href={reddit} target="_blank" rel="noopener noreferrer">Find it on Reddit ↗</a></div>
       {videos.length > 0 && (
         <>
           <h4 className="sub">Most watched</h4>
           <div className="vid-grid">
             {videos.map(v => (
-              <a key={v.videoId} className="vid" href={`https://www.youtube.com/watch?v=${v.videoId}`} target="_blank" rel="noopener noreferrer">
+              <a key={v.videoId} className="vid" data-track="community video" href={`https://www.youtube.com/watch?v=${v.videoId}`} target="_blank" rel="noopener noreferrer">
                 <img src={`https://i.ytimg.com/vi/${v.videoId}/mqdefault.jpg`} alt="" loading="lazy" />
                 <b>{v.title}</b><span>{v.channel}</span>
               </a>
