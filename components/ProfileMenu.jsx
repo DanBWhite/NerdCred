@@ -52,6 +52,7 @@ export default function ProfileMenu({ user, founding = false }) {
   function pickTheme(next) {
     document.documentElement.dataset.theme = next
     try { localStorage.setItem('nerdcred-theme', next) } catch {}
+    document.cookie = `nc_theme=${next}; path=/; max-age=31536000; samesite=lax; secure`
     setTheme(next)
   }
 

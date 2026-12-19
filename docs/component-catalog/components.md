@@ -5,7 +5,7 @@
 | Component | Type | Key features | Data / calls | Used by |
 |---|---|---|---|---|
 | **Nav** | server | Desktop: logo (→ `/explore` when signed in), **My cred** (home) / Explore / Library / **Deals** links (category pills hide under 1360px) with icons and `active` underline (icons only 900–1180px), category pills, search box, ProfileMenu or Sign in. **Phones/tablets (≤900px), Humble-style:** ☰ menu + 🔍 on the left, logo centred, profile (or Sign in) on the right. The rest of this row: category pills, search box, ProfileMenu or Sign in | props `user`, `canSignIn`, `active` | every page |
-| **ProfileMenu** | client | Avatar dropdown: **your pages** (My cred, Achievements, Games, 100% completions, Platforms, Explore), Light/Dark switch, accent colour picker (auto/steam/xbox/playstation/gog), Founding badge, privacy link, sign out | localStorage `nerdcred-theme`, `nerdcred-accent` | Nav |
+| **ProfileMenu** | client | Avatar dropdown: **your pages** (My cred, Achievements, Games, 100% completions, Platforms, Explore), Light/Dark switch (saved to localStorage + `nc_theme` cookie), accent colour picker (auto/steam/xbox/playstation/gog), Founding badge, privacy link, sign out | localStorage `nerdcred-theme`, `nerdcred-accent` | Nav |
 | **AccentSync** | client | Saves your main platform so "auto" accent matches it | localStorage `nerdcred-main` | dashboard, explore |
 | **CredSummary** | server | Compact cred card: welcome + Founding badge, cred, level/title, rank, main platform, progress bar, 3 stat links, dashboard + invite buttons (same size, `.cs-btn`) | `dashboardFor().profile` | Explore |
 | **ScoreHero** | server | Big cred number, level bar, stat chips that link to `/me/*` | `dashboardFor().profile` | dashboard |

@@ -57,4 +57,4 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 - Route handler, not a page. Signed in: accepts the invite (`acceptInvite`) and redirects `/?friend=added`. Signed out: stores the code in the `nc_invite` cookie and sends you to sign in; the Cognito callback accepts it afterwards.
 
 ## `app/layout.js`
-- Global HTML shell. An inline script applies `nerdcred-theme`, `nerdcred-accent` and `nerdcred-main` from localStorage before paint (no flash). Loads `globals.css`.
+- Global HTML shell. The theme is rendered on the server from the `nc_theme` cookie; an inline script also applies `nerdcred-theme`, `nerdcred-accent` and `nerdcred-main` from localStorage before paint and keeps the cookie in sync (so every page load, including Deals sort/filter links, keeps your theme). Loads `globals.css` and, when configured, the AdSense script.
