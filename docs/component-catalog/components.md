@@ -16,16 +16,19 @@
 | **NextUp** | client | Tabbed recommendations: **Almost there**, **Finish the series**, **Because you play <genre>**. Each card links to the game page and shows cred to gain and/or price with % off. Exports `PriceTag` | `dashboardFor().recommendations` (from `lib/recommend.js`) | dashboard |
 | **Leaderboard** | client | Scope tabs (Friends / Global / Steam), your row highlighted, invite CTA, "global unlocks at 50 members" note | `/api/leaderboard?scope=` | dashboard |
 | **InviteButton** | client | Share sheet or copy of your invite link; `compact` style or a custom `className` | `navigator.share` / clipboard | Leaderboard, CredSummary |
-| **Trending** | server | Feed of recent unlocks (you + friends) and the week's most-hunted game | `dashboardFor().trending` | dashboard |
+| **Trending** | server | Each row links to its game page. |
+| **Trending (layout)** | server | Feed of recent unlocks (you + friends) and the week's most-hunted game | `dashboardFor().trending` | dashboard |
 | **Notice** | server | One-line banners from query params (friend added, Steam/PSN linked, account deleted, auth errors) | `searchParams` | dashboard |
-| **Landing** | server | Hero, "Most played on Steam" rail, "Can you get these?" rare challenges, trending, sign-in nudge, top hunters/rarest (at 50 members), final CTA. `signedIn` swaps CTAs; `summary` slot shows CredSummary | `landingData()` | `/`, `/explore` |
+| **Landing** | server | Every game card (most played, Can you get these?, trending, rarest unlocks) links to its game page. |
+| **Landing (layout)** | server | Hero, "Most played on Steam" rail, "Can you get these?" rare challenges, trending, sign-in nudge, top hunters/rarest (at 50 members), final CTA. `signedIn` swaps CTAs; `summary` slot shows CredSummary | `landingData()` | `/`, `/explore` |
 | **Rail** | client | Horizontal scroller with arrow buttons | children | Landing |
 | **GameArt** | client | Image with fallback chain (header → capsule → icon → placeholder) | `sources` | many |
-| **MeShell** | server | Layout for `/me/*` (Nav active=library, back link, title, Footer) | — | /me pages |
+| **MeShell** | server | Layout for `/me/*` (Nav active=library, back link, title, tabs incl. ♡ Wish list, Footer) | — | /me pages |
 | **SearchBox** (new) | client | Search-as-you-type (250 ms pause), dropdown of games with art, platform, achievement count and price; arrow keys + Enter; opens the game page | `/api/search` | Nav (desktop), MobileNav search bar |
 | **MobileNav** | client | `MenuButton`: slide-in drawer from the left with your pages (My cred, Achievements, Games, 100% completions, Platforms), Explore, categories, privacy, Sign in when signed out; closes on Esc, tap outside or a link. `SearchButton`: search icon that opens a full-width SearchBox under the nav | — | Nav |
 | **GameAchievements** | client | Locked achievements get a **▶ Guide** button that opens an embedded YouTube guide (privacy-enhanced player) plus YouTube / web search links. |
 | **GameAchievements (layout)** | client | If you have unlocked any: tabs Unlocked / Still to get (easiest first) / All, locked ones greyed. If none (not owned, signed out, or not started): a collapsed box "No achievements earned · N up for grabs · up to X cred" that opens to the full list, easiest first | `gamePage().achievements` | game page |
+| **WishButton** (new) | client | Heart toggle for the wish list (optimistic, rolls back on error); `compact` round version on cards; sign-in link when signed out | `/api/wishlist` | game page, wish list page |
 | **Icons** | server | Small line icons (Home, Compass, Library, Trophy, Gamepad, Check, Link, Menu, Search, Close, Shield) using `currentColor` | — | Nav, ProfileMenu |
 | **Footer** | server | Credits (Steam/Valve, PlayStation/Sony), About, Contact (mailto), privacy + delete links | — | all pages |
 

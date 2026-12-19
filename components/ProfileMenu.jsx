@@ -1,6 +1,6 @@
 'use client'
 
-import { HomeIcon, TrophyIcon, GamepadIcon, CheckIcon, LinkIcon, CompassIcon } from './Icons'
+import { HomeIcon, TrophyIcon, GamepadIcon, CheckIcon, LinkIcon, CompassIcon, HeartIcon } from './Icons'
 
 import { useEffect, useRef, useState } from 'react'
 
@@ -99,6 +99,7 @@ export default function ProfileMenu({ user, founding = false }) {
               <a href="/me/games"><GamepadIcon size={16} />Games</a>
               <a href="/me/games?show=completed"><CheckIcon size={16} />100% completions</a>
               <a href="/me/platforms"><LinkIcon size={16} />Platforms</a>
+              <a href="/me/wishlist"><HeartIcon size={16} />Wish list</a>
               <a href="/explore"><CompassIcon size={16} />Explore</a>
               <a href="/about"><CompassIcon size={16} />About</a>
             </nav>

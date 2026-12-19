@@ -3,6 +3,8 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import GameArt from '@/components/GameArt'
 import GameAchievements from '@/components/GameAchievements'
+import WishButton from '@/components/WishButton'
+import { isWished } from '@/lib/wishlist'
 import { currentUser } from '@/lib/users'
 import { authConfigured } from '@/lib/session'
 import { gamePage } from '@/lib/gamepage'
@@ -22,6 +24,7 @@ export default async function GamePage({ params }) {
   const g = await gamePage(platform, decodeURIComponent(id), user?.id)
   if (!g) notFound()
   const p = g.progress
+  const wished = user && !g.owned ? await isWished(user.id, g.platform, g.externalId) : false
   const crumbs = user
     ? [['My cred', '/'], [g.owned ? 'Library' : 'Explore', g.owned ? '/me/games' : '/explore']]
     : [['Explore', '/']]
@@ -41,7 +44,10 @@ export default async function GamePage({ params }) {
           </div>
           <div className="gp-info">
             <div className="gp-plat">{g.platform === 'playstation' ? 'PlayStation' : 'Steam'}{g.popularRank ? ` · #${g.popularRank} most played on Steam` : ''}</div>
-            <h1>{g.name}</h1>
+            <div className="gp-title">
+              <h1>{g.name}</h1>
+              {!g.owned && <WishButton platform={g.platform} externalId={g.externalId} name={g.name} initial={wished} signedIn={Boolean(user)} />}
+            </div>
             {g.genres.length > 0 && <div className="gp-genres">{g.genres.slice(0, 5).map(x => <span key={x}>{x}</span>)}</div>}
             {p ? (
               <div className="gp-progress">

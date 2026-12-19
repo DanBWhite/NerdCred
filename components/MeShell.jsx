@@ -6,6 +6,7 @@ const TABS = [
   { id: 'games', label: 'Games', href: '/me/games' },
   { id: 'completed', label: '100% completions', href: '/me/games?show=completed' },
   { id: 'platforms', label: 'Platforms', href: '/me/platforms' },
+  { id: 'wishlist', label: '♡ Wish list', href: '/me/wishlist' },
 ]
 
 export default function MeShell({ user, active, title, subtitle, children }) {

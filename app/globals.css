@@ -822,3 +822,33 @@ details.collapsible[open] .chev { transform: rotate(180deg); margin-top: 4px; }
 .guide-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; }
 .guide-links a { color: var(--accent); }
 @media (max-width: 900px) { .guide-btn { margin-top: 0; } }
+
+/* Clickable game cards */
+a.capsule, a.wide, a.rare, a.challenge-link, a.it { color: inherit; }
+a.challenge-link { display: block; }
+a.rare { display: flex; }
+a.it { display: flex; }
+a.capsule:hover .capsule-name, a.wide:hover .wide-name, a.rare:hover .rare-title, a.challenge-link:hover .challenge-name, a.it:hover b { color: var(--accent); }
+
+/* ============ Wish list ============ */
+.gp-title { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; margin: 4px 0 14px; }
+.gp-title h1 { margin: 0 auto 0 0; }
+.wish-btn { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 999px; font-weight: 700; font-size: 13px;
+  color: var(--text); background: var(--panel2); border: 1px solid var(--line); cursor: pointer; transition: transform .12s ease, color .12s ease; }
+.wish-btn svg { color: #ff4f7b; }
+.wish-btn:hover { border-color: #ff4f7b66; }
+.wish-btn:active { transform: scale(.94); }
+.wish-btn.on { color: #ff4f7b; border-color: #ff4f7b66; background: #ff4f7b14; }
+.wish-btn.compact { width: 38px; padding: 0; justify-content: center; background: rgba(10,12,18,.65); border-color: transparent; backdrop-filter: blur(6px); }
+.wish-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.wish-card { padding: 0; overflow: hidden; color: inherit; display: flex; flex-direction: column; transition: transform .15s ease, border-color .15s ease; }
+.wish-card:hover { transform: translateY(-2px); border-color: var(--accent-line); }
+.wish-art { position: relative; aspect-ratio: 460 / 215; background: var(--panel2); }
+.wish-art .art-img { width: 100%; height: 100%; object-fit: cover; }
+.wish-heart { position: absolute; top: 8px; right: 8px; }
+.wish-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 3px; }
+.wish-body > b { font-size: 15px; }
+.wish-body > em { font-style: normal; color: var(--muted); font-size: 12px; }
+.wish-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+.wish-go { color: var(--accent); font-size: 12px; font-weight: 700; }
+.empty-state { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }

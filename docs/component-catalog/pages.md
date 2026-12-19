@@ -21,6 +21,10 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 - **Queries:** `myAchievements`, `myGames`, `myPlatforms` in `lib/library.js`.
 - **Structure:** each wraps its content in `MeShell` (Nav with Library active, back link, heading, footer). Redirects to sign-in if signed out.
 
+## `/me/wishlist` — `app/me/wishlist/page.js` (new)
+- **Key features:** your wish list as cards (art, platform, achievement count, price with % off, "Where to buy"), biggest discounts first, heart to remove. Games leave the list automatically once they're in your library. Tab in the library, link in the profile menu and phone menu.
+- **Queries:** `myWishlist()` in `lib/wishlist.js` → `wishlist`, `games`, `achievements`, `steam_store`, `user_games`.
+
 ## `/link/playstation` — `app/link/playstation/page.js` (new, Beta)
 - **Key features:** explains how PlayStation linking works and hosts the 2-step **PsnLinkFlow**. Shows "not switched on yet" when no PSN token is configured.
 - **Queries:** none directly; `psnConfigured()` checks `PSN_NPSSO`.
@@ -28,7 +32,7 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 ## `/game/[platform]/[id]` — `app/game/[platform]/[id]/page.js`
 - **Key features:** the game page, its own page type (no library tabs). Opened from search, recommendations, the Achievements list (game name) and the Games list. Works for any Steam game, owned or not.
   1. **Breadcrumb**: My cred › Library › *Game* (or › Explore when you don't own it; Explore › *Game* when signed out).
-  2. **Header**: art, platform, Steam most-played rank, genres; if you own it, achievements done, % complete, cred earned, **cred left** and a progress bar.
+  2. **Header**: art, platform, Steam most-played rank, genres, **♡ wish list button** (hidden if you own the game; sign-in link when signed out); if you own it, achievements done, % complete, cred earned, **cred left** and a progress bar.
   3. **On sale now / Where to buy** (`#sale`): a collapsed box (`<details>`) whose bar shows the % off, current price, regular price and number of stores; tap to open Steam's price and the store links (Steam, Humble, Fanatical, Green Man Gaming; PlayStation Store for PS games). Plain links for now; affiliate IDs get added in `lib/store.js`.
   4. **Achievements** (`GameAchievements`): if you own it, tabs Unlocked / Still to get (easiest first) / All, with icon, description, cred, % of players and unlock date. If you don't (or you're signed out), the game's full list easiest first, with the total cred available. Hidden for games with no achievements.
 - **Queries:** `gamePage()` in `lib/gamepage.js` → `games`, `user_game_progress`, `user_games`, `achievements` LEFT JOIN `user_achievements` (up to 500), `steam_store` (fetches Steam `appdetails` on demand if missing or older than a day).

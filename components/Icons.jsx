@@ -13,3 +13,4 @@ export const MenuIcon = p => <I {...p}><path d="M4 7h16M4 12h16M4 17h16" /></I>
 export const SearchIcon = p => <I {...p}><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></I>
 export const CloseIcon = p => <I {...p}><path d="M6 6l12 12M18 6L6 18" /></I>
 export const ShieldIcon = p => <I {...p}><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" /></I>
+export const HeartIcon = ({ filled, ...p }) => <I {...p}><path d="M12 20s-7-4.4-9-8.6C1.6 8.4 3.4 5 6.8 5c2 0 3.3 1.1 4.2 2.4h2C13.9 6.1 15.2 5 17.2 5c3.4 0 5.2 3.4 3.8 6.4C19 15.6 12 20 12 20z" fill={filled ? 'currentColor' : 'none'} /></I>

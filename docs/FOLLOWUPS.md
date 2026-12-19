@@ -6,6 +6,8 @@ Things we've decided to come back to. Newest first within each category.
 - **AI-powered recommendations** (deferred 2026-12-18). Use an LLM to suggest what to play or chase next from a member's library, franchises and play style. For now, recommendations come from database queries only (see `lib/dashboard.js` → recommendations).
 
 ## Store prices & affiliates
+- **IGDB search switch** (waiting on you): create the IGDB key (Twitch developer console) → tell Claude → search switches to IGDB (all platforms). Non-commercial until affiliate links go live.
+- **IGDB partnership before affiliates** (waiting on you): before turning on affiliate links, email partner@igdb.com (from hello@nerdcred.app) describing NerdCred and the affiliate links; wait for their OK; keep the "IGDB.com" credit visible.
 - **Affiliate links** (deferred 2026-12-18). Apply to Humble, Fanatical, Green Man Gaming, Epic Support-A-Creator, Amazon Associates (console copies). Once approved, add the IDs in `storeLinks()` in `lib/store.js` and a "we may earn a commission" note on the game page. Affiliate IDs aren't secret.
 - **IsThereAnyDeal prices** (needs a free API key → save as SecureString `/nerdcred/itad-api-key`). Adds prices across ~30 stores and the historical low, for a real "% off vs market" on the game page. Today only Steam's own price and sale % are shown.
 
@@ -18,9 +20,9 @@ Things we've decided to come back to. Newest first within each category.
 - **IGDB** (needs a free Twitch developer key → SecureString `/nerdcred/igdb-client-id` + `/nerdcred/igdb-client-secret`): add as a search provider in `lib/search.js` (all platforms, incl. PlayStation games nobody has synced) and use it for complete series lists. Before launch: credit "IGDB.com" on the site, and because of affiliate links apply for IGDB's free commercial partnership.
 
 ## Product
-- **Wish list** (asked 2026-12-19): heart button on every game page; "Wish list" in the profile menu shows saved games with price and % off (affiliate links later); a game is removed automatically once it shows up in your library.
 - **Member tips** for achievements: members write tips, others upvote, good tips earn cred. Long-term guide content of our own (like TrueAchievements).
 - **YouTube API key** (needs action): Google Cloud console → new project → enable "YouTube Data API v3" → Credentials → API key (restrict it to that API) → save as SecureString `/nerdcred/youtube-api-key` → redeploy.
+- Wish list: "on sale" alerts (email or push when a wished game drops in price)
 - Books and movies categories (the nav already shows them as "soon")
 - Franchise creds: earn a badge for finishing a whole series (series are detected by name today; IGDB would make them exact)
 - Shareable cred cards (image for social posts)

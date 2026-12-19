@@ -42,14 +42,14 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
         subtitle={popular.live ? 'Live from Steam’s charts · updated hourly' : 'Fan favourites on Steam'}
       >
         {popular.games.map(g => (
-          <article className="capsule" key={g.appid}>
+          <a className="capsule" key={g.appid} href={`/game/steam/${g.appid}`}>
             <GameArt sources={[g.capsule, g.header]} alt={g.name} className="capsule-img" />
             <span className="capsule-rank">#{g.rank}</span>
             <div className="capsule-info">
               <div className="capsule-name">{g.name}</div>
               {g.players ? <div className="capsule-meta"><i className="live-dot" />{fmt(g.players)} playing</div> : null}
             </div>
-          </article>
+          </a>
         ))}
       </Rail>
 
@@ -58,6 +58,7 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
         <Rail title="Can you get these?" subtitle="The rarest achievement in each of Steam’s most-played games">
           {challenges.map(c => (
             <article className="challenge" key={c.appid}>
+              <a href={`/game/steam/${c.appid}`} className="challenge-link">
               <GameArt sources={[c.header, c.capsule]} alt={c.game} className="challenge-art" />
               <div className="challenge-body">
                 {c.icon && <GameArt sources={[c.icon]} alt="" className="challenge-icon" />}
@@ -67,7 +68,8 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
                   <div className="challenge-game">{c.game}</div>
                 </div>
               </div>
-              <a className="challenge-cta" href={signedIn ? '/me/achievements?sort=rarest' : cta}>{signedIn ? 'See my rarest →' : 'Do you have it? →'}</a>
+              </a>
+              <a className="challenge-cta" href={`/game/steam/${c.appid}`}>{signedIn ? 'Do you have it? →' : 'See the achievements →'}</a>
             </article>
           ))}
         </Rail>
@@ -77,7 +79,7 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
       {trending.length > 0 && (
         <Rail title="Trending on NerdCred" subtitle="Most achievements unlocked by hunters this week">
           {trending.map((g, i) => (
-            <article className="wide" key={g.appid}>
+            <a className="wide" key={g.appid} href={`/game/steam/${g.appid}`}>
               <GameArt sources={[g.header, g.capsule]} alt={g.name} className="wide-img" />
               <div className="wide-info">
                 <span className="wide-rank">{i + 1}</span>
@@ -86,7 +88,7 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
                   <div className="wide-meta">{g.unlocks.toLocaleString()} unlocks · {g.hunters.toLocaleString()} hunters</div>
                 </div>
               </div>
-            </article>
+            </a>
           ))}
         </Rail>
       )}
@@ -112,14 +114,14 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
             <div className="card">
               <h3>Rarest unlocks this week <span>% of players who have it</span></h3>
               {rarest.map((r, i) => (
-                <div className="rare" key={i}>
+                <a className="rare" key={i} href={r.href}>
                   <GameArt sources={[r.header]} alt={r.game} className="rare-img" />
                   <div className="rare-text">
                     <div className="rare-title">{r.achievement}</div>
                     <div className="rare-meta">{r.game} · <b>{r.who}</b></div>
                   </div>
                   <span className="rare-pct">{r.percent < 1 ? r.percent.toFixed(2) : r.percent.toFixed(1)}%</span>
-                </div>
+                </a>
               ))}
             </div>
           )}
