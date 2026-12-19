@@ -1,5 +1,7 @@
 'use client'
 
+import UserAvatar from './UserAvatar'
+
 import { HomeIcon, TrophyIcon, GamepadIcon, CheckIcon, LinkIcon, CompassIcon, HeartIcon, ShieldIcon } from './Icons'
 
 import { useEffect, useRef, useState } from 'react'
@@ -82,7 +84,7 @@ export default function ProfileMenu({ user, founding = false }) {
         aria-label={user ? 'Profile and settings' : 'Settings'}
         title={user ? (user.email || user.display_name) : 'Settings'}
       >
-        {user ? initial : <Gear />}
+        {user ? <UserAvatar user={user} size={34} /> : <Gear />}
         {alertCount > 0 && <i className="alert-dot" aria-label={`${alertCount} admin alerts`} />}
       </button>
 
@@ -90,7 +92,7 @@ export default function ProfileMenu({ user, founding = false }) {
         <div className="pm-panel" role="menu">
           {user && (
             <div className="pm-head">
-              <div className="avatar pm-avatar">{initial}</div>
+              <div className="avatar pm-avatar"><UserAvatar user={user} size={40} /></div>
               <div className="pm-who">
                 <div className="pm-name">{user.display_name}</div>
                 {user.email && <div className="pm-email">{user.email}</div>}
@@ -102,6 +104,7 @@ export default function ProfileMenu({ user, founding = false }) {
           {user && (
             <nav className="pm-nav" aria-label="Your pages">
               <a href="/"><HomeIcon size={16} />My cred</a>
+              <a href="/me/profile"><TrophyIcon size={16} />Profile & titles</a>
               <a href="/me/achievements"><TrophyIcon size={16} />Achievements</a>
               <a href="/me/games"><GamepadIcon size={16} />Games</a>
               <a href="/me/games?show=completed"><CheckIcon size={16} />100% completions</a>

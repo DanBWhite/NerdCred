@@ -28,7 +28,7 @@ export default async function Explore() {
         canSignIn={authConfigured()}
         signedIn={Boolean(user)}
         summary={mine && (
-          <CredSummary name={user.display_name} profile={mine.profile} topPlatform={top}
+          <CredSummary name={user.display_name} user={user} profile={mine.profile} topPlatform={top}
             inviteUrl={`${siteUrl()}/invite/${mine.inviteCode}`} />
         )}
       />

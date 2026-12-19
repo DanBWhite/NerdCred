@@ -1,5 +1,7 @@
 'use client'
 
+import UserAvatar from './UserAvatar'
+
 import { useEffect, useState } from 'react'
 import InviteButton from './InviteButton'
 
@@ -39,7 +41,9 @@ export default function Leaderboard({ scopes, initialScope, initialRows = [], in
       {rows.map(r => (
         <div className={`lrow${r.isMe ? ' me' : ''}${r.rank <= 3 && !lonely ? ` r${r.rank}` : ''}`} key={`${scope}-${r.rank}-${r.username}`}>
           <span className="rank">{r.rank}</span>
-          <i className="pic" style={{ background: `linear-gradient(135deg, ${r.avatar[0]}, ${r.avatar[1]})` }} />
+          {r.look?.avatar_icon || r.look?.avatar_costume
+            ? <UserAvatar user={r.look} size={34} />
+            : <i className="pic" style={{ background: `linear-gradient(135deg, ${r.avatar[0]}, ${r.avatar[1]})` }} />}
           <div className="who">
             <div className="nm">{r.username}{r.founding && <span className="founding-star" title="Founding Hunter">★</span>}</div>
             <div className="lv">Lvl {r.level} · {r.title}</div>

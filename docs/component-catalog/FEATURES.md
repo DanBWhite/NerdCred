@@ -69,8 +69,16 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - Desktop: right rail 300×600 + footer 728×90. Phones: one 300×250 after "Where to buy" / Deals rows + footer 320×100.
 - Turn on by saving `/nerdcred/adsense-client` and `/nerdcred/adsense-slot` in Parameter Store and redeploying. /ads/preview shows grey boxes in your browser.
 
-## Titles & avatars (mockup)
-- /mockup/titles: pixel nerd dressed by genre, earned titles you pick to wear. Real titles and achievement-icon avatars are next.
+## Titles & avatars (/me/profile)
+- **Titles are earned automatically** and you pick one to wear:
+  - **Level**: every level title up to yours (Newbie … Mythic Nerd).
+  - **Genre**: 100+ unlocked achievements in games of a Steam genre: RPG → Nerd Wizard, Action → Nerd Knight, Adventure → Nerd Explorer, Strategy → Nerd General, Simulation → Space Nerd, Racing → Racing Nerd, Sports → Sports Nerd, Indie/Casual/MMO → Indie/Casual/Raid Nerd.
+  - **Series**: every game you own in a series (2+) at 100% → "<Series> Completionist".
+  - **Game**: a game at 100% → "<Game> Master".
+  - **Rarity**: an achievement fewer than 1% of players have → Rare Hunter; 10 of them → Ultra-Rare Hunter.
+- **Avatar**: the pixel nerd (classic, plus the outfit of every title you've earned) or the icon of any achievement you've unlocked.
+- **Rules:** you can only wear titles, outfits and icons you've actually earned (checked on the server). Your title and avatar show in the menu, on your dashboard, on Explore, on leaderboards and on your community posts.
+- Art is NerdCred's own pixel nerd in genre outfits; never real characters.
 
 ## Explore, About, Privacy
 - /explore: the public landing page, with your cred card when signed in. **Trending on NerdCred** shows this week's most-unlocked games; if it's quiet, this month's, then members' all-time favourites. **Can you get these?** keeps showing even if Steam fails for some games.

@@ -1,11 +1,13 @@
 import InviteButton from './InviteButton'
 
 // Compact "your cred" card shown on the home/explore page for signed-in members.
-export default function CredSummary({ name, profile: p, inviteUrl, topPlatform }) {
+import UserAvatar from './UserAvatar'
+
+export default function CredSummary({ name, user, profile: p, inviteUrl, topPlatform }) {
   return (
     <section className="cred-summary card">
       <div className="cs-left">
-        <div className="cs-hello">Welcome back, <b>{name}</b>{p.founding && <span className="founding-badge">★ Founding Hunter</span>}</div>
+        <div className="cs-hello">{user && <UserAvatar user={user} size={28} />} Welcome back, <b>{name}</b>{user?.title_label && <em className="cs-title"> · {user.title_label}</em>}{p.founding && <span className="founding-badge">★ Founding Hunter</span>}</div>
         <div className="cs-score">{p.totalCred.toLocaleString()}<span> cred</span></div>
         <div className="cs-sub">
           Level <b>{p.level} · {p.levelTitle}</b>

@@ -3,6 +3,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import { ReplyForm, PostGate, ReportButton } from '@/components/CommunityForms'
 import { ago } from '@/components/ThreadList'
+import UserAvatar from '@/components/UserAvatar'
 import { currentUser } from '@/lib/users'
 import { authConfigured } from '@/lib/session'
 import { getThread, posterStatus } from '@/lib/community'
@@ -32,7 +33,7 @@ export default async function Thread({ params }) {
         <div className="posts">
           {t.posts.map(p => (
             <article key={p.id} className={`post card${p.hidden ? ' is-hidden' : ''}`}>
-              <header><b>{p.author}</b>{p.founding && <span className="founding-badge">★ Founding</span>}<span className="muted small">{ago(p.created_at)}</span></header>
+              <header><UserAvatar user={{ display_name: p.author, avatar_costume: p.avatar_costume, avatar_tint: p.avatar_tint, avatar_icon: p.avatar_icon }} size={28} /><b>{p.author}</b>{p.title_label && <span className="post-title">{p.title_label}</span>}{p.founding && <span className="founding-badge">★ Founding</span>}<span className="muted small">{ago(p.created_at)}</span></header>
               <div className="post-body">{p.body}</div>
               <footer>
                 {p.hidden && <span className="hidden-tag">Hidden after {p.reports} reports</span>}

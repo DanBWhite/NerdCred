@@ -1,7 +1,15 @@
-export default function ScoreHero({ profile: p }) {
+import UserAvatar from './UserAvatar'
+
+export default function ScoreHero({ profile: p, user }) {
   return (
     <section className="card hero">
       <div className="score">
+        {user && (
+          <a className="hero-who" href="/me/profile" title="Change your title and avatar">
+            <UserAvatar user={user} size={44} />
+            <span><b>{user.display_name}</b><em>{user.title_label || p.levelTitle}</em></span>
+          </a>
+        )}
         <div className="label">Total Nerd Cred{p.founding && <span className="founding-badge" title="One of NerdCred's first 100 members">★ Founding Hunter</span>}</div>
         <div className="big">{p.totalCred.toLocaleString()}<em>.</em></div>
         <div className="sub">
