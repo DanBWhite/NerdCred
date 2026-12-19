@@ -94,10 +94,7 @@ export default async function GamePage({ params }) {
           <p className="muted small">Prices from the Steam store (US). Deals from more stores are coming soon.</p>
         </details>
 
-        {p && g.achievements.length > 0 && <GameAchievements items={g.achievements} />}
-        {p && g.achievements.length === 0 && (
-          <section className="card"><p className="empty">This game has no achievements to track.</p></section>
-        )}
+        {g.achievements.length > 0 && <GameAchievements items={g.achievements} owned={Boolean(p)} totalCred={g.totalCred} />}
 
       </main>
       <Footer signedIn={Boolean(user)} />

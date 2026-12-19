@@ -26,11 +26,11 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 - **Queries:** none directly; `psnConfigured()` checks `PSN_NPSSO`.
 
 ## `/game/[platform]/[id]` — `app/game/[platform]/[id]/page.js`
-- **Key features:** the game page, its own page type (no library tabs). Opened from recommendations, the Achievements list (game name) and the Games list.
+- **Key features:** the game page, its own page type (no library tabs). Opened from search, recommendations, the Achievements list (game name) and the Games list. Works for any Steam game, owned or not.
   1. **Breadcrumb**: My cred › Library › *Game* (or › Explore when you don't own it; Explore › *Game* when signed out).
   2. **Header**: art, platform, Steam most-played rank, genres; if you own it, achievements done, % complete, cred earned, **cred left** and a progress bar.
   3. **On sale now / Where to buy** (`#sale`): a collapsed box (`<details>`) whose bar shows the % off, current price, regular price and number of stores; tap to open Steam's price and the store links (Steam, Humble, Fanatical, Green Man Gaming; PlayStation Store for PS games). Plain links for now; affiliate IDs get added in `lib/store.js`.
-  4. **Your achievements** (`GameAchievements`): tabs Unlocked / Still to get (easiest first) / All, with icon, description, cred, % of players and unlock date. Only shown if you own the game.
+  4. **Achievements** (`GameAchievements`): if you own it, tabs Unlocked / Still to get (easiest first) / All, with icon, description, cred, % of players and unlock date. If you don't (or you're signed out), the game's full list easiest first, with the total cred available. Hidden for games with no achievements.
 - **Queries:** `gamePage()` in `lib/gamepage.js` → `games`, `user_game_progress`, `user_games`, `achievements` LEFT JOIN `user_achievements` (up to 500), `steam_store` (fetches Steam `appdetails` on demand if missing or older than a day).
 - **Structure:** `platform` is `steam` (id = app id) or `playstation` (id = npCommunicationId). 404 for anything else or unknown games. Page title is the game name.
 

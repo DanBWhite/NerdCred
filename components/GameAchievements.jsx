@@ -7,21 +7,21 @@ const pct = p => p == null ? '' : `${p < 1 ? p.toFixed(2) : p.toFixed(1)}% of pl
 const day = d => d ? new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''
 
 // Your achievements for one game: Unlocked / Still to get (easiest first) / All
-export default function GameAchievements({ items }) {
+export default function GameAchievements({ items, owned = true, totalCred = 0 }) {
   const unlocked = items.filter(a => a.unlocked)
   const locked = items.filter(a => !a.unlocked).sort((a, b) => (b.percent ?? -1) - (a.percent ?? -1))
   const tabs = [['unlocked', `Unlocked · ${unlocked.length}`, unlocked], ['locked', `Still to get · ${locked.length}`, locked], ['all', `All · ${items.length}`, [...unlocked, ...locked]]]
-  const [tab, setTab] = useState(unlocked.length ? 'unlocked' : 'locked')
-  const list = tabs.find(t => t[0] === tab)[2]
+  const [tab, setTab] = useState(!owned ? 'all' : unlocked.length ? 'unlocked' : 'locked')
+  const list = owned ? tabs.find(t => t[0] === tab)[2] : locked
   return (
     <section className="card gp-ach" id="achievements">
       <div className="gp-sec-head">
-        <h3>Your achievements</h3>
-        <div className="nu-tabs" role="tablist">
+        <h3>{owned ? 'Your achievements' : <>Achievements <span>{items.length} · worth up to {totalCred.toLocaleString()} cred · easiest first</span></>}</h3>
+        {owned && <div className="nu-tabs" role="tablist">
           {tabs.map(([id, label]) => (
             <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}>{label}</button>
           ))}
-        </div>
+        </div>}
       </div>
       {list.length === 0 ? (
         <p className="empty">{tab === 'locked' ? 'You’ve got them all. 🏆' : 'None unlocked yet — the “Still to get” tab shows the easiest ones first.'}</p>
