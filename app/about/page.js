@@ -6,7 +6,7 @@ import { authConfigured } from '@/lib/session'
 export const dynamic = 'force-dynamic'
 export const metadata = {
   title: 'About · NerdCred',
-  description: 'NerdCred turns every achievement you unlock on Steam and PlayStation into one score. Built by an independent, self-funded founder in the US.',
+  description: 'The one-stop shop for nerds: track your games, movies and books, see what is trending, get recommendations, and turn your achievements into cred to show off to your friends.',
 }
 
 const CONTACT = 'hello@nerdcred.app'
@@ -19,30 +19,42 @@ export default async function About() {
       <main className="legal about">
         <h1>About NerdCred</h1>
         <p className="lede">
-          One score for every achievement you've ever unlocked. Across every platform you play on.
+          The one-stop shop for nerds. Track it, discover what's next, and show your friends how big of a nerd you truly are.
         </p>
 
-        <h2>What it is</h2>
+        <h2>Everything you're into, in one place</h2>
         <p>
-          NerdCred is a cross-platform achievement tracker. Link your Steam and PlayStation accounts and every unlock
-          becomes <b>cred</b>. Rarer achievements are worth more, and finishing a game to 100% earns a bonus. You level up
-          from <i>Newbie</i> to <i>Mythic Nerd</i>, compare scores with friends, and get suggestions for what to play
-          next, picked from your own library: games you're closest to finishing, the missing entries in series you play,
-          and popular games in your favourite genres.
+          Games, movies and books all live in separate apps that don't talk to each other. NerdCred brings them together:
+          one place to keep track of what you've played, watched and read, see what's trending right now, and get
+          recommendations that actually fit your taste.
         </p>
 
-        <h2>Why we built it</h2>
+        <h2>Built for achievement hunters</h2>
         <p>
-          Trophies and achievements are scattered across platforms that don't talk to each other. Hours of effort sit in
-          separate lists that nobody sees. NerdCred puts it all in one place, gives it a score that reflects how hard
-          it was, and makes it something to share.
+          Gaming is where it starts. Link your Steam and PlayStation accounts and every achievement you've unlocked
+          becomes <b>cred</b>. Rare ones are worth more, and finishing a game to 100% earns a bonus. NerdCred also helps
+          you find your next hunt: the games you're closest to finishing, the easiest achievements you're still missing,
+          the next game in a series you love, and what's on sale.
         </p>
+
+        <h2>Show it off</h2>
+        <p>
+          Level up from <i>Newbie</i> to <i>Mythic Nerd</i>, climb the leaderboard with your friends, and prove once and
+          for all who the biggest nerd in your group is.
+        </p>
+
+        <h2>What's coming</h2>
+        <ul>
+          <li><b>Movies and books:</b> track what you've watched and read, see what's trending, and earn cred for it too.</li>
+          <li><b>More platforms:</b> Xbox and GOG alongside Steam and PlayStation.</li>
+          <li><b>Achievement guides:</b> videos and member tips for the achievement you're hunting right now.</li>
+        </ul>
 
         <h2>Who's behind it</h2>
         <p>
           NerdCred is an independent, self-funded project, founded in December 2026 in the United States by Dan, a
-          lifelong gamer and achievement hunter. It's early days. Xbox, GOG, and books and movies are on the roadmap,
-          and early members help decide what comes next.
+          lifelong gamer and achievement hunter who built the site he always wanted. Early members help decide what
+          comes next.
         </p>
 
         <h2>How it works</h2>

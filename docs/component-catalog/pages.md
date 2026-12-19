@@ -35,7 +35,7 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 - **Structure:** `platform` is `steam` (id = app id) or `playstation` (id = npCommunicationId). 404 for anything else or unknown games. Page title is the game name.
 
 ## `/about` — `app/about/page.js` (new)
-- **Key features:** what NerdCred is, why it exists, who's behind it (independent, self-funded, founded December 2026 in the US), how data is handled, contact email `hello@nerdcred.app`, and a sign-in / dashboard button. Linked from the footer, the mobile menu and the profile menu.
+- **Key features:** the pitch ("the one-stop shop for nerds": games, movies and books in one place, trends, recommendations, achievement hunting, showing off to friends), what is coming, who is behind it (independent, self-funded, founded December 2026 in the US), how data is handled, contact email `hello@nerdcred.app`, and a sign-in / dashboard button. Linked from the footer, the mobile menu and the profile menu.
 - **Queries:** `currentUser()` only.
 
 ## `/privacy` — `app/privacy/page.js`
