@@ -15,7 +15,7 @@ Things we've decided to come back to. Newest first within each category.
 - **PlayStation: make the About me code optional** (deferred 2026-12-18). Type your PSN name and see your trophies straight away as "unverified"; only ask for the About me code when you want onto the leaderboard.
 - **PlayStation token** (needs action): create a separate NerdCred PSN account, save its NPSSO as SecureString `/nerdcred/psn-npsso`, redeploy. Renew about every 2 months.
 - PlayStation: move out of Beta once linking and syncing have run reliably for a while; consider a friend-request based verify as an alternative to the About me code.
-- **IGDB** (needs a free Twitch developer key): complete series/franchise lists so "Finish the series" knows every game in a series, not just ones in our cache.
+- **IGDB** (needs a free Twitch developer key → SecureString `/nerdcred/igdb-client-id` + `/nerdcred/igdb-client-secret`): add as a search provider in `lib/search.js` (all platforms, incl. PlayStation games nobody has synced) and use it for complete series lists. Before launch: credit "IGDB.com" on the site, and because of affiliate links apply for IGDB's free commercial partnership.
 
 ## Product
 - Books and movies categories (the nav already shows them as "soon")

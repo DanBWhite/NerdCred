@@ -1,6 +1,7 @@
 import ProfileMenu from './ProfileMenu'
 import { HomeIcon, CompassIcon, LibraryIcon } from './Icons'
 import { MenuButton, SearchButton } from './MobileNav'
+import SearchBox from './SearchBox'
 
 export default function Nav({ user, canSignIn, active = 'dashboard' }) {
   return (
@@ -26,7 +27,7 @@ export default function Nav({ user, canSignIn, active = 'dashboard' }) {
         <span className="cat">Books <span className="soon">· soon</span></span>
         <span className="cat">Movies <span className="soon">· soon</span></span>
       </div>
-      <input className="search desk-search" placeholder="Search games, franchises, friends…" aria-label="Search" />
+      <SearchBox className="desk-search" />
       <div className="mnav-right">
         {!user && canSignIn && <a className="signin" href="/api/auth/login">Sign in</a>}
         <ProfileMenu user={user} founding={Boolean(user?.founding)} />

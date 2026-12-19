@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
+import SearchBox from './SearchBox'
 import { MenuIcon, SearchIcon, CloseIcon, HomeIcon, CompassIcon, TrophyIcon, GamepadIcon, CheckIcon, LinkIcon, ShieldIcon } from './Icons'
 
 // Phone/tablet nav pieces (Humble-style): ☰ menu drawer + search icon on the left. Hidden on desktop by CSS.
@@ -62,15 +63,12 @@ export function MenuButton({ user, canSignIn, active }) {
 
 export function SearchButton() {
   const [open, setOpen] = useState(false)
-  const input = useRef(null)
-  useEffect(() => { if (open) input.current?.focus() }, [open])
   return (
     <>
       <button className="mnav-btn" aria-label="Search" aria-expanded={open} onClick={() => setOpen(o => !o)}><SearchIcon size={21} /></button>
       {open && (
         <div className="msearch">
-          <input ref={input} className="search" placeholder="Search games, franchises, friends…" aria-label="Search"
-            onKeyDown={e => e.key === 'Escape' && setOpen(false)} />
+          <SearchBox autoFocus onEscape={() => setOpen(false)} />
           <button className="mnav-btn" aria-label="Close search" onClick={() => setOpen(false)}><CloseIcon size={20} /></button>
         </div>
       )}

@@ -22,8 +22,9 @@
 | **Rail** | client | Horizontal scroller with arrow buttons | children | Landing |
 | **GameArt** | client | Image with fallback chain (header → capsule → icon → placeholder) | `sources` | many |
 | **MeShell** | server | Layout for `/me/*` (Nav active=library, back link, title, Footer) | — | /me pages |
-| **MobileNav** (new) | client | `MenuButton`: slide-in drawer from the left with your pages (My cred, Achievements, Games, 100% completions, Platforms), Explore, categories, privacy, Sign in when signed out; closes on Esc, tap outside or a link. `SearchButton`: search icon that opens a full-width search bar under the nav | — | Nav |
-| **GameAchievements** (new) | client | Your achievements for one game with tabs Unlocked / Still to get (easiest first) / All; locked ones greyed | `gamePage().achievements` | game page |
+| **SearchBox** (new) | client | Search-as-you-type (250 ms pause), dropdown of games with art, platform, achievement count and price; arrow keys + Enter; opens the game page | `/api/search` | Nav (desktop), MobileNav search bar |
+| **MobileNav** | client | `MenuButton`: slide-in drawer from the left with your pages (My cred, Achievements, Games, 100% completions, Platforms), Explore, categories, privacy, Sign in when signed out; closes on Esc, tap outside or a link. `SearchButton`: search icon that opens a full-width SearchBox under the nav | — | Nav |
+| **GameAchievements** | client | If you have unlocked any: tabs Unlocked / Still to get (easiest first) / All, locked ones greyed. If none (not owned, signed out, or not started): a collapsed box "No achievements earned · N up for grabs · up to X cred" that opens to the full list, easiest first | `gamePage().achievements` | game page |
 | **Icons** | server | Small line icons (Home, Compass, Library, Trophy, Gamepad, Check, Link, Menu, Search, Close, Shield) using `currentColor` | — | Nav, ProfileMenu |
 | **Footer** | server | Credits (Steam/Valve, PlayStation/Sony), About, Contact (mailto), privacy + delete links | — | all pages |
 

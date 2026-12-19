@@ -13,5 +13,6 @@
 | `/api/leaderboard?scope=` | GET | member (401 otherwise) | Rows for `friends`, `global`, `steam` (global ones only at 50+ members) | `user_cred`, `users`, `friendships` |
 | `/api/account/delete` | POST | member | Deletes the user (cascades to everything they own), clears session, 303 to `/?account=deleted` | `users` |
 | `/api/jobs/[job]` | POST | `x-job-token` header | Runs a background job (`steam-refresh`) | `lib/jobs.js` |
+| `/api/search?q=` | GET | — | Game search (2+ characters): NerdCred's catalogue first (incl. synced PlayStation games), then Steam's store search. Up to 8 results with link, image, platform, achievement count, price/% off. Cached 10 min per term | `games`, `achievements`, `user_games`; Steam `store.steampowered.com/api/storesearch` (no key) |
 | `/api/health` | GET | — | `{ok, db}` for the deploy health check | `SELECT 1` |
 | `/api/recommendations`, `/api/trending` | GET | — | **Legacy** sample data from `lib/data.js`; unused by the UI (see Follow-ups) | — |

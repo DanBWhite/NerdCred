@@ -779,6 +779,34 @@ details.gp-buy > summary h3 { margin: 0; }
 details.gp-buy[open] .chev { transform: rotate(180deg); margin-top: 4px; }
 details.gp-buy[open] > summary { margin-bottom: 14px; }
 
+/* ============ Search ============ */
+.searchbox { position: relative; }
+.searchbox .search { width: 100%; }
+.nav .searchbox.desk-search { margin-left: auto; width: 320px; }
+.nav .searchbox.desk-search .search { margin-left: 0; }
+.search-results {
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0; min-width: 320px; z-index: 30; list-style: none; margin: 0; padding: 6px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 50px rgba(0,0,0,.35);
+  max-height: min(70vh, 520px); overflow-y: auto;
+}
+.search-results a { display: grid; grid-template-columns: 72px 1fr auto; gap: 12px; align-items: center; padding: 8px; border-radius: 10px; color: var(--text); }
+.search-results a.on, .search-results a:hover { background: var(--panel2); }
+.search-results img, .sr-img { width: 72px; height: 34px; border-radius: 6px; object-fit: cover; background: var(--panel2); display: block; }
+.sr-main { min-width: 0; }
+.sr-main b { display: block; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sr-main em { font-style: normal; font-size: 12px; color: var(--muted); }
+.sr-empty { padding: 14px 10px; color: var(--muted); font-size: 13px; }
+.msearch .searchbox { flex: 1; }
+.msearch .search-results { position: fixed; top: 120px; left: 10px; right: 10px; min-width: 0; }
+
+/* Achievements: collapsed when nothing is unlocked */
+details.collapsible > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+details.collapsible > summary::-webkit-details-marker { display: none; }
+details.collapsible > summary h3 { margin: 0; }
+details.collapsible[open] > summary { margin-bottom: 10px; }
+details.collapsible[open] .chev { transform: rotate(180deg); margin-top: 4px; }
+.ach-none { font-weight: 700; color: var(--text); }
+.ach-hint { margin: 0 0 10px; }
 /* About page */
 .about .lede { font-size: 20px; color: var(--text); font-weight: 600; margin: 6px 0 8px; }
 .about-cta { margin-top: 28px; }
