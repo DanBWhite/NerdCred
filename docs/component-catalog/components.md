@@ -26,6 +26,6 @@
 | **MobileNav** | client | `MenuButton`: slide-in drawer from the left with your pages (My cred, Achievements, Games, 100% completions, Platforms), Explore, categories, privacy, Sign in when signed out; closes on Esc, tap outside or a link. `SearchButton`: search icon that opens a full-width SearchBox under the nav | — | Nav |
 | **GameAchievements** | client | If you have unlocked any: tabs Unlocked / Still to get (easiest first) / All, locked ones greyed. If none (not owned, signed out, or not started): a collapsed box "No achievements earned · N up for grabs · up to X cred" that opens to the full list, easiest first | `gamePage().achievements` | game page |
 | **Icons** | server | Small line icons (Home, Compass, Library, Trophy, Gamepad, Check, Link, Menu, Search, Close, Shield) using `currentColor` | — | Nav, ProfileMenu |
-| **Footer** | server | Credits (Steam/Valve, PlayStation/Sony), privacy + delete links | — | all pages |
+| **Footer** | server | Credits (Steam/Valve, PlayStation/Sony), About, Contact (mailto), privacy + delete links | — | all pages |
 
 Styles for all of these live in `app/globals.css`, grouped by `/* ==== Section ==== */` headers. Platform accents use `[data-accent=steam|xbox|playstation|gog]`.

@@ -807,3 +807,7 @@ details.collapsible[open] > summary { margin-bottom: 10px; }
 details.collapsible[open] .chev { transform: rotate(180deg); margin-top: 4px; }
 .ach-none { font-weight: 700; color: var(--text); }
 .ach-hint { margin: 0 0 10px; }
+/* About page */
+.about .lede { font-size: 20px; color: var(--text); font-weight: 600; margin: 6px 0 8px; }
+.about-cta { margin-top: 28px; }
+.legal .about-cta .btn-primary { color: var(--on-accent); text-decoration: none; display: inline-flex; align-items: center; }
