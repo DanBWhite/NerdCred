@@ -18,6 +18,9 @@ Things we've decided to come back to. Newest first within each category.
 - **IGDB** (needs a free Twitch developer key → SecureString `/nerdcred/igdb-client-id` + `/nerdcred/igdb-client-secret`): add as a search provider in `lib/search.js` (all platforms, incl. PlayStation games nobody has synced) and use it for complete series lists. Before launch: credit "IGDB.com" on the site, and because of affiliate links apply for IGDB's free commercial partnership.
 
 ## Product
+- **Wish list** (asked 2026-12-19): heart button on every game page; "Wish list" in the profile menu shows saved games with price and % off (affiliate links later); a game is removed automatically once it shows up in your library.
+- **Member tips** for achievements: members write tips, others upvote, good tips earn cred. Long-term guide content of our own (like TrueAchievements).
+- **YouTube API key** (needs action): Google Cloud console → new project → enable "YouTube Data API v3" → Credentials → API key (restrict it to that API) → save as SecureString `/nerdcred/youtube-api-key` → redeploy.
 - Books and movies categories (the nav already shows them as "soon")
 - Franchise creds: earn a badge for finishing a whole series (series are detected by name today; IGDB would make them exact)
 - Shareable cred cards (image for social posts)

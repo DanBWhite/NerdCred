@@ -69,6 +69,13 @@ export default async function Privacy() {
           <p>Sign in, then come back to this page to delete your data. You can also unlink Steam or PlayStation at any time by deleting your data.</p>
         )}
 
+        <h2>YouTube</h2>
+        <p>
+          Achievement guide videos are found with the YouTube API Services and play in YouTube's privacy-enhanced embedded
+          player. By watching them you agree to the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">YouTube Terms of Service</a>,
+          and Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> applies to the player.
+          NerdCred sends YouTube only the game and achievement name, never anything about you.
+        </p>
         <h2>PlayStation</h2>
         <p>
           PlayStation support is in Beta and uses Sony's unofficial trophy endpoints. NerdCred is not affiliated with or endorsed by
