@@ -1,0 +1,77 @@
+# NerdCred features
+
+Every feature in plain words: what it does, the rules and limits built into it, and what you can control as an admin. Updated in every PR that adds or changes a feature.
+
+---
+
+## Accounts & sign-in
+- Sign in with Amazon Cognito (email). Passwords never touch NerdCred.
+- **Founding Hunter** badge for the first 100 members.
+- **Delete my data** (privacy page) removes the account and everything linked to it, including community posts.
+- **Banned** members are signed out everywhere and see "This account has been suspended" if they try to sign in.
+- **Admin controls:** /admin/members: promote to **Moderator** (can review flagged posts) or **Admin** (everything), **Ban** with an optional reason, **Unban**. You can't change your own account there; members in the Cognito `admins` group can't be banned from the page.
+
+## Platforms & syncing
+- **Steam**: link via Steam sign-in; full library, achievements and global rarity. Nightly refresh.
+- **PlayStation (Beta)**: enter your PSN name, put a `NERD-XXXXXX` code in "About me" to prove it's yours. Needs NerdCred's own PSN token (`/nerdcred/psn-npsso`, renew ~every 2 months).
+- **Coming soon:** Xbox, GOG, RetroAchievements, Apple.
+- **Rules:** we only ever look up data for people who linked their own account (Steam terms §2).
+
+## Cred, levels & leaderboards
+- Each achievement is worth `10 + (100 − % of players who have it) × 0.9` cred; +100 for finishing a game to 100%.
+- Level = √(cred ÷ 40) + 1. Titles: Newbie, Apprentice, Adept, Loremaster, Expert, Arch-Nerd, Grand Nerd, Mythic Nerd.
+- Leaderboards: friends (via invite links); global and Steam boards unlock at 50 members.
+
+## Recommendations ("Next up")
+- Three tabs: **Almost there** (closest to 100%), **Finish the series** (series detected by game names), **Because you play <genre>** (your top genre by playtime → popular games in it you don't own).
+- Database only; AI picks are parked in Follow-ups.
+
+## Game pages
+- Breadcrumb, art, genres, your progress and cred left.
+- **Where to buy / On sale now** (collapsed box): Steam price, regular price, % off, store links (Steam, Humble, Fanatical, Green Man Gaming; PlayStation Store for PS games). Affiliate IDs not added yet.
+- **Achievements**: your unlocked / still to get / all; collapsed "Nothing unlocked yet 0/N" if you have none. Works for any Steam game (list fetched at most weekly).
+- **▶ Guide** on locked achievements: a saved YouTube guide (needs the YouTube key) plus search links.
+- **♡ Wish list** button (hidden on games you own).
+- **Community** section (see below).
+
+## Search
+- Type 2+ letters: NerdCred's own games (incl. synced PlayStation games) + Steam store search, with price and % off. Soundtracks/artbooks filtered out. IGDB can be added later (Follow-ups).
+
+## Wish list
+- ♡ any game; /me/wish list shows price and % off, biggest discounts first.
+- **Rule:** a game is removed automatically once it shows up in your library (after each sync and nightly).
+
+## Deals (Steam for now)
+- Rows: Biggest discounts, Popular games on sale, Critics' picks (Metacritic 80+); All deals with sorts and filters (discount, price, critic score, genre).
+- **Rules:** refreshed from Steam's specials every 6 hours and nightly; a sale not seen for 36 hours is treated as over.
+- PlayStation, Xbox, Nintendo, GOG shown as "soon" (Follow-ups).
+
+## Community
+- **Hunting board** (/community) for everyone; each game gets its own board once **20 NerdCred members** play it (progress bar until then).
+- Game pages show the game's **most-watched YouTube videos** (saved, refreshed monthly) and a **Find it on Reddit** link (no Reddit API, just a link).
+- **Who can post:** signed-in members with a linked **Steam or PlayStation** account who have ticked **"I'm 13 or older"** and accepted the rules.
+- **Limits:**
+  - Word filter blocks slurs (add more words with the `BLOCKED_WORDS` setting).
+  - Accounts younger than 7 days can't post links and can post 3 times an hour (others 20).
+  - Titles 4–120 characters; posts up to 5,000 characters.
+- **Reports:** any member can report a post (tap twice). **3 reports from different members hide the post** (and the whole thread if it's the first post) until a moderator looks.
+- **Admin/moderator controls:** /admin/community lists reported and hidden posts: **Restore** (unhides, clears reports) or **Delete** (post, or the whole thread if it's the first post). New flags put a red dot on your avatar.
+
+## Admin dashboard (/admin, admins only)
+- Alerts for new flagged posts and new errors (red dot on your avatar; **Mark seen** clears it).
+- Tiles: members, new this week, visitors and page views (today, 7 days), errors (24h), reported posts, banned.
+- Visitors chart: daily (30 days) or weekly (12 weeks).
+- Most viewed games, most clicked things, top pages (7 days).
+- Errors from the server and from browsers, grouped, with stack traces.
+- **Rules:** analytics are first-party (no Google Analytics, no tracking cookies); bots ignored; events kept 120 days, errors 90 days.
+
+## Ads (built, off until AdSense approves)
+- Desktop: right rail 300×600 + footer 728×90. Phones: one 300×250 after "Where to buy" / Deals rows + footer 320×100.
+- Turn on by saving `/nerdcred/adsense-client` and `/nerdcred/adsense-slot` in Parameter Store and redeploying. /ads/preview shows grey boxes in your browser.
+
+## Titles & avatars (mockup)
+- /mockup/titles: pixel nerd dressed by genre, earned titles you pick to wear. Real titles and achievement-icon avatars are next.
+
+## Explore, About, Privacy
+- /explore: the public landing page, with your cred card when signed in.
+- /about: the one-stop shop for nerds. /privacy: data, community, analytics, ads, YouTube, Steam and PlayStation notices.

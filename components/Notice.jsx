@@ -4,6 +4,7 @@ const MESSAGES = {
   'steam=taken': ['warn', 'That Steam account is already linked to another NerdCred user.'],
   'friend=added': ['ok', "You're now friends! You'll see each other on your Friends leaderboard."],
   'friend=invalid': ['warn', "That invite link didn't work. It may be your own link, or it may have been mistyped."],
+  'auth=banned': ['warn', 'This account has been suspended. If you think that’s a mistake, email hello@nerdcred.app.'],
   'account=deleted': ['ok', 'Your NerdCred data has been deleted. Sorry to see you go!'],
   'auth=failed': ['warn', 'Sign-in failed. Please try again.'],
   'auth=expired': ['warn', 'Your sign-in took too long. Please try again.'],

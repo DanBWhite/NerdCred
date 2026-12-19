@@ -14,11 +14,11 @@ export default function Nav({ user, canSignIn, active = 'dashboard' }) {
       <div className="nav-links">
         {user ? (
           <>
-            <a href="/" className={active === 'dashboard' ? 'on' : ''} title="My cred"><HomeIcon /><span>My cred</span></a>
-            <a href="/explore" className={active === 'explore' ? 'on' : ''} title="Explore"><CompassIcon /><span>Explore</span></a>
-            <a href="/me/games" className={active === 'library' ? 'on' : ''} title="Library"><LibraryIcon /><span>Library</span></a>
-            <a href="/deals" className={active === 'deals' ? 'on' : ''} title="Deals"><TagIcon /><span>Deals</span></a>
-            <a href="/community" className={active === 'community' ? 'on' : ''} title="Community"><ChatIcon /><span>Community</span></a>
+            <a href="/" data-track="nav: My cred" className={active === 'dashboard' ? 'on' : ''} title="My cred"><HomeIcon /><span>My cred</span></a>
+            <a href="/explore" data-track="nav: Explore" className={active === 'explore' ? 'on' : ''} title="Explore"><CompassIcon /><span>Explore</span></a>
+            <a href="/me/games" data-track="nav: Library" className={active === 'library' ? 'on' : ''} title="Library"><LibraryIcon /><span>Library</span></a>
+            <a href="/deals" data-track="nav: Deals" className={active === 'deals' ? 'on' : ''} title="Deals"><TagIcon /><span>Deals</span></a>
+            <a href="/community" data-track="nav: Community" className={active === 'community' ? 'on' : ''} title="Community"><ChatIcon /><span>Community</span></a>
           </>
         ) : (
           <>

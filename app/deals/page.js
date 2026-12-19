@@ -17,7 +17,7 @@ const SCORE = [[0, 'Any'], [70, '70+'], [80, '80+'], [90, '90+']]
 
 function DealCard({ d, wished, signedIn }) {
   return (
-    <a className="deal" href={d.href}>
+    <a className="deal" href={d.href} data-track="deal card">
       <div className="deal-art">
         <GameArt sources={[d.art.header, d.art.capsule]} alt={d.name} className="art-img" />
         <span className="disc deal-badge">-{d.discount}%</span>

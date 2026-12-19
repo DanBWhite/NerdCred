@@ -37,7 +37,7 @@ export default function NextUp({ groups = [] }) {
       ) : (
         <div className="next">
           {group.items.map(r => (
-            <a className="rec" key={r.id} href={r.href}>
+            <a className="rec" key={r.id} href={r.href} data-track={`recommendation: ${r.tag}`}>
               <div className="art">
                 {r.art && <GameArt sources={[r.art.header, r.art.capsule, r.art.icon].filter(Boolean)} alt={r.gameName} className="art-img" />}
                 <span className="tag">{r.tag}</span>

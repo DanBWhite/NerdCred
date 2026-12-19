@@ -4,6 +4,7 @@ One entry per piece of the app: **key features**, **what it queries** (database 
 
 | Area | File | Covers |
 |---|---|---|
+| **Features** | [FEATURES.md](FEATURES.md) | Every feature in plain words: what it does, its rules and limits, and what admins can control |
 | Pages | [pages.md](pages.md) | Everything under `app/` that renders HTML |
 | API routes | [api-routes.md](api-routes.md) | Everything under `app/api/` |
 | UI components | [components.md](components.md) | `components/*.jsx` |

@@ -5,7 +5,7 @@
 | Component | Type | Key features | Data / calls | Used by |
 |---|---|---|---|---|
 | **Nav** | server | Desktop: logo (→ `/explore` when signed in), **My cred** (home) / Explore / Library / **Deals** links (category pills hide under 1360px) with icons and `active` underline (icons only 900–1180px), category pills, search box, ProfileMenu or Sign in. **Phones/tablets (≤900px), Humble-style:** ☰ menu + 🔍 on the left, logo centred, profile (or Sign in) on the right. The rest of this row: category pills, search box, ProfileMenu or Sign in | props `user`, `canSignIn`, `active` | every page |
-| **ProfileMenu** | client | Avatar dropdown: **your pages** (My cred, Achievements, Games, 100% completions, Platforms, Explore), Light/Dark switch (saved to localStorage + `nc_theme` cookie), accent colour picker (auto/steam/xbox/playstation/gog), Founding badge, privacy link, sign out | localStorage `nerdcred-theme`, `nerdcred-accent` | Nav |
+| **ProfileMenu** | client | Red dot on the avatar + **Admin** / **Moderation** link with a count when there are new flags or errors (admins/moderators only). Avatar dropdown: **your pages** (My cred, Achievements, Games, 100% completions, Platforms, Explore), Light/Dark switch (saved to localStorage + `nc_theme` cookie), accent colour picker (auto/steam/xbox/playstation/gog), Founding badge, privacy link, sign out | localStorage `nerdcred-theme`, `nerdcred-accent` | Nav |
 | **AccentSync** | client | Saves your main platform so "auto" accent matches it | localStorage `nerdcred-main` | dashboard, explore |
 | **CredSummary** | server | Compact cred card: welcome + Founding badge, cred, level/title, rank, main platform, progress bar, 3 stat links, dashboard + invite buttons (same size, `.cs-btn`) | `dashboardFor().profile` | Explore |
 | **ScoreHero** | server | Big cred number, level bar, stat chips that link to `/me/*` | `dashboardFor().profile` | dashboard |
@@ -37,6 +37,9 @@
 | **GameCommunity** (new) | server | Community section on the game page: videos, Reddit link, board or "opens at 20 players" progress | props from `lib/community.js` | game page |
 | **ThreadList** (new) | server | Thread rows (title, author, posts, last activity) | — | community pages, game page |
 | **CommunityForms** (new) | client | `PostGate` (sign in / link / rules + 13+), `NewThreadForm`, `ReplyForm`, `ReportButton` (tap twice), `ModButtons`, `RULES` | `/api/community/*` | community pages, game page |
+| **Tracker** (new) | client | In the root layout: page-view beacon, clicks on any `[data-track]` element, browser errors → `/api/track`. Random visitor id in localStorage | `/api/track` | every page |
+| **TrafficChart** (new) | server | SVG bar (visitors) + line (views) chart | `traffic()` | /admin |
+| **AdminBits** (new) | client | `SeenButton` (clear an alert), `MemberActions` (role select, ban with reason, unban) | `/api/admin/*` | /admin, /admin/members |
 | **Icons** | server | Small line icons (Home, Compass, Library, Trophy, Gamepad, Check, Link, Menu, Search, Close, Shield, Heart) and the `Chevron` used by collapsible boxes using `currentColor` | — | Nav, ProfileMenu |
 | **Footer** | server | Footer ad slot, then credits (Steam/Valve, PlayStation/Sony), About, Contact (mailto), privacy + delete links | — | all pages |
 

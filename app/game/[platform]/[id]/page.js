@@ -100,7 +100,7 @@ export default async function GamePage({ params }) {
                 <li key={s.store}>
                   <span className="st-name">{s.store}</span>
                   <span className="st-price">{s.price ? s.price.now : 'Check price'}</span>
-                  <a className="st-go" href={s.url} target="_blank" rel="noopener noreferrer sponsored">{s.price ? 'View' : 'Search'} →</a>
+                  <a className="st-go" data-track={`store: ${s.store}`} href={s.url} target="_blank" rel="noopener noreferrer sponsored">{s.price ? 'View' : 'Search'} →</a>
                 </li>
               ))}
             </ul>

@@ -1,6 +1,6 @@
 'use client'
 
-import { HomeIcon, TrophyIcon, GamepadIcon, CheckIcon, LinkIcon, CompassIcon, HeartIcon } from './Icons'
+import { HomeIcon, TrophyIcon, GamepadIcon, CheckIcon, LinkIcon, CompassIcon, HeartIcon, ShieldIcon } from './Icons'
 
 import { useEffect, useRef, useState } from 'react'
 
@@ -37,6 +37,11 @@ export default function ProfileMenu({ user, founding = false }) {
   const [open, setOpen] = useState(false)
   const [theme, setTheme] = useState('dark')
   const [accent, setAccent] = useState('auto')
+  const [alertCount, setAlertCount] = useState(0)
+  useEffect(() => {
+    if (!user?.is_mod) return
+    fetch('/api/admin/alerts').then(r => (r.ok ? r.json() : null)).then(a => a && setAlertCount((a.errors || 0) + (a.flags || 0))).catch(() => {})
+  }, [user?.is_mod])
   const ref = useRef(null)
 
   useEffect(() => {
@@ -78,6 +83,7 @@ export default function ProfileMenu({ user, founding = false }) {
         title={user ? (user.email || user.display_name) : 'Settings'}
       >
         {user ? initial : <Gear />}
+        {alertCount > 0 && <i className="alert-dot" aria-label={`${alertCount} admin alerts`} />}
       </button>
 
       {open && (
@@ -103,6 +109,11 @@ export default function ProfileMenu({ user, founding = false }) {
               <a href="/me/wishlist"><HeartIcon size={16} />Wish list</a>
               <a href="/explore"><CompassIcon size={16} />Explore</a>
               <a href="/about"><CompassIcon size={16} />About</a>
+              {user.is_mod && (
+                <a href={user.is_admin ? '/admin' : '/admin/community'} className="pm-admin">
+                  <ShieldIcon size={16} />{user.is_admin ? 'Admin' : 'Moderation'}{alertCount > 0 && <em>{alertCount}</em>}
+                </a>
+              )}
             </nav>
           )}
 

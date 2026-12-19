@@ -16,7 +16,7 @@ export function MenuButton({ user, canSignIn, active }) {
   }, [open])
 
   const link = (href, Icon, label, key) => (
-    <a href={href} className={active === key ? 'on' : ''} onClick={() => setOpen(false)}><Icon size={18} />{label}</a>
+    <a href={href} data-track={`menu: ${label}`} className={active === key ? 'on' : ''} onClick={() => setOpen(false)}><Icon size={18} />{label}</a>
   )
   return (
     <>

@@ -23,5 +23,9 @@
 | `/api/community/threads/[id]/posts` | POST `{body}` | same | Reply | `forum_posts`, `forum_threads` |
 | `/api/community/report` | POST `{postId}` | member | One report per member; 3 hide the post (and its thread if it's the first post) | `forum_reports`, `forum_posts` |
 | `/api/community/moderate` | POST `{postId, action}` | admin | `restore` or `delete` | same |
+| `/api/track` | POST `{kind, path, target?, visitor, message?, stack?}` | — | Records a page view / click (`data-track`) or a browser error; ignores bots, 60 events/min per visitor | `events`, `error_log` |
+| `/api/admin/alerts` | GET | moderator/admin | New errors (admins) and flagged posts since you last looked (drives the red dot) | `error_log`, `forum_posts`, `forum_reports`, `admin_seen` |
+| `/api/admin/seen` | POST `{area}` | moderator/admin | Clears the `errors` or `flags` dot | `admin_seen` |
+| `/api/admin/members` | POST `{userId, action, role?, reason?}` | admin | `role` (member/moderator/admin), `ban`, `unban` | `users` |
 | `/api/health` | GET | — | `{ok, db}` for the deploy health check | `SELECT 1` |
 | `/api/recommendations`, `/api/trending` | GET | — | **Legacy** sample data from `lib/data.js`; unused by the UI (see Follow-ups) | — |
