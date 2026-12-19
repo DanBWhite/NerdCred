@@ -29,6 +29,8 @@
 | **GameAchievements** | client | Locked achievements get a **▶ Guide** button that opens an embedded YouTube guide (privacy-enhanced player) plus YouTube / web search links. |
 | **GameAchievements (layout)** | client | If you have unlocked any: tabs Unlocked / Still to get (easiest first) / All, locked ones greyed. If none (not owned, signed out, or not started): a collapsed box "No achievements earned · N up for grabs · up to X cred" that opens to the full list, easiest first | `gamePage().achievements` | game page |
 | **WishButton** (new) | client | Heart toggle for the wish list (optimistic, rolls back on error); `compact` round version on cards; sign-in link when signed out | `/api/wishlist` | game page, wish list page |
+| **NerdAvatar** (new) | server | NerdCred's original pixel-art mascot drawn in code on a 24×24 grid, with genre costumes (`nerd`, `wizard`, `space`, `detective`, `racer`, `knight`, `sports`, `crown`) and a tinted frame | — | titles mockup |
+| **TitlesMockup** (new) | client | Sample-data titles screen: equip a title, earned grid, progress to next titles, rules | — | /mockup/titles |
 | **Icons** | server | Small line icons (Home, Compass, Library, Trophy, Gamepad, Check, Link, Menu, Search, Close, Shield) using `currentColor` | — | Nav, ProfileMenu |
 | **Footer** | server | Credits (Steam/Valve, PlayStation/Sony), About, Contact (mailto), privacy + delete links | — | all pages |
 
