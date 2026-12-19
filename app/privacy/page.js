@@ -69,6 +69,12 @@ export default async function Privacy() {
           <p>Sign in, then come back to this page to delete your data. You can also unlink Steam or PlayStation at any time by deleting your data.</p>
         )}
 
+        <h2>Community</h2>
+        <p>
+          You must be 13 or older to post. Posts on the Hunting board and game boards are public and show your display name.
+          To keep spam out, only members with a linked Steam or PlayStation account can post, new accounts can’t post links for a week,
+          and posts reported by three members are hidden until we review them. Deleting your account deletes your posts.
+        </p>
         <h2>Advertising</h2>
         <p>
           NerdCred may show a small number of ads from Google AdSense to cover hosting costs. Google and its partners may use

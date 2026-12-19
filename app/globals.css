@@ -974,3 +974,48 @@ details[open] > summary .chev { transform: rotate(180deg); }
   .ad-footer .ad-desk { display: none; }
   .ad-footer .ad-mob { display: grid; }
 }
+
+/* ============ Community ============ */
+.community { display: flex; flex-direction: column; gap: 18px; }
+.threads { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.threads a { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--line); color: var(--text); }
+.threads a:hover { border-color: var(--accent-line); }
+.threads b { font-size: 15px; overflow-wrap: anywhere; }
+.threads span { font-size: 12px; color: var(--muted); }
+.gate { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; margin-bottom: 12px; background: var(--panel2); }
+.gate h4 { margin: 0; }
+.gate label { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.rules { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 14px; }
+.rules-card > summary { list-style: none; cursor: pointer; }
+.rules-card > summary::-webkit-details-marker { display: none; }
+.rules-card > summary h3 { margin: 0; }
+.rules-card[open] > summary { margin-bottom: 10px; }
+.post-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; width: 100%; }
+.post-form .search { margin: 0; width: 100%; }
+.post-form textarea { width: 100%; resize: vertical; border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 16px; color: var(--text); background: var(--panel2); border: 1px solid var(--line); }
+.form-row { display: flex; gap: 8px; justify-content: flex-end; }
+.form-err { color: #ff6b6b; font-size: 13px; margin: 0; }
+.thread-title { font-size: 28px; margin: 0; overflow-wrap: anywhere; }
+.posts { display: flex; flex-direction: column; gap: 10px; }
+.post header { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+.post-body { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+.post footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.post.is-hidden { opacity: .6; border-style: dashed; }
+.hidden-tag { margin-left: 8px; font-size: 11px; font-weight: 700; color: #ffcf3f; }
+.report { font-size: 12px; color: var(--dim); background: none; border: 0; cursor: pointer; }
+.report:hover, .report.armed { color: #ff6b6b; }
+.report.done { cursor: default; }
+.chip.danger { color: #ff6b6b; }
+.mod { display: flex; gap: 6px; }
+.gp-community .sub { margin: 14px 0 8px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
+.chip.reddit { color: #ff6b35; }
+.vid-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.vid { display: flex; flex-direction: column; gap: 4px; color: var(--text); min-width: 0; }
+.vid img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: var(--panel2); }
+.vid b { font-size: 13px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.vid span { font-size: 11px; color: var(--muted); }
+.board-soon { display: flex; flex-direction: column; gap: 8px; }
+.board-soon .bar { height: 8px; max-width: 360px; }
+@media (max-width: 700px) { .vid-grid { grid-template-columns: 1fr 1fr; } }
+.gp-community > .btn-primary, .community .gp-sec-head + .gate { margin-bottom: 12px; }
+.gp-community > .btn-primary { align-self: flex-start; display: inline-flex; }

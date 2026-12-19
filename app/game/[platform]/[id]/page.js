@@ -5,6 +5,8 @@ import GameArt from '@/components/GameArt'
 import GameAchievements from '@/components/GameAchievements'
 import WishButton from '@/components/WishButton'
 import AdSlot from '@/components/AdSlot'
+import GameCommunity from '@/components/GameCommunity'
+import { gameVideos, redditLink, gameBoardStatus, listThreads, posterStatus } from '@/lib/community'
 import { Chevron } from '@/components/Icons'
 import { isWished } from '@/lib/wishlist'
 import { currentUser } from '@/lib/users'
@@ -27,6 +29,9 @@ export default async function GamePage({ params }) {
   if (!g) notFound()
   const p = g.progress
   const wished = user && !g.owned ? await isWished(user.id, g.platform, g.externalId) : false
+  const community = g.id ? await Promise.all([
+    gameVideos(g.id, g.name, { live: Boolean(user) }), gameBoardStatus(g.id), listThreads(g.id, { limit: 20 }), posterStatus(user),
+  ]) : null
   const crumbs = user
     ? [['My cred', '/'], [g.owned ? 'Library' : 'Explore', g.owned ? '/me/games' : '/explore']]
     : [['Explore', '/']]
@@ -105,6 +110,7 @@ export default async function GamePage({ params }) {
         <AdSlot kind="inline" />
 
         {g.achievements.length > 0 && <GameAchievements items={g.achievements} owned={Boolean(p)} totalCred={g.totalCred} />}
+        {community && <GameCommunity game={{ id: g.id, name: g.name }} videos={community[0]} reddit={redditLink(g.name)} board={community[1]} threads={community[2]} poster={community[3]} />}
 
       </main>
       <aside className="rail"><AdSlot kind="rail" /></aside>
