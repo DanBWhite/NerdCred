@@ -4,6 +4,7 @@ import Footer from '@/components/Footer'
 import GameArt from '@/components/GameArt'
 import GameAchievements from '@/components/GameAchievements'
 import WishButton from '@/components/WishButton'
+import { Chevron } from '@/components/Icons'
 import { isWished } from '@/lib/wishlist'
 import { currentUser } from '@/lib/users'
 import { authConfigured } from '@/lib/session'
@@ -73,7 +74,7 @@ export default async function GamePage({ params }) {
               {g.price && <b>{g.price.now}</b>}
               {g.price?.discount ? <s>{g.price.regular}</s> : null}
               <em>{g.stores.length} store{g.stores.length === 1 ? '' : 's'}</em>
-              <i className="chev" aria-hidden="true">⌄</i>
+              <Chevron />
             </span>
           </summary>
           <div className="gp-buy-grid">

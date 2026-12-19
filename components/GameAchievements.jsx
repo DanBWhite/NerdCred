@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import GameArt from './GameArt'
+import { Chevron } from './Icons'
 
 const pct = p => p == null ? '' : `${p < 1 ? p.toFixed(2) : p.toFixed(1)}% of players`
 const day = d => d ? new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''
@@ -77,12 +78,11 @@ export default function GameAchievements({ items, owned = true, totalCred = 0 })
         <summary>
           <h3>Achievements</h3>
           <span className="gp-sum">
-            <span className="ach-none">{owned ? 'Nothing unlocked yet' : 'No achievements earned'}</span>
-            <em>{items.length} up for grabs · up to {totalCred.toLocaleString()} cred</em>
-            <i className="chev" aria-hidden="true">⌄</i>
+            <span className="ach-none">Nothing unlocked yet</span>
+            <b className="ach-count">0/{items.length}</b>
+            <Chevron />
           </span>
         </summary>
-        <p className="muted small ach-hint">Easiest first: these are the ones most players get.</p>
         <AchList list={locked} />
       </details>
     )

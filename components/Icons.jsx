@@ -14,3 +14,4 @@ export const SearchIcon = p => <I {...p}><circle cx="11" cy="11" r="6.5" /><path
 export const CloseIcon = p => <I {...p}><path d="M6 6l12 12M18 6L6 18" /></I>
 export const ShieldIcon = p => <I {...p}><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" /></I>
 export const HeartIcon = ({ filled, ...p }) => <I {...p}><path d="M12 20s-7-4.4-9-8.6C1.6 8.4 3.4 5 6.8 5c2 0 3.3 1.1 4.2 2.4h2C13.9 6.1 15.2 5 17.2 5c3.4 0 5.2 3.4 3.8 6.4C19 15.6 12 20 12 20z" fill={filled ? 'currentColor' : 'none'} /></I>
+export const Chevron = () => <span className="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg></span>

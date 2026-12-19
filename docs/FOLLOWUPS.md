@@ -2,6 +2,11 @@
 
 Things we've decided to come back to. Newest first within each category.
 
+
+## Fast follow
+Next up once NerdCred is making money or getting popular. No new spending until then.
+- **Wish list sale alert emails**: email members when a game on their wish list goes on sale. Members turn it on from a small "Get alerts" button on the wish list page; tapping it opens a pop-up with short instructions (confirm your email, choose how often, how to turn it off). Sending would use Amazon SES (pennies per thousand emails) plus an unsubscribe link in every email.
+
 ## AI
 - **AI-powered recommendations** (deferred 2026-12-18). Use an LLM to suggest what to play or chase next from a member's library, franchises and play style. For now, recommendations come from database queries only (see `lib/dashboard.js` → recommendations).
 
@@ -22,7 +27,6 @@ Things we've decided to come back to. Newest first within each category.
 ## Product
 - **Member tips** for achievements: members write tips, others upvote, good tips earn cred. Long-term guide content of our own (like TrueAchievements).
 - **YouTube API key** (needs action): Google Cloud console → new project → enable "YouTube Data API v3" → Credentials → API key (restrict it to that API) → save as SecureString `/nerdcred/youtube-api-key` → redeploy.
-- Wish list: "on sale" alerts (email or push when a wished game drops in price)
 - Books and movies categories (the nav already shows them as "soon")
 - Franchise creds: earn a badge for finishing a whole series (series are detected by name today; IGDB would make them exact)
 - Shareable cred cards (image for social posts)
