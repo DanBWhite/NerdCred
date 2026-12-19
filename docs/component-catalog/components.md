@@ -22,7 +22,7 @@
 | **Landing** | server | Every game card (most played, Can you get these?, trending, rarest unlocks) links to its game page. |
 | **Landing (layout)** | server | Hero, "Most played on Steam" rail, "Can you get these?" rare challenges, trending, sign-in nudge, top hunters/rarest (at 50 members), final CTA. `signedIn` swaps CTAs; `summary` slot shows CredSummary | `landingData()` | `/`, `/explore` |
 | **Rail** | client | Horizontal scroller with arrow buttons | children | Landing |
-| **GameArt** | client | Image with fallback chain (header → capsule → icon → placeholder) | `sources` | many |
+| **GameArt** | client | Image with fallback chain (header → capsule → icon → `/api/art/steam/<appid>` for Steam games → coloured placeholder) | `sources` | many |
 | **MeShell** | server | Layout for `/me/*` (Nav active=library, back link, title, tabs incl. ♡ Wish list, Footer) | — | /me pages |
 | **SearchBox** (new) | client | Search-as-you-type (250 ms pause), dropdown of games with art, platform, achievement count and price; arrow keys + Enter; opens the game page | `/api/search` | Nav (desktop), MobileNav search bar |
 | **MobileNav** | client | `MenuButton`: slide-in drawer from the left with your pages (My cred, Achievements, Games, 100% completions, Platforms), Explore, categories, privacy, Sign in when signed out; closes on Esc, tap outside or a link. `SearchButton`: search icon that opens a full-width SearchBox under the nav | — | Nav |

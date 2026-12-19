@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { RULES } from '@/lib/communityRules'
 
 async function send(url, body) {
   const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
@@ -9,13 +10,7 @@ async function send(url, body) {
   return j
 }
 
-export const RULES = [
-  'Be kind. No harassment, hate, slurs or personal attacks.',
-  'Spoilers go behind a warning: start with “Spoiler:”.',
-  'No spam, scams, cheats for sale or self-promotion.',
-  'You must be 13 or older to post.',
-  'Three reports hide a post until we review it.',
-]
+export { RULES }
 
 // Shown instead of the post box when someone can't post yet.
 export function PostGate({ reason }) {

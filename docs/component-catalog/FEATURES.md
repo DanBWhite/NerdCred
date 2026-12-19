@@ -73,5 +73,6 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - /mockup/titles: pixel nerd dressed by genre, earned titles you pick to wear. Real titles and achievement-icon avatars are next.
 
 ## Explore, About, Privacy
-- /explore: the public landing page, with your cred card when signed in.
+- /explore: the public landing page, with your cred card when signed in. **Trending on NerdCred** shows this week's most-unlocked games; if it's quiet, this month's, then members' all-time favourites. **Can you get these?** keeps showing even if Steam fails for some games.
+- Game art: if Steam's usual picture address is missing (common for newer games), NerdCred asks Steam's store for the real one instead of showing a blank tile.
 - /about: the one-stop shop for nerds. /privacy: data, community, analytics, ads, YouTube, Steam and PlayStation notices.

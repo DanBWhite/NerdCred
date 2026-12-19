@@ -77,7 +77,7 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
 
       {/* ---------- Trending on NerdCred ---------- */}
       {trending.length > 0 && (
-        <Rail title="Trending on NerdCred" subtitle="Most achievements unlocked by hunters this week">
+        <Rail title="Trending on NerdCred" subtitle={{ week: 'Most achievements unlocked by hunters this week', month: 'Most achievements unlocked by hunters this month', all: 'The games NerdCred hunters have unlocked the most in' }[trending[0]?.period || 'week']}>
           {trending.map((g, i) => (
             <a className="wide" key={g.appid} href={`/game/steam/${g.appid}`}>
               <GameArt sources={[g.header, g.capsule]} alt={g.name} className="wide-img" />
@@ -85,7 +85,7 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
                 <span className="wide-rank">{i + 1}</span>
                 <div>
                   <div className="wide-name">{g.name}</div>
-                  <div className="wide-meta">{g.unlocks.toLocaleString()} unlocks · {g.hunters.toLocaleString()} hunters</div>
+                  <div className="wide-meta">{g.unlocks.toLocaleString()} unlocks · {g.hunters.toLocaleString()} hunter{g.hunters === 1 ? '' : 's'}</div>
                 </div>
               </div>
             </a>
