@@ -100,6 +100,7 @@ export default function ProfileMenu({ user, founding = false }) {
               <a href="/me/games?show=completed"><CheckIcon size={16} />100% completions</a>
               <a href="/me/platforms"><LinkIcon size={16} />Platforms</a>
               <a href="/explore"><CompassIcon size={16} />Explore</a>
+              <a href="/about"><CompassIcon size={16} />About</a>
             </nav>
           )}
 
