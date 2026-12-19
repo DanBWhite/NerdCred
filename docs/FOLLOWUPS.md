@@ -10,6 +10,13 @@ Next up once NerdCred is making money or getting popular. No new spending until 
 ## AI
 - **AI-powered recommendations** (deferred 2026-12-18). Use an LLM to suggest what to play or chase next from a member's library, franchises and play style. For now, recommendations come from database queries only (see `lib/dashboard.js` → recommendations).
 
+## Deals: more stores
+Deals launched Steam-only (Dec 2026). To add:
+- **PlayStation**: PlatPrices API (free, ask them for a key) has PS4/PS5 prices, sales and price history. Avoid scraping the PlayStation Store.
+- **Xbox**: no official price feed. Check whether IsThereAnyDeal covers the Microsoft Store (PC); otherwise wait for a clean source.
+- **Nintendo**: no official feed either; look for a licensed source before adding.
+- **GOG**: covered by IsThereAnyDeal (free key). Also gives **all-time lows** for every PC store, for an "All-time low" row on Deals.
+
 ## Store prices & affiliates
 - **IGDB search switch** (waiting on you): create the IGDB key (Twitch developer console) → tell Claude → search switches to IGDB (all platforms). Non-commercial until affiliate links go live.
 - **IGDB partnership before affiliates** (waiting on you): before turning on affiliate links, email partner@igdb.com (from hello@nerdcred.app) describing NerdCred and the affiliate links; wait for their OK; keep the "IGDB.com" credit visible.
