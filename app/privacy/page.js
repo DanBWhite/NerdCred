@@ -69,6 +69,14 @@ export default async function Privacy() {
           <p>Sign in, then come back to this page to delete your data. You can also unlink Steam or PlayStation at any time by deleting your data.</p>
         )}
 
+        <h2>Advertising</h2>
+        <p>
+          NerdCred may show a small number of ads from Google AdSense to cover hosting costs. Google and its partners may use
+          cookies to show ads based on your visits to this and other sites. You can turn off personalised ads at{' '}
+          <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>, and learn more in{' '}
+          <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">how Google uses data in ads</a>.
+          NerdCred never shares your email, linked accounts or achievements with advertisers.
+        </p>
         <h2>YouTube</h2>
         <p>
           Achievement guide videos are found with the YouTube API Services and play in YouTube's privacy-enhanced embedded

@@ -89,6 +89,7 @@ The data stack creates a monthly budget for this AWS account (default **$25**, p
 | `/nerdcred/steam-api-key` | Steam linking and syncing |
 | `/nerdcred/psn-npsso` | PlayStation linking (Beta). The NPSSO token of a separate NerdCred PlayStation account; renew about every 2 months |
 | `/nerdcred/preview/psn-npsso` | Same, for previews |
+| `/nerdcred/adsense-client`, `/nerdcred/adsense-slot` | Google AdSense (plain String parameters, not secret): publisher ID `ca-pub-…` and ad unit ID. Without them no ads load; `/ads/preview` shows grey placeholders |
 | `/nerdcred/youtube-api-key` | Achievement guide videos (YouTube Data API v3, free: ~100 searches/day). Without it, guides show search links only |
 
 Redeploy after adding or changing one.

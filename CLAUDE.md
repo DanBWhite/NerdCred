@@ -8,3 +8,4 @@
    - `README.md` if setup, secrets, costs or the overall feature list changed.
    - Parked ideas go in [`docs/FOLLOWUPS.md`](docs/FOLLOWUPS.md).
 5. **Platform data rules.** Only fetch data about people who linked their own account (Steam Web API terms §2). Members only on leaderboards.
+6. **No preview environments unless asked.** Changes go straight to production after review; only spin up a `*.nerdcred.app` preview when the user asks for one.

@@ -52,6 +52,10 @@ YOUTUBE_API_KEY=$($AWS ssm get-parameter --name /nerdcred/youtube-api-key --with
               --query Parameter.Value --output text 2>/dev/null || true)
 [ -n "$YOUTUBE_API_KEY" ] && echo "YouTube API key found" || echo "No YouTube API key at /nerdcred/youtube-api-key - guide videos disabled"
 
+# Optional: Google AdSense publisher ID (ca-pub-...) and ad unit ID. Not secret. Without them, no ads.
+ADSENSE_CLIENT=$($AWS ssm get-parameter --name /nerdcred/adsense-client --query Parameter.Value --output text 2>/dev/null || true)
+ADSENSE_SLOT=$($AWS ssm get-parameter --name /nerdcred/adsense-slot --query Parameter.Value --output text 2>/dev/null || true)
+
 umask 027
 cat > "$ENV_FILE" <<EOF
 NODE_ENV=production
@@ -66,6 +70,8 @@ COGNITO_CLIENT_SECRET=$CLIENT_SECRET
 COGNITO_ISSUER=https://cognito-idp.$REGION.amazonaws.com/$(cfg cognitoUserPoolId)
 COGNITO_DOMAIN=$(cfg cognitoDomain)
 STEAM_API_KEY=$STEAM_API_KEY
+ADSENSE_CLIENT=$ADSENSE_CLIENT
+ADSENSE_SLOT=$ADSENSE_SLOT
 PSN_NPSSO=$PSN_NPSSO
 YOUTUBE_API_KEY=$YOUTUBE_API_KEY
 NERDCRED_JOB_TOKEN=$JOB_TOKEN

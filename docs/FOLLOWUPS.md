@@ -17,6 +17,14 @@ Deals launched Steam-only (Dec 2026). To add:
 - **Nintendo**: no official feed either; look for a licensed source before adding.
 - **GOG**: covered by IsThereAnyDeal (free key). Also gives **all-time lows** for every PC store, for an "All-time low" row on Deals.
 
+## Ads (waiting on you)
+Slots are built: desktop right rail + footer, phones one in-page box + footer. Open nerdcred.app/ads/preview to see grey boxes in each spot; /ads/preview?off=1 hides them.
+1. Sign up at adsense.google.com, add nerdcred.app. AdSense gives you a publisher ID (`ca-pub-…`).
+2. In AdSense → Ads → By ad unit, create one **Display ad** (responsive) and copy its ad unit ID (digits).
+3. In AWS Parameter Store (String, not secret): `/nerdcred/adsense-client` = publisher ID, `/nerdcred/adsense-slot` = ad unit ID. Re-run "Deploy NerdCred".
+4. Google reviews the site (days to a couple of weeks). In AdSense, block sensitive categories and keep auto ads OFF so only our slots show.
+5. Never click your own ads.
+
 ## Store prices & affiliates
 - **IGDB search switch** (waiting on you): create the IGDB key (Twitch developer console) → tell Claude → search switches to IGDB (all platforms). Non-commercial until affiliate links go live.
 - **IGDB partnership before affiliates** (waiting on you): before turning on affiliate links, email partner@igdb.com (from hello@nerdcred.app) describing NerdCred and the affiliate links; wait for their OK; keep the "IGDB.com" credit visible.

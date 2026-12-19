@@ -4,6 +4,7 @@ import Footer from '@/components/Footer'
 import GameArt from '@/components/GameArt'
 import GameAchievements from '@/components/GameAchievements'
 import WishButton from '@/components/WishButton'
+import AdSlot from '@/components/AdSlot'
 import { Chevron } from '@/components/Icons'
 import { isWished } from '@/lib/wishlist'
 import { currentUser } from '@/lib/users'
@@ -33,6 +34,7 @@ export default async function GamePage({ params }) {
   return (
     <>
       <Nav user={user} canSignIn={authConfigured()} active={g.owned ? 'library' : 'explore'} />
+      <div className="with-rail">
       <main className="game-page">
         <nav className="crumbs" aria-label="Breadcrumb">
           {crumbs.map(([label, href]) => <span key={href}><a href={href}>{label}</a><i>›</i></span>)}
@@ -100,10 +102,13 @@ export default async function GamePage({ params }) {
           </div>
           <p className="muted small">Prices from the Steam store (US). Deals from more stores are coming soon.</p>
         </details>
+        <AdSlot kind="inline" />
 
         {g.achievements.length > 0 && <GameAchievements items={g.achievements} owned={Boolean(p)} totalCred={g.totalCred} />}
 
       </main>
+      <aside className="rail"><AdSlot kind="rail" /></aside>
+      </div>
       <Footer signedIn={Boolean(user)} />
     </>
   )
