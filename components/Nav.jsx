@@ -1,5 +1,5 @@
 import ProfileMenu from './ProfileMenu'
-import { HomeIcon, CompassIcon, LibraryIcon } from './Icons'
+import { HomeIcon, CompassIcon, LibraryIcon, TagIcon } from './Icons'
 import { MenuButton, SearchButton } from './MobileNav'
 import SearchBox from './SearchBox'
 
@@ -17,9 +17,13 @@ export default function Nav({ user, canSignIn, active = 'dashboard' }) {
             <a href="/" className={active === 'dashboard' ? 'on' : ''} title="My cred"><HomeIcon /><span>My cred</span></a>
             <a href="/explore" className={active === 'explore' ? 'on' : ''} title="Explore"><CompassIcon /><span>Explore</span></a>
             <a href="/me/games" className={active === 'library' ? 'on' : ''} title="Library"><LibraryIcon /><span>Library</span></a>
+            <a href="/deals" className={active === 'deals' ? 'on' : ''} title="Deals"><TagIcon /><span>Deals</span></a>
           </>
         ) : (
-          <a href="/" className="on"><CompassIcon /><span>Explore</span></a>
+          <>
+            <a href="/" className={active === 'deals' ? '' : 'on'}><CompassIcon /><span>Explore</span></a>
+            <a href="/deals" className={active === 'deals' ? 'on' : ''}><TagIcon /><span>Deals</span></a>
+          </>
         )}
       </div>
       <div className="cats">

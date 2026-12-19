@@ -38,6 +38,10 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 - **Queries:** `gamePage()` in `lib/gamepage.js` → `games`, `user_game_progress`, `user_games`, `achievements` LEFT JOIN `user_achievements` (up to 500), `steam_store` (fetches Steam `appdetails` on demand if missing or older than a day).
 - **Structure:** `platform` is `steam` (id = app id) or `playstation` (id = npCommunicationId). 404 for anything else or unknown games. Page title is the game name.
 
+## `/deals` — `app/deals/page.js` (new)
+- **Key features:** games on sale (Steam for now; PlayStation, Xbox, Nintendo and GOG shown as "soon"). Without filters: rows for **Biggest discounts**, **Popular games on sale** (Steam most-played + NerdCred members' games and wish lists) and **Critics' picks** (Metacritic 80+). Then **All deals** with sorts (biggest discount, most popular, best rated, lowest price) and filters (discount %, price, critic score, genre) as plain links, so filtered views can be shared. Cards show art, % off, old/new price, Metacritic, genres, and a ♡ wish list button when signed in. Linked from the nav (tag icon) and the phone menu.
+- **Queries:** `dealsPage(filters)` in `lib/deals.js` → `steam_store` (+ `wishlist`, `user_games` for popularity); your `wishlist` for hearts.
+
 ## `/about` — `app/about/page.js` (new)
 - **Key features:** the pitch ("the one-stop shop for nerds": games, movies and books in one place, trends, recommendations, achievement hunting, showing off to friends), what is coming, who is behind it (independent, self-funded, founded December 2026 in the US), how data is handled, contact email `hello@nerdcred.app`, and a sign-in / dashboard button. Linked from the footer, the mobile menu and the profile menu.
 - **Queries:** `currentUser()` only.

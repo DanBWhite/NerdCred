@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import SearchBox from './SearchBox'
-import { MenuIcon, SearchIcon, CloseIcon, HomeIcon, CompassIcon, TrophyIcon, GamepadIcon, CheckIcon, LinkIcon, ShieldIcon, HeartIcon } from './Icons'
+import { MenuIcon, SearchIcon, CloseIcon, HomeIcon, CompassIcon, TrophyIcon, GamepadIcon, CheckIcon, LinkIcon, ShieldIcon, HeartIcon, TagIcon } from './Icons'
 
 // Phone/tablet nav pieces (Humble-style): ☰ menu drawer + search icon on the left. Hidden on desktop by CSS.
 export function MenuButton({ user, canSignIn, active }) {
@@ -38,11 +38,13 @@ export function MenuButton({ user, canSignIn, active }) {
             {link('/me/wishlist', HeartIcon, 'Wish list', 'wishlist')}
             <div className="drawer-label">Discover</div>
             {link('/explore', CompassIcon, 'Explore', 'explore')}
+            {link('/deals', TagIcon, 'Deals', 'deals')}
           </>
         ) : (
           <>
             <div className="drawer-label">Discover</div>
             {link('/', CompassIcon, 'Explore', 'explore')}
+            {link('/deals', TagIcon, 'Deals', 'deals')}
             <a href="/#how" onClick={() => setOpen(false)}><HomeIcon size={18} />How it works</a>
           </>
         )}
