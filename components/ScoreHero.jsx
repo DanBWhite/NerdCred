@@ -1,6 +1,7 @@
 import UserAvatar from './UserAvatar'
+import ShareCard from './ShareCard'
 
-export default function ScoreHero({ profile: p, user }) {
+export default function ScoreHero({ profile: p, user, cardUrl = null }) {
   return (
     <section className="card hero">
       <div className="score">
@@ -36,6 +37,12 @@ export default function ScoreHero({ profile: p, user }) {
             </div>
           ))}
         </div>
+        {cardUrl && (
+          <div className="hero-card-actions">
+            <ShareCard url={cardUrl} name={user?.display_name || 'My'} />
+            <a className="btn-ghost" href="/me/card">Customize my card</a>
+          </div>
+        )}
       </div>
     </section>
   )
