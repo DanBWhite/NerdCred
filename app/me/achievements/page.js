@@ -3,11 +3,13 @@ import MeShell from '@/components/MeShell'
 import GameRow from '@/components/GameRow'
 import GameArt from '@/components/GameArt'
 import { currentUser } from '@/lib/users'
-import { myAchievements, myGames } from '@/lib/library'
+import { myAchievements, myGames, myPlatforms, achievementSummary } from '@/lib/library'
+import AchSummary from '@/components/AchSummary'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'My achievements · NerdCred' }
 
+const PLATFORM_NAMES = { steam: 'Steam', playstation: 'PlayStation', xbox: 'Xbox', gog: 'GOG', retro: 'RetroAchievements' }
 const pct = p => (p == null ? 'rarity unknown' : `${p < 1 ? p.toFixed(2) : p.toFixed(1)}% of players`)
 const day = d => (d ? new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Date unknown')
 
@@ -15,14 +17,29 @@ export default async function Achievements({ searchParams }) {
   const user = await currentUser()
   if (!user) redirect('/api/auth/login')
   const sp = (await searchParams) || {}
+  const linked = (await myPlatforms(user.id)).map(p => p.platform)
+  const platform = linked.includes(sp.platform) ? sp.platform : null
+  const withPlatform = (href, id = platform) => id ? `${href}${href.includes('?') ? '&' : '?'}platform=${id}` : href
+  const viewHref = sp.view === 'completed' ? '/me/achievements?view=completed' : '/me/achievements'
+  const summary = await achievementSummary(user.id, platform)
   const views = (
-    <div className="me-tools me-views">
-      <a href="/me/achievements" className={sp.view !== 'completed' ? 'on' : ''}>Unlocked</a>
-      <a href="/me/achievements?view=completed" className={sp.view === 'completed' ? 'on' : ''}>100% completions</a>
-    </div>
+    <>
+      <AchSummary s={summary} platformName={platform ? PLATFORM_NAMES[platform] : null} />
+      <div className="me-tools me-views">
+        <a href={withPlatform('/me/achievements')} className={sp.view !== 'completed' ? 'on' : ''}>Unlocked</a>
+        <a href={withPlatform('/me/achievements?view=completed')} className={sp.view === 'completed' ? 'on' : ''}>100% completions</a>
+      </div>
+      {linked.length > 1 && (
+        <div className="me-tools">
+          <span>Source:</span>
+          <a href={viewHref} className={!platform ? 'on' : ''}>All</a>
+          {linked.map(id => <a key={id} href={withPlatform(viewHref, id)} className={platform === id ? 'on' : ''}>{PLATFORM_NAMES[id] || id}</a>)}
+        </div>
+      )}
+    </>
   )
   if (sp.view === 'completed') {
-    const games = await myGames(user.id, { show: 'completed', sort: 'recent' })
+    const games = await myGames(user.id, { show: 'completed', sort: 'recent', platform })
     return (
       <MeShell user={user} title="100% completions"
         subtitle={`${games.length} game${games.length === 1 ? '' : 's'} with every achievement unlocked · +100 cred each`}>
@@ -39,19 +56,19 @@ export default async function Achievements({ searchParams }) {
   }
   const sort = sp.sort === 'rarest' ? 'rarest' : 'recent'
   const page = Math.max(1, Number(sp.page) || 1)
-  const { total, items, pageSize } = await myAchievements(user.id, { sort, page, game: sp.game || null })
+  const { total, items, pageSize } = await myAchievements(user.id, { sort, page, game: sp.game || null, platform })
   const pages = Math.max(1, Math.ceil(total / pageSize))
-  const qs = o => `?${new URLSearchParams({ sort, ...(sp.game ? { game: sp.game } : {}), ...o })}`
+  const qs = o => `?${new URLSearchParams({ sort, ...(sp.game ? { game: sp.game } : {}), ...(platform ? { platform } : {}), ...o })}`
 
   return (
     <MeShell user={user} title="Achievements"
-      subtitle={`${total.toLocaleString()} unlocked${sp.game && items[0] ? ` in ${items[0].game}` : ''} · rarer achievements earn more cred`}>
+      subtitle={`${total.toLocaleString()} unlocked${sp.game && items[0] ? ` in ${items[0].game}` : platform ? ` on ${PLATFORM_NAMES[platform]}` : ''} · rarer achievements earn more cred`}>
       {views}
       <div className="me-tools">
         <span>Sort:</span>
         <a href={qs({ sort: 'recent', page: 1 })} className={sort === 'recent' ? 'on' : ''}>Most recent</a>
         <a href={qs({ sort: 'rarest', page: 1 })} className={sort === 'rarest' ? 'on' : ''}>Rarest</a>
-        {sp.game && <a href="/me/achievements">× All games</a>}
+        {sp.game && <a href={withPlatform('/me/achievements')}>× All games</a>}
       </div>
       {items.length === 0 ? (
         <p className="empty card">No achievements yet. Connect Steam on your dashboard and sync to see them here.</p>

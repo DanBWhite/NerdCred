@@ -1155,24 +1155,72 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .profile-platforms .section-head h2 { font-size: 22px; font-weight: 800; letter-spacing: -.3px; }
 .profile-platforms .section-head p { margin-top: 4px; }
 
-/* Library rows: compact, PlayStation-app style */
-.game-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 10px; }
-.game-row { display: flex; gap: 14px; align-items: center; padding: 10px; color: inherit; transition: border-color .15s ease; }
-.game-row:hover { border-color: var(--accent-line); }
-.game-row.complete { border-color: color-mix(in srgb, var(--gold) 45%, transparent); }
-.gr-art { flex: none; width: 76px; height: 76px; border-radius: 10px; overflow: hidden; background: var(--panel2); }
+/* Library rows: PlayStation-app style (no box, just art; trophy icons over counts; % beside a thin bar) */
+.game-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 6px 28px; }
+.game-row { display: flex; gap: 16px; align-items: center; padding: 10px; color: inherit; border-radius: 12px; }
+.game-row { background: none; border: 1px solid transparent; box-shadow: none; }
+/* 100% games keep a gold outline; everything else is just the art on the page */
+.game-row.complete { border-color: color-mix(in srgb, var(--gold) 60%, transparent); background: none; }
+.game-row:hover .gr-name { color: var(--accent); }
+.gr-art { flex: none; width: 96px; height: 96px; border-radius: 12px; overflow: hidden; background: var(--panel2); }
 .gr-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.gr-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-.gr-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-.gr-name { font-weight: 700; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.gr-pct { font-weight: 800; font-size: 18px; flex: none; }
-.gr-mid { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.gr-trophies { display: inline-flex; gap: 10px; font-size: 13px; font-weight: 700; }
-.gr-trophies span { display: inline-flex; align-items: center; gap: 3px; }
-.gr-trophies span.none { opacity: .45; }
+.gr-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.gr-name { font-size: 17px; font-weight: 500; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.gr-mid { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.gr-trophies { display: inline-flex; gap: 14px; }
+.gr-trophies span { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 22px; }
+.gr-trophies b { font-size: 13px; font-weight: 500; color: var(--muted); }
+.gr-trophies span.none svg { opacity: .5; }
+.gr-pct { font-size: 20px; font-weight: 400; flex: none; }
+.gr-bar { height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--text) 14%, transparent); overflow: hidden; }
+.gr-bar i { display: block; height: 100%; background: var(--text); border-radius: 2px; }
+.game-row.complete .gr-bar i { background: var(--gold); }
 .gr-meta { color: var(--muted); font-size: 12px; }
-.gr-bar { height: 4px; background: var(--panel2); }
 @media (max-width: 720px) {
-  .game-list { grid-template-columns: 1fr; }
-  .gr-art { width: 64px; height: 64px; }
+  .game-list { grid-template-columns: 1fr; gap: 2px; }
+  .gr-art { width: 84px; height: 84px; }
 }
+
+
+/* Games: sort drop-down */
+.sort-select { margin-left: auto; }
+.sort-select label { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.sort-select select { appearance: none; background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a93a6' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
+  color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 8px 34px 8px 14px; font: inherit; font-weight: 700; cursor: pointer; }
+.sort-select select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* PlayStation platinums: platinum outline + bar instead of gold */
+.game-row.plat { border-color: color-mix(in srgb, #b9dcff 70%, transparent); }
+.game-row.plat .gr-bar i { background: linear-gradient(90deg, #8fc8ff, #e9f4ff); }
+
+/* Franchise view: rest of the series with prices + where to find */
+.series-more { margin-top: 32px; }
+.series-more h2 { font-size: 22px; font-weight: 800; }
+.series-more > p { margin: 4px 0 12px; }
+.series-item .gr-name { color: inherit; }
+.si-price { display: inline-flex; align-items: baseline; gap: 8px; }
+.si-price s { color: var(--muted); font-size: 13px; }
+.si-price b { font-size: 16px; }
+.si-buy { font-weight: 700; color: var(--accent); font-size: 14px; }
+.si-where a { color: var(--accent); }
+a.badge { color: inherit; cursor: pointer; transition: border-color .15s ease; }
+a.badge:hover { border-color: var(--accent-line); }
+
+/* Achievements page header: NerdCred totals, or one platform's own numbers */
+.ach-summary { margin: 4px 0 18px; padding: 18px 8px; border-bottom: 1px solid var(--line); }
+.as-top, .as-trophies { display: flex; justify-content: space-around; align-items: center; gap: 12px; text-align: center; }
+.as-trophies { margin-top: 22px; }
+.as-cell { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.as-big { font-size: 30px; font-weight: 400; line-height: 1.1; }
+.as-big.accent { color: var(--accent); font-weight: 800; }
+.as-label { color: var(--muted); font-size: 13px; text-transform: capitalize; }
+.as-trophies b { font-size: 20px; font-weight: 500; }
+.as-level { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 18px;
+  border: 2px solid var(--accent); color: var(--accent); }
+.ps-level { width: 58px; height: 64px; display: grid; place-items: center; font-weight: 800; font-size: 16px; color: #fff;
+  background: linear-gradient(160deg, #7aa7e8, #3f6fb8); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.ps-ring { --p: 0; width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--text) calc(var(--p) * 1%), color-mix(in srgb, var(--text) 14%, transparent) 0); }
+.ps-ring span { width: 64px; height: 64px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; font-size: 18px; }
+.as-foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 16px; }
+@media (max-width: 720px) { .as-big { font-size: 24px; } .as-trophies svg { width: 36px; height: 36px; } }

@@ -7,13 +7,13 @@ export default function FranchiseCreds({ franchises }) {
       ) : (
         <div className="fr">
           {franchises.map(f => (
-            <div className={f.earned ? 'badge' : 'badge locked'} key={f.id}>
+            <a className={f.earned ? 'badge' : 'badge locked'} key={f.id} href={f.href} title={`See every ${f.name} game`}>
               <div className={`medal ${f.tone}`}>{f.initials}</div>
               <div>
                 <div className="ti">{f.name}</div>
                 <div className="de">{f.detail}</div>
               </div>
-            </div>
+            </a>
           ))}
         </div>
       )}

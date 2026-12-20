@@ -21,8 +21,15 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Profile** (titles, avatar and linked platforms in one page, from the avatar menu), Achievements, Games and Wish list are separate pages. The phone menu (☰) lists Achievements, Games and Wish list; Profile and Platforms are reached from your avatar.
 - **100% completions** lives inside Achievements (Unlocked | 100% completions).
 
+## Achievements page
+- **Source** bubbles (All / Steam / PlayStation) narrow the list and the 100% view.
+- The header shows your **Total NerdCred**, level, achievements and 100%s. Pick PlayStation and it becomes PlayStation's own card: PSN level, progress to next level, total trophies, and platinum / gold / silver / bronze counts. Pick Steam for your Steam level, achievements and 100%s. Platform levels arrive with each sync.
+
+## Franchise pages
+- Tap a **Franchise cred** on the dashboard to see that series: your games in it (with progress) and the ones you don't own yet, with today's Steam price and sale, a Steam link, and search links for PlayStation Store, Xbox and Nintendo. Steam is the price source for now (IGDB later for console-only games).
+
 ## Your games (/me/games)
-- Compact rows like the PlayStation app: art, name, % complete and a progress bar. PlayStation games show your platinum / gold / silver / bronze counts; Steam games show achievements unlocked.
+- Rows styled like the PlayStation app: no box around them (PlayStation platinums get a platinum outline and bar; other 100% games get gold), just the game art, name, % complete and a thin progress bar (gold when complete). Sort is a drop-down. PlayStation games show your platinum / gold / silver / bronze counts; Steam games show achievements unlocked.
 - Filter by platform (shown once you have 2+ linked), by progress (all, in progress, 100%). Sorted by **recently played** by default, then most played, closest to 100%, A–Z.
 - **Platinums**: only appears with PlayStation picked. Lists games where you earned the platinum trophy; those cards wear a 🏆 Platinum badge. Trophy types arrive with each PlayStation sync (existing members get them on their next sync).
 - **Mythics**: only appears with Xbox picked (once Xbox linking exists). Xbox Mythics come at 100%, so this shows completed Xbox games.
@@ -102,6 +109,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - Art is NerdCred's own pixel nerd in genre outfits; never real characters.
 
 ## Explore, About, Privacy
+- **Can you get these too?** (Explore, always on): the rarest Steam achievements NerdCred hunters unlocked this week (else month, else ever), one per achievement, **no member names**: a challenge, not a leaderboard. Top hunters (with names) still waits for 50 members.
 - **Explore rows:** Trending games (Steam's live most-played chart, updated hourly; becomes all stores once IGDB is connected), Can you get these?, Trending on NerdCred, **Trending achievements** (unlocked by the most NerdCred hunters this week, else this month, else ever; any platform), **Latest Metacritic scores** (the newest released games with a Metacritic score, taken from Steam's store pages, so Steam games only), **Most popular deals** (Steam's most-played games on sale first, then games members own or wish for, then best rated).
 - /explore: the public landing page, with your cred card when signed in. **Trending on NerdCred** shows this week's most-unlocked games; if it's quiet, this month's, then members' all-time favourites. **Can you get these?** keeps showing even if Steam fails for some games.
 - Game art: if Steam's usual picture address is missing (common for newer games), NerdCred asks Steam's store for the real one instead of showing a blank tile.
