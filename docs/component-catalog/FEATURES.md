@@ -29,6 +29,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - Own a game on PlayStation but want it on Steam too? Its game page shows **Wish list on Steam** (when Steam sells a game with the same name and you don't own it there). The usual heart still hides on games you own on that same platform.
 
 ## Franchise pages
+- Each **Franchise cred** shows art from a game in the series in a round medal (ringed gold once you've finished the series). We use the games' own art, never drawn copies of publisher logos.
 - Tap a **Franchise cred** on the dashboard to see that series: your games in it (with progress) and the ones you don't own yet, with today's Steam price and sale, a Steam link, and search links for PlayStation Store, Xbox and Nintendo. Steam is the price source for now (IGDB later for console-only games).
 
 ## Your games (/me/games)

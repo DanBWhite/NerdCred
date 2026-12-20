@@ -1224,3 +1224,9 @@ a.badge:hover { border-color: var(--accent-line); }
 .ps-ring span { width: 64px; height: 64px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; font-size: 18px; }
 .as-foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 16px; }
 @media (max-width: 720px) { .as-big { font-size: 24px; } .as-trophies svg { width: 36px; height: 36px; } }
+
+/* Franchise creds: game art in a round medal, ringed gold when the series is finished */
+.medal { position: relative; overflow: hidden; }
+.medal.has-art { border-radius: 50%; width: 48px; height: 48px; box-shadow: 0 0 0 2px var(--accent); }
+.medal.has-art.gold { box-shadow: 0 0 0 2px var(--gold); }
+.medal .medal-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
