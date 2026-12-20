@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import MeShell from '@/components/MeShell'
 import GameRow from '@/components/GameRow'
+import SortSelect from '@/components/SortSelect'
 import GameArt from '@/components/GameArt'
 import { currentUser } from '@/lib/users'
 import { myGames, myPlatforms } from '@/lib/library'
@@ -54,8 +55,7 @@ export default async function Games({ searchParams }) {
       <div className="me-tools">
         <span>Show:</span>
         {shows.map(([id, label]) => <a key={id} href={qs({ show: id })} className={show === id ? 'on' : ''}>{label}</a>)}
-        <span className="gap">Sort:</span>
-        {SORTS.map(([id, label]) => <a key={id} href={qs({ sort: id })} className={sort === id ? 'on' : ''}>{label}</a>)}
+        <SortSelect value={sort} options={SORTS} keep={{ show, platform }} />
       </div>
       {games.length === 0 ? (
         <p className="empty card">{show === 'platinum'
