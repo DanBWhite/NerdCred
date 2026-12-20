@@ -163,18 +163,19 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
         <a className="btn-primary" href={cta}>Get my cred</a>
       </section>}
 
-      {/* ---------- Rarest unlocks + top hunters ---------- */}
+      {/* ---------- Rare unlocks by members (no names, a challenge) + top hunters (names, from 50 members) ---------- */}
       {(rarest.length > 0 || hunters.length > 0) && (
         <section className="duo" id="hunters">
           {rarest.length > 0 && (
             <div className="card">
-              <h3>Rarest unlocks this week <span>% of players who have it</span></h3>
+              <h3>Can you get these too?
+                <span>{{ week: 'Rare unlocks by NerdCred hunters this week', month: 'Rare unlocks by NerdCred hunters this month', all: 'Rarest unlocks by NerdCred hunters' }[rarest[0].period]} · % of players who have it</span></h3>
               {rarest.map((r, i) => (
                 <a className="rare" key={i} href={r.href}>
                   <GameArt sources={[r.header]} alt={r.game} className="rare-img" />
                   <div className="rare-text">
                     <div className="rare-title">{r.achievement}</div>
-                    <div className="rare-meta">{r.game} · <b>{r.who}</b></div>
+                    <div className="rare-meta">{r.game}</div>
                   </div>
                   <span className="rare-pct">{r.percent < 1 ? r.percent.toFixed(2) : r.percent.toFixed(1)}%</span>
                 </a>
