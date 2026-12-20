@@ -1192,3 +1192,35 @@ details[open] > summary .chev { transform: rotate(180deg); }
 /* PlayStation platinums: platinum outline + bar instead of gold */
 .game-row.plat { border-color: color-mix(in srgb, #b9dcff 70%, transparent); }
 .game-row.plat .gr-bar i { background: linear-gradient(90deg, #8fc8ff, #e9f4ff); }
+
+/* Franchise view: rest of the series with prices + where to find */
+.series-more { margin-top: 32px; }
+.series-more h2 { font-size: 22px; font-weight: 800; }
+.series-more > p { margin: 4px 0 12px; }
+.series-item .gr-name { color: inherit; }
+.si-price { display: inline-flex; align-items: baseline; gap: 8px; }
+.si-price s { color: var(--muted); font-size: 13px; }
+.si-price b { font-size: 16px; }
+.si-buy { font-weight: 700; color: var(--accent); font-size: 14px; }
+.si-where a { color: var(--accent); }
+a.badge { color: inherit; cursor: pointer; transition: border-color .15s ease; }
+a.badge:hover { border-color: var(--accent-line); }
+
+/* Achievements page header: NerdCred totals, or one platform's own numbers */
+.ach-summary { margin: 4px 0 18px; padding: 18px 8px; border-bottom: 1px solid var(--line); }
+.as-top, .as-trophies { display: flex; justify-content: space-around; align-items: center; gap: 12px; text-align: center; }
+.as-trophies { margin-top: 22px; }
+.as-cell { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.as-big { font-size: 30px; font-weight: 400; line-height: 1.1; }
+.as-big.accent { color: var(--accent); font-weight: 800; }
+.as-label { color: var(--muted); font-size: 13px; text-transform: capitalize; }
+.as-trophies b { font-size: 20px; font-weight: 500; }
+.as-level { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 18px;
+  border: 2px solid var(--accent); color: var(--accent); }
+.ps-level { width: 58px; height: 64px; display: grid; place-items: center; font-weight: 800; font-size: 16px; color: #fff;
+  background: linear-gradient(160deg, #7aa7e8, #3f6fb8); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.ps-ring { --p: 0; width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--text) calc(var(--p) * 1%), color-mix(in srgb, var(--text) 14%, transparent) 0); }
+.ps-ring span { width: 64px; height: 64px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; font-size: 18px; }
+.as-foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 16px; }
+@media (max-width: 720px) { .as-big { font-size: 24px; } .as-trophies svg { width: 36px; height: 36px; } }

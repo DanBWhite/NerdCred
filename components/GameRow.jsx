@@ -1,10 +1,10 @@
 import GameArt from './GameArt'
 
-const TROPHY_COLORS = { platinum: '#9fd4ff', gold: '#e6b84a', silver: '#c3c9d3', bronze: '#c9805a' }
+export const TROPHY_COLORS = { platinum: '#9fd4ff', gold: '#e6b84a', silver: '#c3c9d3', bronze: '#c9805a' }
 
-function Cup({ color }) {
+export function Cup({ color, size = 22 }) {
   return (
-    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
       <path fill={color} d="M6 3h12v2h3v3a5 5 0 0 1-4.6 5A6 6 0 0 1 13 16.9V19h3v2H8v-2h3v-2.1A6 6 0 0 1 7.6 13 5 5 0 0 1 3 8V5h3V3zm0 4H5v1a3 3 0 0 0 1.3 2.5A6 6 0 0 1 6 9V7zm12 0v2a6 6 0 0 1-.3 1.5A3 3 0 0 0 19 8V7h-1z" />
     </svg>
   )

@@ -21,6 +21,13 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Profile** (titles, avatar and linked platforms in one page, from the avatar menu), Achievements, Games and Wish list are separate pages. The phone menu (☰) lists Achievements, Games and Wish list; Profile and Platforms are reached from your avatar.
 - **100% completions** lives inside Achievements (Unlocked | 100% completions).
 
+## Achievements page
+- **Source** bubbles (All / Steam / PlayStation) narrow the list and the 100% view.
+- The header shows your **Total NerdCred**, level, achievements and 100%s. Pick PlayStation and it becomes PlayStation's own card: PSN level, progress to next level, total trophies, and platinum / gold / silver / bronze counts. Pick Steam for your Steam level, achievements and 100%s. Platform levels arrive with each sync.
+
+## Franchise pages
+- Tap a **Franchise cred** on the dashboard to see that series: your games in it (with progress) and the ones you don't own yet, with today's Steam price and sale, a Steam link, and search links for PlayStation Store, Xbox and Nintendo. Steam is the price source for now (IGDB later for console-only games).
+
 ## Your games (/me/games)
 - Rows styled like the PlayStation app: no box around them (PlayStation platinums get a platinum outline and bar; other 100% games get gold), just the game art, name, % complete and a thin progress bar (gold when complete). Sort is a drop-down. PlayStation games show your platinum / gold / silver / bronze counts; Steam games show achievements unlocked.
 - Filter by platform (shown once you have 2+ linked), by progress (all, in progress, 100%). Sorted by **recently played** by default, then most played, closest to 100%, A–Z.

@@ -5,6 +5,7 @@ import SortSelect from '@/components/SortSelect'
 import GameArt from '@/components/GameArt'
 import { currentUser } from '@/lib/users'
 import { myGames, myPlatforms } from '@/lib/library'
+import { seriesStoreGames, titleCase } from '@/lib/series'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'My games · NerdCred' }
@@ -25,10 +26,16 @@ export default async function Games({ searchParams }) {
   const shows = extra ? [...SHOWS, extra] : SHOWS
   const show = shows.some(([id]) => id === sp.show) ? sp.show : 'all'
   const sort = SORTS.some(([id]) => id === sp.sort) ? sp.sort : 'recent'
-  const games = await myGames(user.id, { show: show === 'mythic' ? 'completed' : show, sort, platform })
+  const series = typeof sp.series === 'string' && sp.series.length >= 3 ? sp.series.toLowerCase().slice(0, 60) : null
+  const games = await myGames(user.id, { show: show === 'mythic' ? 'completed' : show, sort, platform, series })
+  // Franchise view: the rest of the series you don't own, with today's Steam price and where else to find it
+  const more = series
+    ? await seriesStoreGames(series, (await myGames(user.id, { series })).filter(g => g.platform === 'steam').map(g => g.externalId))
+        .catch(err => { console.error('[series]', err.message); return [] })
+    : []
   const qs = o => {
-    const q = { show, sort, ...(platform ? { platform } : {}), ...o }
-    if (!q.platform) delete q.platform
+    const q = { show, sort, ...(platform ? { platform } : {}), ...(series ? { series } : {}), ...o }
+    for (const k of ['platform', 'series']) if (!q[k]) delete q[k]
     return `?${new URLSearchParams(q)}`
   }
   const completed = show === 'completed'
@@ -36,8 +43,10 @@ export default async function Games({ searchParams }) {
 
   return (
     <MeShell user={user}
-      title={completed ? '100% completions' : show === 'platinum' ? 'Platinums' : show === 'mythic' ? 'Mythics' : 'Games'}
-      subtitle={completed
+      title={series ? titleCase(series) : completed ? '100% completions' : show === 'platinum' ? 'Platinums' : show === 'mythic' ? 'Mythics' : 'Games'}
+      subtitle={series
+        ? `${games.filter(g => g.complete).length} of ${games.length} finished · franchise cred · ${more.length} more on Steam`
+        : completed
         ? `${games.length} game${games.length === 1 ? '' : 's'} with every achievement unlocked · +100 cred each`
         : special
           ? `${games.length} game${games.length === 1 ? '' : 's'} with the ${show === 'platinum' ? 'platinum trophy' : 'Mythic earned'}`
@@ -55,7 +64,7 @@ export default async function Games({ searchParams }) {
       <div className="me-tools">
         <span>Show:</span>
         {shows.map(([id, label]) => <a key={id} href={qs({ show: id })} className={show === id ? 'on' : ''}>{label}</a>)}
-        <SortSelect value={sort} options={SORTS} keep={{ show, platform }} />
+        <SortSelect value={sort} options={SORTS} keep={{ show, platform, series }} />
       </div>
       {games.length === 0 ? (
         <p className="empty card">{show === 'platinum'
@@ -67,6 +76,34 @@ export default async function Games({ searchParams }) {
         <div className="game-list">
             {games.map(g => <GameRow key={g.id} g={g} />)}
           </div>
+      )}
+      {series && more.length > 0 && (
+        <section className="series-more">
+          <h2>More {titleCase(series)} games</h2>
+          <p className="muted">Not in your library yet · today’s Steam price, and where else to look</p>
+          <div className="game-list">
+            {more.map(m => (
+              <div className="game-row series-item" key={m.appid}>
+                <a className="gr-art" href={m.href}><GameArt sources={[m.art.capsule, m.art.header]} alt="" className="gr-img" /></a>
+                <div className="gr-body">
+                  <a className="gr-name" href={m.href}>{m.name}</a>
+                  <div className="gr-mid">
+                    {m.price ? (
+                      <span className="si-price">
+                        {m.price.discount > 0 && <span className="disc">-{m.price.discount}%</span>}
+                        {m.price.was && <s>{m.price.was}</s>}<b>{m.price.text}</b>
+                      </span>
+                    ) : <span className="gr-meta">Price not listed</span>}
+                    <a className="si-buy" href={m.steamUrl} target="_blank" rel="noopener" data-track="series steam">Steam ↗</a>
+                  </div>
+                  <div className="gr-meta si-where">Also look on: {m.elsewhere.map((e, i) => (
+                    <span key={e.id}>{i > 0 && ' · '}<a href={e.href} target="_blank" rel="noopener" data-track={`series ${e.id}`}>{e.label}</a></span>
+                  ))}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
       )}
     </MeShell>
   )
