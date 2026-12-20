@@ -14,7 +14,7 @@ export default async function Wishlist() {
   const items = await myWishlist(user.id)
   const onSale = items.filter(i => i.price?.discount).length
   return (
-    <MeShell user={user} active="wishlist" title="Wish list"
+    <MeShell user={user} title="Wish list"
       subtitle={items.length ? `${items.length} game${items.length === 1 ? '' : 's'}${onSale ? ` · ${onSale} on sale now` : ''} · games leave the list once they're in your library` : null}>
       {items.length === 0 ? (
         <div className="card empty-state">

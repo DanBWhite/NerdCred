@@ -33,7 +33,7 @@ export default async function Games({ searchParams }) {
   const special = show === 'platinum' || show === 'mythic'
 
   return (
-    <MeShell user={user} active={completed ? 'completed' : 'games'}
+    <MeShell user={user}
       title={completed ? '100% completions' : show === 'platinum' ? 'Platinums' : show === 'mythic' ? 'Mythics' : 'Games'}
       subtitle={completed
         ? `${games.length} game${games.length === 1 ? '' : 's'} with every achievement unlocked · +100 cred each`

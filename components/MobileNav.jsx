@@ -34,7 +34,6 @@ export function MenuButton({ user, canSignIn, active }) {
             {link('/me/profile', TrophyIcon, 'Profile & titles', 'profile')}
             {link('/me/achievements', TrophyIcon, 'Achievements', 'achievements')}
             {link('/me/games', GamepadIcon, 'Games', 'library')}
-            {link('/me/games?show=completed', CheckIcon, '100% completions', 'completed')}
             {link('/me/platforms', LinkIcon, 'Platforms', 'platforms')}
             {link('/me/wishlist', HeartIcon, 'Wish list', 'wishlist')}
             <div className="drawer-label">Discover</div>

@@ -25,7 +25,7 @@ export default async function Platforms() {
   const count = Object.keys(linked).length
 
   return (
-    <MeShell user={user} active="platforms" title="Platforms"
+    <MeShell user={user} title="Platforms"
       subtitle={`${count} linked · each one you add counts toward your total cred`}>
       <div className="plat-list">
         {PLATFORMS.map(pl => {
