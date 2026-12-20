@@ -10,6 +10,7 @@ Migrations live in `lib/schema.js` and run automatically on app start (advisory 
 | 4 | playstation link requests | `psn_link_requests(user_id PK, online_id, account_id, avatar_url, code, created_at)` |
 | 11 | steam art | `steam_store.header_image` (Steam's real art URL) |
 | 12 | profile | `users.title_key`, `users.title_label`, `users.avatar_costume`, `users.avatar_tint`, `users.avatar_icon` |
+| 13 | playstation: link without the About me code | `linked_accounts.verified` (default true); `user_cred` view skips achievements and completions from a platform whose link is unverified |
 | 10 | admin | `users.role` (member/moderator/admin), `users.banned_at`, `users.ban_reason`; `events` (views/clicks); `error_log`; `admin_seen` |
 | 9 | community | `game_videos(game_id, rank, video_id, title, channel)`, `games.videos_searched_at`, `users.community_ok_at`, `forum_threads`, `forum_posts`, `forum_reports` |
 | 8 | deals | `steam_store.metacritic`, `steam_store.deal_seen_at`, index on discounted games |
@@ -19,7 +20,7 @@ Migrations live in `lib/schema.js` and run automatically on app start (advisory 
 
 ## Main tables
 - **users** — `id`, `cognito_sub`, `email`, `display_name`, `is_admin`, `invite_code`, `founding`.
-- **linked_accounts** — one per (user, platform): `external_id` (Steam ID / PSN account ID), `display_name`, `avatar_url`, `sync_status` (`never|running|done|private|error`), `sync_message`, `last_synced_at`.
+- **linked_accounts** — one per (user, platform): `external_id` (Steam ID / PSN account ID), `display_name`, `avatar_url`, `sync_status` (`never|running|done|private|error`), `sync_message`, `last_synced_at`. `verified` = false for PlayStation links made without the About me code (no cred or leaderboard until verified).
 - **games** — `(platform, external_id)` unique: Steam app id or PSN `npCommunicationId`; `name`, `icon_url`, schema refresh time.
 - **achievements** — per game: `api_name` (Steam api name / PSN trophy id), `name`, `description`, `global_percent`.
 - **user_games** — playtime, last played; **user_achievements** — `(user_id, achievement_id, unlocked_at)`.

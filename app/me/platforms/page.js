@@ -44,7 +44,10 @@ export default async function Platforms() {
                         {pl.id === 'steam'
                           ? <a href={`https://steamcommunity.com/profiles/${l.accountId}`} target="_blank" rel="noopener">View Steam profile ↗</a>
                           : pl.id === 'playstation'
-                            ? <a href={`https://psnprofiles.com/${encodeURIComponent(l.name || '')}`} target="_blank" rel="noopener">PSN: {l.name}</a>
+                            ? <>
+                                <a href={`https://psnprofiles.com/${encodeURIComponent(l.name || '')}`} target="_blank" rel="noopener">PSN: {l.name}</a>
+                                {!l.verified && <> · <span className="unverified">Unverified</span> · <a href="/link/playstation">Verify to count toward cred</a></>}
+                              </>
                             : l.accountId}
                       </div>
                     </div>

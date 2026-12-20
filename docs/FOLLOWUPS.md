@@ -35,8 +35,7 @@ Slots are built: desktop right rail + footer, phones one in-page box + footer. O
 - **RetroAchievements** (shown as "coming soon" since 2026-12-19): fan-made achievements for classic consoles (NES, SNES, N64, Game Boy, DS, Sega, PlayStation 1/2 and more), earned through emulators like RetroArch. Free public API at retroachievements.org: members link by RetroAchievements username plus their personal Web API key, or we use our own key with their username (check RA's API terms first). Unique angle, since modern Nintendo (Switch, Switch 2) has no achievements at all.
 - Xbox (via OpenXBL or the official Xbox APIs)
 - GOG
-- **PlayStation: make the About me code optional** (deferred 2026-12-18). Type your PSN name and see your trophies straight away as "unverified"; only ask for the About me code when you want onto the leaderboard.
-- **PlayStation token** (needs action): create a separate NerdCred PSN account, save its NPSSO as SecureString `/nerdcred/psn-npsso`, redeploy. Renew about every 2 months.
+- **PlayStation token**: saved 2026-12-19. Renew about every 2 months. The NerdCred PSN account must have finished its PlayStation Network setup (Online ID, terms), or lookups fail with "Needs to upgrade for PSN access".
 - PlayStation: move out of Beta once linking and syncing have run reliably for a while; consider a friend-request based verify as an alternative to the About me code.
 - **IGDB** (needs a free Twitch developer key → SecureString `/nerdcred/igdb-client-id` + `/nerdcred/igdb-client-secret`): add as a search provider in `lib/search.js` (all platforms, incl. PlayStation games nobody has synced) and use it for complete series lists. Before launch: credit "IGDB.com" on the site, and because of affiliate links apply for IGDB's free commercial partnership.
 

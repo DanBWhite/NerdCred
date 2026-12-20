@@ -7,8 +7,9 @@
 | `/api/auth/logout` | GET | — | Clears session, redirects to Cognito logout | — |
 | `/api/link/steam` | GET | member | Redirects to Steam OpenID | — |
 | `/api/link/steam/callback` | GET | member | Verifies OpenID response, stores Steam ID, starts sync | Steam OpenID; `linked_accounts` |
-| `/api/link/playstation/start` | POST `{onlineId}` | member | Validates the PSN name, finds the account, refuses if another member owns it, issues/reuses a `NERD-XXXXXX` code (valid 1 day) | PSN profile API; `linked_accounts`, `psn_link_requests` |
-| `/api/link/playstation/verify` | POST | member | Re-reads the profile, checks the code is in **About me**, links the account, deletes the request, starts sync. Returns `{verified:false, error}` if not there yet | PSN profile API; `psn_link_requests`, `linked_accounts` |
+| `/api/link/playstation/start` | POST `{onlineId}` | member | Validates the PSN name, finds the account, refuses if another member has it **verified**; lookup failures return 424 with a JSON message (not 502, which Cloudflare replaces), issues/reuses a `NERD-XXXXXX` code (valid 1 day) | PSN profile API; `linked_accounts`, `psn_link_requests` |
+| `/api/link/playstation/verify` | POST | member | Re-reads the profile, checks the code is in **About me**, links it as **verified** via `linkPsnAccount` (evicts another member's unverified link), deletes the request, starts sync. Returns `{verified:false, error}` if not there yet | PSN profile API; `psn_link_requests`, `linked_accounts` |
+| `/api/link/playstation/quick` (new) | POST | member | Links the account found by `/start` straight away as **unverified** (keeps the request so they can verify later), starts sync. 409 if another member holds it; never downgrades a verified link | `psn_link_requests`, `linked_accounts`; `linkPsnAccount`, `startPlayStationSync` |
 | `/api/sync/[platform]` | GET / POST | member | GET: sync status. POST: start a sync (202). `platform` = `steam` or `playstation`, anything else 404 | `linked_accounts`; `startSteamSync` / `startPlayStationSync` |
 | `/api/leaderboard?scope=` | GET | member (401 otherwise) | Rows for `friends`, `global`, `steam` (global ones only at 50+ members) | `user_cred`, `users`, `friendships` |
 | `/api/account/delete` | POST | member | Deletes the user (cascades to everything they own), clears session, 303 to `/?account=deleted` | `users` |

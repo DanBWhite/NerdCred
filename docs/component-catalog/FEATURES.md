@@ -13,7 +13,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 
 ## Platforms & syncing
 - **Steam**: link via Steam sign-in; full library, achievements and global rarity. Nightly refresh.
-- **PlayStation (Beta)**: enter your PSN name, put a `NERD-XXXXXX` code in "About me" to prove it's yours. Needs NerdCred's own PSN token (`/nerdcred/psn-npsso`, renew ~every 2 months).
+- **PlayStation (Beta)**: enter your PSN name and tap **Link now**: trophies show straight away as **unverified** (they don't count toward cred, leaderboards or community posting). To count them, put a `NERD-XXXXXX` code in "About me" and tap Check, now or later from Platforms. Verifying claims the account back from anyone who linked it unverified (their link and its trophies are removed); a verified account can't be linked by anyone else. Needs NerdCred's own PSN token (`/nerdcred/psn-npsso`, renew ~every 2 months).
 - **Coming soon:** Xbox, GOG, RetroAchievements, Apple.
 - **Rules:** we only ever look up data for people who linked their own account (Steam terms §2).
 
@@ -49,7 +49,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 ## Community
 - **Hunting board** (/community) for everyone; each game gets its own board once **20 NerdCred members** play it (progress bar until then).
 - Game pages show the game's **most-watched YouTube videos** (saved, refreshed monthly) and a **Find it on Reddit** link (no Reddit API, just a link).
-- **Who can post:** signed-in members with a linked **Steam or PlayStation** account who have ticked **"I'm 13 or older"** and accepted the rules.
+- **Who can post:** signed-in members with a linked **Steam or verified PlayStation** account who have ticked **"I'm 13 or older"** and accepted the rules.
 - **Limits:**
   - Word filter blocks slurs (add more words with the `BLOCKED_WORDS` setting).
   - Accounts younger than 7 days can't post links and can post 3 times an hour (others 20).

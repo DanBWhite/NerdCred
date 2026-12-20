@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { lookupPsnProfile, isValidOnlineId, newVerifyCode, psnConfigured } from '@/lib/psn'
+import { lookupPsnProfile, isValidOnlineId, newVerifyCode, psnConfigured, psnLookupError } from '@/lib/psn'
 import { userFromRequest } from '@/lib/users'
 import { query } from '@/lib/db'
 
@@ -19,12 +19,13 @@ export async function POST(request) {
     profile = await lookupPsnProfile(id)
   } catch (err) {
     console.error('[psn] lookup failed', err)
-    return NextResponse.json({ error: 'Couldn’t reach PlayStation right now. Please try again in a few minutes.' }, { status: 502 })
+    // 424, not 502: Cloudflare swaps 502 bodies for its own page and the member only sees "Something went wrong"
+    return NextResponse.json({ error: psnLookupError(err) }, { status: 424 })
   }
   if (!profile) return NextResponse.json({ error: `No PlayStation account called “${id}”. Check the spelling.` }, { status: 404 })
 
   const { rows } = await query(
-    `SELECT user_id FROM linked_accounts WHERE platform = 'playstation' AND external_id = $1`, [profile.accountId])
+    `SELECT user_id FROM linked_accounts WHERE platform = 'playstation' AND external_id = $1 AND verified`, [profile.accountId])
   if (rows[0] && rows[0].user_id !== user.id) {
     return NextResponse.json({ error: 'That PlayStation account is already linked to another NerdCred member.' }, { status: 409 })
   }
