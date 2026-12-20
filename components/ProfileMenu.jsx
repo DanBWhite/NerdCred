@@ -2,7 +2,7 @@
 
 import UserAvatar from './UserAvatar'
 
-import { HomeIcon, TrophyIcon, GamepadIcon, CheckIcon, LinkIcon, CompassIcon, HeartIcon, ShieldIcon } from './Icons'
+import { StarIcon, HomeIcon, TrophyIcon, GamepadIcon, CheckIcon, LinkIcon, CompassIcon, HeartIcon, ShieldIcon } from './Icons'
 
 import { useEffect, useRef, useState } from 'react'
 
@@ -106,6 +106,7 @@ export default function ProfileMenu({ user, founding = false }) {
             <nav className="pm-nav" aria-label="Your pages">
               <a href="/"><HomeIcon size={16} />My cred</a>
               <a href="/me/profile"><TrophyIcon size={16} />Profile, titles & platforms</a>
+              <a href="/me/card"><StarIcon size={16} />My cred card</a>
               <a href="/me/achievements"><TrophyIcon size={16} />Achievements</a>
               <a href="/me/games"><GamepadIcon size={16} />Games</a>
               <a href="/me/wishlist"><HeartIcon size={16} />Wish list</a>

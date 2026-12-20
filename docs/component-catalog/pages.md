@@ -79,3 +79,13 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 
 ## `app/layout.js`
 - Global HTML shell. The theme is rendered on the server from the `nc_theme` cookie; an inline script also applies `nerdcred-theme`, `nerdcred-accent` and `nerdcred-main` from localStorage before paint and keeps the cookie in sync (so every page load, including Deals sort/filter links, keeps your theme). Loads `globals.css` and, when configured, the AdSense script.
+
+## `/card/[code]` — `app/card/[code]/page.js` (new)
+- **Key features:** someone's shared **cred card** (code = their invite code). Visitors get **Sign up and be friends** (signed out) or **Add friend** (signed in), both through `/invite/<code>`; the owner sees **Customize it**. Link previews (Open Graph) show name, cred, level and stats. 404 for unknown codes or banned members.
+- **Queries:** `cardFor({ code })`, `currentUser()`.
+- **Structure:** `Nav` → `CredCard` + call to action → `Footer`.
+
+## `/me/card` — `app/me/card/page.js` (new)
+- **Key features:** edit your card (background, up to 3 pinned achievements) with a live preview, **Share my card** and **Open my card**.
+- **Queries:** `cardFor({ userId })`, `pinChoices(userId)`.
+- **Structure:** `MeShell active="profile"` → preview (`CredCard`, `ShareCard`) + `CardEditor`.

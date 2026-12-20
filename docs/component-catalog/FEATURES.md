@@ -112,6 +112,11 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Rules:** you can only wear titles, outfits and icons you've actually earned (checked on the server). Your title and avatar show in the menu, on your dashboard, on Explore, on leaderboards and on your community posts.
 - Art is NerdCred's own pixel nerd in genre outfits; never real characters.
 
+## Cred card (sharing)
+- Your **cred card** shows your avatar, name, title, level, Total Nerd Cred, Founding Hunter badge, achievements, games, 100% completions and platinums, plus up to **3 favourite achievements** you pin (picked from your rarest 40).
+- Pick one of 6 backgrounds (Midnight, Neon, Sunset, Forest, Gold, Retro grid) at **My cred card** (avatar menu, or "Customize my card" on My cred).
+- **Share my card** (My cred or the card page) opens your phone's share sheet, or copies the link. The link is `nerdcred.app/card/<your invite code>`: anyone with it sees your card; visitors get **Sign up and be friends**, which signs them up and adds you as friends (same as your invite link).
+
 ## Explore, About, Privacy
 - **My cred vs Explore:** My cred (`/`) is you: signed out it's the pitch, signed in your dashboard. **Explore** is for finding your next game.
 - **For you** (signed in): *Because you play* your top franchise (the rest of the series with Steam prices), *More from* the studio you play most, and *More* of your favourite style (the most specific genre in your playtime). Built from Steam store data, so it leans on your Steam games until IGDB is connected.
