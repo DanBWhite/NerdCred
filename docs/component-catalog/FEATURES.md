@@ -113,6 +113,9 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - Art is NerdCred's own pixel nerd in genre outfits; never real characters.
 
 ## Explore, About, Privacy
+- **My cred vs Explore:** My cred (`/`) is you: signed out it's the pitch, signed in your dashboard. **Explore** is for finding your next game.
+- **For you** (signed in): *Because you play* your top franchise (the rest of the series with Steam prices), *More from* the studio you play most, and *More* of your favourite style (the most specific genre in your playtime). Built from Steam store data, so it leans on your Steam games until IGDB is connected.
+- **Around the world:** Trending games, Multiplayer, Single-player and Indie picks (Steam's most played first, skipping games you own), then the other world rows.
 - **Can you get these too?** (Explore, always on): the rarest Steam achievements NerdCred hunters unlocked this week (else month, else ever), one per achievement, **no member names**: a challenge, not a leaderboard. Top hunters (with names) still waits for 50 members.
 - **Explore rows:** Trending games (Steam's live most-played chart, updated hourly; becomes all stores once IGDB is connected), Can you get these?, Trending on NerdCred, **Trending achievements** (unlocked by the most NerdCred hunters this week, else this month, else ever; any platform), **Latest Metacritic scores** (the newest released games with a Metacritic score, taken from Steam's store pages, so Steam games only), **Most popular deals** (Steam's most-played games on sale first, then games members own or wish for, then best rated).
 - /explore: the public landing page, with your cred card when signed in. **Trending on NerdCred** shows this week's most-unlocked games; if it's quiet, this month's, then members' all-time favourites. **Can you get these?** keeps showing even if Steam fails for some games.
