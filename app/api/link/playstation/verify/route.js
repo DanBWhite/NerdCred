@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { lookupPsnProfile, startPlayStationSync } from '@/lib/psn'
+import { lookupPsnProfile, startPlayStationSync, linkPsnAccount, psnLookupError } from '@/lib/psn'
 import { userFromRequest } from '@/lib/users'
 import { query } from '@/lib/db'
 
@@ -17,8 +17,9 @@ export async function POST(request) {
   let profile
   try {
     profile = await lookupPsnProfile(req.online_id)
-  } catch {
-    return NextResponse.json({ error: 'Couldn’t reach PlayStation right now. Please try again in a minute.' }, { status: 502 })
+  } catch (err) {
+    console.error('[psn] verify lookup failed', err)
+    return NextResponse.json({ error: psnLookupError(err) }, { status: 424 })
   }
   if (!profile || profile.accountId !== req.account_id) {
     return NextResponse.json({ error: 'That PlayStation account has changed. Start again.' }, { status: 409 })
@@ -30,17 +31,8 @@ export async function POST(request) {
     }, { status: 200 })
   }
 
-  const taken = await query(
-    `SELECT user_id FROM linked_accounts WHERE platform = 'playstation' AND external_id = $1`, [req.account_id])
-  if (taken.rows[0] && taken.rows[0].user_id !== user.id) {
-    return NextResponse.json({ error: 'That PlayStation account is already linked to another NerdCred member.' }, { status: 409 })
-  }
-  await query(
-    `INSERT INTO linked_accounts (user_id, platform, external_id, display_name, avatar_url)
-     VALUES ($1, 'playstation', $2, $3, $4)
-     ON CONFLICT (user_id, platform) DO UPDATE SET external_id = EXCLUDED.external_id,
-       display_name = EXCLUDED.display_name, avatar_url = EXCLUDED.avatar_url, sync_status = 'never', sync_message = NULL`,
-    [user.id, req.account_id, profile.onlineId, profile.avatar])
+  const linked = await linkPsnAccount(user.id, profile, true)
+  if (linked.error) return NextResponse.json({ error: linked.error }, { status: 409 })
   await query('DELETE FROM psn_link_requests WHERE user_id = $1', [user.id])
   await startPlayStationSync(user.id)
   return NextResponse.json({ verified: true })

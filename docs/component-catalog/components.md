@@ -11,7 +11,7 @@
 | **ScoreHero** | server | Big cred number, level bar, stat chips that link to `/me/*` | `dashboardFor().profile` | dashboard |
 | **Platforms** | server | Card per platform (Steam, Xbox, PlayStation Beta, GOG, RetroAchievements coming soon, Apple): linked/connect, counts, progress, sync status, **SyncButton**, Beta tag for PlayStation; PlayStation connect → `/link/playstation` | `dashboardFor().platforms` | dashboard |
 | **SyncButton** (was SteamSync) | client | "Sync now" for any platform; polls status every 3s; reloads when done | `/api/sync/[platform]` | Platforms, /me/platforms |
-| **PsnLinkFlow** (new) | client | Step 1 enter PSN Online ID → step 2 show code (tap to copy) + where to paste it → Check → linked | `/api/link/playstation/start`, `/verify` | /link/playstation |
+| **PsnLinkFlow** | client | Step 1 enter PSN Online ID → step 2 **Link now** (unverified) or open **Verify with your About me** (code, tap to copy, Check) → linked | `/api/link/playstation/start`, `/quick`, `/verify` |
 | **FranchiseCreds** | server | Your series (2+ owned games with the same series name): finished count and cred; gold medal when all are 100% | `dashboardFor().franchises` | dashboard |
 | **NextUp** | client | Tabbed recommendations: **Almost there**, **Finish the series**, **Because you play <genre>**. Each card links to the game page and shows cred to gain and/or price with % off. Exports `PriceTag` | `dashboardFor().recommendations` (from `lib/recommend.js`) | dashboard |
 | **Leaderboard** | client | Scope tabs (Friends / Global / Steam), your row highlighted, invite CTA, "global unlocks at 50 members" note | `/api/leaderboard?scope=` | dashboard |

@@ -1112,3 +1112,11 @@ details[open] > summary .chev { transform: rotate(180deg); }
   .with-rail:has(> .rail:empty) { display: block; padding-right: 0; max-width: none; }
   .with-rail:has(> .rail:empty) > main { max-width: 1560px; margin: 0 auto; padding-left: 28px; padding-right: 28px; }
 }
+
+/* PlayStation: optional About me verification */
+.psn-verify { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 12px; }
+.psn-verify[open] { gap: 12px; }
+.psn-verify summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+.psn-verify > * + * { margin-top: 12px; }
+.psn-verify .btn-ghost { align-self: flex-start; }
+.unverified { color: var(--warn, #ffc94d); font-weight: 700; }

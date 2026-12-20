@@ -17,7 +17,7 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 - **Key features:** library views behind the dashboard's stat chips.
   - Achievements: sort recent/rarest, filter by game, 100 per page. The game name on each card opens the game page.
   - Games: show all / in progress / completed; sort by progress, playtime, recent, name. Each card opens the game page.
-  - Platforms: each linked account, sync status, **SyncButton**, PlayStation Beta tag and PSNProfiles link.
+  - Platforms: each linked account, sync status, **SyncButton**, PlayStation Beta tag and PSNProfiles link, and for unverified PlayStation links an **Unverified** tag with a "Verify to count toward cred" link.
 - **Queries:** `myAchievements`, `myGames`, `myPlatforms` in `lib/library.js`.
 - **Structure:** each wraps its content in `MeShell` (Nav with Library active, back link, heading, footer). Redirects to sign-in if signed out.
 

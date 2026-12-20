@@ -37,8 +37,24 @@ export default function PsnLinkFlow() {
     else if (json?.error) setError(json.error)
   }
 
+  async function quick() {
+    const json = await post('/api/link/playstation/quick')
+    if (json?.linked) setStep('quick')
+  }
+
   async function copy() {
     try { await navigator.clipboard.writeText(info.code); setCopied(true); setTimeout(() => setCopied(false), 2000) } catch {}
+  }
+
+  if (step === 'quick') {
+    return (
+      <div className="card psn-step">
+        <h2>✓ PlayStation linked</h2>
+        <p>Your trophies are syncing now — big libraries take a few minutes. They show as <b>unverified</b>, so they don’t
+          count toward your cred or the leaderboards yet. Verify any time from <a href="/me/platforms">Platforms</a>.</p>
+        <a className="btn-primary" href="/">Back to my dashboard</a>
+      </div>
+    )
   }
 
   if (step === 'done') {
@@ -66,20 +82,26 @@ export default function PsnLinkFlow() {
 
       {step === 'code' && info && (
         <div className="card psn-step">
-          <h2><b>2</b> Add this code to your About me</h2>
+          <h2><b>2</b> Link it</h2>
           <div className="psn-found">
             {info.avatar && <img src={info.avatar} alt="" />}
             <span>Found <b>{info.onlineId}</b></span>
           </div>
-          <button type="button" className="psn-code" onClick={copy} title="Copy">
-            {info.code} <span>{copied ? '✓ Copied' : 'Copy'}</span>
-          </button>
-          <ol className="psn-how">
-            <li>On your PS5: <b>Profile → Edit Profile → About me</b>. In the PlayStation App: <b>Profile → Edit profile → About me</b>.</li>
-            <li>Paste the code anywhere in it and save.</li>
-            <li>Come back and tap <b>Check</b>. It can take a few minutes to show up.</li>
-          </ol>
-          <button type="button" className="btn-primary" onClick={verify} disabled={busy}>{busy ? 'Checking…' : 'Check'}</button>
+          <button type="button" className="btn-primary" onClick={quick} disabled={busy}>{busy ? 'Linking…' : 'Link now'}</button>
+          <p className="muted small">Your trophies show straight away as <b>unverified</b>. To count them toward your cred and
+            the leaderboards, verify below now or later.</p>
+          <details className="psn-verify">
+            <summary>Verify with your About me (for the leaderboard)</summary>
+            <button type="button" className="psn-code" onClick={copy} title="Copy">
+              {info.code} <span>{copied ? '✓ Copied' : 'Copy'}</span>
+            </button>
+            <ol className="psn-how">
+              <li>On your PS5: <b>Profile → Edit Profile → About me</b>. In the PlayStation App: <b>Profile → Edit profile → About me</b>.</li>
+              <li>Paste the code anywhere in it and save.</li>
+              <li>Come back and tap <b>Check</b>. It can take a few minutes to show up. You can remove the code afterwards.</li>
+            </ol>
+            <button type="button" className="btn-ghost" onClick={verify} disabled={busy}>{busy ? 'Checking…' : 'Check'}</button>
+          </details>
         </div>
       )}
 
