@@ -11,10 +11,11 @@ function withSteamBackup(sources) {
   return appid ? [...list, `/api/art/steam/${appid}`] : list
 }
 
-export default function GameArt({ sources = [], alt, className = '' }) {
+export default function GameArt({ sources = [], alt, className = '', hideOnFail = false }) {
   const [i, setI] = useState(0)
   const src = withSteamBackup(sources)[i]
   if (!src) {
+    if (hideOnFail) return null
     return <div className={`art-fallback ${className}`} aria-label={alt}><span>{alt}</span></div>
   }
   return (
