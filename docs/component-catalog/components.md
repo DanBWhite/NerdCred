@@ -19,7 +19,7 @@
 | **Trending** | server | Each row links to its game page. |
 | **Trending (layout)** | server | Feed of recent unlocks (you + friends) and the week's most-hunted game | `dashboardFor().trending` | dashboard |
 | **Notice** | server | One-line banners from query params (friend added, Steam/PSN linked, account deleted, auth errors) | `searchParams` | dashboard |
-| **Landing** | server | Every game card (most played, Can you get these?, trending, rarest unlocks) links to its game page. |
+| **Landing** | server | Every game card (most played, Can you get these?, trending, rarest unlocks) links to its game page. Rows in order: **Trending games** (Steam's live most-played chart for now), Can you get these?, Trending on NerdCred, **Trending achievements**, **Latest Metacritic scores** (score badge + release date), **Most popular deals** (deal cards with % off, price, score; link to /deals) |
 | **Landing (layout)** | server | Hero, "Most played on Steam" rail, "Can you get these?" rare challenges, trending, sign-in nudge, top hunters/rarest (at 50 members), final CTA. `signedIn` swaps CTAs; `summary` slot shows CredSummary | `landingData()` | `/`, `/explore` |
 | **Rail** | client | Horizontal scroller with arrow buttons | children | Landing |
 | **GameArt** | client | Image with fallback chain (header → capsule → icon → `/api/art/steam/<appid>` for Steam games → coloured placeholder) | `sources` | many |

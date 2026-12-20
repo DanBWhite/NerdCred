@@ -1136,3 +1136,16 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .gp-dlc summary h3 { display: flex; align-items: center; gap: 8px; }
 .dlc-tag { font-size: 10px; font-weight: 800; letter-spacing: .8px; padding: 3px 6px; border-radius: 6px;
   background: var(--panel2); border: 1px solid var(--line); color: var(--muted); }
+
+/* Explore: trending achievements, latest Metacritic scores, popular deals */
+.tach { flex: 0 0 260px; display: flex; gap: 12px; padding: 14px; align-items: flex-start; scroll-snap-align: start; color: inherit; }
+.tach:hover { border-color: var(--accent-line); }
+.tach-icon { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; flex: none; }
+.tach-body { min-width: 0; }
+.tach-rank { font-size: 11px; font-weight: 900; color: var(--accent); }
+.tach-name { font-weight: 800; line-height: 1.25; margin-top: 2px; }
+.tach-game { color: var(--muted); font-size: 13px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tach-meta { color: var(--muted); font-size: 12px; margin-top: 6px; }
+.score-card .mc.big { position: absolute; top: 10px; left: 10px; z-index: 1; font-size: 15px; min-width: 34px; height: 30px; border-radius: 8px; }
+.rail-track > .deal { flex: 0 0 240px; scroll-snap-align: start; }
+.rail-head p a { color: var(--accent); }

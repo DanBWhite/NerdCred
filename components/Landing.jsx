@@ -4,7 +4,7 @@ import Rail from './Rail'
 const fmt = n => (n >= 999500 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}K` : String(n))
 
 export default function Landing({ data, canSignIn, signedIn = false, summary = null }) {
-  const { popular, challenges = [], trending, rarest, hunters, stats } = data
+  const { popular, challenges = [], trending, rarest, hunters, stats, scores = [], trendingAch = [], deals = [] } = data
   const heroArt = popular.games.slice(0, 6)
   const cta = signedIn ? '/' : canSignIn ? '/api/auth/login' : '#'
 
@@ -36,10 +36,10 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
         </div>
       </section>
 
-      {/* ---------- Most played ---------- */}
+      {/* ---------- Trending games (Steam's live charts for now; all stores once IGDB is connected) ---------- */}
       <Rail
-        title="Most played on Steam right now"
-        subtitle={popular.live ? 'Live from Steam’s charts · updated hourly' : 'Fan favourites on Steam'}
+        title="Trending games"
+        subtitle={popular.live ? 'Most played right now · live from Steam’s charts, updated hourly' : 'Fan favourites on Steam'}
       >
         {popular.games.map(g => (
           <a className="capsule" key={g.appid} href={`/game/steam/${g.appid}`}>
@@ -87,6 +87,62 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
                   <div className="wide-name">{g.name}</div>
                   <div className="wide-meta">{g.unlocks.toLocaleString()} unlocks · {g.hunters.toLocaleString()} hunter{g.hunters === 1 ? '' : 's'}</div>
                 </div>
+              </div>
+            </a>
+          ))}
+        </Rail>
+      )}
+
+      {/* ---------- Trending achievements (members, any platform) ---------- */}
+      {trendingAch.length > 0 && (
+        <Rail title="Trending achievements"
+          subtitle={{ week: 'Unlocked by the most hunters this week', month: 'Unlocked by the most hunters this month', all: 'Unlocked by the most NerdCred hunters' }[trendingAch[0].period]}>
+          {trendingAch.map((a, i) => (
+            <a className="tach card" key={`${a.href}-${a.name}`} href={a.href}>
+              {a.icon ? <GameArt sources={[a.icon]} alt="" className="tach-icon" /> : <div className="tach-icon art-fallback" />}
+              <div className="tach-body">
+                <span className="tach-rank">#{i + 1}</span>
+                <div className="tach-name">{a.name}</div>
+                <div className="tach-game">{a.game}</div>
+                <div className="tach-meta">{a.hunters.toLocaleString()} hunter{a.hunters === 1 ? '' : 's'}{a.percent != null ? ` · ${a.percent < 1 ? a.percent.toFixed(2) : a.percent.toFixed(1)}% of players` : ''}</div>
+              </div>
+            </a>
+          ))}
+        </Rail>
+      )}
+
+      {/* ---------- Latest Metacritic scores (Metacritic's score from Steam's store pages) ---------- */}
+      {scores.length > 0 && (
+        <Rail title="Latest Metacritic scores" subtitle="Newest releases with a critic score">
+          {scores.map(g => (
+            <a className="capsule score-card" key={g.appid} href={`/game/steam/${g.appid}`}>
+              <GameArt sources={[g.capsule, g.header]} alt={g.name} className="capsule-img" />
+              <span className={`mc big ${g.score >= 75 ? 'good' : g.score >= 50 ? 'ok' : 'bad'}`} title="Metacritic">{g.score}</span>
+              <div className="capsule-info">
+                <div className="capsule-name">{g.name}</div>
+                <div className="capsule-meta">{new Date(g.released + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</div>
+              </div>
+            </a>
+          ))}
+        </Rail>
+      )}
+
+      {/* ---------- Most popular deals ---------- */}
+      {deals.length > 0 && (
+        <Rail title="Most popular deals" subtitle={<>Popular games on sale right now · <a href="/deals">See all deals →</a></>}>
+          {deals.map(d => (
+            <a className="deal" key={d.appid} href={d.href} data-track="explore deal">
+              <div className="deal-art">
+                <GameArt sources={[d.art.header, d.art.capsule]} alt={d.name} className="art-img" />
+                <span className="disc deal-badge">-{d.discount}%</span>
+              </div>
+              <div className="deal-body">
+                <b className="deal-name">{d.name}</b>
+                <div className="deal-meta">
+                  {d.metacritic ? <span className={`mc ${d.metacritic >= 75 ? 'good' : d.metacritic >= 50 ? 'ok' : 'bad'}`} title="Metacritic">{d.metacritic}</span> : null}
+                  {d.genres.map(g => <em key={g}>{g}</em>)}
+                </div>
+                <div className="deal-price"><s>{d.was}</s><b>{d.price}</b></div>
               </div>
             </a>
           ))}

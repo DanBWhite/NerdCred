@@ -27,6 +27,8 @@ Slots are built: desktop right rail + footer, phones one in-page box + footer. O
 
 ## Store prices & affiliates
 - **IGDB search switch** (waiting on you): create the IGDB key (Twitch developer console) → tell Claude → search switches to IGDB (all platforms). Non-commercial until affiliate links go live.
+- **Explore: trending across all stores** (after the IGDB key): switch the Trending games row from Steam's chart to IGDB's popularity scores, which cover PlayStation, Xbox, Nintendo and PC.
+- **Explore: critic scores beyond Steam** (optional): OpenCritic's official API (small free tier) for PlayStation/Xbox/Nintendo exclusives. Metacritic has no API and its terms forbid scraping.
 - **IGDB partnership before affiliates** (waiting on you): before turning on affiliate links, email partner@igdb.com (from hello@nerdcred.app) describing NerdCred and the affiliate links; wait for their OK; keep the "IGDB.com" credit visible.
 - **Affiliate links** (deferred 2026-12-18). Apply to Humble, Fanatical, Green Man Gaming, Epic Support-A-Creator, Amazon Associates (console copies). Once approved, add the IDs in `storeLinks()` in `lib/store.js` and a "we may earn a commission" note on the game page. Affiliate IDs aren't secret.
 - **IsThereAnyDeal prices** (needs a free API key → save as SecureString `/nerdcred/itad-api-key`). Adds prices across ~30 stores and the historical low, for a real "% off vs market" on the game page. Today only Steam's own price and sale % are shown.
