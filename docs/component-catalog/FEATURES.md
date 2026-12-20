@@ -22,7 +22,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **100% completions** lives inside Achievements (Unlocked | 100% completions).
 
 ## Your games (/me/games)
-- Rows styled like the PlayStation app: no box around them (100% games get a gold outline), just the game art, name, % complete and a thin progress bar (gold when complete). Sort is a drop-down. PlayStation games show your platinum / gold / silver / bronze counts; Steam games show achievements unlocked.
+- Rows styled like the PlayStation app: no box around them (PlayStation platinums get a platinum outline and bar; other 100% games get gold), just the game art, name, % complete and a thin progress bar (gold when complete). Sort is a drop-down. PlayStation games show your platinum / gold / silver / bronze counts; Steam games show achievements unlocked.
 - Filter by platform (shown once you have 2+ linked), by progress (all, in progress, 100%). Sorted by **recently played** by default, then most played, closest to 100%, A–Z.
 - **Platinums**: only appears with PlayStation picked. Lists games where you earned the platinum trophy; those cards wear a 🏆 Platinum badge. Trophy types arrive with each PlayStation sync (existing members get them on their next sync).
 - **Mythics**: only appears with Xbox picked (once Xbox linking exists). Xbox Mythics come at 100%, so this shows completed Xbox games.
