@@ -3,7 +3,9 @@ import Rail from './Rail'
 
 const fmt = n => (n >= 999500 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}K` : String(n))
 
-export default function Landing({ data, canSignIn, signedIn = false, summary = null }) {
+// mode 'home': the signed-out home page (hero + world). mode 'explore': discovery, no hero; `intro` (For you rows)
+// goes first and `extraRows` (multiplayer / single-player / indie) after Trending games.
+export default function Landing({ data, canSignIn, signedIn = false, summary = null, mode = 'home', intro = null, extraRows = null }) {
   const { popular, challenges = [], trending, rarest, hunters, stats, scores = [], trendingAch = [], deals = [] } = data
   const heroArt = popular.games.slice(0, 6)
   const cta = signedIn ? '/' : canSignIn ? '/api/auth/login' : '#'
@@ -11,8 +13,9 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
   return (
     <div className="landing">
       {summary}
+      {intro}
       {/* ---------- Hero ---------- */}
-      <section className="hero-x">
+      {mode === 'home' && <section className="hero-x">
         <div className="hero-collage" aria-hidden="true">
           {heroArt.map(g => <GameArt key={g.appid} sources={[g.header]} alt="" className="collage-img" />)}
         </div>
@@ -34,7 +37,7 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
             </div>
           )}
         </div>
-      </section>
+      </section>}
 
       {/* ---------- Trending games (Steam's live charts for now; all stores once IGDB is connected) ---------- */}
       <Rail
@@ -52,6 +55,8 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
           </a>
         ))}
       </Rail>
+
+      {extraRows}
 
       {/* ---------- Rare achievement challenges (Steam-wide, anonymous stats) ---------- */}
       {challenges.length > 0 && (

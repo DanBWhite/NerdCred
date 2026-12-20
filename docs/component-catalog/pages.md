@@ -9,9 +9,9 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 - **Structure:** reads the session with `currentUser()`, picks one of the two layouts. Search params (`?friend=added`, `?steam=linked`, `?psn=linked`, …) drive the `Notice` banner.
 
 ## `/explore` — `app/explore/page.js` (new)
-- **Key features:** the public landing page, reachable while signed in. Signed-in members get a **CredSummary** card on top (cred, level/title, rank, progress bar, top 3 stats, dashboard + invite buttons). Sign-in calls to action become "Go to my dashboard" / "See my rarest"; the sign-in nudge and final CTA are hidden.
-- **Queries:** `landingData()` and, if signed in, `dashboardFor(user)` (in parallel; summary failure doesn't break the page).
-- **Structure:** `Nav active="explore"` → `AccentSync` → `Landing summary={<CredSummary/>}` → `Footer`. The logo links here when signed in.
+- **Key features:** **discovery**, separate from My cred. Signed in: **For you** rows from your library: *Because you play <your top franchise>* (rest of the series from Steam, with prices; link to the franchise page), *More from <the studio you play most>*, *More <your most specific genre>* (broad ones like Action skipped). Then **Around the world**: Trending games, **Multiplayer**, **Single-player**, **Indie**, plus the existing rows (Can you get these?, trending achievements, Metacritic, deals, rare unlocks). Signed out: the world rows with a sign-in prompt. No home-page hero.
+- **Queries:** `landingData()`, `forYou(userId)` and `worldRows(userId)` from `lib/discover.js` in parallel (each fails soft to an empty list).
+- **Structure:** `Nav active="explore"` → `Landing mode="explore" intro={heading + For you DiscoverRows} extraRows={world DiscoverRows}` → `Footer`. The signed-out home page (`/`) keeps `Landing mode="home"` with the hero.
 
 ## `/me/achievements`, `/me/games`, `/me/platforms` — `app/me/*/page.js`
 - **Key features:** library views behind the dashboard's stat chips.

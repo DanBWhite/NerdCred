@@ -27,6 +27,7 @@ Slots are built: desktop right rail + footer, phones one in-page box + footer. O
 
 ## Store prices & affiliates
 - **IGDB search switch** (waiting on you): create the IGDB key (Twitch developer console) → tell Claude → search switches to IGDB (all platforms). Non-commercial until affiliate links go live.
+- **Migrate game metadata from Steam to IGDB** (after the IGDB key; for you to green-light): move search, game info (name, art, developer/publisher, genres, single-player/multiplayer, release dates, franchises/series) and Explore's For you / world rows from Steam's store data to IGDB so they cover every platform (PlayStation, Xbox, Nintendo, PC, retro). **Not** moving: achievements/trophies (still from Steam, PlayStation and each platform's own API) and prices (Steam store, plus deal sources like IsThereAnyDeal).
 - **Explore: trending across all stores** (after the IGDB key): switch the Trending games row from Steam's chart to IGDB's popularity scores, which cover PlayStation, Xbox, Nintendo and PC.
 - **Explore: critic scores beyond Steam** (optional): OpenCritic's official API (small free tier) for PlayStation/Xbox/Nintendo exclusives. Metacritic has no API and its terms forbid scraping.
 - **IGDB partnership before affiliates** (waiting on you): before turning on affiliate links, email partner@igdb.com (from hello@nerdcred.app) describing NerdCred and the affiliate links; wait for their OK; keep the "IGDB.com" credit visible.
