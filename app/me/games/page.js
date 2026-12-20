@@ -64,7 +64,7 @@ export default async function Games({ searchParams }) {
       <div className="me-tools">
         <span>Show:</span>
         {shows.map(([id, label]) => <a key={id} href={qs({ show: id })} className={show === id ? 'on' : ''}>{label}</a>)}
-        <SortSelect value={sort} options={SORTS} keep={{ show, platform, series }} />
+        <SortSelect value={sort} options={platform === 'playstation' ? SORTS.map(([id, l]) => [id, id === 'playtime' ? 'Most trophies earned' : l]) : SORTS} keep={{ show, platform, series }} />
       </div>
       {games.length === 0 ? (
         <p className="empty card">{show === 'platinum'
