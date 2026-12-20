@@ -1131,3 +1131,8 @@ details[open] > summary .chev { transform: rotate(180deg); }
 
 /* Games: PlayStation platinum badge */
 .game-badge.plat { background: linear-gradient(135deg, #e8f1ff, #9fb7d9); color: #0d1a2e; }
+
+/* Game page: PlayStation DLC packs */
+.gp-dlc summary h3 { display: flex; align-items: center; gap: 8px; }
+.dlc-tag { font-size: 10px; font-weight: 800; letter-spacing: .8px; padding: 3px 6px; border-radius: 6px;
+  background: var(--panel2); border: 1px solid var(--line); color: var(--muted); }
