@@ -63,8 +63,40 @@ function AchList({ list }) {
   )
 }
 
-// Your achievements for one game: Unlocked / Still to get (easiest first) / All
+// PlayStation DLC: one collapsed box per add-on pack, below the base game. Hunters mostly skip these,
+// and the platinum (and NerdCred's 100%) only needs the base game.
+function DlcPack({ name, items }) {
+  const got = items.filter(a => a.unlocked)
+  const list = [...got, ...items.filter(a => !a.unlocked).sort((a, b) => (b.percent ?? -1) - (a.percent ?? -1))]
+  return (
+    <details className="card gp-ach collapsible gp-dlc">
+      <summary>
+        <h3><span className="dlc-tag">DLC</span> {name}</h3>
+        <span className="gp-sum">
+          <b className="ach-count">{got.length}/{items.length}</b>
+          <Chevron />
+        </span>
+      </summary>
+      <AchList list={list} />
+    </details>
+  )
+}
+
+// Base game first; DLC packs (PlayStation) in their own collapsed boxes underneath
 export default function GameAchievements({ items, owned = true, totalCred = 0 }) {
+  const base = items.filter(a => !a.dlc)
+  const packs = [...new Set(items.filter(a => a.dlc).map(a => a.dlc))]
+  if (!packs.length) return <BaseAchievements items={items} owned={owned} totalCred={totalCred} />
+  return (
+    <>
+      {base.length > 0 && <BaseAchievements items={base} owned={owned} totalCred={totalCred} />}
+      {packs.map(name => <DlcPack key={name} name={name} items={items.filter(a => a.dlc === name)} />)}
+    </>
+  )
+}
+
+// Your achievements for one game: Unlocked / Still to get (easiest first) / All
+function BaseAchievements({ items, owned = true, totalCred = 0 }) {
   const unlocked = items.filter(a => a.unlocked)
   const locked = items.filter(a => !a.unlocked).sort((a, b) => (b.percent ?? -1) - (a.percent ?? -1))
   const tabs = [['unlocked', `Unlocked · ${unlocked.length}`, unlocked], ['locked', `Still to get · ${locked.length}`, locked], ['all', `All · ${items.length}`, [...unlocked, ...locked]]]
