@@ -8,6 +8,8 @@ export const metadata = {
   description: 'Every achievement, every platform, one score. Track your games and compete with friends.',
 }
 
+const ACCENTS = ['steam', 'xbox', 'playstation', 'gog']
+
 // Runs before the page paints so the saved theme never flashes the wrong colours.
 const themeScript = `
 try {
@@ -19,18 +21,22 @@ try {
   var a = localStorage.getItem('nerdcred-accent');
   var m = localStorage.getItem('nerdcred-main');
   if (m) document.documentElement.dataset.main = m;
-  if (a && a !== 'auto' && a !== 'nerdcred') document.documentElement.dataset.accent = a;
-  else if ((!a || a === 'auto') && m) document.documentElement.dataset.accent = m;
+  var acc = (a && a !== 'auto' && a !== 'nerdcred') ? a : ((!a || a === 'auto') && m) ? m : '';
+  if (acc) document.documentElement.dataset.accent = acc; else delete document.documentElement.dataset.accent;
+  if (document.cookie.indexOf('nc_accent=' + (acc || 'none')) < 0) document.cookie = 'nc_accent=' + (acc || 'none') + '; path=/; max-age=31536000; samesite=lax; secure';
 } catch (e) {}
 `
 
 // The theme is kept in localStorage and mirrored to the nc_theme cookie, so the server can send
 // every page already in the right theme (no flash, and nothing can fall back to dark).
 export default async function RootLayout({ children }) {
-  const saved = (await cookies()).get('nc_theme')?.value
-  const theme = saved === 'light' ? 'light' : 'dark'
+  const jar = await cookies()
+  const theme = jar.get('nc_theme')?.value === 'light' ? 'light' : 'dark'
+  // Accent colour is mirrored to a cookie too, so every page arrives already tinted (no flip on navigation)
+  const accentCookie = jar.get('nc_accent')?.value
+  const accent = ACCENTS.includes(accentCookie) ? accentCookie : undefined
   return (
-    <html lang="en" data-theme={theme} suppressHydrationWarning>
+    <html lang="en" data-theme={theme} data-accent={accent} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {adsenseClient() && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient()}`} crossOrigin="anonymous" />}

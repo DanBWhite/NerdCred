@@ -69,6 +69,7 @@ export default function ProfileMenu({ user, founding = false }) {
     const value = id === 'auto' ? root.dataset.main : id === 'nerdcred' ? null : id
     if (value) root.dataset.accent = value
     else delete root.dataset.accent
+    document.cookie = `nc_accent=${value || 'none'}; path=/; max-age=31536000; samesite=lax; secure`
     setAccent(id)
   }
 
