@@ -98,6 +98,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - Art is NerdCred's own pixel nerd in genre outfits; never real characters.
 
 ## Explore, About, Privacy
+- **Explore rows:** Trending games (Steam's live most-played chart, updated hourly; becomes all stores once IGDB is connected), Can you get these?, Trending on NerdCred, **Trending achievements** (unlocked by the most NerdCred hunters this week, else this month, else ever; any platform), **Latest Metacritic scores** (the newest released games with a Metacritic score, taken from Steam's store pages, so Steam games only), **Most popular deals** (Steam's most-played games on sale first, then games members own or wish for, then best rated).
 - /explore: the public landing page, with your cred card when signed in. **Trending on NerdCred** shows this week's most-unlocked games; if it's quiet, this month's, then members' all-time favourites. **Can you get these?** keeps showing even if Steam fails for some games.
 - Game art: if Steam's usual picture address is missing (common for newer games), NerdCred asks Steam's store for the real one instead of showing a blank tile.
 - /about: the one-stop shop for nerds. /privacy: data, community, analytics, ads, YouTube, Steam and PlayStation notices.

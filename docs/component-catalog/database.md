@@ -13,6 +13,7 @@ Migrations live in `lib/schema.js` and run automatically on app start (advisory 
 | 13 | playstation: link without the About me code | `linked_accounts.verified` (default true); `user_cred` view skips achievements and completions from a platform whose link is unverified |
 | 14 | playstation: trophy type | `achievements.trophy_type` (platinum/gold/silver/bronze, PlayStation only); clears `games.achievements_synced_at` for PlayStation games so the next sync re-reads trophy lists |
 | 15 | playstation: DLC trophy groups | `achievements.trophy_group` ('default' = base game, '001'… = DLC), `games.trophy_groups` jsonb (pack names); `user_game_progress` view counts the base game only; PlayStation games re-read trophy lists on next sync |
+| 16 | steam store: release date | `steam_store.release_date` (date) + index on scored games by release date, for Explore's Latest Metacritic scores |
 | 10 | admin | `users.role` (member/moderator/admin), `users.banned_at`, `users.ban_reason`; `events` (views/clicks); `error_log`; `admin_seen` |
 | 9 | community | `game_videos(game_id, rank, video_id, title, channel)`, `games.videos_searched_at`, `users.community_ok_at`, `forum_threads`, `forum_posts`, `forum_reports` |
 | 8 | deals | `steam_store.metacritic`, `steam_store.deal_seen_at`, index on discounted games |
