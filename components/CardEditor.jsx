@@ -1,27 +1,55 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import GameArt from './GameArt'
 
-// Background + pinned achievements for your cred card. Saves straight away, then refreshes the preview.
-export default function CardEditor({ themes, theme: initialTheme, pins: initialPins, choices, max }) {
+const pct = p => (p == null ? '' : `${p < 1 ? p.toFixed(2) : p.toFixed(1)}%`)
+
+// Card background + favourite achievements. Favourites: search your games (platinums and 100% first), open one,
+// then star achievements from it. Saves straight away and refreshes the preview.
+export default function CardEditor({ themes, theme: initialTheme, pinned: initialPinned, games, max }) {
   const router = useRouter()
   const [theme, setTheme] = useState(initialTheme)
-  const [pins, setPins] = useState(initialPins)
+  const [pinned, setPinned] = useState(initialPinned)        // [{ id, name, game, icon, percent }]
+  const [q, setQ] = useState('')
+  const [open, setOpen] = useState(null)                     // game id
+  const [lists, setLists] = useState({})                     // game id -> achievements | 'loading' | 'error'
   const [error, setError] = useState(null)
+
   async function save(body) {
     setError(null)
     const r = await fetch('/api/card', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
     const j = await r.json().catch(() => ({}))
-    if (!r.ok) setError(j.error || 'Couldn’t save that')
-    else router.refresh()
+    if (!r.ok) { setError(j.error || 'Couldn’t save that'); return false }
+    router.refresh(); return true
   }
   const pickTheme = id => { setTheme(id); save({ theme: id }) }
-  const togglePin = id => {
-    const next = pins.includes(id) ? pins.filter(p => p !== id) : pins.length >= max ? pins : [...pins, id]
-    if (next === pins) { setError(`You can pin ${max}. Unpin one first.`); return }
-    setPins(next); save({ pins: next })
+  async function setPins(next) {
+    const before = pinned
+    setPinned(next)
+    if (!(await save({ pins: next.map(p => p.id) }))) setPinned(before)
   }
+  const toggle = a => {
+    if (pinned.some(p => p.id === a.id)) return setPins(pinned.filter(p => p.id !== a.id))
+    if (pinned.length >= max) return setError(`You can pin ${max}. Remove one first.`)
+    setPins([...pinned, a])
+  }
+  async function openGame(id) {
+    setOpen(open === id ? null : id)
+    if (lists[id] && lists[id] !== 'error') return
+    setLists(l => ({ ...l, [id]: 'loading' }))
+    try {
+      const r = await fetch(`/api/card?game=${id}`)
+      const j = await r.json()
+      setLists(l => ({ ...l, [id]: r.ok ? j.items : 'error' }))
+    } catch { setLists(l => ({ ...l, [id]: 'error' })) }
+  }
+  const shown = useMemo(() => {
+    const s = q.trim().toLowerCase()
+    return (s ? games.filter(g => g.name.toLowerCase().includes(s)) : games).slice(0, 60)
+  }, [q, games])
+
   return (
     <div className="card-editor">
       <h3>Background</h3>
@@ -32,21 +60,62 @@ export default function CardEditor({ themes, theme: initialTheme, pins: initialP
           </button>
         ))}
       </div>
-      <h3>Favourite achievements <small>{pins.length}/{max}</small></h3>
-      {choices.length === 0 ? <p className="muted">Unlock some achievements and your rarest show up here to pin.</p> : (
-        <ul className="ce-pins">
-          {choices.map(c => (
-            <li key={c.id}>
-              <button type="button" className={pins.includes(c.id) ? 'on' : ''} onClick={() => togglePin(c.id)} aria-pressed={pins.includes(c.id)}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                {c.icon ? <img src={c.icon} alt="" /> : <i />}
-                <span><b>{c.name}</b><em>{c.game}{c.percent != null ? ` · ${c.percent < 1 ? c.percent.toFixed(2) : c.percent.toFixed(1)}%` : ''}</em></span>
-                <span className="ce-check">{pins.includes(c.id) ? '★' : '☆'}</span>
-              </button>
+
+      <h3>Favourite achievements <small>{pinned.length}/{max}</small></h3>
+      {pinned.length > 0 && (
+        <ul className="ce-pinned">
+          {pinned.map(p => (
+            <li key={p.id}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {p.icon ? <img src={p.icon} alt="" /> : <i />}
+              <span><b>{p.name}</b><em>{p.game}</em></span>
+              <button type="button" onClick={() => toggle(p)} aria-label={`Remove ${p.name}`}>×</button>
             </li>
           ))}
         </ul>
       )}
+      <input className="ce-search" type="search" placeholder="Search your games" value={q} onChange={e => setQ(e.target.value)} aria-label="Search your games" />
+      {shown.length === 0 ? <p className="muted">{games.length ? 'No games match.' : 'Unlock some achievements first.'}</p> : (
+        <ul className="ce-games">
+          {shown.map(g => {
+            const list = lists[g.id]
+            return (
+              <li key={g.id} className={open === g.id ? 'open' : ''}>
+                <button type="button" className="ce-game" onClick={() => openGame(g.id)} aria-expanded={open === g.id}>
+                  <GameArt sources={[g.art?.capsule, g.art?.header].filter(Boolean)} alt="" className="ce-game-art" />
+                  <span><b>{g.name}</b><em>{g.unlocked.toLocaleString()} unlocked</em></span>
+                  {g.platinum ? <span className="ce-tag plat">🏆 Platinum</span> : g.complete ? <span className="ce-tag gold">★ 100%</span> : null}
+                  <span className="ce-chev">{open === g.id ? '▴' : '▾'}</span>
+                </button>
+                {open === g.id && (
+                  <div className="ce-achs">
+                    {list === 'loading' || !list ? <p className="muted">Loading…</p>
+                      : list === 'error' ? <p className="form-error">Couldn’t load those. Try again.</p>
+                      : (
+                        <ul>
+                          {list.map(a => {
+                            const on = pinned.some(p => p.id === a.id)
+                            return (
+                              <li key={a.id}>
+                                <button type="button" className={on ? 'on' : ''} onClick={() => toggle(a)} aria-pressed={on}>
+                                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                                  {a.icon ? <img src={a.icon} alt="" /> : <i />}
+                                  <span><b>{a.name}</b><em>{a.type ? `${a.type} · ` : ''}{pct(a.percent)}{a.percent != null ? ' of players' : ''}</em></span>
+                                  <span className="ce-check">{on ? '★' : '☆'}</span>
+                                </button>
+                              </li>
+                            )
+                          })}
+                        </ul>
+                      )}
+                  </div>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+      )}
+      {games.length > shown.length && !q && <p className="muted small">Showing 60 of {games.length}. Search to find the rest.</p>}
       {error && <p className="form-error">{error}</p>}
     </div>
   )
