@@ -18,7 +18,7 @@ export function PostGate({ reason }) {
   const [rules, setRules] = useState(false)
   const [err, setErr] = useState(null)
   if (reason === 'signin') return <div className="gate card"><p>Sign in to join the conversation.</p><a className="btn-primary" href="/api/auth/login">Sign in</a></div>
-  if (reason === 'link') return <div className="gate card"><p>Link Steam or PlayStation to post. A real gaming account behind every post keeps spam out.</p><a className="btn-primary" href="/me/platforms">Link a platform</a></div>
+  if (reason === 'link') return <div className="gate card"><p>Link Steam or PlayStation to post. A real gaming account behind every post keeps spam out.</p><a className="btn-primary" href="/me/profile#platforms">Link a platform</a></div>
   return (
     <div className="gate card">
       <h4>Community rules</h4>

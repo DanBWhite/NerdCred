@@ -15,7 +15,7 @@ export default async function LinkPlayStation() {
     <>
       <Nav user={user} canSignIn />
       <main className="me link-psn">
-        <a className="back" href="/me/platforms">← Platforms</a>
+        <a className="back" href="/me/profile#platforms">← Platforms</a>
         <div className="me-head">
           <h1>Connect PlayStation <span className="beta big">Beta</span></h1>
           <p>Sony doesn’t offer an official way to share trophies, so — like PSNProfiles and Exophase — NerdCred reads your

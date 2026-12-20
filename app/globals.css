@@ -1149,3 +1149,8 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .score-card .mc.big { position: absolute; top: 10px; left: 10px; z-index: 1; font-size: 15px; min-width: 34px; height: 30px; border-radius: 8px; }
 .rail-track > .deal { flex: 0 0 240px; scroll-snap-align: start; }
 .rail-head p a { color: var(--accent); }
+/* Profile page: linked platforms section */
+.profile-platforms { margin-top: 32px; scroll-margin-top: 80px; }
+.profile-platforms .section-head { margin-bottom: 14px; }
+.profile-platforms .section-head h2 { font-size: 22px; font-weight: 800; letter-spacing: -.3px; }
+.profile-platforms .section-head p { margin-top: 4px; }
