@@ -15,11 +15,11 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 
 ## `/me/achievements`, `/me/games`, `/me/platforms` — `app/me/*/page.js`
 - **Key features:** library views behind the dashboard's stat chips.
-  - Achievements: sort recent/rarest, filter by game, 100 per page. The game name on each card opens the game page.
+  - Achievements: two views, **Unlocked** (sort recent/rarest, filter by game, 100 per page; the game name opens the game page) and **100% completions** (`?view=completed`: games with every achievement, 🏆/★ badge). The dashboard's 100% chip links here.
   - Games: **Platform** filter (only when 2+ platforms are linked); show all / in progress / completed, plus **Platinums** when PlayStation is picked (games where you earned the platinum, 🏆 badge) and **Mythics** when Xbox is picked (Xbox Mythics are earned at 100%, so it shows completed Xbox games); sort by **recently played (default)**, most played, closest to 100%, A–Z. Each card opens the game page.
   - Platforms: each linked account, sync status, **SyncButton**, PlayStation Beta tag and PSNProfiles link, and for unverified PlayStation links an **Unverified** tag with a "Verify to count toward cred" link.
 - **Queries:** `myAchievements`, `myGames`, `myPlatforms` in `lib/library.js`.
-- **Structure:** each wraps its content in `MeShell` (Nav with Library active, back link, heading, footer). Redirects to sign-in if signed out.
+- **Structure:** each is its own page (Profile & titles, Achievements, Games, Platforms, Wish list) wrapped in `MeShell` (Nav with Library active, back link, heading, footer; no shared tab row). Redirects to sign-in if signed out.
 
 ## `/me/wishlist` — `app/me/wishlist/page.js` (new)
 - **Key features:** your wish list as cards (art, platform, achievement count, price with % off, "Where to buy"), biggest discounts first, heart to remove. Games leave the list automatically once they're in your library. Tab in the library, link in the profile menu and phone menu.

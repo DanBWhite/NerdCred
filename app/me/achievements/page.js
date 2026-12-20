@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation'
 import MeShell from '@/components/MeShell'
 import GameArt from '@/components/GameArt'
 import { currentUser } from '@/lib/users'
-import { myAchievements } from '@/lib/library'
+import { myAchievements, myGames } from '@/lib/library'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'My achievements · NerdCred' }
@@ -14,6 +14,41 @@ export default async function Achievements({ searchParams }) {
   const user = await currentUser()
   if (!user) redirect('/api/auth/login')
   const sp = (await searchParams) || {}
+  const views = (
+    <div className="me-tools me-views">
+      <a href="/me/achievements" className={sp.view !== 'completed' ? 'on' : ''}>Unlocked</a>
+      <a href="/me/achievements?view=completed" className={sp.view === 'completed' ? 'on' : ''}>100% completions</a>
+    </div>
+  )
+  if (sp.view === 'completed') {
+    const games = await myGames(user.id, { show: 'completed', sort: 'recent' })
+    return (
+      <MeShell user={user} title="100% completions"
+        subtitle={`${games.length} game${games.length === 1 ? '' : 's'} with every achievement unlocked · +100 cred each`}>
+        {views}
+        {games.length === 0 ? (
+          <p className="empty card">No 100% games yet. Your Games page shows the ones you’re closest to.</p>
+        ) : (
+          <div className="game-grid">
+            {games.map(g => (
+              <a className="game-card card complete" key={g.id} href={g.href}>
+                <div className="game-art">
+                  {g.art ? <GameArt sources={[g.art.header, g.art.capsule]} alt={g.name} className="game-img" />
+                         : <div className="art-fallback game-img"><span>{g.name}</span></div>}
+                  {g.platinum ? <span className="game-badge plat">🏆 Platinum</span> : <span className="game-badge">★ 100%</span>}
+                </div>
+                <div className="game-body">
+                  <div className="game-name">{g.name}</div>
+                  <div className="game-meta">{g.unlocked} / {g.total} achievements</div>
+                  {g.cred > 0 && <div className="game-cred">{g.cred.toLocaleString()} cred</div>}
+                </div>
+              </a>
+            ))}
+          </div>
+        )}
+      </MeShell>
+    )
+  }
   const sort = sp.sort === 'rarest' ? 'rarest' : 'recent'
   const page = Math.max(1, Number(sp.page) || 1)
   const { total, items, pageSize } = await myAchievements(user.id, { sort, page, game: sp.game || null })
@@ -21,8 +56,9 @@ export default async function Achievements({ searchParams }) {
   const qs = o => `?${new URLSearchParams({ sort, ...(sp.game ? { game: sp.game } : {}), ...o })}`
 
   return (
-    <MeShell user={user} active="achievements" title="Achievements"
+    <MeShell user={user} title="Achievements"
       subtitle={`${total.toLocaleString()} unlocked${sp.game && items[0] ? ` in ${items[0].game}` : ''} · rarer achievements earn more cred`}>
+      {views}
       <div className="me-tools">
         <span>Sort:</span>
         <a href={qs({ sort: 'recent', page: 1 })} className={sort === 'recent' ? 'on' : ''}>Most recent</a>

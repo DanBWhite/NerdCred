@@ -17,6 +17,10 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Coming soon:** Xbox, GOG, RetroAchievements, Apple.
 - **Rules:** we only ever look up data for people who linked their own account (Steam terms §2).
 
+## Your pages
+- Profile & titles, Achievements, Games, Platforms and Wish list are separate pages, each reached from the profile menu or the phone menu.
+- **100% completions** lives inside Achievements (Unlocked | 100% completions).
+
 ## Your games (/me/games)
 - Filter by platform (shown once you have 2+ linked), by progress (all, in progress, 100%). Sorted by **recently played** by default, then most played, closest to 100%, A–Z.
 - **Platinums**: only appears with PlayStation picked. Lists games where you earned the platinum trophy; those cards wear a 🏆 Platinum badge. Trophy types arrive with each PlayStation sync (existing members get them on their next sync).

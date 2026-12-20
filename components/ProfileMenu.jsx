@@ -108,7 +108,6 @@ export default function ProfileMenu({ user, founding = false }) {
               <a href="/me/profile"><TrophyIcon size={16} />Profile & titles</a>
               <a href="/me/achievements"><TrophyIcon size={16} />Achievements</a>
               <a href="/me/games"><GamepadIcon size={16} />Games</a>
-              <a href="/me/games?show=completed"><CheckIcon size={16} />100% completions</a>
               <a href="/me/platforms"><LinkIcon size={16} />Platforms</a>
               <a href="/me/wishlist"><HeartIcon size={16} />Wish list</a>
               <a href="/explore"><CompassIcon size={16} />Explore</a>
