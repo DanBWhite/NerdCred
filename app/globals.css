@@ -1120,3 +1120,11 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .psn-verify > * + * { margin-top: 12px; }
 .psn-verify .btn-ghost { align-self: flex-start; }
 .unverified { color: var(--warn, #ffc94d); font-weight: 700; }
+
+/* Dashboard hero stat chips: keep the Deals pill style from leaking in and pushing them past the card edge */
+.chips .chip { height: auto; min-width: 0; white-space: normal; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 10px 14px; border-radius: 14px; cursor: default; }
+.chips .chip-link { cursor: pointer; }
+.chips .chip .t { overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
