@@ -11,7 +11,7 @@ const SHOWS = [['all', 'All'], ['in-progress', 'In progress'], ['completed', '10
 // Platform-only filters: PlayStation platinums; Xbox Mythics (earned at 100%, so they map to "completed")
 const EXTRA_SHOWS = { playstation: ['platinum', 'Platinums'], xbox: ['mythic', 'Mythics'] }
 const PLATFORM_NAMES = { steam: 'Steam', playstation: 'PlayStation', xbox: 'Xbox', gog: 'GOG', retro: 'RetroAchievements' }
-const SORTS = [['progress', 'Closest to 100%'], ['recent', 'Recently played'], ['playtime', 'Most played'], ['name', 'A–Z']]
+const SORTS = [['recent', 'Recently played'], ['playtime', 'Most played'], ['progress', 'Closest to 100%'], ['name', 'A–Z']]
 
 export default async function Games({ searchParams }) {
   const user = await currentUser()
@@ -22,7 +22,7 @@ export default async function Games({ searchParams }) {
   const extra = platform && EXTRA_SHOWS[platform]
   const shows = extra ? [...SHOWS, extra] : SHOWS
   const show = shows.some(([id]) => id === sp.show) ? sp.show : 'all'
-  const sort = SORTS.some(([id]) => id === sp.sort) ? sp.sort : 'progress'
+  const sort = SORTS.some(([id]) => id === sp.sort) ? sp.sort : 'recent'
   const games = await myGames(user.id, { show: show === 'mythic' ? 'completed' : show, sort, platform })
   const qs = o => {
     const q = { show, sort, ...(platform ? { platform } : {}), ...o }

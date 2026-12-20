@@ -18,9 +18,12 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Rules:** we only ever look up data for people who linked their own account (Steam terms §2).
 
 ## Your games (/me/games)
-- Filter by platform (shown once you have 2+ linked), by progress (all, in progress, 100%), and sort four ways.
+- Filter by platform (shown once you have 2+ linked), by progress (all, in progress, 100%). Sorted by **recently played** by default, then most played, closest to 100%, A–Z.
 - **Platinums**: only appears with PlayStation picked. Lists games where you earned the platinum trophy; those cards wear a 🏆 Platinum badge. Trophy types arrive with each PlayStation sync (existing members get them on their next sync).
 - **Mythics**: only appears with Xbox picked (once Xbox linking exists). Xbox Mythics come at 100%, so this shows completed Xbox games.
+
+## Accent colour
+- The site tints to your main platform (most achievements) unless you pick a colour in the profile menu. The choice is mirrored to an `nc_accent` cookie so every page is sent already tinted (no flicker between colours when you click around).
 
 ## Cred, levels & leaderboards
 - Each achievement is worth `10 + (100 − % of players who have it) × 0.9` cred; +100 for finishing a game to 100%.
