@@ -1149,3 +1149,30 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .score-card .mc.big { position: absolute; top: 10px; left: 10px; z-index: 1; font-size: 15px; min-width: 34px; height: 30px; border-radius: 8px; }
 .rail-track > .deal { flex: 0 0 240px; scroll-snap-align: start; }
 .rail-head p a { color: var(--accent); }
+/* Profile page: linked platforms section */
+.profile-platforms { margin-top: 32px; scroll-margin-top: 80px; }
+.profile-platforms .section-head { margin-bottom: 14px; }
+.profile-platforms .section-head h2 { font-size: 22px; font-weight: 800; letter-spacing: -.3px; }
+.profile-platforms .section-head p { margin-top: 4px; }
+
+/* Library rows: compact, PlayStation-app style */
+.game-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 10px; }
+.game-row { display: flex; gap: 14px; align-items: center; padding: 10px; color: inherit; transition: border-color .15s ease; }
+.game-row:hover { border-color: var(--accent-line); }
+.game-row.complete { border-color: color-mix(in srgb, var(--gold) 45%, transparent); }
+.gr-art { flex: none; width: 76px; height: 76px; border-radius: 10px; overflow: hidden; background: var(--panel2); }
+.gr-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gr-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.gr-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.gr-name { font-weight: 700; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.gr-pct { font-weight: 800; font-size: 18px; flex: none; }
+.gr-mid { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.gr-trophies { display: inline-flex; gap: 10px; font-size: 13px; font-weight: 700; }
+.gr-trophies span { display: inline-flex; align-items: center; gap: 3px; }
+.gr-trophies span.none { opacity: .45; }
+.gr-meta { color: var(--muted); font-size: 12px; }
+.gr-bar { height: 4px; background: var(--panel2); }
+@media (max-width: 720px) {
+  .game-list { grid-template-columns: 1fr; }
+  .gr-art { width: 64px; height: 64px; }
+}

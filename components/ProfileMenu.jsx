@@ -105,10 +105,9 @@ export default function ProfileMenu({ user, founding = false }) {
           {user && (
             <nav className="pm-nav" aria-label="Your pages">
               <a href="/"><HomeIcon size={16} />My cred</a>
-              <a href="/me/profile"><TrophyIcon size={16} />Profile & titles</a>
+              <a href="/me/profile"><TrophyIcon size={16} />Profile, titles & platforms</a>
               <a href="/me/achievements"><TrophyIcon size={16} />Achievements</a>
               <a href="/me/games"><GamepadIcon size={16} />Games</a>
-              <a href="/me/platforms"><LinkIcon size={16} />Platforms</a>
               <a href="/me/wishlist"><HeartIcon size={16} />Wish list</a>
               <a href="/explore"><CompassIcon size={16} />Explore</a>
               <a href="/about"><CompassIcon size={16} />About</a>

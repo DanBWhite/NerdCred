@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation'
 import MeShell from '@/components/MeShell'
+import GameRow from '@/components/GameRow'
 import GameArt from '@/components/GameArt'
 import { currentUser } from '@/lib/users'
 import { myGames, myPlatforms } from '@/lib/library'
@@ -63,27 +64,9 @@ export default async function Games({ searchParams }) {
           ? 'No 100% games yet. Check "In progress" for the ones you’re closest to.'
           : 'No games yet. Connect Steam on your dashboard and sync to see your library.'}</p>
       ) : (
-        <div className="game-grid">
-          {games.map(g => (
-            <a className={`game-card card${g.complete ? ' complete' : ''}`} key={g.id} href={g.href}>
-              <div className="game-art">
-                {g.art ? <GameArt sources={[g.art.header, g.art.capsule]} alt={g.name} className="game-img" />
-                       : <div className="art-fallback game-img"><span>{g.name}</span></div>}
-                {g.platinum ? <span className="game-badge plat">🏆 Platinum</span>
-                  : g.complete && <span className="game-badge">★ 100%</span>}
-              </div>
-              <div className="game-body">
-                <div className="game-name">{g.name}</div>
-                <div className="game-meta">
-                  {g.total > 0 ? `${g.unlocked} / ${g.total} achievements` : 'No achievements'}
-                  {g.playtimeHours > 0 ? ` · ${g.playtimeHours.toLocaleString()} h` : ''}
-                </div>
-                {g.total > 0 && <div className="bar thin"><i style={{ width: `${Math.round(g.progress * 100)}%` }} /></div>}
-                {g.cred > 0 && <div className="game-cred">{g.cred.toLocaleString()} cred</div>}
-              </div>
-            </a>
-          ))}
-        </div>
+        <div className="game-list">
+            {games.map(g => <GameRow key={g.id} g={g} />)}
+          </div>
       )}
     </MeShell>
   )

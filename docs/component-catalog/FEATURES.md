@@ -18,13 +18,17 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Rules:** we only ever look up data for people who linked their own account (Steam terms §2).
 
 ## Your pages
-- Profile & titles, Achievements, Games, Platforms and Wish list are separate pages, each reached from the profile menu or the phone menu.
+- **Profile** (titles, avatar and linked platforms in one page, from the avatar menu), Achievements, Games and Wish list are separate pages. The phone menu (☰) lists Achievements, Games and Wish list; Profile and Platforms are reached from your avatar.
 - **100% completions** lives inside Achievements (Unlocked | 100% completions).
 
 ## Your games (/me/games)
+- Compact rows like the PlayStation app: art, name, % complete and a progress bar. PlayStation games show your platinum / gold / silver / bronze counts; Steam games show achievements unlocked.
 - Filter by platform (shown once you have 2+ linked), by progress (all, in progress, 100%). Sorted by **recently played** by default, then most played, closest to 100%, A–Z.
 - **Platinums**: only appears with PlayStation picked. Lists games where you earned the platinum trophy; those cards wear a 🏆 Platinum badge. Trophy types arrive with each PlayStation sync (existing members get them on their next sync).
 - **Mythics**: only appears with Xbox picked (once Xbox linking exists). Xbox Mythics come at 100%, so this shows completed Xbox games.
+
+## PlayStation sync
+- One game failing (timeout, PlayStation rate limit, hidden title) no longer stops the whole sync: the other games finish, and the status says how many couldn't be read ("will retry on the next sync"). Rate limits and server hiccups are retried twice (4s, 8s) first.
 
 ## PlayStation DLC
 - PlayStation splits trophies into the base game and DLC packs. NerdCred shows the base game first on a game page; each DLC pack sits underneath in its own collapsed box ("DLC · pack name · 2/8").

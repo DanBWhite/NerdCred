@@ -51,7 +51,7 @@ export default function PsnLinkFlow() {
       <div className="card psn-step">
         <h2>✓ PlayStation linked</h2>
         <p>Your trophies are syncing now — big libraries take a few minutes. They show as <b>unverified</b>, so they don’t
-          count toward your cred or the leaderboards yet. Verify any time from <a href="/me/platforms">Platforms</a>.</p>
+          count toward your cred or the leaderboards yet. Verify any time from <a href="/me/profile#platforms">your Profile</a>.</p>
         <a className="btn-primary" href="/">Back to my dashboard</a>
       </div>
     )
