@@ -41,7 +41,7 @@ export default async function Achievements({ searchParams }) {
   if (sp.view === 'completed') {
     const games = await myGames(user.id, { show: 'completed', sort: 'recent', platform })
     return (
-      <MeShell user={user} title="100% completions"
+      <MeShell user={user} active="achievements" title="100% completions"
         subtitle={`${games.length} game${games.length === 1 ? '' : 's'} with every achievement unlocked · +100 cred each`}>
         {views}
         {games.length === 0 ? (
@@ -61,7 +61,7 @@ export default async function Achievements({ searchParams }) {
   const qs = o => `?${new URLSearchParams({ sort, ...(sp.game ? { game: sp.game } : {}), ...(platform ? { platform } : {}), ...o })}`
 
   return (
-    <MeShell user={user} title="Achievements"
+    <MeShell user={user} active="achievements" title="Achievements"
       subtitle={`${total.toLocaleString()} unlocked${sp.game && items[0] ? ` in ${items[0].game}` : platform ? ` on ${PLATFORM_NAMES[platform]}` : ''} · rarer achievements earn more cred`}>
       {views}
       <div className="me-tools">
