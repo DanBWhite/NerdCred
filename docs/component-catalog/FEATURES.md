@@ -22,6 +22,11 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Platinums**: only appears with PlayStation picked. Lists games where you earned the platinum trophy; those cards wear a 🏆 Platinum badge. Trophy types arrive with each PlayStation sync (existing members get them on their next sync).
 - **Mythics**: only appears with Xbox picked (once Xbox linking exists). Xbox Mythics come at 100%, so this shows completed Xbox games.
 
+## PlayStation DLC
+- PlayStation splits trophies into the base game and DLC packs. NerdCred shows the base game first on a game page; each DLC pack sits underneath in its own collapsed box ("DLC · pack name · 2/8").
+- **Progress and 100% count the base game only**, so a game is complete when you have every base trophy (which includes the platinum), even if you skipped the DLC. DLC trophies still earn cred one by one.
+- Pack names and groups arrive with each PlayStation sync (existing members get them on their next sync).
+
 ## Accent colour
 - The site tints to your main platform (most achievements) unless you pick a colour in the profile menu. The choice is mirrored to an `nc_accent` cookie so every page is sent already tinted (no flicker between colours when you click around).
 
