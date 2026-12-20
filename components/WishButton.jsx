@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { HeartIcon } from './Icons'
 
 // Heart toggle: add/remove a game from your wish list. Signed out -> sign in.
-export default function WishButton({ platform, externalId, name, initial = false, signedIn = true, compact = false }) {
+export default function WishButton({ platform, externalId, name, initial = false, signedIn = true, compact = false, label = null }) {
   const [wished, setWished] = useState(initial)
   const [busy, setBusy] = useState(false)
   if (!signedIn) {
@@ -23,7 +23,7 @@ export default function WishButton({ platform, externalId, name, initial = false
   return (
     <button type="button" data-track={wished ? 'wish list: remove' : 'wish list: add'} className={`wish-btn${wished ? ' on' : ''}${compact ? ' compact' : ''}`} onClick={toggle} disabled={busy}
       aria-pressed={wished} title={wished ? 'Remove from wish list' : 'Add to wish list'}>
-      <HeartIcon size={18} filled={wished} />{!compact && (wished ? 'On your wish list' : 'Add to wish list')}
+      <HeartIcon size={18} filled={wished} />{!compact && (wished ? (label ? `${label} ✓` : 'On your wish list') : (label || 'Add to wish list'))}
     </button>
   )
 }

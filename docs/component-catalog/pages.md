@@ -30,6 +30,7 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 - **Queries:** none directly; `psnConfigured()` checks `PSN_NPSSO`.
 
 ## `/game/[platform]/[id]` — `app/game/[platform]/[id]/page.js`
+- **Wish list on Steam:** for a game you own on another platform (PlayStation), if Steam sells one with the same name (`steamVersionOf`) and you don't own it there, a `WishButton` labelled "Wish list on Steam" sits next to the title.
 - **Key features:** the game page, its own page type (no library tabs). Opened from search, recommendations, the Achievements list (game name) and the Games list. Works for any Steam game, owned or not.
   1. **Breadcrumb**: My cred › Library › *Game* (or › Explore when you don't own it; Explore › *Game* when signed out).
   2. **Header**: art, platform, Steam most-played rank, genres, **♡ wish list button** (hidden if you own the game; sign-in link when signed out); if you own it, achievements done, % complete, cred earned, **cred left** and a progress bar.

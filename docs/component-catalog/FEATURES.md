@@ -25,6 +25,9 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Source** bubbles (All / Steam / PlayStation) narrow the list and the 100% view.
 - The header shows your **Total NerdCred**, level, achievements and 100%s. Pick PlayStation and it becomes PlayStation's own card: PSN level, progress to next level, total trophies, and platinum / gold / silver / bronze counts. Pick Steam for your Steam level, achievements and 100%s. Platform levels arrive with each sync.
 
+## Wish list across platforms
+- Own a game on PlayStation but want it on Steam too? Its game page shows **Wish list on Steam** (when Steam sells a game with the same name and you don't own it there). The usual heart still hides on games you own on that same platform.
+
 ## Franchise pages
 - Tap a **Franchise cred** on the dashboard to see that series: your games in it (with progress) and the ones you don't own yet, with today's Steam price and sale, a Steam link, and search links for PlayStation Store, Xbox and Nintendo. Steam is the price source for now (IGDB later for console-only games).
 

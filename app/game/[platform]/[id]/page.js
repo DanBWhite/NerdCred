@@ -1,4 +1,6 @@
 import { notFound } from 'next/navigation'
+import { steamVersionOf } from '@/lib/series'
+import { query } from '@/lib/db'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import GameArt from '@/components/GameArt'
@@ -29,6 +31,17 @@ export default async function GamePage({ params }) {
   if (!g) notFound()
   const p = g.progress
   const wished = user && !g.owned ? await isWished(user.id, g.platform, g.externalId) : false
+  // Own it on PlayStation (say) but not on Steam? Offer the Steam version for the wish list
+  let steamAlt = null
+  if (user && g.owned && g.platform !== 'steam') {
+    const match = await steamVersionOf(g.name).catch(() => null)
+    if (match) {
+      const { rows } = await query(
+        `SELECT 1 FROM user_games ug JOIN games x ON x.id = ug.game_id WHERE ug.user_id = $1 AND x.platform = 'steam' AND x.external_id = $2`,
+        [user.id, match.appid])
+      if (!rows.length) steamAlt = { ...match, wished: await isWished(user.id, 'steam', match.appid) }
+    }
+  }
   const community = g.id ? await Promise.all([
     gameVideos(g.id, g.name, { live: Boolean(user) }), gameBoardStatus(g.id), listThreads(g.id, { limit: 20 }), posterStatus(user),
   ]) : null
@@ -48,13 +61,14 @@ export default async function GamePage({ params }) {
 
         <section className="gp-hero card">
           <div className="gp-art">
-            <GameArt sources={[g.art.header, g.art.capsule, g.art.icon].filter(Boolean)} alt={g.name} className="art-img" />
+            <GameArt sources={[g.art?.header, g.art?.capsule, g.art?.icon].filter(Boolean)} alt={g.name} className="art-img" />
           </div>
           <div className="gp-info">
             <div className="gp-plat">{g.platform === 'playstation' ? 'PlayStation' : 'Steam'}{g.popularRank ? ` · #${g.popularRank} most played on Steam` : ''}</div>
             <div className="gp-title">
               <h1>{g.name}</h1>
               {!g.owned && <WishButton platform={g.platform} externalId={g.externalId} name={g.name} initial={wished} signedIn={Boolean(user)} />}
+              {steamAlt && <WishButton platform="steam" externalId={steamAlt.appid} name={steamAlt.name} initial={steamAlt.wished} label="Wish list on Steam" />}
             </div>
             {g.genres.length > 0 && <div className="gp-genres">{g.genres.slice(0, 5).map(x => <span key={x}>{x}</span>)}</div>}
             {p ? (
