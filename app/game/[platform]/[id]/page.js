@@ -84,7 +84,7 @@ export default async function GamePage({ params }) {
 
         <section className="gp-hero card">
           <div className="gp-art">
-            <GameArt sources={[g.art?.capsule, g.art?.header, g.art?.icon].filter(Boolean)} alt={g.name} className="art-img" fit="contain" />
+            <GameArt sources={[g.art?.capsule, g.art?.header, g.art?.icon].filter(Boolean)} alt={g.name} className="art-img" />
           </div>
           <div className="gp-info">
             <div className="gp-plat">{g.platform === 'playstation' ? 'PlayStation' : 'Steam'}{g.popularRank ? ` · #${g.popularRank} most played on Steam` : ''}</div>

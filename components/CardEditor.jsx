@@ -82,7 +82,7 @@ export default function CardEditor({ themes, theme: initialTheme, pinned: initia
             return (
               <li key={g.id} className={open === g.id ? 'open' : ''}>
                 <button type="button" className="ce-game" onClick={() => openGame(g.id)} aria-expanded={open === g.id}>
-                  <GameArt sources={[g.art?.capsule, g.art?.header].filter(Boolean)} alt="" className="ce-game-art" fit="contain" />
+                  <GameArt sources={[g.art?.capsule, g.art?.header].filter(Boolean)} alt="" className="ce-game-art" />
                   <span><b>{g.name}</b><em>{g.unlocked.toLocaleString()} unlocked</em></span>
                   {g.platinum ? <span className="ce-tag plat">🏆 Platinum</span> : g.complete ? <span className="ce-tag gold">★ 100%</span> : null}
                   <span className="ce-chev">{open === g.id ? '▴' : '▾'}</span>

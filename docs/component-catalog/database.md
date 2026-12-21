@@ -18,7 +18,6 @@ Migrations live in `lib/schema.js` and run automatically on app start (advisory 
 | 18 | steam store: developers + categories | `steam_store.developers`, `steam_store.categories` (text[]); marks stored games for a re-read so they fill in |
 | 19 | cred card | `users.card_theme` (default 'midnight'), `users.card_pins` uuid[] (up to 3 pinned achievements) |
 | 20 | game meta from IGDB | `game_meta` (game_id → igdb_id, developers, genres, themes, modes, series, matched_at), filled nightly by `fillGameMeta` for members' games on every platform |
-| 21 | game covers from IGDB | `art_covers` (key 'steam:<appid>' → IGDB cover image id or null, checked_at) |
 | 10 | admin | `users.role` (member/moderator/admin), `users.banned_at`, `users.ban_reason`; `events` (views/clicks); `error_log`; `admin_seen` |
 | 9 | community | `game_videos(game_id, rank, video_id, title, channel)`, `games.videos_searched_at`, `users.community_ok_at`, `forum_threads`, `forum_posts`, `forum_reports` |
 | 8 | deals | `steam_store.metacritic`, `steam_store.deal_seen_at`, index on discounted games |

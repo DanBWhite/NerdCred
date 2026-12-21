@@ -17,7 +17,7 @@ export default function GameRow({ g }) {
   return (
     <a className={`game-row${g.complete ? ' complete' : ''}${g.platinum ? ' plat' : ''}`} href={g.href}>
       <div className="gr-art">
-        {g.art ? <GameArt sources={[g.art.capsule, g.art.header]} alt="" className="gr-img" fit="contain" />
+        {g.art ? <GameArt sources={[g.art.capsule, g.art.header]} alt="" className="gr-img" />
                : <div className="art-fallback gr-img" />}
       </div>
       <div className="gr-body">

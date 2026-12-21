@@ -85,7 +85,7 @@ export default async function Games({ searchParams }) {
           <div className="game-list">
             {more.map(m => (
               <div className="game-row series-item" key={m.appid}>
-                <a className="gr-art" href={m.href}><GameArt sources={[m.art.capsule, m.art.header]} alt="" className="gr-img" fit="contain" /></a>
+                <a className="gr-art" href={m.href}><GameArt sources={[m.art.capsule, m.art.header]} alt="" className="gr-img" /></a>
                 <div className="gr-body">
                   <a className="gr-name" href={m.href}>{m.name}</a>
                   <div className="gr-mid">

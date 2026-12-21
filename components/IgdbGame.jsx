@@ -9,7 +9,7 @@ export default function IgdbGame({ g, signedIn }) {
     <>
       <section className="gp-hero card">
         <div className="gp-art igdb-cover">
-          <GameArt sources={[g.cover]} alt={g.name} className="art-img" fit="contain" />
+          <GameArt sources={[g.cover]} alt={g.name} className="art-img" />
         </div>
         <div className="gp-info">
           <div className="gp-plat">{g.platforms.join(' · ') || 'Game'}{g.released ? ` · ${g.released.slice(0, 4)}` : ''}</div>

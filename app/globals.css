@@ -1435,8 +1435,3 @@ a.badge:hover { border-color: var(--accent-line); }
 }
 .gp-hero { grid-template-columns: 260px 1fr; }
 @media (max-width: 900px) { .gp-hero { grid-template-columns: 1fr; } .gp-art { max-width: 320px; } }
-
-/* Square game art without cropping: the whole picture, centred, over a blurred copy of itself */
-.art-fit { position: relative; overflow: hidden; display: block; background: var(--panel2); }
-.art-fit .art-fit-bg { position: absolute; inset: -12%; width: 124%; height: 124%; object-fit: cover; filter: blur(16px) brightness(.55) saturate(1.2); transform: scale(1.05); }
-.art-fit .art-fit-img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; }
