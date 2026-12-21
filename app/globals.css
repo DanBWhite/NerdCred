@@ -1442,3 +1442,9 @@ a.badge:hover { border-color: var(--accent-line); }
 .rec .de { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .rec-foot { flex-wrap: wrap; gap: 4px 8px; }
 @media (max-width: 720px) { .next { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Explore and Deals: portrait game art (Steam's 600×900 cover, 2:3) at the same tile width, so covers are shown whole */
+.capsule-img, .capsule .art-fallback,
+.wide-img, .wide .art-fallback,
+.challenge-art, .challenge .art-fallback,
+.deal-art { aspect-ratio: 2 / 3; }

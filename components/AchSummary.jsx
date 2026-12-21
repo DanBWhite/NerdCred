@@ -7,16 +7,17 @@ const n = x => Number(x || 0).toLocaleString()
 // (PlayStation looks like the PlayStation app: level, progress ring, total trophies, then platinum → bronze).
 export default function AchSummary({ s, platformName }) {
   if (s.platform === 'playstation') {
+    const known = s.level != null
     const ring = Math.max(0, Math.min(100, Number(s.levelProgress) || 0))
     return (
       <section className="ach-summary ps">
         <div className="as-top">
           <div className="as-cell">
             <div className="ps-level"><span>{s.level ?? '–'}</span></div>
-            <div className="as-label">{s.level ? `Level ${s.level}` : 'Level after next sync'}</div>
+            <div className="as-label">{known ? `Level ${s.level}` : 'Sync PlayStation to load'}</div>
           </div>
           <div className="as-cell">
-            <div className="ps-ring" style={{ '--p': ring }}><span>{ring}%</span></div>
+            <div className="ps-ring" style={{ '--p': known ? ring : 0 }}><span>{known ? `${ring}%` : '–'}</span></div>
             <div className="as-label">to next level</div>
           </div>
           <div className="as-cell">

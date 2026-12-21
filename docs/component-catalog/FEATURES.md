@@ -136,3 +136,8 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - /explore: the public landing page, with your cred card when signed in. **Trending on NerdCred** shows this week's most-unlocked games; if it's quiet, this month's, then members' all-time favourites. **Can you get these?** keeps showing even if Steam fails for some games.
 - Game art: if Steam's usual picture address is missing (common for newer games), NerdCred asks Steam's store for the real one instead of showing a blank tile.
 - /about: the one-stop shop for nerds. /privacy: data, community, analytics, ads, YouTube, Steam and PlayStation notices.
+
+## Game art and trophy icons
+- Explore and Deals tiles use Steam's tall cover (2:3 portrait) at the usual tile width, so covers show whole instead of being cropped to a square. Dashboard rows and achievement rows keep their square art.
+- Trophy icons (platinum, gold, silver, bronze) are smooth shaded cups in the PlayStation style.
+- PlayStation achievements header: level and "to next level" come from PlayStation's trophy summary, saved on each sync; until one has been saved it shows "–" and asks you to sync.
