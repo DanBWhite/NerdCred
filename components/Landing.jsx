@@ -153,7 +153,7 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
           {deals.map(d => (
             <a className="deal" key={d.appid} href={d.href} data-track="explore deal">
               <div className="deal-art">
-                <GameArt sources={[d.art.capsule, d.art.header]} alt={d.name} className="art-img" />
+                <GameArt sources={[d.art.capsule, d.art.header]} alt={d.name} className="art-img" want="portrait" />
                 <span className="disc deal-badge">-{d.discount}%</span>
               </div>
               <div className="deal-body">

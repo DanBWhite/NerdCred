@@ -1448,3 +1448,17 @@ a.badge:hover { border-color: var(--accent-line); }
 .wide-img, .wide .art-fallback,
 .challenge-art, .challenge .art-fallback,
 .deal-art { aspect-ratio: 2 / 3; }
+
+/* Pictures that aren't tall, in tall tiles: shown whole and centred on the panel colour, never cropped */
+.capsule-img.shape-landscape, .capsule-img.shape-square,
+.wide-img.shape-landscape, .wide-img.shape-square,
+.challenge-art.shape-landscape, .challenge-art.shape-square,
+.deal-art .art-img.shape-landscape, .deal-art .art-img.shape-square { object-fit: contain; object-position: center; background: var(--panel2); }
+
+/* Game page cover: each picture keeps its own shape, centred in its column (wide, tall or square) */
+.gp-art { aspect-ratio: auto; background: none; overflow: visible; display: flex; align-items: center; justify-content: center; }
+.gp-art .art-img { display: block; width: auto; height: auto; max-width: 100%; object-fit: contain; border-radius: 8px; margin: 0 auto; }
+.gp-art .art-img.shape-landscape { width: 100%; }
+.gp-art .art-img.shape-portrait { max-height: 380px; }
+.gp-art .art-img.shape-square { width: min(100%, 260px); }
+@media (max-width: 900px) { .gp-art { max-width: none; } .gp-art .art-img.shape-landscape { max-width: 420px; } }
