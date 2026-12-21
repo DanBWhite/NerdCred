@@ -56,7 +56,7 @@ export default function SearchBox({ className = '', autoFocus = false, onEscape 
                 {r.image ? <img src={r.image} alt="" loading="lazy" onError={e => { e.currentTarget.style.visibility = 'hidden' }} /> : <span className="sr-img" />}
                 <span className="sr-main">
                   <b>{r.name}</b>
-                  <em>{r.platform === 'playstation' ? 'PlayStation' : 'Steam'}{r.achievements ? ` · ${r.achievements} achievements` : ''}</em>
+                  <em>{r.platforms?.length ? r.platforms.slice(0, 4).join(' · ') : r.platform === 'playstation' ? 'PlayStation' : 'Steam'}{r.year ? ` · ${r.year}` : ''}{r.achievements ? ` · ${r.achievements} achievements` : ''}</em>
                 </span>
                 {r.price && (
                   <span className="price">{r.price.discount ? <span className="disc">-{r.price.discount}%</span> : null}<b>{r.price.text}</b></span>

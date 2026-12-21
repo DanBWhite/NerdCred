@@ -26,7 +26,7 @@ Slots are built: desktop right rail + footer, phones one in-page box + footer. O
 5. Never click your own ads.
 
 ## Store prices & affiliates
-- **IGDB search switch** (waiting on you): create the IGDB key (Twitch developer console) → tell Claude → search switches to IGDB (all platforms). Non-commercial until affiliate links go live.
+- **IGDB search switch**: done (key saved 2026-12-20). Rotate the client secret once (it was pasted in chat): Twitch console → New Secret → update `/nerdcred/igdb-client-secret` → redeploy.
 - **Migrate game metadata from Steam to IGDB** (after the IGDB key; for you to green-light): move search, game info (name, art, developer/publisher, genres, single-player/multiplayer, release dates, franchises/series) and Explore's For you / world rows from Steam's store data to IGDB so they cover every platform (PlayStation, Xbox, Nintendo, PC, retro). **Not** moving: achievements/trophies (still from Steam, PlayStation and each platform's own API) and prices (Steam store, plus deal sources like IsThereAnyDeal).
 - **Explore: trending across all stores** (after the IGDB key): switch the Trending games row from Steam's chart to IGDB's popularity scores, which cover PlayStation, Xbox, Nintendo and PC.
 - **Explore: critic scores beyond Steam** (optional): OpenCritic's official API (small free tier) for PlayStation/Xbox/Nintendo exclusives. Metacritic has no API and its terms forbid scraping.
