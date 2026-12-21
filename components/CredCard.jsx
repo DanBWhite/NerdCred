@@ -20,7 +20,7 @@ export default function CredCard({ card: c, links = false, children = null }) {
         <div className="cc-level"><small>LVL</small>{c.level}</div>
       </header>
       <div className="cc-cred">
-        <div className="cc-label">Total Nerd Cred{c.founding && <em>★ Founding Hunter</em>}</div>
+        <div className="cc-label">Total Nerd Cred{c.founding && <em>★ Founding Hunter</em>}{c.dayOne > 0 && <em className="cc-dayone" title="Unlocked achievements in the first week after a game's release">⚡ Day One Hunter{c.dayOne > 1 ? ` ×${c.dayOne}` : ''}</em>}</div>
         <div className="cc-big">{n(c.cred)}</div>
       </div>
       <div className="cc-stats">
