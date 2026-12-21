@@ -1382,3 +1382,11 @@ a.badge:hover { border-color: var(--accent-line); }
   .agl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .agl-panel { padding: 4px 0 16px; }
 }
+
+/* IGDB game page */
+.igdb-cover .art-img { object-fit: cover; aspect-ratio: 3 / 4; }
+.igdb-facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 14px 0; font-size: 14px; }
+.igdb-facts dt { color: var(--muted); }
+.igdb-facts dd { margin: 0; }
+.igdb-summary p { color: var(--muted); line-height: 1.6; margin-top: 8px; }
+.igdb-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }

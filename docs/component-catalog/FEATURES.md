@@ -119,6 +119,9 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - Pick one of 6 backgrounds (Midnight, Neon, Sunset, Forest, Gold, Retro grid) at **My cred card** (avatar menu, or "Customize my card" on My cred).
 - **Share my card** (My cred or the card page) opens your phone's share sheet, or copies the link. The link is `nerdcred.app/card/<your invite code>`: anyone with it sees your card; visitors get **Sign up and be friends**, which signs them up and adds you as friends (same as your invite link).
 
+## Search (every platform)
+- Search covers every platform through **IGDB**: PlayStation, Xbox, Nintendo, PC and retro. Results show their platforms and year. Games that are on Steam open the full Steam page (achievements, prices); others open an info page with developer, series, modes, release date and **where to find it** (PlayStation Store, Xbox, Nintendo). Achievements still come only from linked Steam and PlayStation accounts.
+
 ## Explore, About, Privacy
 - **My cred vs Explore:** My cred (`/`) is you: signed out it's the pitch, signed in your dashboard. **Explore** is for finding your next game.
 - **For you** (signed in): *Because you play* your top franchise (the rest of the series with Steam prices), *More from* the studio you play most, and *More* of your favourite style (the most specific genre in your playtime). Built from Steam store data, so it leans on your Steam games until IGDB is connected.

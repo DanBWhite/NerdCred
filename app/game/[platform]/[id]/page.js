@@ -1,4 +1,6 @@
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
+import IgdbGame from '@/components/IgdbGame'
+import { igdbGame, igdbConfigured } from '@/lib/igdb'
 import { steamVersionOf } from '@/lib/series'
 import { query } from '@/lib/db'
 import Nav from '@/components/Nav'
@@ -19,7 +21,9 @@ export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }) {
   const { platform, id } = await params
-  const g = await gamePage(platform, decodeURIComponent(id), null).catch(() => null)
+  const g = platform === 'igdb'
+    ? (igdbConfigured() ? await igdbGame(id).catch(() => null) : null)
+    : await gamePage(platform, decodeURIComponent(id), null).catch(() => null)
   return { title: g ? `${g.name} · NerdCred` : 'Game · NerdCred' }
 }
 
@@ -27,6 +31,25 @@ export async function generateMetadata({ params }) {
 export default async function GamePage({ params }) {
   const { platform, id } = await params
   const user = await currentUser()
+  // Games found through IGDB (any platform). If IGDB knows the Steam version, the full Steam page is better.
+  if (platform === 'igdb') {
+    const ig = igdbConfigured() ? await igdbGame(id).catch(err => { console.error('[igdb] game failed', id, err.message); return null }) : null
+    if (!ig) notFound()
+    if (ig.steamId) redirect(`/game/steam/${ig.steamId}`)
+    return (
+      <>
+        <Nav user={user} canSignIn={authConfigured()} active="explore" />
+        <div className="with-rail">
+          <main className="game-page">
+            <nav className="crumbs" aria-label="Breadcrumb"><span><a href="/explore">Explore</a><i>›</i></span><b aria-current="page">{ig.name}</b></nav>
+            <IgdbGame g={ig} signedIn={Boolean(user)} />
+          </main>
+          <aside className="rail"><AdSlot kind="rail" /></aside>
+        </div>
+        <Footer signedIn={Boolean(user)} />
+      </>
+    )
+  }
   const g = await gamePage(platform, decodeURIComponent(id), user?.id)
   if (!g) notFound()
   const p = g.progress

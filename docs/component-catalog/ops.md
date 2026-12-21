@@ -22,3 +22,6 @@
 
 ## AWS stacks
 See the README table: `nerdcred-data` (kept: database disk + snapshots, Cognito, secrets, budget kill switch), `nerdcred-app` (production server), `nerdcred-preview`, `nerdcred-github` (OIDC deploy role).
+
+## IGDB credentials
+- SecureStrings `/nerdcred/igdb-client-id` and `/nerdcred/igdb-client-secret` (a Twitch developer app). `scripts/instance-deploy.sh` reads them into `IGDB_CLIENT_ID` / `IGDB_CLIENT_SECRET`; without them IGDB search is off. To rotate: Twitch console → app → New Secret → update the parameter → redeploy.

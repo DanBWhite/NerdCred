@@ -52,6 +52,11 @@ YOUTUBE_API_KEY=$($AWS ssm get-parameter --name /nerdcred/youtube-api-key --with
               --query Parameter.Value --output text 2>/dev/null || true)
 [ -n "$YOUTUBE_API_KEY" ] && echo "YouTube API key found" || echo "No YouTube API key at /nerdcred/youtube-api-key - guide videos disabled"
 
+# Optional: IGDB (Twitch developer app) for game info on every platform (SecureStrings). Without them, search is Steam + NerdCred only.
+IGDB_CLIENT_ID=$($AWS ssm get-parameter --name /nerdcred/igdb-client-id --with-decryption --query Parameter.Value --output text 2>/dev/null || true)
+IGDB_CLIENT_SECRET=$($AWS ssm get-parameter --name /nerdcred/igdb-client-secret --with-decryption --query Parameter.Value --output text 2>/dev/null || true)
+[ -n "$IGDB_CLIENT_ID" ] && echo "IGDB credentials found" || echo "No IGDB credentials at /nerdcred/igdb-client-id - IGDB search disabled"
+
 # Optional: Google AdSense publisher ID (ca-pub-...) and ad unit ID. Not secret. Without them, no ads.
 ADSENSE_CLIENT=$($AWS ssm get-parameter --name /nerdcred/adsense-client --query Parameter.Value --output text 2>/dev/null || true)
 ADSENSE_SLOT=$($AWS ssm get-parameter --name /nerdcred/adsense-slot --query Parameter.Value --output text 2>/dev/null || true)
@@ -74,6 +79,8 @@ ADSENSE_CLIENT=$ADSENSE_CLIENT
 ADSENSE_SLOT=$ADSENSE_SLOT
 PSN_NPSSO=$PSN_NPSSO
 YOUTUBE_API_KEY=$YOUTUBE_API_KEY
+IGDB_CLIENT_ID=$IGDB_CLIENT_ID
+IGDB_CLIENT_SECRET=$IGDB_CLIENT_SECRET
 NERDCRED_JOB_TOKEN=$JOB_TOKEN
 EOF
 chown root:ubuntu "$ENV_FILE"
