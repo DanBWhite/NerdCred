@@ -19,7 +19,7 @@ function DealCard({ d, wished, signedIn }) {
   return (
     <a className="deal" href={d.href} data-track="deal card">
       <div className="deal-art">
-        <GameArt sources={[d.art.header, d.art.capsule]} alt={d.name} className="art-img" />
+        <GameArt sources={[d.art.capsule, d.art.header]} alt={d.name} className="art-img" />
         <span className="disc deal-badge">-{d.discount}%</span>
         {signedIn && <span className="deal-heart"><WishButton platform="steam" externalId={d.appid} name={d.name} initial={wished} compact /></span>}
       </div>
