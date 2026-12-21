@@ -1462,3 +1462,13 @@ a.badge:hover { border-color: var(--accent-line); }
 .gp-art .art-img.shape-portrait { max-height: 380px; }
 .gp-art .art-img.shape-square { width: min(100%, 260px); }
 @media (max-width: 900px) { .gp-art { max-width: none; } .gp-art .art-img.shape-landscape { max-width: 420px; } }
+/* 100% difficulty badge on game pages: hexagon with the score, green / yellow / red */
+.difficulty { display: inline-flex; align-items: center; gap: 10px; margin: 4px 0 10px; }
+.difficulty.easy { color: #3ddc84; } .difficulty.hard { color: #f5c542; } .difficulty.brutal { color: #ff5a5f; }
+.difficulty svg text { font-family: inherit; }
+.difficulty-text { display: flex; flex-direction: column; gap: 2px; }
+.difficulty-text b { font-size: 14px; }
+.difficulty-text span { font-size: 12px; color: var(--muted); }
+[data-theme="light"] .difficulty.easy { color: #16a34a; }
+[data-theme="light"] .difficulty.hard { color: #b45309; }
+[data-theme="light"] .difficulty.brutal { color: #dc2626; }

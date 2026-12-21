@@ -56,3 +56,4 @@
 | **Footer** | server | Footer ad slot, then credits (Steam/Valve, PlayStation/Sony), About, Contact (mailto), privacy + delete links | — | all pages |
 
 Styles for all of these live in `app/globals.css`, grouped by `/* ==== Section ==== */` headers. Platform accents use `[data-accent=steam|xbox|playstation|gog]`.
+| **DifficultyBadge** (new) | server | Hexagon with the 1–10 "100% difficulty" score, coloured by tier (green/yellow/red), plus the rarest achievement's % | `difficultyFor()` from `lib/difficulty.js` | game page |

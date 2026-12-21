@@ -50,3 +50,4 @@ Database-only (the AI version is parked in [Follow-ups](../FOLLOWUPS.md)). `reco
 3. **Because you play \<genre\>** — adds up your Steam playtime by genre (from `steam_store.genres`, ignoring "Free to Play" and "Early Access"), takes the top genre and its share, then the most-played Steam games in that genre you don't own.
 
 Genres and prices arrive after a Steam sync (40 most-played owned games) and from the nightly job (popular pool). The first dashboard visit also kicks off a background pool refresh.
+| **difficulty.js** (new) | `difficultyFor(achievements)` → `{score 1–10, tier easy/hard/brutal, name, rarest}` from the rarest achievement's global % (log scale); `DIFFICULTY_TIERS` | — (uses the game page's achievement list) |
