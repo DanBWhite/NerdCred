@@ -6,6 +6,8 @@ import { query } from '@/lib/db'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import GameArt from '@/components/GameArt'
+import DifficultyBadge from '@/components/DifficultyBadge'
+import { difficultyFor } from '@/lib/difficulty'
 import GameAchievements from '@/components/GameAchievements'
 import WishButton from '@/components/WishButton'
 import AdSlot from '@/components/AdSlot'
@@ -93,6 +95,7 @@ export default async function GamePage({ params }) {
               {!g.owned && <WishButton platform={g.platform} externalId={g.externalId} name={g.name} initial={wished} signedIn={Boolean(user)} />}
               {steamAlt && <WishButton platform="steam" externalId={steamAlt.appid} name={steamAlt.name} initial={steamAlt.wished} label="Wish list on Steam" />}
             </div>
+            <DifficultyBadge d={difficultyFor(g.achievements)} />
             {g.genres.length > 0 && <div className="gp-genres">{g.genres.slice(0, 5).map(x => <span key={x}>{x}</span>)}</div>}
             {p ? (
               <div className="gp-progress">
