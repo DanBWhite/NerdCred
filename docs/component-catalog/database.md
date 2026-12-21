@@ -17,6 +17,7 @@ Migrations live in `lib/schema.js` and run automatically on app start (advisory 
 | 17 | linked accounts: platform stats | `linked_accounts.stats` jsonb: PlayStation `{level, progress, tier, earned{platinum,gold,silver,bronze}}`, Steam `{level}`; written by each sync |
 | 18 | steam store: developers + categories | `steam_store.developers`, `steam_store.categories` (text[]); marks stored games for a re-read so they fill in |
 | 19 | cred card | `users.card_theme` (default 'midnight'), `users.card_pins` uuid[] (up to 3 pinned achievements) |
+| 20 | game meta from IGDB | `game_meta` (game_id → igdb_id, developers, genres, themes, modes, series, matched_at), filled nightly by `fillGameMeta` for members' games on every platform |
 | 10 | admin | `users.role` (member/moderator/admin), `users.banned_at`, `users.ban_reason`; `events` (views/clicks); `error_log`; `admin_seen` |
 | 9 | community | `game_videos(game_id, rank, video_id, title, channel)`, `games.videos_searched_at`, `users.community_ok_at`, `forum_threads`, `forum_posts`, `forum_reports` |
 | 8 | deals | `steam_store.metacritic`, `steam_store.deal_seen_at`, index on discounted games |

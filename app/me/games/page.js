@@ -5,7 +5,8 @@ import SortSelect from '@/components/SortSelect'
 import GameArt from '@/components/GameArt'
 import { currentUser } from '@/lib/users'
 import { myGames, myPlatforms } from '@/lib/library'
-import { seriesStoreGames, titleCase } from '@/lib/series'
+import { seriesGames, titleCase } from '@/lib/series'
+import { seriesName } from '@/lib/recommend'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'My games · NerdCred' }
@@ -30,7 +31,7 @@ export default async function Games({ searchParams }) {
   const games = await myGames(user.id, { show: show === 'mythic' ? 'completed' : show, sort, platform, series })
   // Franchise view: the rest of the series you don't own, with today's Steam price and where else to find it
   const more = series
-    ? await seriesStoreGames(series, (await myGames(user.id, { series })).filter(g => g.platform === 'steam').map(g => g.externalId))
+    ? await seriesGames(series, games.filter(g => g.platform === 'steam').map(g => g.externalId), games.map(g => g.name))
         .catch(err => { console.error('[series]', err.message); return [] })
     : []
   const qs = o => {
@@ -43,9 +44,9 @@ export default async function Games({ searchParams }) {
 
   return (
     <MeShell user={user}
-      title={series ? titleCase(series) : completed ? '100% completions' : show === 'platinum' ? 'Platinums' : show === 'mythic' ? 'Mythics' : 'Games'}
+      title={series ? seriesName(series, games) : completed ? '100% completions' : show === 'platinum' ? 'Platinums' : show === 'mythic' ? 'Mythics' : 'Games'}
       subtitle={series
-        ? `${games.filter(g => g.complete).length} of ${games.length} finished · franchise cred · ${more.length} more on Steam`
+        ? `${games.filter(g => g.complete).length} of ${games.length} finished · franchise cred · ${more.length} more to find`
         : completed
         ? `${games.length} game${games.length === 1 ? '' : 's'} with every achievement unlocked · +100 cred each`
         : special
@@ -79,8 +80,8 @@ export default async function Games({ searchParams }) {
       )}
       {series && more.length > 0 && (
         <section className="series-more">
-          <h2>More {titleCase(series)} games</h2>
-          <p className="muted">Not in your library yet · today’s Steam price, and where else to look</p>
+          <h2>More {seriesName(series, games)} games</h2>
+          <p className="muted">Not in your library yet · every platform, with today’s Steam price where it’s on Steam</p>
           <div className="game-list">
             {more.map(m => (
               <div className="game-row series-item" key={m.appid}>
@@ -93,8 +94,8 @@ export default async function Games({ searchParams }) {
                         {m.price.discount > 0 && <span className="disc">-{m.price.discount}%</span>}
                         {m.price.was && <s>{m.price.was}</s>}<b>{m.price.text}</b>
                       </span>
-                    ) : <span className="gr-meta">Price not listed</span>}
-                    <a className="si-buy" href={m.steamUrl} target="_blank" rel="noopener" data-track="series steam">Steam ↗</a>
+                    ) : <span className="gr-meta">{m.platforms?.length ? m.platforms.slice(0, 4).join(' · ') : 'Price not listed'}</span>}
+                    {m.steamUrl && <a className="si-buy" href={m.steamUrl} target="_blank" rel="noopener" data-track="series steam">Steam ↗</a>}
                   </div>
                   <div className="gr-meta si-where">Also look on: {m.elsewhere.map((e, i) => (
                     <span key={e.id}>{i > 0 && ' · '}<a href={e.href} target="_blank" rel="noopener" data-track={`series ${e.id}`}>{e.label}</a></span>
