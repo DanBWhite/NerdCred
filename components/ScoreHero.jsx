@@ -1,7 +1,34 @@
 import UserAvatar from './UserAvatar'
 import ShareCard from './ShareCard'
+import CredCard from './CredCard'
 
-export default function ScoreHero({ profile: p, user, cardUrl = null }) {
+// My cred's top section is your cred card (the same one you share), plus your rank, level progress and the
+// share / customize buttons.
+export default function ScoreHero({ profile: p, user, card = null, cardUrl = null }) {
+  if (card) {
+    return (
+      <section className="hero-card">
+        <CredCard card={card} links>
+          <div className="cc-rank">
+            <span>{p.worldRank ? <>Rank <b>#{p.worldRank.toLocaleString()}</b> worldwide</> : 'Unranked: earn some cred to join the board'}
+              {p.friendRank ? <> · <b>#{p.friendRank}</b> among friends</> : null}</span>
+            <span><b>{p.credToNextLevel.toLocaleString()}</b> to Level {p.level + 1}</span>
+          </div>
+          <div className="cc-bar"><i style={{ width: `${Math.round(p.levelProgress * 100)}%` }} /></div>
+        </CredCard>
+        {cardUrl && (
+          <div className="hero-card-actions">
+            <ShareCard url={cardUrl} name={user?.display_name || 'My'} />
+            <a className="btn-ghost" href="/me/card">Customize my card</a>
+          </div>
+        )}
+      </section>
+    )
+  }
+  return <OldHero p={p} user={user} />
+}
+
+function OldHero({ p, user }) {
   return (
     <section className="card hero">
       <div className="score">
@@ -37,12 +64,6 @@ export default function ScoreHero({ profile: p, user, cardUrl = null }) {
             </div>
           ))}
         </div>
-        {cardUrl && (
-          <div className="hero-card-actions">
-            <ShareCard url={cardUrl} name={user?.display_name || 'My'} />
-            <a className="btn-ghost" href="/me/card">Customize my card</a>
-          </div>
-        )}
       </div>
     </section>
   )

@@ -4,7 +4,11 @@ const n = x => Number(x || 0).toLocaleString()
 const pct = p => (p == null ? '' : `${p < 1 ? p.toFixed(2) : p.toFixed(1)}% of players`)
 
 // The shareable cred card (also used small on the dashboard)
-export default function CredCard({ card: c }) {
+// `links` (on My cred): stat tiles link to your pages; `children` renders inside the card under the stats.
+export default function CredCard({ card: c, links = false, children = null }) {
+  const Tile = ({ href, value, label }) => links && href
+    ? <a href={href}><b>{n(value)}</b><span>{label}</span></a>
+    : <div><b>{n(value)}</b><span>{label}</span></div>
   return (
     <article className={`cred-card theme-${c.theme}`}>
       <header className="cc-top">
@@ -20,10 +24,10 @@ export default function CredCard({ card: c }) {
         <div className="cc-big">{n(c.cred)}</div>
       </div>
       <div className="cc-stats">
-        <div><b>{n(c.achievements)}</b><span>Achievements</span></div>
-        <div><b>{n(c.games)}</b><span>Games</span></div>
-        <div><b>{n(c.completions)}</b><span>100%</span></div>
-        {c.platinums > 0 && <div><b>{n(c.platinums)}</b><span>Platinums</span></div>}
+        <Tile href="/me/achievements" value={c.achievements} label="Achievements" />
+        <Tile href="/me/games" value={c.games} label="Games" />
+        <Tile href="/me/achievements?view=completed" value={c.completions} label="100%" />
+        {c.platinums > 0 && <Tile href="/me/games?platform=playstation&show=platinum" value={c.platinums} label="Platinums" />}
       </div>
       {c.pins.length > 0 && (
         <div className="cc-pins">
@@ -36,6 +40,7 @@ export default function CredCard({ card: c }) {
           ))}
         </div>
       )}
+      {children}
       <footer className="cc-foot">nerd<b>cred</b>.app</footer>
     </article>
   )

@@ -12,6 +12,7 @@ import Footer from '@/components/Footer'
 import { landingData } from '@/lib/landing'
 import { currentUser } from '@/lib/users'
 import { dashboardFor } from '@/lib/dashboard'
+import { cardFor } from '@/lib/card'
 import { authConfigured, siteUrl } from '@/lib/session'
 
 export const dynamic = 'force-dynamic'
@@ -32,8 +33,9 @@ export default async function Home({ searchParams }) {
   }
 
   let data = null
+  let card = null
   try {
-    data = await dashboardFor(user)
+    ;[data, card] = await Promise.all([dashboardFor(user), cardFor({ userId: user.id }).catch(err => { console.error('[dashboard] card failed', err); return null })])
   } catch (err) {
     console.error('[dashboard] failed to load', err)
   }
@@ -46,7 +48,7 @@ export default async function Home({ searchParams }) {
       {data && (
         <main className="grid">
           <div className="stack">
-            <ScoreHero profile={data.profile} user={user} cardUrl={`${siteUrl()}/card/${data.inviteCode}`} />
+            <ScoreHero profile={data.profile} user={user} card={card} cardUrl={`${siteUrl()}/card/${data.inviteCode}`} />
             <Platforms platforms={data.platforms} lastSynced={data.lastSynced} signedIn />
             <FranchiseCreds franchises={data.franchises} />
             <NextUp groups={data.recommendations} />

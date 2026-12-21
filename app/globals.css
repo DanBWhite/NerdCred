@@ -1284,7 +1284,8 @@ a.badge:hover { border-color: var(--accent-line); }
 .hero-card-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
 .card-edit { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 32px; align-items: start; }
 .card-edit > * { min-width: 0; }
-.card-share { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.card-share { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 14px; }
+.card-share > * { width: 100%; justify-content: center; text-align: center; display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; }
 .card-editor h3 { font-size: 15px; font-weight: 800; margin: 0 0 10px; }
 .card-editor h3 small { color: var(--muted); font-weight: 600; margin-left: 6px; }
 .card-editor h3:not(:first-child) { margin-top: 22px; }
@@ -1331,3 +1332,26 @@ a.badge:hover { border-color: var(--accent-line); }
 .ce-achs { padding: 6px 0 4px 18px; }
 .ce-achs button.on { border-color: var(--gold); }
 .ce-achs .ce-check { flex: none; font-size: 20px; color: var(--gold); }
+
+/* My cred: the cred card is the hero */
+.hero-card { display: flex; flex-direction: column; gap: 14px; }
+.hero-card .cred-card { max-width: none; }
+.cc-stats a { background: rgba(255,255,255,.08); border-radius: 12px; padding: 9px 8px; display: flex; flex-direction: column; min-width: 0; color: inherit; transition: background .15s ease; }
+.cc-stats a:hover { background: rgba(255,255,255,.16); }
+.cc-stats a b { font-size: 18px; font-weight: 800; }
+.cc-stats a span { font-size: 11px; color: var(--cc-dim); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cc-rank { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 16px; font-size: 13px; color: var(--cc-dim); }
+.cc-rank b { color: var(--cc-ink); }
+.cc-bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.14); overflow: hidden; margin-top: 8px; }
+.cc-bar i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, rgba(255,255,255,.7), #fff); }
+/* Share / Customize: two equal buttons */
+.hero-card-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 0; }
+.hero-card-actions > * { width: 100%; justify-content: center; text-align: center; box-sizing: border-box; display: inline-flex; align-items: center; min-height: 48px; }
+.hero-card-actions > *, .card-share > * { padding-left: 10px; padding-right: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
+@media (max-width: 480px) {
+  .cc-stats div span, .cc-stats a span { font-size: 10px; letter-spacing: -.1px; }
+  .cc-stats div, .cc-stats a { padding: 8px 6px; }
+}
+/* Stat tiles size to their label, then share the leftover space (so "Achievements" isn't cut off) */
+.cc-stats { display: flex; }
+.cc-stats > * { flex: 1 1 auto; }
