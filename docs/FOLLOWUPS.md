@@ -5,6 +5,8 @@ Things we've decided to come back to. Newest first within each category.
 
 ## Fast follow
 Next up once NerdCred is making money or getting popular. No new spending until then.
+- **Get the IsThereAnyDeal API key (you)** (moved here from your phone reminders, 2026-12-21). Free: make an account on isthereanydeal.com, register an app in their developer section, then save the key in AWS Parameter Store as SecureString `/nerdcred/itad-api-key` (never paste it in chat). One key unlocks GOG deals, prices across ~30 stores, all-time lows, and **Deal history** below.
+- **Deal history on game pages** (waits on that key). A collapsed "Deal history" box: tap to open a price graph from IsThereAnyDeal's history API (asked when opened, nothing stored on our side). Ranges like the Amazon price trackers: 1M, 3M, 6M, 1Y, All, opening on 3M.
 - **Wish list sale alert emails**: email members when a game on their wish list goes on sale. Members turn it on from a small "Get alerts" button on the wish list page; tapping it opens a pop-up with short instructions (confirm your email, choose how often, how to turn it off). Sending would use Amazon SES (pennies per thousand emails) plus an unsubscribe link in every email.
 
 ## AI
