@@ -22,6 +22,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **100% completions** lives inside Achievements (Unlocked | 100% completions).
 
 ## Achievements page
+- **By game** (default): your games with achievements, unfinished first. Tap one to see what's left (easiest first) right there, then your unlocked ones. **Recent unlocks** keeps the newest-first list; **100% completions** lists finished games.
 - **Source** bubbles (All / Steam / PlayStation) narrow the list and the 100% view.
 - The header shows your **Total NerdCred**, level, achievements and 100%s. Pick PlayStation and it becomes PlayStation's own card: PSN level, progress to next level, total trophies, and platinum / gold / silver / bronze counts. Pick Steam for your Steam level, achievements and 100%s. Platform levels arrive with each sync.
 

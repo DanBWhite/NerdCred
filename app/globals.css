@@ -1355,3 +1355,28 @@ a.badge:hover { border-color: var(--accent-line); }
 /* Stat tiles size to their label, then share the leftover space (so "Achievements" isn't cut off) */
 .cc-stats { display: flex; }
 .cc-stats > * { flex: 1 1 auto; }
+
+/* Achievements page, by game: expandable rows */
+.agl { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 6px 28px; align-items: start; }
+.agl-game .game-row { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.agl-game.open { grid-column: 1 / -1; }
+.agl-chev { margin-left: 6px; }
+.agl-panel { padding: 4px 10px 16px 122px; }
+.agl-panel h4 { font-size: 12px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin: 10px 0 8px; }
+.agl-panel ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.agl-ach { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); }
+.agl-ach.got { opacity: .8; }
+.agl-icon { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; flex: none; }
+.agl-ach:not(.got) .agl-icon { filter: grayscale(.85) brightness(.75); }
+.agl-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.agl-main b { font-size: 14px; display: flex; gap: 6px; align-items: center; }
+.agl-main span { font-size: 12px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.agl-side { flex: none; text-align: right; display: flex; flex-direction: column; font-size: 12px; color: var(--muted); }
+.agl-side .rare { color: var(--gold); font-weight: 700; }
+.agl-cred { color: var(--accent); font-weight: 800; font-size: 13px; }
+.agl-more { margin-top: 10px; }
+.agl-open { display: inline-block; margin-top: 12px; color: var(--accent); font-weight: 700; }
+@media (max-width: 720px) {
+  .agl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .agl-panel { padding: 4px 0 16px; }
+}
