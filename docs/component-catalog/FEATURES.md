@@ -58,6 +58,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 
 ## Recommendations ("Next up")
 - Three tabs: **Almost there** (closest to 100%), **Finish the series** (series detected by game names), **Because you play <genre>** (your top genre by playtime → popular games in it you don't own).
+- Tiles are the same size as other game tiles (about five across on a computer, two on a phone).
 - Database only; AI picks are parked in Follow-ups.
 
 ## Game pages

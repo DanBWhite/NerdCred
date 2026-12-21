@@ -1435,3 +1435,10 @@ a.badge:hover { border-color: var(--accent-line); }
 }
 .gp-hero { grid-template-columns: 260px 1fr; }
 @media (max-width: 900px) { .gp-hero { grid-template-columns: 1fr; } .gp-art { max-width: 320px; } }
+
+/* Next up for you: same size as every other game tile (172px squares that wrap; two per row on phones) */
+.next { grid-template-columns: repeat(auto-fill, 172px); gap: 24px 16px; }
+.rec .ti { font-weight: 600; font-size: 14px; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.rec .de { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.rec-foot { flex-wrap: wrap; gap: 4px 8px; }
+@media (max-width: 720px) { .next { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
