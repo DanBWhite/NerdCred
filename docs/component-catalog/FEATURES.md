@@ -114,6 +114,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 
 ## Cred card (sharing)
 - Your **cred card** shows your avatar, name, title, level, Total Nerd Cred, Founding Hunter badge, achievements, games, 100% completions and platinums, plus up to **3 favourite achievements** you pin: search your games (platinums and 100% at the top), tap one to open its achievements, and star the ones you want.
+- **My cred** now opens with your card (in your chosen background), plus your rank and progress to the next level, and equal-width **Share my card** / **Customize my card** buttons.
 - Pick one of 6 backgrounds (Midnight, Neon, Sunset, Forest, Gold, Retro grid) at **My cred card** (avatar menu, or "Customize my card" on My cred).
 - **Share my card** (My cred or the card page) opens your phone's share sheet, or copies the link. The link is `nerdcred.app/card/<your invite code>`: anyone with it sees your card; visitors get **Sign up and be friends**, which signs them up and adds you as friends (same as your invite link).
 
