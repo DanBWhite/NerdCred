@@ -3,6 +3,8 @@ import ScoreHero from '@/components/ScoreHero'
 import Platforms from '@/components/Platforms'
 import FranchiseCreds from '@/components/FranchiseCreds'
 import NextUp from '@/components/NextUp'
+import Today from '@/components/Today'
+import { todayFor } from '@/lib/today'
 import Leaderboard from '@/components/Leaderboard'
 import Trending from '@/components/Trending'
 import Notice from '@/components/Notice'
@@ -34,11 +36,13 @@ export default async function Home({ searchParams }) {
 
   let data = null
   let card = null
+  let today = null
   try {
     ;[data, card] = await Promise.all([dashboardFor(user), cardFor({ userId: user.id }).catch(err => { console.error('[dashboard] card failed', err); return null })])
   } catch (err) {
     console.error('[dashboard] failed to load', err)
   }
+  if (data) today = await todayFor(user.id, data.recommendations).catch(err => { console.error('[dashboard] today failed', err); return null })
 
   return (
     <>
@@ -49,6 +53,7 @@ export default async function Home({ searchParams }) {
         <main className="grid">
           <div className="stack">
             <ScoreHero profile={data.profile} user={user} card={card} cardUrl={`${siteUrl()}/card/${data.inviteCode}`} />
+            <Today t={today} />
             <Platforms platforms={data.platforms} lastSynced={data.lastSynced} signedIn />
             <FranchiseCreds franchises={data.franchises} />
             <NextUp groups={data.recommendations} />

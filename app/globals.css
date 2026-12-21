@@ -1478,3 +1478,18 @@ a.badge:hover { border-color: var(--accent-line); }
 .next::-webkit-scrollbar { display: none; }
 .next > .rec { flex: 0 0 172px; scroll-snap-align: start; }
 @media (max-width: 720px) { .next { display: flex; } .next > .rec { flex-basis: calc((100% - 16px) / 2); } }
+
+/* Today on My cred */
+.today h3 { margin: 0 0 12px; }
+.today-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.today-kicker { display: block; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.today-tonight { display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 12px; background: var(--accent-dim); color: inherit; }
+.today-tonight b { font-size: 17px; }
+.today-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; color: inherit; }
+.today-icon, .today-art { width: 40px; height: 40px; border-radius: 6px; flex: none; object-fit: cover; background: var(--panel2); }
+.today-art { width: 72px; height: 34px; }
+.today-text { display: flex; flex-direction: column; min-width: 0; }
+.today-text b { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.today-text > span { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.today-row:hover b { color: var(--accent); }
+.cc-dayone { color: #f5c542; }

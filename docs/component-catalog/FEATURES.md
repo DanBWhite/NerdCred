@@ -143,3 +143,14 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - Trophy icons (platinum, gold, silver, bronze) are smooth shaded cups in the PlayStation style.
 - PlayStation achievements header: level and "to next level" come from PlayStation's trophy summary, saved on each sync; until one has been saved it shows "–" and asks you to sync.
 - **100% difficulty** on game pages: a hexagon badge with a 1–10 score, from the rarest achievement (you need them all). 100% of players → 1, 0.1% or rarer → 10 (log scale). 1–3 Easy (green), 4–6 Hard (yellow), 7–10 Brutal (red). Hidden when no rarity data.
+
+## Adult content filter
+- Games Steam marks **"Adult Only Sexual Content"** (content descriptor 3) are hidden from Deals, Explore rows, Next up, latest scores and wish-list sale picks. IGDB results with the **Erotic** theme are dropped from search, Explore rows and Trending.
+- Mature games stay (Call of Duty, Cyberpunk, The Witcher, Baldur's Gate): violence or some nudity isn't filtered, only adult-only sexual content.
+- A game is flagged when its Steam store details are fetched, so newly seen games are covered once their details load.
+
+## Day One Hunter
+- Shown on your cred card ("⚡ Day One Hunter ×N"): the number of games where you unlocked an achievement in the first 7 days after release (Steam release date). Recognition only; it doesn't change cred.
+
+## My cred: Today
+- A "Today" box on My cred with things that change every visit: **Knock this out tonight** (your game closest to 100%), **On sale from your wish list** (up to 4), **Your latest unlocks** (5) and **Friends just earned** (5, last 14 days). Empty sections are hidden.
