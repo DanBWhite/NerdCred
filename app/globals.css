@@ -1390,3 +1390,48 @@ a.badge:hover { border-color: var(--accent-line); }
 .igdb-facts dd { margin: 0; }
 .igdb-summary p { color: var(--muted); line-height: 1.6; margin-top: 8px; }
 .igdb-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+
+/* ============ PlayStation-Store look: square game art, no borders, clean spacing ============ */
+/* Section headings: plain, light, like "What's hot" */
+.rail-head h2 { font-size: 24px; font-weight: 400; letter-spacing: -.2px; }
+.rail-head p { font-size: 13px; }
+
+/* Game tiles: square art with 8px corners, no border or shadow; name sits under the art */
+.capsule { aspect-ratio: auto; height: auto; flex: 0 0 172px; border: 0; border-radius: 0; background: none; overflow: visible; box-shadow: none; }
+.capsule:hover { transform: none; box-shadow: none; }
+.capsule::after { display: none; }
+.capsule-img, .capsule .art-fallback { aspect-ratio: 1 / 1; height: auto; border-radius: 8px; transition: transform .2s ease, filter .2s ease; }
+.capsule:hover .capsule-img { transform: scale(1.03); filter: brightness(1.08); }
+.capsule-info { position: static; color: var(--text); margin-top: 10px; }
+.capsule-name { font-weight: 600; font-size: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.capsule-meta { color: var(--muted); }
+.capsule-rank { top: 8px; left: 8px; }
+.rail-track { gap: 16px; }
+
+/* Wide cards (dashboard, challenges) and deals: square art, no box */
+.wide, .challenge, .deal, .rec { border: 0 !important; background: none !important; box-shadow: none !important; }
+.wide-img, .wide .art-fallback, .challenge-art, .challenge .art-fallback, .deal-art { aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; }
+.wide { flex-basis: 220px; }
+.wide-info, .challenge-body { padding-left: 0; padding-right: 0; }
+.challenge-cta { margin-left: 0; margin-right: 0; }
+.deal-body { padding: 10px 0 4px; }
+.deal:hover { transform: none; }
+.deal:hover .art-img { filter: brightness(1.08); }
+.deal-grid { gap: 24px 16px; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.deal-rail { grid-auto-columns: 172px; gap: 16px; }
+.rail-track > .deal { flex: 0 0 172px; }
+.rare-img, .rare .art-fallback { width: 56px; height: 56px; }
+.rec .art { height: auto; aspect-ratio: 1 / 1; border-radius: 8px; }
+.rec .body { padding: 10px 0 0; }
+/* Game page header art: square */
+.gp-art { aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; border: 0; }
+.gp-art .art-img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 720px) {
+  /* Two big square tiles per screen, 16px gutters, like the store's "What's hot" */
+  .capsule, .wide, .rail-track > .deal { flex-basis: calc((100% - 16px) / 2); }
+  .deal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .deal-rail { grid-auto-columns: calc((100% - 16px) / 2); }
+}
+.gp-hero { grid-template-columns: 260px 1fr; }
+@media (max-width: 900px) { .gp-hero { grid-template-columns: 1fr; } .gp-art { max-width: 320px; } }

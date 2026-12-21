@@ -64,7 +64,7 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
           {challenges.map(c => (
             <article className="challenge" key={c.appid}>
               <a href={`/game/steam/${c.appid}`} className="challenge-link">
-              <GameArt sources={[c.header, c.capsule]} alt={c.game} className="challenge-art" />
+              <GameArt sources={[c.capsule, c.header]} alt={c.game} className="challenge-art" />
               <div className="challenge-body">
                 {c.icon && <GameArt sources={[c.icon]} alt="" className="challenge-icon" />}
                 <div className="challenge-text">
@@ -85,7 +85,7 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
         <Rail title="Trending on NerdCred" subtitle={{ week: 'Most achievements unlocked by hunters this week', month: 'Most achievements unlocked by hunters this month', all: 'The games NerdCred hunters have unlocked the most in' }[trending[0]?.period || 'week']}>
           {trending.map((g, i) => (
             <a className="wide" key={g.appid} href={`/game/steam/${g.appid}`}>
-              <GameArt sources={[g.header, g.capsule]} alt={g.name} className="wide-img" />
+              <GameArt sources={[g.capsule, g.header]} alt={g.name} className="wide-img" />
               <div className="wide-info">
                 <span className="wide-rank">{i + 1}</span>
                 <div>
@@ -138,7 +138,7 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
           {deals.map(d => (
             <a className="deal" key={d.appid} href={d.href} data-track="explore deal">
               <div className="deal-art">
-                <GameArt sources={[d.art.header, d.art.capsule]} alt={d.name} className="art-img" />
+                <GameArt sources={[d.art.capsule, d.art.header]} alt={d.name} className="art-img" />
                 <span className="disc deal-badge">-{d.discount}%</span>
               </div>
               <div className="deal-body">
