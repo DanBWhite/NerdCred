@@ -1472,3 +1472,9 @@ a.badge:hover { border-color: var(--accent-line); }
 [data-theme="light"] .difficulty.easy { color: #16a34a; }
 [data-theme="light"] .difficulty.hard { color: #b45309; }
 [data-theme="light"] .difficulty.brutal { color: #dc2626; }
+
+/* Next up for you: one sideways-scrolling row of same-size tiles (up to 12 per tab) */
+.next { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px; scrollbar-width: none; }
+.next::-webkit-scrollbar { display: none; }
+.next > .rec { flex: 0 0 172px; scroll-snap-align: start; }
+@media (max-width: 720px) { .next { display: flex; } .next > .rec { flex-basis: calc((100% - 16px) / 2); } }
