@@ -961,13 +961,15 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .ad-footer { padding: 18px 16px 0; }
 .ad-footer .ad-mob { display: none; }
 .with-rail > main { min-width: 0; }
-.rail { display: none; }
+/* The ad column (aside.rail inside .with-rail). Scoped so it never hides the Explore / home game rows,
+   which use the same "rail" class (components/Rail.jsx) */
+.with-rail > .rail { display: none; }
 .ad-inline { display: none; }
 @media (min-width: 1280px) {
   .with-rail { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; max-width: 1560px; margin: 0 auto; padding-right: 28px; }
   .with-rail > main { margin: 0; max-width: none; width: 100%; }
-  .rail { display: block; padding-top: 24px; }
-  .rail .ad-slot { position: sticky; top: 84px; margin: 0; }
+  .with-rail > .rail { display: block; padding-top: 24px; }
+  .with-rail > .rail .ad-slot { position: sticky; top: 84px; margin: 0; }
 }
 @media (max-width: 900px) {
   .ad-inline { display: flex; }
