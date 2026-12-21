@@ -6,7 +6,7 @@ const fmt = n => (n >= 999500 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${Math.
 // mode 'home': the signed-out home page (hero + world). mode 'explore': discovery, no hero; `intro` (For you rows)
 // goes first and `extraRows` (multiplayer / single-player / indie) after Trending games.
 export default function Landing({ data, canSignIn, signedIn = false, summary = null, mode = 'home', intro = null, extraRows = null }) {
-  const { popular, challenges = [], trending, rarest, hunters, stats, scores = [], trendingAch = [], deals = [] } = data
+  const { popular, challenges = [], trending, rarest, hunters, stats, scores = [], trendingAch = [], deals = [], everywhere = [] } = data
   const heroArt = popular.games.slice(0, 6)
   const cta = signedIn ? '/' : canSignIn ? '/api/auth/login' : '#'
 
@@ -39,7 +39,21 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
         </div>
       </section>}
 
-      {/* ---------- Trending games (Steam's live charts for now; all stores once IGDB is connected) ---------- */}
+      {/* ---------- Trending games: every platform from IGDB when it has enough, else Steam's live chart ---------- */}
+      {everywhere.length >= 6 ? (
+        <Rail title="Trending games" subtitle="What people are playing right now, on every platform">
+          {everywhere.map(g => (
+            <a className="capsule" key={g.key} href={g.href}>
+              <GameArt sources={[g.cover, g.steamId ? `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${g.steamId}/library_600x900.jpg` : null].filter(Boolean)} alt={g.name} className="capsule-img" />
+              <span className="capsule-rank">#{g.rank}</span>
+              <div className="capsule-info">
+                <div className="capsule-name">{g.name}</div>
+                {g.platforms?.length ? <div className="capsule-meta">{g.platforms.slice(0, 3).join(' · ')}</div> : null}
+              </div>
+            </a>
+          ))}
+        </Rail>
+      ) : (
       <Rail
         title="Trending games"
         subtitle={popular.live ? 'Most played right now · live from Steam’s charts, updated hourly' : 'Fan favourites on Steam'}
@@ -55,6 +69,7 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
           </a>
         ))}
       </Rail>
+      )}
 
       {extraRows}
 

@@ -25,3 +25,4 @@ See the README table: `nerdcred-data` (kept: database disk + snapshots, Cognito,
 
 ## IGDB credentials
 - SecureStrings `/nerdcred/igdb-client-id` and `/nerdcred/igdb-client-secret` (a Twitch developer app). `scripts/instance-deploy.sh` reads them into `IGDB_CLIENT_ID` / `IGDB_CLIENT_SECRET`; without them IGDB search is off. To rotate: Twitch console → app → New Secret → update the parameter → redeploy.
+- The nightly job also runs `fillGameMeta` (IGDB game info for members' games, up to 400 a night, ~4 requests a second).

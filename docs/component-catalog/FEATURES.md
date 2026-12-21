@@ -30,6 +30,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - Own a game on PlayStation but want it on Steam too? Its game page shows **Wish list on Steam** (when Steam sells a game with the same name and you don't own it there). The usual heart still hides on games you own on that same platform.
 
 ## Franchise pages
+- Series come from **IGDB** when it knows the game (exact, any platform, e.g. *Metal Gear* includes Konami's remakes), else from the name. The franchise page lists the rest of the series on every platform, with today's Steam price where it's on Steam.
 - Each **Franchise cred** shows art from a game in the series in a round medal (ringed gold once you've finished the series). We use the games' own art, never drawn copies of publisher logos.
 - Tap a **Franchise cred** on the dashboard to see that series: your games in it (with progress) and the ones you don't own yet, with today's Steam price and sale, a Steam link, and search links for PlayStation Store, Xbox and Nintendo. Steam is the price source for now (IGDB later for console-only games).
 
@@ -124,8 +125,8 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 
 ## Explore, About, Privacy
 - **My cred vs Explore:** My cred (`/`) is you: signed out it's the pitch, signed in your dashboard. **Explore** is for finding your next game.
-- **For you** (signed in): *Because you play* your top franchise (the rest of the series with Steam prices), *More from* the studio you play most, and *More* of your favourite style (the most specific genre in your playtime). Built from Steam store data, so it leans on your Steam games until IGDB is connected.
-- **Around the world:** Trending games, Multiplayer, Single-player and Indie picks (Steam's most played first, skipping games you own), then the other world rows.
+- **For you** (signed in): *Because you play* your top franchise, *More from* the studio you play most, and *More* of your favourite style (e.g. Stealth). Built from **IGDB** game info for everything you own, PlayStation included; Steam store data fills a row IGDB can't.
+- **Around the world:** **Trending games** across every platform (IGDB; Steam's chart if IGDB is quiet), Multiplayer, Single-player and Indie picks (Steam's most played first, skipping games you own), then the other world rows.
 - **Can you get these too?** (Explore, always on): the rarest Steam achievements NerdCred hunters unlocked this week (else month, else ever), one per achievement, **no member names**: a challenge, not a leaderboard. Top hunters (with names) still waits for 50 members.
 - **Explore rows:** Trending games (Steam's live most-played chart, updated hourly; becomes all stores once IGDB is connected), Can you get these?, Trending on NerdCred, **Trending achievements** (unlocked by the most NerdCred hunters this week, else this month, else ever; any platform), **Latest Metacritic scores** (the newest released games with a Metacritic score, taken from Steam's store pages, so Steam games only), **Most popular deals** (Steam's most-played games on sale first, then games members own or wish for, then best rated).
 - /explore: the public landing page, with your cred card when signed in. **Trending on NerdCred** shows this week's most-unlocked games; if it's quiet, this month's, then members' all-time favourites. **Can you get these?** keeps showing even if Steam fails for some games.
