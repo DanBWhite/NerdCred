@@ -26,7 +26,7 @@ export default async function Wishlist() {
           {items.map(g => (
             <a className="card wish-card" key={`${g.platform}:${g.externalId}`} href={g.href}>
               <div className="wish-art">
-                {g.art && <GameArt sources={[g.art.capsule, g.art.header].filter(Boolean)} alt={g.name} className="art-img" />}
+                {g.art && <GameArt sources={[g.art.capsule, g.art.header].filter(Boolean)} alt={g.name} className="art-img" fit="contain" />}
                 <div className="wish-heart"><WishButton platform={g.platform} externalId={g.externalId} name={g.name} initial compact /></div>
               </div>
               <div className="wish-body">
