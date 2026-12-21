@@ -33,3 +33,4 @@
 | `/api/health` | GET | — | `{ok, db}` for the deploy health check | `SELECT 1` |
 | `/api/recommendations`, `/api/trending` | GET | — | **Legacy** sample data from `lib/data.js`; unused by the UI (see Follow-ups) | — |
 | `/api/card` (new) | GET `?game=<id>` / POST | member | GET: your unlocked achievements in one game (for picking favourites). POST: save your cred card: `{ theme?, pins? }` (up to 3 achievement ids you've unlocked). 400 with a message if invalid | `saveCard` |
+| `/api/me/game-achievements` (new) | GET `?game=<id>` | member | Your achievements in one game you own: `{ left, unlocked }`; 404 if it isn't in your library | `gameAchievementsFor` |

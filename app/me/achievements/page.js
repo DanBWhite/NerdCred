@@ -5,6 +5,8 @@ import GameArt from '@/components/GameArt'
 import { currentUser } from '@/lib/users'
 import { myAchievements, myGames, myPlatforms, achievementSummary } from '@/lib/library'
 import AchSummary from '@/components/AchSummary'
+import AchGameList from '@/components/AchGameList'
+import SortSelect from '@/components/SortSelect'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'My achievements · NerdCred' }
@@ -20,14 +22,17 @@ export default async function Achievements({ searchParams }) {
   const linked = (await myPlatforms(user.id)).map(p => p.platform)
   const platform = linked.includes(sp.platform) ? sp.platform : null
   const withPlatform = (href, id = platform) => id ? `${href}${href.includes('?') ? '&' : '?'}platform=${id}` : href
-  const viewHref = sp.view === 'completed' ? '/me/achievements?view=completed' : '/me/achievements'
+  // Views: by game (default), recent unlocks (the old flat list; also used for ?game=), 100% completions
+  const view = sp.view === 'completed' ? 'completed' : (sp.view === 'recent' || sp.game) ? 'recent' : null
+  const viewHref = view ? `/me/achievements?view=${view}` : '/me/achievements'
   const summary = await achievementSummary(user.id, platform)
   const views = (
     <>
       <AchSummary s={summary} platformName={platform ? PLATFORM_NAMES[platform] : null} />
       <div className="me-tools me-views">
-        <a href={withPlatform('/me/achievements')} className={sp.view !== 'completed' ? 'on' : ''}>Unlocked</a>
-        <a href={withPlatform('/me/achievements?view=completed')} className={sp.view === 'completed' ? 'on' : ''}>100% completions</a>
+        <a href={withPlatform('/me/achievements')} className={!view ? 'on' : ''}>By game</a>
+        <a href={withPlatform('/me/achievements?view=recent')} className={view === 'recent' ? 'on' : ''}>Recent unlocks</a>
+        <a href={withPlatform('/me/achievements?view=completed')} className={view === 'completed' ? 'on' : ''}>100% completions</a>
       </div>
       {linked.length > 1 && (
         <div className="me-tools">
@@ -38,7 +43,26 @@ export default async function Achievements({ searchParams }) {
       )}
     </>
   )
-  if (sp.view === 'completed') {
+  if (!view) {
+    const SORTS = [['progress', 'Closest to 100%'], ['recent', 'Recently played'], ['unlocked', 'Most unlocked'], ['name', 'A–Z']]
+    const sortBy = SORTS.some(([id]) => id === sp.sort) ? sp.sort : 'progress'
+    const all = await myGames(user.id, { sort: sortBy === 'unlocked' ? 'playtime' : sortBy, platform })
+    // The hunt: games with achievements, unfinished first (finished ones at the end unless sorting A-Z / recent)
+    let games = all.filter(g => g.total > 0)
+    if (sortBy === 'unlocked') games.sort((a, b) => b.unlocked - a.unlocked)
+    if (sortBy === 'progress') games = [...games.filter(g => !g.complete), ...games.filter(g => g.complete)]
+    return (
+      <MeShell user={user} active="achievements" title="Achievements"
+        subtitle={`${summary.achievements.toLocaleString()} unlocked across ${games.length.toLocaleString()} games · tap a game to see what’s left`}>
+        {views}
+        <div className="me-tools"><SortSelect value={sortBy} options={SORTS} keep={{ platform }} /></div>
+        {games.length === 0
+          ? <p className="empty card">No achievements yet. Link Steam or PlayStation on your Profile and sync to see them here.</p>
+          : <AchGameList games={games} />}
+      </MeShell>
+    )
+  }
+  if (view === 'completed') {
     const games = await myGames(user.id, { show: 'completed', sort: 'recent', platform })
     return (
       <MeShell user={user} active="achievements" title="100% completions"
