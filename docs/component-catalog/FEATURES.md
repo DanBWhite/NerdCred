@@ -124,7 +124,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - Search covers every platform through **IGDB**: PlayStation, Xbox, Nintendo, PC and retro. Results show their platforms and year. Games that are on Steam open the full Steam page (achievements, prices); others open an info page with developer, series, modes, release date and **where to find it** (PlayStation Store, Xbox, Nintendo). Achievements still come only from linked Steam and PlayStation accounts.
 
 ## Look and feel
-- Game art everywhere is **square** with small rounded corners and **no borders or boxes**, like the PlayStation Store: Explore and home rows, deals, dashboard picks, challenges and the game page header. Names and prices sit under the art. On phones, rows show two big tiles per screen with 16px gaps. Art comes from **IGDB** (the game database) where it has a cover, else Steam's art; PlayStation games use their own icon. The whole picture is shown centred in the square over a soft blurred copy of itself, so nothing is cropped off-centre.
+- Game art everywhere is **square** with small rounded corners and **no borders or boxes**, like the PlayStation Store: Explore and home rows, deals, dashboard picks, challenges and the game page header. Names and prices sit under the art. On phones, rows show two big tiles per screen with 16px gaps. Square crops use Steam's tall cover art (or PlayStation's square icon), so nothing gets squashed.
 
 ## Explore, About, Privacy
 - **My cred vs Explore:** My cred (`/`) is you: signed out it's the pitch, signed in your dashboard. **Explore** is for finding your next game.

@@ -45,7 +45,7 @@ export default function AchGameList({ games }) {
         return (
           <li key={g.id} className={`agl-game${open === g.id ? ' open' : ''}`}>
             <button type="button" className={`game-row${g.complete ? ' complete' : ''}${g.platinum ? ' plat' : ''}`} onClick={() => toggle(g.id)} aria-expanded={open === g.id}>
-              <div className="gr-art">{g.art ? <GameArt sources={[g.art.capsule, g.art.header]} alt="" className="gr-img" fit="contain" /> : <div className="art-fallback gr-img" />}</div>
+              <div className="gr-art">{g.art ? <GameArt sources={[g.art.capsule, g.art.header]} alt="" className="gr-img" /> : <div className="art-fallback gr-img" />}</div>
               <div className="gr-body">
                 <div className="gr-name">{g.name}</div>
                 <div className="gr-mid">
