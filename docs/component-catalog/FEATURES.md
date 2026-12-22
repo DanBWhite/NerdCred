@@ -140,7 +140,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 ## Game art and trophy icons
 - Explore, Deals and Next up tiles use Steam's tall cover (2:3 portrait) at the usual tile width, so covers show whole instead of being cropped to a square. Achievement rows keep their square art. Each picture's shape is checked when it loads: in a tall tile a wide picture first tries the next source (a real tall cover), and if none is tall it is shown whole and centred, never cropped.
 - Game page cover keeps its own shape (wide, tall or square), centred in its column.
-- Trophy icons (platinum, gold, silver, bronze) are smooth shaded cups in the PlayStation style.
+- Trophy icons (platinum, gold, silver, bronze) are slim metallic cups of our own design, in a clean console-trophy style.
 - PlayStation achievements header: level and "to next level" come from PlayStation's trophy summary, saved on each sync; until one has been saved it shows "–" and asks you to sync.
 - **100% difficulty** on game pages: a hexagon badge with a 1–10 score, from the rarest achievement (you need them all). 100% of players → 1, 0.1% or rarer → 10 (log scale). 1–3 Easy (green), 4–6 Hard (yellow), 7–10 Brutal (red). Hidden when no rarity data.
 
