@@ -1523,3 +1523,7 @@ a.badge:hover { border-color: var(--accent-line); }
 @media (max-width: 720px) {
   .capsule, .wide, .challenge, .rail-track > .deal, .next > .rec { flex-basis: calc((100% - 32px) / 2.5); }
 }
+
+/* Logo: hexagon badge (symbol changes by section) beside the wordmark */
+.logo { display: inline-flex; align-items: center; gap: 8px; }
+.logo .brand-badge { color: var(--accent); flex: none; }

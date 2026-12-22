@@ -164,3 +164,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 
 ## Explore: your styles
 - "More <style>" rows: up to 3, for your top styles (themes and genres from what you play, most played first), not only the first.
+
+## Logo
+- The top bar shows the NerdCred hexagon badge (in your theme colour) beside the wordmark. The symbol inside follows the section: a tick on My cred, profile and other pages; a controller on Explore, Deals, Library, Achievements, Wish list and game pages. Book and play-button versions are ready for future Books and Movies sections.
+- The browser tab icon is the main badge (cyan tick on dark).
