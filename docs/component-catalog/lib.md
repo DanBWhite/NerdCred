@@ -50,6 +50,7 @@ Database-only (the AI version is parked in [Follow-ups](../FOLLOWUPS.md)). `reco
 3. **Because you play \<genre\>** — adds up your Steam playtime by genre (from `steam_store.genres`, ignoring "Free to Play" and "Early Access"), takes the top genre and its share, then the most-played Steam games in that genre you don't own.
 
 Genres and prices arrive after a Steam sync (40 most-played owned games) and from the nightly job (popular pool). The first dashboard visit also kicks off a background pool refresh.
-| **difficulty.js** (new) | `difficultyFor(achievements)` → `{score 1–10, tier easy/hard/brutal, name, rarest}` from the rarest achievement's global % (log scale); `DIFFICULTY_TIERS` | — (uses the game page's achievement list) |
+| **difficulty.js** (new) | `difficultyFor(achievements)` → `{score 1–10, tier easy/hard/brutal, name, rarest}` from the drop-off between the median and rarest achievement % (log of the ratio); `DIFFICULTY_TIERS` | — (uses the game page's achievement list) |
 | **today.js** (new) | `todayFor(userId, recommendations)`: latest 5 unlocks, friends' 5 (14 days), up to 4 wish-list sales (not adult), and the top "Almost there" pick | `user_achievements`, `friendships`, `wishlist`, `steam_store` |
 | **topicCache.js** (new) | `topicCached(key, ttlMs, fn)`: shared answers from outside services saved by topic (memory + `topic_cache` table, survives deploys); swappable for Redis later | `topic_cache` |
+| **guides.js** (addition) | `gameGuideFor(name)` / `gameGuideLinks(name)`: whole-game guide video (cached by topic 30 days) + free search links | YouTube Data API, `topic_cache`, `api_quota` |

@@ -3,10 +3,12 @@
 import { useState } from 'react'
 import GameArt from './GameArt'
 import { Cup, TROPHY_COLORS } from './GameRow'
+import { Guide } from './GameAchievements'
 
 const pct = p => (p == null ? 'rarity unknown' : `${p < 1 ? p.toFixed(2) : p.toFixed(1)}% of players`)
 
 function Ach({ a }) {
+  const [guide, setGuide] = useState(false)
   return (
     <li className={`agl-ach${a.unlocked ? ' got' : ''}`}>
       {a.icon ? <GameArt sources={[a.icon]} alt="" className="agl-icon" /> : <div className="agl-icon art-fallback" />}
@@ -17,7 +19,12 @@ function Ach({ a }) {
       <div className="agl-side">
         <span className="agl-cred">+{a.cred}</span>
         <span className={a.percent != null && a.percent < 5 ? 'rare' : ''}>{pct(a.percent)}</span>
+        {!a.unlocked && a.id && (
+          <button type="button" data-track="guide" className="guide-btn" aria-expanded={guide}
+            onClick={() => setGuide(g => !g)}>{guide ? 'Hide guide' : '▶ Guide'}</button>
+        )}
       </div>
+      {guide && <div className="agl-guide"><Guide id={a.id} /></div>}
     </li>
   )
 }

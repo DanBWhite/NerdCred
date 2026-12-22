@@ -7,7 +7,7 @@ import { Chevron } from './Icons'
 const pct = p => p == null ? '' : `${p < 1 ? p.toFixed(2) : p.toFixed(1)}% of players`
 const day = d => d ? new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''
 
-function Guide({ id }) {
+export function Guide({ id }) {
   const [state, setState] = useState({ loading: true })
   useEffect(() => {
     let live = true

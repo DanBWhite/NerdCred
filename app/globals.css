@@ -1561,3 +1561,14 @@ a.badge:hover { border-color: var(--accent-line); }
 @keyframes sk-pulse { 50% { opacity: .55; } }
 @media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
 @media (max-width: 720px) { .sk-tile { flex-basis: calc((100% - 32px) / 2.5); } }
+
+/* Square game-row art: crop toward the top of tall covers, where characters and faces usually are */
+.gr-img { object-position: 50% 22%; }
+.agl-ach { flex-wrap: wrap; }
+.agl-guide { flex: 1 0 100%; margin-top: 8px; }
+
+/* Game guide box on game pages */
+.gg-head { display: flex; align-items: center; justify-content: space-between; width: 100%; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; text-align: left; }
+.gg-head h3 { margin: 0; }
+.gg-chev { color: var(--muted); }
+.game-guide .guide { margin-top: 12px; }

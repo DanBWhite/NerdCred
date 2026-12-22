@@ -142,7 +142,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - Game page cover keeps its own shape (wide, tall or square), centred in its column.
 - Trophy icons (platinum, gold, silver, bronze) are slim metallic cups of our own design, in a clean console-trophy style.
 - PlayStation achievements header: level and "to next level" come from PlayStation's trophy summary, saved on each sync; until one has been saved it shows "–" and asks you to sync.
-- **100% difficulty** on game pages: a hexagon badge with a 1–10 score, from the rarest achievement (you need them all). 100% of players → 1, 0.1% or rarer → 10 (log scale). 1–3 Easy (green), 4–6 Hard (yellow), 7–10 Brutal (red). Hidden when no rarity data.
+- **100% difficulty** on game pages: a hexagon badge with a 1–10 score from how far the rarest achievement drops off from the game's typical (median) one, not raw rarity, so story games where every trophy is "finish chapter X" score low even when many players quit. Median ÷ rarest: about 1.3× or less → 1, 10× → 5, 100× or more → 10 (log scale). 1–3 Easy (green), 4–6 Hard (yellow), 7–10 Brutal (red). Hidden when no rarity data.
 
 ## Adult content filter
 - Games Steam marks **"Adult Only Sexual Content"** (content descriptor 3) are hidden from Deals, Explore rows, Next up, latest scores and wish-list sale picks. IGDB results with the **Erotic** theme are dropped from search, Explore rows and Trending.
@@ -173,8 +173,12 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Your platforms** sits right under your cred card and starts collapsed: a row of platform logos, full colour when connected and a faint outline when not. Tap to open the usual details (sync now, connect).
 - **Franchise creds** are list rows like the achievements page: series art on the left (no circle or box), name and progress on the right; unearned ones are greyed.
 - **Today**: wish-list sales, your latest unlocks and friends' unlocks use the same rows as the game list.
-- Game list rows keep square art (96×96).
+- Game list rows keep square art (96×96), cropped toward the top of tall covers where characters usually are.
 
 ## Explore speed
 - Your "For you" rows stream in after the page appears, with grey placeholder rows while they load; every game picture shows a grey box until it arrives.
 - Answers from IGDB are shared by topic (a series, a studio, a style) for 6 hours in `topic_cache` plus server memory, so the first fan of a series fetches it and everyone after gets it instantly. Calls go out in parallel, spaced 260ms apart to respect IGDB's ~4 per second limit.
+
+## Guides
+- **Game guide** on game pages (with achievements): a collapsed box; tap to see the top whole-game 100% guide video from YouTube, plus "More on YouTube" and "Search the web" links. The video is looked up once per game and shared by everyone for 30 days (one search from the daily YouTube budget).
+- **Achievement guides** also work from the Achievements page now: in a game's "still to get" list, each achievement has "▶ Guide" (video + links), same as on the game page. You don't need to own a game to see guides on its page.
