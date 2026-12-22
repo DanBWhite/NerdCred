@@ -4,13 +4,15 @@ import { useState } from 'react'
 import GameArt from './GameArt'
 import { Cup, TROPHY_COLORS } from './GameRow'
 import { Guide } from './GameAchievements'
+import GameGuide from './GameGuide'
 
 const pct = p => (p == null ? 'rarity unknown' : `${p < 1 ? p.toFixed(2) : p.toFixed(1)}% of players`)
 
 function Ach({ a }) {
   const [guide, setGuide] = useState(false)
   return (
-    <li className={`agl-ach${a.unlocked ? ' got' : ''}`}>
+    <li className={`agl-ach${a.unlocked ? ' got' : ''}${!a.unlocked && a.id ? ' tappable' : ''}`}
+      onClick={!a.unlocked && a.id ? e => { if (!e.target.closest('.agl-guide')) setGuide(g => !g) } : undefined}>
       {a.icon ? <GameArt sources={[a.icon]} alt="" className="agl-icon" /> : <div className="agl-icon art-fallback" />}
       <div className="agl-main">
         <b>{a.name}{a.dlc && <span className="dlc-tag">DLC</span>}</b>
@@ -21,7 +23,7 @@ function Ach({ a }) {
         <span className={a.percent != null && a.percent < 5 ? 'rare' : ''}>{pct(a.percent)}</span>
         {!a.unlocked && a.id && (
           <button type="button" data-track="guide" className="guide-btn" aria-expanded={guide}
-            onClick={() => setGuide(g => !g)}>{guide ? 'Hide guide' : '▶ Guide'}</button>
+            onClick={e => { e.stopPropagation(); setGuide(g => !g) }}>{guide ? 'Hide guide' : '▶ Guide'}</button>
         )}
       </div>
       {guide && <div className="agl-guide"><Guide id={a.id} /></div>}
@@ -77,6 +79,7 @@ export default function AchGameList({ games }) {
                         ? <><h4>Unlocked · newest first</h4><ul>{d.unlocked.map(a => <Ach key={a.id} a={a} />)}</ul></>
                         : <button type="button" className="btn-ghost agl-more" onClick={() => setShowGot(s => ({ ...s, [g.id]: true }))}>Show {d.unlocked.length} unlocked</button>
                     )}
+                    <GameGuide name={g.name} />
                     <a className="agl-open" href={g.href}>Open the game page →</a>
                   </>
                 )}

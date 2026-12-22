@@ -1572,3 +1572,6 @@ a.badge:hover { border-color: var(--accent-line); }
 .gg-head h3 { margin: 0; }
 .gg-chev { color: var(--muted); }
 .game-guide .guide { margin-top: 12px; }
+.agl-ach.tappable { cursor: pointer; }
+.agl-ach.tappable:hover { border-color: var(--accent); }
+.agl-panel .game-guide { margin: 12px 0 8px; }

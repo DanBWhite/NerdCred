@@ -181,4 +181,4 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 
 ## Guides
 - **Game guide** on game pages (with achievements): a collapsed box; tap to see the top whole-game 100% guide video from YouTube, plus "More on YouTube" and "Search the web" links. The video is looked up once per game and shared by everyone for 30 days (one search from the daily YouTube budget).
-- **Achievement guides** also work from the Achievements page now: in a game's "still to get" list, each achievement has "▶ Guide" (video + links), same as on the game page. You don't need to own a game to see guides on its page.
+- **Achievement guides** also work from the Achievements page now: open a game, then tap any achievement you still need (or its "▶ Guide") to see its guide video and links. The game's whole-game **Game guide** box is there too, under the list. You don't need to own a game to see guides on its page.
