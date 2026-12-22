@@ -62,3 +62,4 @@ Styles for all of these live in `app/globals.css`, grouped by `/* ==== Section =
 | **BrandBadge** (new) | server | Hexagon logo mark in the theme colour; `section` = games (D-pad with arrow tips, the default everywhere today), books, movies, main (tick, spare). `SECTION_FOR` maps Nav's `active` to a section for future sections | — | Nav |
 | **PlatformLogo** (new) | server | Steam, PlayStation, Xbox, GOG logo shapes (Simple Icons CC0; Xbox from Font Awesome Free, CC BY 4.0): full colour when linked, outline when not | — | Platforms |
 | **ForYouRows** (new) | server (async) | Explore's "For you" rows, rendered inside `<Suspense>` so the page shows first; `ForYouSkeleton` = grey placeholder rows | `forYou()` | /explore |
+| **GameGuide** (new) | client | Collapsed "Game guide" box: whole-game 100% guide video + YouTube/web search links | `/api/guides/game` | game page |

@@ -9,6 +9,7 @@ import GameArt from '@/components/GameArt'
 import DifficultyBadge from '@/components/DifficultyBadge'
 import { difficultyFor } from '@/lib/difficulty'
 import GameAchievements from '@/components/GameAchievements'
+import GameGuide from '@/components/GameGuide'
 import WishButton from '@/components/WishButton'
 import AdSlot from '@/components/AdSlot'
 import GameCommunity from '@/components/GameCommunity'
@@ -149,6 +150,7 @@ export default async function GamePage({ params }) {
         </details>
         <AdSlot kind="inline" />
 
+        {g.achievements.length > 0 && <GameGuide name={g.name} />}
         {g.achievements.length > 0 && <GameAchievements items={g.achievements} owned={Boolean(p)} totalCred={g.totalCred} />}
         {community && <GameCommunity game={{ id: g.id, name: g.name }} videos={community[0]} reddit={redditLink(g.name)} board={community[1]} threads={community[2]} poster={community[3]} />}
 
