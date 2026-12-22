@@ -138,7 +138,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - /about: the one-stop shop for nerds. /privacy: data, community, analytics, ads, YouTube, Steam and PlayStation notices.
 
 ## Game art and trophy icons
-- Explore, Deals and Next up tiles use Steam's tall cover (2:3 portrait) at the usual tile width, so covers show whole instead of being cropped to a square. Achievement rows keep their square art. Each picture's shape is checked when it loads: in a tall tile a wide picture first tries the next source (a real tall cover), and if none is tall it is shown whole and centred, never cropped.
+- Explore, Deals and Next up tiles use Steam's tall cover (2:3 portrait) at the usual tile width, so covers show whole instead of being cropped to a square. Game list rows use portrait art too (64×96). Each picture's shape is checked when it loads: in a tall tile a wide picture first tries the next source (a real tall cover), and if none is tall it is shown whole and centred, never cropped.
 - Game page cover keeps its own shape (wide, tall or square), centred in its column.
 - Trophy icons (platinum, gold, silver, bronze) are slim metallic cups of our own design, in a clean console-trophy style.
 - PlayStation achievements header: level and "to next level" come from PlayStation's trophy summary, saved on each sync; until one has been saved it shows "–" and asks you to sync.
@@ -168,3 +168,9 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 ## Logo
 - The top bar shows the NerdCred hexagon badge (in your theme colour) beside the wordmark. Today the whole site is the games catalog, so every page shows the games badge: a D-pad with arrow tips. Future Books and Movies sections will switch to their own symbol (open book, play button); a tick version is spare.
 - The browser tab icon is the games badge (cyan D-pad on dark).
+
+## My cred layout
+- **Your platforms** sits right under your cred card and starts collapsed: a row of platform logos, full colour when connected and a faint outline when not. Tap to open the usual details (sync now, connect).
+- **Franchise creds** are list rows like the achievements page: series art on the left (no circle or box), name and progress on the right; unearned ones are greyed.
+- **Today**: wish-list sales, your latest unlocks and friends' unlocks use the same rows as the game list.
+- Game list rows everywhere use portrait art (64×96, 2:3) so covers aren't cropped; achievement icons stay square; wide or square pictures are shown whole.
