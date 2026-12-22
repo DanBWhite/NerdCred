@@ -27,7 +27,7 @@ export default function Today({ t }) {
           <div className="game-list">
             {t.sales.map(s => (
               <a key={s.href} className="game-row" href={s.href} data-track="today: sale">
-                <div className="gr-art"><GameArt sources={[s.art?.capsule, s.art?.header]} alt="" className="gr-img" want="portrait" /></div>
+                <div className="gr-art"><GameArt sources={[s.art?.capsule, s.art?.header]} alt="" className="gr-img" /></div>
                 <div className="gr-body">
                   <div className="gr-name">{s.name}</div>
                   <div className="gr-meta"><span className="disc">-{s.discount}%</span> <s>{s.was}</s> <b className="today-price">{s.price}</b></div>
@@ -44,7 +44,7 @@ export default function Today({ t }) {
             {list.map((u, i) => (
               <a key={i} className="game-row" href={u.href}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <div className="gr-art gr-square">{u.icon ? <img className="gr-img" src={u.icon} alt="" /> : null}</div>
+                <div className="gr-art">{u.icon ? <img className="gr-img" src={u.icon} alt="" /> : null}</div>
                 <div className="gr-body">
                   <div className="gr-name">{who ? `${u.who}: ${u.name}` : u.name}</div>
                   <div className="gr-meta">{u.game}{pct(u.percent)} · {ago(u.at)}</div>

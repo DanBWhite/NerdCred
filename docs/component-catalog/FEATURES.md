@@ -138,7 +138,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - /about: the one-stop shop for nerds. /privacy: data, community, analytics, ads, YouTube, Steam and PlayStation notices.
 
 ## Game art and trophy icons
-- Explore, Deals and Next up tiles use Steam's tall cover (2:3 portrait) at the usual tile width, so covers show whole instead of being cropped to a square. Game list rows use portrait art too (64×96). Each picture's shape is checked when it loads: in a tall tile a wide picture first tries the next source (a real tall cover), and if none is tall it is shown whole and centred, never cropped.
+- Explore, Deals and Next up tiles use Steam's tall cover (2:3 portrait) at the usual tile width, so covers show whole instead of being cropped to a square. Game list rows keep square art. Each picture's shape is checked when it loads: in a tall tile a wide picture first tries the next source (a real tall cover), and if none is tall it is shown whole and centred, never cropped.
 - Game page cover keeps its own shape (wide, tall or square), centred in its column.
 - Trophy icons (platinum, gold, silver, bronze) are slim metallic cups of our own design, in a clean console-trophy style.
 - PlayStation achievements header: level and "to next level" come from PlayStation's trophy summary, saved on each sync; until one has been saved it shows "–" and asks you to sync.
@@ -173,4 +173,8 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Your platforms** sits right under your cred card and starts collapsed: a row of platform logos, full colour when connected and a faint outline when not. Tap to open the usual details (sync now, connect).
 - **Franchise creds** are list rows like the achievements page: series art on the left (no circle or box), name and progress on the right; unearned ones are greyed.
 - **Today**: wish-list sales, your latest unlocks and friends' unlocks use the same rows as the game list.
-- Game list rows everywhere use portrait art (64×96, 2:3) so covers aren't cropped; achievement icons stay square; wide or square pictures are shown whole.
+- Game list rows keep square art (96×96).
+
+## Explore speed
+- Your "For you" rows stream in after the page appears, with grey placeholder rows while they load; every game picture shows a grey box until it arrives.
+- Answers from IGDB are shared by topic (a series, a studio, a style) for 6 hours in `topic_cache` plus server memory, so the first fan of a series fetches it and everyone after gets it instantly. Calls go out in parallel, spaced 260ms apart to respect IGDB's ~4 per second limit.
