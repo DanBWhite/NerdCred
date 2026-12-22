@@ -166,5 +166,5 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - "More <style>" rows: up to 3, for your top styles (themes and genres from what you play, most played first), not only the first.
 
 ## Logo
-- The top bar shows the NerdCred hexagon badge (in your theme colour) beside the wordmark. The symbol inside follows the section: a tick on My cred, profile and other pages; a controller on Explore, Deals, Library, Achievements, Wish list and game pages. Book and play-button versions are ready for future Books and Movies sections.
-- The browser tab icon is the main badge (cyan tick on dark).
+- The top bar shows the NerdCred hexagon badge (in your theme colour) beside the wordmark. Today the whole site is the games catalog, so every page shows the games badge: a D-pad with arrow tips. Future Books and Movies sections will switch to their own symbol (open book, play button); a tick version is spare.
+- The browser tab icon is the games badge (cyan D-pad on dark).
