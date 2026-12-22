@@ -1508,3 +1508,18 @@ a.badge:hover { border-color: var(--accent-line); }
 .filter-selects { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .filter-selects label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
 .filter-selects select { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font: inherit; }
+
+/* One tile size for every game row (Explore, Deals, Next up, "Can you get these?"): 150px wide, 2:3 tall.
+   Phones show about two and a half tiles, so the next one peeks in. */
+:root { --tile-w: 150px; }
+.capsule, .wide, .challenge, .rail-track > .deal, .next > .rec { flex: 0 0 var(--tile-w); }
+.deal-rail { grid-auto-columns: var(--tile-w); }
+.challenge { border: 0; background: none; border-radius: 0; }
+.challenge-art, .challenge .art-fallback { aspect-ratio: 2 / 3; border-radius: 8px; }
+.challenge-body { padding: 8px 0 4px; gap: 8px; }
+.challenge-icon { width: 32px; height: 32px; border-radius: 6px; }
+.challenge-name { font-size: 13px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.challenge-cta { margin: 2px 0 0; font-size: 12px; }
+@media (max-width: 720px) {
+  .capsule, .wide, .challenge, .rail-track > .deal, .next > .rec { flex-basis: calc((100% - 32px) / 2.5); }
+}
