@@ -154,3 +154,13 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 
 ## My cred: Today
 - A "Today" box on My cred with things that change every visit: **Knock this out tonight** (your game closest to 100%), **On sale from your wish list** (up to 4), **Your latest unlocks** (5) and **Friends just earned** (5, last 14 days). Empty sections are hidden.
+
+## Achievements page controls
+- One view: your games with achievements (tap one to see what's left). One centred row of drop-downs: **Source** (All / each linked platform, when you've linked more than one), **Show** (All games, In progress, 100%) and **Sort** (Closest to 100%, Recently unlocked, Recently played, Most unlocked, A–Z).
+- The flat list of unlocks still opens from links into one game (`?game=`) and old `?view=recent` links; old `?view=completed` links open Show: 100%.
+
+## Game tile size
+- Every game row (Explore, Deals, Next up, "Can you get these?") uses the same tile: 150px wide, 2:3 tall; on phones about two and a half fit across so the next one peeks in.
+
+## Explore: your styles
+- "More <style>" rows: up to 3, for your top styles (themes and genres from what you play, most played first), not only the first.
