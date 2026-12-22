@@ -1493,3 +1493,7 @@ a.badge:hover { border-color: var(--accent-line); }
 .today-text > span { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .today-row:hover b { color: var(--accent); }
 .cc-dayone { color: #f5c542; }
+
+/* Next up for you: tall tiles like Explore and Deals (2:3), so covers aren't cropped */
+.rec .art { aspect-ratio: 2 / 3; }
+.rec .art .art-img.shape-landscape, .rec .art .art-img.shape-square { object-fit: contain; background: var(--panel2); }
