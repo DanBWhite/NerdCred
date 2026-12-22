@@ -1497,3 +1497,14 @@ a.badge:hover { border-color: var(--accent-line); }
 /* Next up for you: tall tiles like Explore and Deals (2:3), so covers aren't cropped */
 .rec .art { aspect-ratio: 2 / 3; }
 .rec .art .art-img.shape-landscape, .rec .art .art-img.shape-square { object-fit: contain; background: var(--panel2); }
+
+/* Achievements: centred view buttons with a label, and one row of Source / Sort drop-downs */
+.ach-views { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 4px 0 2px; }
+.ach-views-label { font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.ach-views-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.ach-views-btns a { padding: 7px 14px; border-radius: 999px; font-size: 13px; color: var(--muted); background: var(--panel); border: 1px solid var(--line); }
+.ach-views-btns a.on { color: var(--on-accent); background: var(--accent); border-color: var(--accent); font-weight: 700; }
+.ach-filters { justify-content: center; }
+.filter-selects { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.filter-selects label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.filter-selects select { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font: inherit; }

@@ -154,3 +154,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 
 ## My cred: Today
 - A "Today" box on My cred with things that change every visit: **Knock this out tonight** (your game closest to 100%), **On sale from your wish list** (up to 4), **Your latest unlocks** (5) and **Friends just earned** (5, last 14 days). Empty sections are hidden.
+
+## Achievements page controls
+- Three view buttons, centred under a "View" label: By game, Recent unlocks, 100% completions.
+- Below them, one centred row of drop-downs on every view: **Source** (All / each linked platform, shown when you've linked more than one) and **Sort** (By game: closest to 100%, recently played, most unlocked, A–Z · Recent unlocks: most recent, rarest · 100% completions: recently completed, A–Z).

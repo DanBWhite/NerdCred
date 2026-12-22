@@ -58,3 +58,4 @@
 Styles for all of these live in `app/globals.css`, grouped by `/* ==== Section ==== */` headers. Platform accents use `[data-accent=steam|xbox|playstation|gog]`.
 | **DifficultyBadge** (new) | server | Hexagon with the 1–10 "100% difficulty" score, coloured by tier (green/yellow/red), plus the rarest achievement's % | `difficultyFor()` from `lib/difficulty.js` | game page |
 | **Today** (new) | server | My cred's "Today" box: tonight's pick, wish-list sales, your latest unlocks, friends' latest unlocks | `todayFor()` from `lib/today.js` | dashboard |
+| **FilterSelects** (new) | client | A row of drop-downs (e.g. Source + Sort) that submit a plain GET form, keeping other params as hidden fields | — | /me/achievements |
