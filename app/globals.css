@@ -1550,7 +1550,14 @@ a.badge:hover { border-color: var(--accent-line); }
 .today-block .game-list { margin: 0 -10px; }
 .today-price { color: var(--text); font-weight: 600; }
 
-/* Game list rows: portrait art (2:3) so covers aren't cropped; the row design stays the same */
-.gr-art { width: 64px; height: 96px; }
-.gr-art.gr-square { width: 96px; height: 96px; }
-.gr-img.shape-landscape, .gr-img.shape-square { object-fit: contain; background: var(--panel2); }
+
+/* Loading: grey placeholders where pictures and rows will appear */
+.capsule-img, .wide-img, .challenge-art, .deal-art .art-img, .gr-img, .rec .art img, .today-art { background: var(--panel2); }
+.rows-skeleton { display: flex; flex-direction: column; gap: 22px; margin: 6px 0 18px; }
+.sk { background: var(--panel2); border-radius: 8px; animation: sk-pulse 1.4s ease-in-out infinite; }
+.sk-title { width: 220px; height: 18px; margin-bottom: 12px; }
+.sk-track { display: flex; gap: 16px; overflow: hidden; }
+.sk-tile { flex: 0 0 var(--tile-w, 150px); aspect-ratio: 2 / 3; }
+@keyframes sk-pulse { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
+@media (max-width: 720px) { .sk-tile { flex-basis: calc((100% - 32px) / 2.5); } }

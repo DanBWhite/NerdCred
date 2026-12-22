@@ -52,3 +52,4 @@ Database-only (the AI version is parked in [Follow-ups](../FOLLOWUPS.md)). `reco
 Genres and prices arrive after a Steam sync (40 most-played owned games) and from the nightly job (popular pool). The first dashboard visit also kicks off a background pool refresh.
 | **difficulty.js** (new) | `difficultyFor(achievements)` → `{score 1–10, tier easy/hard/brutal, name, rarest}` from the rarest achievement's global % (log scale); `DIFFICULTY_TIERS` | — (uses the game page's achievement list) |
 | **today.js** (new) | `todayFor(userId, recommendations)`: latest 5 unlocks, friends' 5 (14 days), up to 4 wish-list sales (not adult), and the top "Almost there" pick | `user_achievements`, `friendships`, `wishlist`, `steam_store` |
+| **topicCache.js** (new) | `topicCached(key, ttlMs, fn)`: shared answers from outside services saved by topic (memory + `topic_cache` table, survives deploys); swappable for Redis later | `topic_cache` |

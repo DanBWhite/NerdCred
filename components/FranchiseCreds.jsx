@@ -13,7 +13,7 @@ export default function FranchiseCreds({ franchises }) {
             <a className={`game-row fr-row${f.earned ? ' complete' : ' locked'}`} key={f.id} href={f.href} title={`See every ${f.name} game`}>
               <div className={`gr-art fr-art ${f.tone}`}>
                 <span className="fr-initials">{f.initials}</span>
-                {f.art?.length > 0 && <GameArt sources={f.art} alt="" className="gr-img" want="portrait" hideOnFail />}
+                {f.art?.length > 0 && <GameArt sources={f.art} alt="" className="gr-img" hideOnFail />}
               </div>
               <div className="gr-body">
                 <div className="gr-name">{f.name}</div>
