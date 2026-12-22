@@ -59,4 +59,4 @@ Styles for all of these live in `app/globals.css`, grouped by `/* ==== Section =
 | **DifficultyBadge** (new) | server | Hexagon with the 1–10 "100% difficulty" score, coloured by tier (green/yellow/red), plus the rarest achievement's % | `difficultyFor()` from `lib/difficulty.js` | game page |
 | **Today** (new) | server | My cred's "Today" box: tonight's pick, wish-list sales, your latest unlocks, friends' latest unlocks | `todayFor()` from `lib/today.js` | dashboard |
 | **FilterSelects** (new) | client | A row of drop-downs (e.g. Source + Sort) that submit a plain GET form, keeping other params as hidden fields | — | /me/achievements |
-| **BrandBadge** (new) | server | Hexagon logo mark in the theme colour; `section` = main (tick), games (controller), books, movies. `SECTION_FOR` maps Nav's `active` to a section | — | Nav |
+| **BrandBadge** (new) | server | Hexagon logo mark in the theme colour; `section` = games (D-pad with arrow tips, the default everywhere today), books, movies, main (tick, spare). `SECTION_FOR` maps Nav's `active` to a section for future sections | — | Nav |

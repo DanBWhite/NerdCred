@@ -2,7 +2,7 @@ import ProfileMenu from './ProfileMenu'
 import { HomeIcon, CompassIcon, LibraryIcon, TagIcon, ChatIcon } from './Icons'
 import { MenuButton, SearchButton } from './MobileNav'
 import SearchBox from './SearchBox'
-import BrandBadge, { SECTION_FOR } from './BrandBadge'
+import BrandBadge, { SECTION_FOR, DEFAULT_SECTION } from './BrandBadge'
 
 export default function Nav({ user, canSignIn, active = 'dashboard' }) {
   return (
@@ -11,7 +11,7 @@ export default function Nav({ user, canSignIn, active = 'dashboard' }) {
         <MenuButton user={user} canSignIn={canSignIn} active={active} />
         <SearchButton />
       </div>
-      <a className="logo" href={user ? '/explore' : '/'}><BrandBadge section={SECTION_FOR[active] || 'main'} /><span>nerd<b>cred</b></span></a>
+      <a className="logo" href={user ? '/explore' : '/'}><BrandBadge section={SECTION_FOR[active] || DEFAULT_SECTION} /><span>nerd<b>cred</b></span></a>
       <div className="nav-links">
         {user ? (
           <>
