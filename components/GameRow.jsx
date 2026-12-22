@@ -9,25 +9,27 @@ function shade(hex, amt) {
   return `#${c.map(v => v.toString(16).padStart(2, '0')).join('')}`
 }
 
-// A smooth, shaded trophy cup (PlayStation style): metallic gradient, shine, stem and base
+// A slim metallic trophy (our own design, in a clean console-trophy style): narrow cup, thin handles,
+// thin stem and base, with a cylindrical metal gradient and a bright highlight
 export function Cup({ color, size = 22 }) {
   const id = `cup-${String(color).replace(/[^a-z0-9]/gi, '')}`
-  const hi = shade(color, 0.55), lo = shade(color, -0.35)
+  const hi = shade(color, 0.6), lo = shade(color, -0.4), glint = shade(color, 0.85)
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
       <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor={hi} />
-          <stop offset=".5" stopColor={color} />
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor={lo} />
+          <stop offset=".3" stopColor={hi} />
+          <stop offset=".42" stopColor={glint} />
+          <stop offset=".6" stopColor={color} />
           <stop offset="1" stopColor={lo} />
         </linearGradient>
       </defs>
-      <path d="M6.7 5.4H4.3v1.3a3.4 3.4 0 0 0 3.3 3.4M17.3 5.4h2.4v1.3a3.4 3.4 0 0 1-3.3 3.4" fill="none" stroke={`url(#${id})`} strokeWidth="1.7" strokeLinecap="round" />
-      <path d="M6.4 3h11.2v4.6c0 3.5-2.5 6.2-5.6 6.2S6.4 11.1 6.4 7.6z" fill={`url(#${id})`} />
-      <path d="M10.9 13.6h2.2v3.2h-2.2z" fill={lo} />
-      <rect x="7.6" y="16.6" width="8.8" height="1.6" rx=".8" fill={color} />
-      <rect x="6.8" y="18" width="10.4" height="3.2" rx="1" fill={`url(#${id})`} />
-      <path d="M8.9 4.8v2.6c0 1.6.8 3 2 3.8" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth="1.1" strokeLinecap="round" />
+      <path d="M7.7 4.4H6.2a1.7 1.7 0 0 0 0 3.4h1.9M16.3 4.4h1.5a1.7 1.7 0 0 1 0 3.4h-1.9" fill="none" stroke={`url(#${id})`} strokeWidth="1.1" strokeLinecap="round" />
+      <path d="M7.4 2.8h9.2v3.6c0 3.1-2 5.6-4.6 5.6S7.4 9.5 7.4 6.4z" fill={`url(#${id})`} />
+      <rect x="11.3" y="11.8" width="1.4" height="5.2" fill={`url(#${id})`} />
+      <rect x="9.2" y="16.8" width="5.6" height="1.2" rx=".6" fill={`url(#${id})`} />
+      <rect x="8.2" y="18.6" width="7.6" height="2.4" rx=".5" fill={`url(#${id})`} />
     </svg>
   )
 }
