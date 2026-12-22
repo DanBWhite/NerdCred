@@ -53,8 +53,8 @@ export default async function Home({ searchParams }) {
         <main className="grid">
           <div className="stack">
             <ScoreHero profile={data.profile} user={user} card={card} cardUrl={`${siteUrl()}/card/${data.inviteCode}`} />
-            <Today t={today} />
             <Platforms platforms={data.platforms} lastSynced={data.lastSynced} signedIn />
+            <Today t={today} />
             <FranchiseCreds franchises={data.franchises} />
             <NextUp groups={data.recommendations} />
           </div>

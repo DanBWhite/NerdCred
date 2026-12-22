@@ -20,42 +20,40 @@ export default function Today({ t }) {
             {t.tonight.cred ? <span className="pts">+{t.tonight.cred.toLocaleString()} cred to 100%</span> : null}
           </a>
         )}
-        {t.sales.length > 0 && (
-          <div className="today-block">
-            <span className="today-kicker">On sale from your wish list</span>
-            {t.sales.map(s => (
-              <a key={s.href} className="today-row" href={s.href} data-track="today: sale">
-                <GameArt sources={[s.art?.header]} alt="" className="today-art" />
-                <span className="today-text"><b>{s.name}</b><span><span className="disc">-{s.discount}%</span> <s>{s.was}</s> {s.price}</span></span>
-              </a>
-            ))}
-          </div>
-        )}
-        {t.mine.length > 0 && (
-          <div className="today-block">
-            <span className="today-kicker">Your latest unlocks</span>
-            {t.mine.map((u, i) => (
-              <a key={i} className="today-row" href={u.href}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                {u.icon ? <img className="today-icon" src={u.icon} alt="" /> : <i className="today-icon" />}
-                <span className="today-text"><b>{u.name}</b><span>{u.game}{pct(u.percent)} · {ago(u.at)}</span></span>
-              </a>
-            ))}
-          </div>
-        )}
-        {t.friends.length > 0 && (
-          <div className="today-block">
-            <span className="today-kicker">Friends just earned</span>
-            {t.friends.map((u, i) => (
-              <a key={i} className="today-row" href={u.href}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                {u.icon ? <img className="today-icon" src={u.icon} alt="" /> : <i className="today-icon" />}
-                <span className="today-text"><b>{u.who}: {u.name}</b><span>{u.game}{pct(u.percent)} · {ago(u.at)}</span></span>
-              </a>
-            ))}
-          </div>
-        )}
       </div>
+      {t.sales.length > 0 && (
+        <div className="today-block">
+          <span className="today-kicker">On sale from your wish list</span>
+          <div className="game-list">
+            {t.sales.map(s => (
+              <a key={s.href} className="game-row" href={s.href} data-track="today: sale">
+                <div className="gr-art"><GameArt sources={[s.art?.capsule, s.art?.header]} alt="" className="gr-img" want="portrait" /></div>
+                <div className="gr-body">
+                  <div className="gr-name">{s.name}</div>
+                  <div className="gr-meta"><span className="disc">-{s.discount}%</span> <s>{s.was}</s> <b className="today-price">{s.price}</b></div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+      {[['Your latest unlocks', t.mine, false], ['Friends just earned', t.friends, true]].map(([label, list, who]) => list.length > 0 && (
+        <div className="today-block" key={label}>
+          <span className="today-kicker">{label}</span>
+          <div className="game-list">
+            {list.map((u, i) => (
+              <a key={i} className="game-row" href={u.href}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <div className="gr-art gr-square">{u.icon ? <img className="gr-img" src={u.icon} alt="" /> : null}</div>
+                <div className="gr-body">
+                  <div className="gr-name">{who ? `${u.who}: ${u.name}` : u.name}</div>
+                  <div className="gr-meta">{u.game}{pct(u.percent)} · {ago(u.at)}</div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
     </section>
   )
 }

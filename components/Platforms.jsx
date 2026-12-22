@@ -1,10 +1,20 @@
 import SyncButton from './SyncButton'
+import PlatformLogo from './PlatformLogo'
 
 export default function Platforms({ platforms, lastSynced, signedIn }) {
   const shown = signedIn ? platforms : platforms.filter(p => p.linked)
   return (
-    <section className="card">
-      <h3>Your platforms <span>{lastSynced}</span></h3>
+    <details className="card plat-box">
+      <summary>
+        <h3>Your platforms <span>{lastSynced}</span></h3>
+        <span className="plat-logos">
+          {platforms.map(pl => (
+            <PlatformLogo key={pl.id} id={pl.id} color={pl.color} linked={pl.linked}
+              title={`${pl.name}: ${pl.linked ? 'connected' : 'not connected'}`} />
+          ))}
+        </span>
+        <span className="plat-caret" aria-hidden="true">▾</span>
+      </summary>
       <div className="plats">
         {shown.map(pl => {
           if (signedIn && !pl.linked) {
@@ -31,6 +41,6 @@ export default function Platforms({ platforms, lastSynced, signedIn }) {
         })}
         {!signedIn && <div className="plat add"><span className="soon-label">+ Connect</span></div>}
       </div>
-    </section>
+    </details>
   )
 }
