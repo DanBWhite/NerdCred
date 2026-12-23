@@ -6,6 +6,7 @@
 - Levels and titles (Newbie → Mythic Nerd), leaderboards with friends (global boards open at 50 members), invite links, Founding Hunter badge for the first 100 members.
 - Library pages for your achievements, games and platforms; a public Explore page that also shows your own cred summary when you're signed in.
 - **Next up** recommendations from the database: closest to 100%, finish the series, and popular games in your favourite genre. Each opens a **game page** with your progress, the easiest achievements left, Steam's price and % off, and links to other stores.
+- **Retro Corner (beta):** add your handheld (Retroid, AYN, Steam Deck) and game pages show whether a game runs on it: Valve's Steam Deck rating and player reports from [EmuReady](https://www.emuready.com) (public read-only API, answers saved in the database). Optional later: an EmuReady partner key in `/nerdcred/emuready-api-key`.
 
 Built with **Next.js 15** (App Router, standalone output), **Postgres**, and deployed to AWS with SAM + GitHub Actions behind Cloudflare Tunnels.
 

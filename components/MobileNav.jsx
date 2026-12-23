@@ -38,6 +38,7 @@ export function MenuButton({ user, canSignIn, active }) {
             {link('/explore', CompassIcon, 'Explore', 'explore')}
             {link('/deals', TagIcon, 'Deals', 'deals')}
             {link('/community', ChatIcon, 'Community', 'community')}
+            <a href="/retro" data-track="menu: Retro Corner" className={active === 'retro' ? 'on' : ''} onClick={() => setOpen(false)}><GamepadIcon size={18} />Retro Corner <em className="beta-tag">Beta</em></a>
           </>
         ) : (
           <>

@@ -21,6 +21,7 @@ Migrations live in `lib/schema.js` and run automatically on app start (advisory 
 | 21 | adult flag | `steam_store.adult` boolean (Steam content descriptor 3, Adult Only Sexual Content); filtered out of Deals, Explore, Next up, scores, wish-list sales |
 | 22 | adult flag, again | same column with IF NOT EXISTS: live had already recorded id 21 for the reverted `art_covers` migration (#52), so 21 never ran there. Never reuse a migration id, even after a revert. |
 | 23 | topic cache | `topic_cache` (key text PK, value jsonb, fetched_at): shared topic-keyed answers from IGDB etc. |
+| 24 | Retro Corner | `user_devices` (user_id, device key); `compat_cache` (key, value jsonb, fetched_at): saved compatibility answers |
 | 10 | admin | `users.role` (member/moderator/admin), `users.banned_at`, `users.ban_reason`; `events` (views/clicks); `error_log`; `admin_seen` |
 | 9 | community | `game_videos(game_id, rank, video_id, title, channel)`, `games.videos_searched_at`, `users.community_ok_at`, `forum_threads`, `forum_posts`, `forum_reports` |
 | 8 | deals | `steam_store.metacritic`, `steam_store.deal_seen_at`, index on discounted games |

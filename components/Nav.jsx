@@ -1,5 +1,5 @@
 import ProfileMenu from './ProfileMenu'
-import { HomeIcon, CompassIcon, LibraryIcon, TagIcon, ChatIcon } from './Icons'
+import { GamepadIcon, HomeIcon, CompassIcon, LibraryIcon, TagIcon, ChatIcon } from './Icons'
 import { MenuButton, SearchButton } from './MobileNav'
 import SearchBox from './SearchBox'
 import BrandBadge, { SECTION_FOR, DEFAULT_SECTION } from './BrandBadge'
@@ -20,6 +20,7 @@ export default function Nav({ user, canSignIn, active = 'dashboard' }) {
             <a href="/me/games" data-track="nav: Library" className={['library', 'achievements', 'wishlist', 'profile'].includes(active) ? 'on' : ''} title="Library"><LibraryIcon /><span>Library</span></a>
             <a href="/deals" data-track="nav: Deals" className={active === 'deals' ? 'on' : ''} title="Deals"><TagIcon /><span>Deals</span></a>
             <a href="/community" data-track="nav: Community" className={active === 'community' ? 'on' : ''} title="Community"><ChatIcon /><span>Community</span></a>
+            <a href="/retro" data-track="nav: Retro Corner" className={active === 'retro' ? 'on' : ''} title="Retro Corner (beta)"><GamepadIcon /><span>Retro Corner <em className="beta-tag">Beta</em></span></a>
           </>
         ) : (
           <>

@@ -54,3 +54,6 @@ Genres and prices arrive after a Steam sync (40 most-played owned games) and fro
 | **today.js** (new) | `todayFor(userId, recommendations)`: latest 5 unlocks, friends' 5 (14 days), up to 4 wish-list sales (not adult), and the top "Almost there" pick | `user_achievements`, `friendships`, `wishlist`, `steam_store` |
 | **topicCache.js** (new) | `topicCached(key, ttlMs, fn)`: shared answers from outside services saved by topic (memory + `topic_cache` table, survives deploys); swappable for Redis later | `topic_cache` |
 | **guides.js** (addition) | `gameGuideFor(name)` / `gameGuideLinks(name)`: whole-game guide video (cached by topic 30 days) + free search links | YouTube Data API, `topic_cache`, `api_quota` |
+| **devices.js** (new) | `DEVICES` (handhelds you can add: key, name, EmuReady brand/model, kind deck/emuready), `deviceByKey` | — |
+| **compat.js** (new) | `gameOnDevice(device, title)` (EmuReady best report), `deckRating(appid)` (Valve), `worksGreatOn(device)`; answers saved in `compat_cache` (stale answer kept if a source fails); EmuReady paced ≤ 1 call / 1.9s | EmuReady public tRPC API, Steam store, `compat_cache` |
+| **retro.js** (new) | `myDevices`, `setDevice`, `deviceRecommendations(user, device)` → `{have, recommended}` | `user_devices`, `user_games`, `steam_store` |
