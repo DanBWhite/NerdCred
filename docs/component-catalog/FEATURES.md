@@ -199,3 +199,10 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 
 ## Welcome (first visit)
 - Signed-out visitors land on one screen first: **"All your games. One score."**, one button (**Link Steam or PlayStation**, which signs you in), "or just browse games", a sample cred card as the picture, and four tiles for what you unlock (your cred card, deals on your wish list, next achievements to chase, what runs on your handheld). The usual landing rows follow below (the old landing hero and the "Where do you rank?" sign-in box are hidden there, so the message isn't repeated; a "Where do you rank?" tile beside "Next achievements to chase" jumps to the leaderboard and a "Trending games" tile (next to "What runs on your handheld") jumps down to the Trending games row; a wide "Achievements from" strip shows the Steam, PlayStation, Xbox and GOG logos + more. The sample card uses real game art: a Minecraft avatar and The Last of Us / Elden Ring pins. Signed-out visitors don't see the two "Can you get these?" boxes).
+
+## Hunt Finder
+- **/hunt**, linked from Explore and the Achievements page: a plain list (one row per game, not a grid) of games ranked by how many players earned the top trophy, to find an easy platinum. PlayStation uses the platinum's earned rate; Steam (no platinum) uses the rarest achievement's rate, about how many players finished it (games with 5+ achievements, adult games hidden).
+- Each row: rank, art, title, platform tags (PS5 / PS4 / PS3 / Vita / Steam), the % and, signed in, your progress ("You: 60%" or "You finished it"). Tapping opens our game page.
+- Drop-downs: **Platform** (All, PS5, PS4, PS3, Vita, Steam), **Sort** (Most earned first (default), Rarest first, A–Z), and signed in **Show** (All games / Hide ones I finished). Up to 100 games.
+- Only games a member has synced are listed (that's where the rates come from), so it grows as people join. The PlayStation console comes from each sync (`games.console`); older games get it on their next nightly sync.
+
