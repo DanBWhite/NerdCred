@@ -46,10 +46,10 @@ export default async function Retro({ searchParams }) {
         {/* Dressed like the welcome page: one line, three tiles, small print */}
         <section className="retro-hero">
           <h2>Will it run on <span>your handheld?</span></h2>
-          <ul className="welcome-tiles">
-            <li><GamepadIcon size={20} /><span>Add your handheld</span></li>
-            <li><StarIcon size={20} /><span>See which of your games run great</span></li>
-            <li><TagIcon size={20} /><span>Find new games that work on it</span></li>
+          <ul className="retro-steps">
+            <li><GamepadIcon size={18} />Add your handheld</li>
+            <li><StarIcon size={18} />See which of your games run great</li>
+            <li><TagIcon size={18} />Find new games that work on it</li>
           </ul>
           <p className="muted small">Steam Deck ratings from Valve. Android handhelds use player reports from <a href="https://www.emuready.com" target="_blank" rel="noopener noreferrer">EmuReady</a>, pooled across handhelds with the same chip. Beta.</p>
         </section>
