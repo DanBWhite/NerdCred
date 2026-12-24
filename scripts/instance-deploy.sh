@@ -57,6 +57,10 @@ IGDB_CLIENT_ID=$($AWS ssm get-parameter --name /nerdcred/igdb-client-id --with-d
 IGDB_CLIENT_SECRET=$($AWS ssm get-parameter --name /nerdcred/igdb-client-secret --with-decryption --query Parameter.Value --output text 2>/dev/null || true)
 [ -n "$IGDB_CLIENT_ID" ] && echo "IGDB credentials found" || echo "No IGDB credentials at /nerdcred/igdb-client-id - IGDB search disabled"
 
+# Optional: TMDB API key (SecureString) for Movies (beta) recommendations. Without it, Movies shows IMDb links only.
+TMDB_API_KEY=$($AWS ssm get-parameter --name /nerdcred/tmdb-api-key --with-decryption --query Parameter.Value --output text 2>/dev/null || true)
+[ -n "$TMDB_API_KEY" ] && echo "TMDB key found" || echo "No TMDB key at /nerdcred/tmdb-api-key - Movies shows IMDb links only"
+
 # Optional: Google AdSense publisher ID (ca-pub-...) and ad unit ID. Not secret. Without them, no ads.
 ADSENSE_CLIENT=$($AWS ssm get-parameter --name /nerdcred/adsense-client --query Parameter.Value --output text 2>/dev/null || true)
 ADSENSE_SLOT=$($AWS ssm get-parameter --name /nerdcred/adsense-slot --query Parameter.Value --output text 2>/dev/null || true)
@@ -81,6 +85,7 @@ PSN_NPSSO=$PSN_NPSSO
 YOUTUBE_API_KEY=$YOUTUBE_API_KEY
 IGDB_CLIENT_ID=$IGDB_CLIENT_ID
 IGDB_CLIENT_SECRET=$IGDB_CLIENT_SECRET
+TMDB_API_KEY=$TMDB_API_KEY
 NERDCRED_JOB_TOKEN=$JOB_TOKEN
 EOF
 chown root:ubuntu "$ENV_FILE"

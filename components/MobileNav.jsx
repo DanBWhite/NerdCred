@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import SearchBox from './SearchBox'
-import { MenuIcon, SearchIcon, CloseIcon, HomeIcon, CompassIcon, TrophyIcon, GamepadIcon, CheckIcon, LinkIcon, ShieldIcon, HeartIcon, TagIcon, ChatIcon } from './Icons'
+import { StarIcon, MenuIcon, SearchIcon, CloseIcon, HomeIcon, CompassIcon, TrophyIcon, GamepadIcon, CheckIcon, LinkIcon, ShieldIcon, HeartIcon, TagIcon, ChatIcon } from './Icons'
 
 // Phone/tablet nav pieces (Humble-style): ☰ menu drawer + search icon on the left. Hidden on desktop by CSS.
 export function MenuButton({ user, canSignIn, active }) {
@@ -38,6 +38,7 @@ export function MenuButton({ user, canSignIn, active }) {
             {link('/explore', CompassIcon, 'Explore', 'explore')}
             {link('/deals', TagIcon, 'Deals', 'deals')}
             {link('/community', ChatIcon, 'Community', 'community')}
+            <a href="/movies" data-track="menu: Movies" className={active === 'movies' ? 'on' : ''} onClick={() => setOpen(false)}><StarIcon size={18} />Movies <em className="beta-tag">Beta</em></a>
             <a href="/retro" data-track="menu: Retro Corner" className={active === 'retro' ? 'on' : ''} onClick={() => setOpen(false)}><GamepadIcon size={18} />Retro Corner <em className="beta-tag">Beta</em></a>
           </>
         ) : (

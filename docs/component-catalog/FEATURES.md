@@ -190,3 +190,9 @@ Every feature in plain words: what it does, the rules and limits built into it, 
   - **Android handhelds:** the best player report for that exact game on that exact device from **EmuReady** (e.g. "Great · NetherSX2"), with a link to all reports; saved 1 day. Covers console emulation and PC games through apps like GameNative/GameHub.
 - Recommendations: EmuReady reports rated Perfect or Great on the device (up to 150 checked, saved a day); Steam Deck uses your 30 most-played Steam games and 20 popular games, Verified first.
 - All answers are saved in the database (`compat_cache`); if a source is slow or down, the last saved answer is shown. EmuReady is called through its public read-only API at most once every 1.9 seconds (under its 100 requests / 3 minutes limit). A partner API key is a follow-up.
+
+## Movies (beta)
+- **Movies · Beta** in the menu (and the "Movies" tab in the top bar) opens /movies: **Big recent films** (last year and this), **All-time classics**, and tap any film for **More like <film>** (films sharing its genres). Every film links to its IMDb page.
+- Data now: **Wikidata** (free, no key, CC0), ranked by how many Wikipedias cover each film; no posters yet (title cards). Saved by topic for a day.
+- Later: with a free **TMDB** key in `/nerdcred/tmdb-api-key` (SecureString) the page switches to TMDB: posters, ratings, trending, in cinemas, top rated and real recommendations, with TMDB's required credit line.
+- IMDb itself can't be used as a data source: its free datasets are for non-commercial use only.

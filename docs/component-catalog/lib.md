@@ -57,3 +57,4 @@ Genres and prices arrive after a Steam sync (40 most-played owned games) and fro
 | **devices.js** (new) | `DEVICES` (handhelds you can add: key, name, EmuReady brand/model, kind deck/emuready), `deviceByKey` | — |
 | **compat.js** (new) | `gameOnDevice(device, title)` (EmuReady best report), `deckRating(appid)` (Valve), `worksGreatOn(device)`; answers saved in `compat_cache` (stale answer kept if a source fails); EmuReady paced ≤ 1 call / 1.9s; `fromJsonb` reads saved values safely (Postgres returns jsonb already parsed, so a saved id is a bare string) | EmuReady public tRPC API, Steam store, `compat_cache` |
 | **retro.js** (new) | `myDevices`, `setDevice`, `deviceRecommendations(user, device)` → `{have, recommended}` | `user_devices`, `user_games`, `steam_store` |
+| **movies.js** (new) | `movieRows(like)`: TMDB rows when `TMDB_API_KEY` is set, else Wikidata SPARQL rows (recent, classics, more like); `imdbIdFor` | TMDB API / Wikidata Query Service, `topic_cache` |

@@ -90,3 +90,4 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 - **Key features:** edit your card (background, up to 3 pinned achievements) with a live preview, **Share my card** and **Open my card**.
 - **Queries:** `cardFor({ userId })`, `pinChoices(userId)`.
 - **Structure:** `MeShell active="profile"` → preview (`CredCard`, `ShareCard`) + `CardEditor`.
+| `/movies` (new, beta) | public | Movies beta: recent, classics, more-like rows with IMDb links | `movieRows` |

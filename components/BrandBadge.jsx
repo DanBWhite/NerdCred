@@ -3,7 +3,7 @@
 const HEX = '20,2 35.6,11 35.6,29 20,38 4.4,29 4.4,11'
 
 // Every page is part of the games catalog for now; Books and Movies sections will map to their own badge
-export const SECTION_FOR = {}
+export const SECTION_FOR = { movies: 'movies' }
 export const DEFAULT_SECTION = 'games'
 
 export default function BrandBadge({ section = DEFAULT_SECTION, size = 26 }) {

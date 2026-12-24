@@ -31,9 +31,9 @@ export default function Nav({ user, canSignIn, active = 'dashboard' }) {
         )}
       </div>
       <div className="cats">
-        <span className="cat on">Games</span>
+        <span className={`cat${active === 'movies' ? '' : ' on'}`}>Games</span>
         <span className="cat">Books <span className="soon">· soon</span></span>
-        <span className="cat">Movies <span className="soon">· soon</span></span>
+        <a className={`cat${active === 'movies' ? ' on' : ''}`} href="/movies">Movies <span className="soon">· beta</span></a>
       </div>
       <SearchBox className="desk-search" />
       <div className="mnav-right">
