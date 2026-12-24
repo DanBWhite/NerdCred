@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import SearchBox from './SearchBox'
-import { MenuIcon, SearchIcon, CloseIcon, HomeIcon, CompassIcon, TrophyIcon, GamepadIcon, CheckIcon, LinkIcon, ShieldIcon, HeartIcon, TagIcon, ChatIcon } from './Icons'
+import { MenuIcon, SearchIcon, CloseIcon, HomeIcon, CompassIcon, TrophyIcon, GamepadIcon, ShieldIcon, HeartIcon, TagIcon, ChatIcon } from './Icons'
 
 // Phone/tablet nav pieces (Humble-style): ☰ menu drawer + search icon on the left. Hidden on desktop by CSS.
 export function MenuButton({ user, canSignIn, active }) {

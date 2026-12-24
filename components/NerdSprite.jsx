@@ -29,8 +29,6 @@ function canvas() {
   return { px, set, rect, shaded, outline }
 }
 
-export const COSTUMES = ['nerd', 'wizard', 'space', 'detective', 'explorer', 'racer', 'knight', 'sports', 'general', 'crown']
-
 function draw(costume) {
   const c = canvas()
   const { set, rect, shaded } = c
