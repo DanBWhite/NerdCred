@@ -3,8 +3,9 @@
 import { useEffect, useState } from 'react'
 import GameArt from './GameArt'
 import { Chevron } from './Icons'
+import { pctText } from '@/lib/format'
 
-const pct = p => p == null ? '' : `${p < 1 ? p.toFixed(2) : p.toFixed(1)}% of players`
+const pct = p => p == null ? '' : `${pctText(p)}% of players`
 const day = d => d ? new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''
 
 export function Guide({ id }) {

@@ -5,7 +5,7 @@ import SortSelect from '@/components/SortSelect'
 import GameArt from '@/components/GameArt'
 import { currentUser } from '@/lib/users'
 import { myGames, myPlatforms } from '@/lib/library'
-import { seriesGames, titleCase } from '@/lib/series'
+import { seriesGames } from '@/lib/series'
 import { seriesName } from '@/lib/recommend'
 
 export const dynamic = 'force-dynamic'

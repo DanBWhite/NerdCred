@@ -1,7 +1,8 @@
 import UserAvatar from './UserAvatar'
+import { pctText } from '@/lib/format'
 
 const n = x => Number(x || 0).toLocaleString()
-const pct = p => (p == null ? '' : `${p < 1 ? p.toFixed(2) : p.toFixed(1)}% of players`)
+const pct = p => (p == null ? '' : `${pctText(p)}% of players`)
 
 // The shareable cred card (also used small on the dashboard)
 // `links` (on My cred): stat tiles link to your pages; `children` renders inside the card under the stats.

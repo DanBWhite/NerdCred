@@ -2,7 +2,7 @@
 
 import UserAvatar from './UserAvatar'
 
-import { StarIcon, HomeIcon, TrophyIcon, GamepadIcon, CheckIcon, LinkIcon, CompassIcon, HeartIcon, ShieldIcon } from './Icons'
+import { StarIcon, HomeIcon, TrophyIcon, GamepadIcon, CompassIcon, HeartIcon, ShieldIcon } from './Icons'
 
 import { useEffect, useRef, useState } from 'react'
 

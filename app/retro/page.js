@@ -7,12 +7,12 @@ import { currentUser } from '@/lib/users'
 import { DEVICES, myDevices, deviceRecommendations } from '@/lib/retro'
 import { chipName, BRANDS } from '@/lib/devices'
 import { GamepadIcon, StarIcon, TagIcon } from '@/components/Icons'
+import { mcTone } from '@/lib/format'
+import { steamArt } from '@/lib/art'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Retro Corner · NerdCred' }
 
-
-const STEAM = id => `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${id}/library_600x900.jpg`
 
 // A scrolling row of up to 10 game tiles (same tiles as Explore)
 function PickRail({ title, subtitle, items, extra }) {
@@ -21,7 +21,7 @@ function PickRail({ title, subtitle, items, extra }) {
     <Rail title={title} subtitle={subtitle}>
       {items.map((g, i) => (
         <a className="capsule" key={`${g.name}-${i}`} href={g.href}>
-          <GameArt sources={[g.appid && STEAM(g.appid), g.art].filter(Boolean)} alt={g.name} className="capsule-img" />
+          <GameArt sources={[g.appid && steamArt(g.appid).capsule, g.art].filter(Boolean)} alt={g.name} className="capsule-img" />
           {extra?.(g)}
           <div className="capsule-info">
             <div className="capsule-name">{g.name}</div>
@@ -78,7 +78,7 @@ export default async function Retro({ searchParams }) {
                 <PickRail title={`Popular · works on your ${pick.name}`} subtitle="The most-played and most-rated, games you don't have yet"
                   items={recs.rows.popular} />
                 <PickRail title={`Best critic scores · works on your ${pick.name}`} subtitle="Highest critic scores, games you don't have yet"
-                  items={recs.rows.critics} extra={g => <span className={`mc capsule-rank ${g.critic >= 75 ? 'good' : g.critic >= 50 ? 'ok' : 'bad'}`}>{g.critic}</span>} />
+                  items={recs.rows.critics} extra={g => <span className={`mc capsule-rank ${mcTone(g.critic)}`}>{g.critic}</span>} />
               </>}
             <p className="muted small">{recs?.source === 'valve' ? 'Steam Deck Verified games, rated by Valve.' : <>PC games rated Perfect or Great on handhelds with the same chip as your device, by players on <a href="https://www.emuready.com" target="_blank" rel="noopener noreferrer">EmuReady</a>.</>}</p>
           </>
