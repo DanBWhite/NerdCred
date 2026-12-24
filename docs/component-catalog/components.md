@@ -66,5 +66,6 @@ Styles for all of these live in `app/globals.css`, grouped by `/* ==== Section =
 | **DevicePicker** (new) | client | Checklist grouped by brand (scrolls when long). Your handhelds as chips (× removes) plus a compact "+ Add a device" drop-down checklist (pick several) | `/api/me/devices` | /retro |
 | **WelcomeHero** | server | Signed-out first screen: headline, one sign-in button, sample `CredCard`, six tiles ("Where do you rank?" links to the leaderboard, "Trending games" to the Trending games row) and an "Achievements from" platform-logo strip | — | / (signed out) |
 | **TopTrophy** (new) | A platform's top trophy (Platinum, Full Steam, Good Old Glory, Epic Legend, Pixel Perfect; none for Xbox): the slim metal `Cup` in that platform's colour, optional name | `lib/topTrophy.js` |
-| **MiniSection** (new) | server | A My cred drop-down (`<details>`, closed): title, optional count, preview children, **See more →** link | — |
+| **MiniSection** | client | A My cred section: title, optional count, `first` (2 items) always shown, **Show more** reveals `rest` (items 3-10), then **See more →** link | — |
 | **UnlockRows** (new) | server | `UnlockRows` (your or friends' recent unlocks), `SaleRows` (wish-list sales), `PickRows` (Next up picks) as game rows | — |
+| **HuntList** (new) | client | Hunters' Easy platinums: Platform / Sort / Show drop-downs that fetch `/api/hunt` and swap the list in place; rows with rank, art, tags, %, your progress or top-trophy badge, platinum outline when finished | `/api/hunt` |

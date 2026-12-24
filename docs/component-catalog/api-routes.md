@@ -38,3 +38,4 @@
 | `/api/guides/game` (new) | GET `?name=` | public | Whole-game guide: top YouTube 100% guide (shared 30 days via `topic_cache`, uses the daily YouTube budget) + search links | `gameGuideFor` |
 | `/api/me/devices` (new) | GET/POST/DELETE `{device}` | signed in | Your Retro Corner devices | `setDevice`, `myDevices` |
 | `/api/compat` (new) | GET `?name=&appid=` | signed in | How a game runs on each of your devices | `gameOnDevice`, `deckRating` |
+| `/api/hunt` (new) | GET `?platform=&sort=&hide=done` | anyone | Easy platinums list for Hunters (`{ games }`), with your progress when signed in | `huntList` |
