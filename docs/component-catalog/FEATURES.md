@@ -56,6 +56,8 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Top trophies:** every game finished to 100% earns its platform's top trophy, all the same slim metal cup in their own colour: **Platinum** (PlayStation, ice blue), **Full Steam** (Steam, cobalt), **Good Old Glory** (GOG, amethyst), **Epic Legend** (Epic, ruby), **Pixel Perfect** (RetroAchievements, aqua). Xbox has none on purpose (Microsoft is adding its own); Xbox games still get the +300. Shown on finished game rows (instead of the achievement count) and on About. Names and colours live in `lib/topTrophy.js`.
 - Level = √(cred ÷ 40) + 1. Titles: Newbie, Apprentice, Adept, Loremaster, Expert, Arch-Nerd, Grand Nerd, Mythic Nerd.
 - Leaderboards: friends (via invite links); global and Steam boards unlock at 50 members.
+- **Admins are hidden from public rankings:** global and platform boards, the landing page's top hunters, profile rank and "Rank #N worldwide" (an admin sees "Admins are hidden from the rankings"). Friends boards still include them.
+- **Test friend accounts:** a member with `mirror_of` set gets a copy of that member's games and achievements (verified platforms only), refreshed after every sync of the source and nightly, so any platform the source adds later shows up too. Their platforms strip shows the source's linked accounts. Set up by hand in the database; used for the admin's test friend "Rayden".
 
 ## Recommendations ("Next up")
 - Three tabs: **Almost there** (closest to 100%), **Finish the series** (series detected by game names), **Because you play <genre>** (your top genre by playtime → popular games in it you don't own).
