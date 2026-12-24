@@ -5,7 +5,8 @@ import GameArt from '@/components/GameArt'
 import Rail from '@/components/Rail'
 import { currentUser } from '@/lib/users'
 import { DEVICES, myDevices, deviceRecommendations } from '@/lib/retro'
-import { chipName } from '@/lib/devices'
+import { chipName, BRANDS } from '@/lib/devices'
+import { GamepadIcon, StarIcon, TagIcon } from '@/components/Icons'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Retro Corner · NerdCred' }
@@ -42,20 +43,19 @@ export default async function Retro({ searchParams }) {
   return (
     <MeShell user={user} active="retro" title={<>Retro Corner <span className="beta-tag">Beta</span></>}
       subtitle="Will it run on your handheld? Add your device and find out.">
-        <section className="card">
-          <h3>How it works</h3>
-          <p>Add your handheld, like a Retroid Pocket Nova or a Steam Deck, and we'll tell you whether a game runs on it.
-            Every game page then shows an <b>On your devices</b> box, and below you get a list of games that work great on each device:
-            the ones you already have, and ones you don't yet.</p>
-          <ul className="retro-how">
-            <li><b>Steam Deck:</b> Valve's official rating (Verified, Playable, Unsupported).</li>
-            <li><b>Android handhelds</b> (Retroid, AYN): reports from players on <a href="https://www.emuready.com" target="_blank" rel="noopener noreferrer">EmuReady</a>, pooled across every handheld with the same graphics chip (a Retroid Pocket Nova also counts reports from the Pocket 6, AYN Thor and Odin 2, which all use the Adreno 740). Recommendations are PC games you can buy (Steam, GOG) and play through apps like GameNative and GameHub, most popular first.</li>
-            <li>It's in beta: answers are saved for a day, and new games may not have reports yet.</li>
+        {/* Dressed like the welcome page: one line, three tiles, small print */}
+        <section className="retro-hero">
+          <h2>Will it run on <span>your handheld?</span></h2>
+          <ul className="welcome-tiles">
+            <li><GamepadIcon size={20} /><span>Add your handheld</span></li>
+            <li><StarIcon size={20} /><span>See which of your games run great</span></li>
+            <li><TagIcon size={20} /><span>Find new games that work on it</span></li>
           </ul>
+          <p className="muted small">Steam Deck ratings from Valve. Android handhelds use player reports from <a href="https://www.emuready.com" target="_blank" rel="noopener noreferrer">EmuReady</a>, pooled across handhelds with the same chip. Beta.</p>
         </section>
         <section className="card">
           <h3>Your devices</h3>
-          <DevicePicker devices={DEVICES.map(d => ({ key: d.key, name: d.name }))} mine={mine.map(d => d.key)} />
+          <DevicePicker devices={[...DEVICES].sort((a, b) => BRANDS.indexOf(a.brand) - BRANDS.indexOf(b.brand)).map(d => ({ key: d.key, name: d.name, brand: d.brand }))} mine={mine.map(d => d.key)} />
         </section>
         {pick && (
           <>

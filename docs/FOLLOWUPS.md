@@ -58,3 +58,7 @@ Slots are built: desktop right rail + footer, phones one in-page box + footer. O
 - Legal review of the privacy policy
 - Check for an orphaned EBS volume / Cognito pools from the first failed data-stack attempt
 - Remove the legacy sample-data routes `/api/recommendations` and `/api/trending` and `lib/data.js` once nothing uses them
+
+## Test friend "Rayden" (Dec 2026)
+- The code is live (migration 27, `users.mirror_of`). Still to do when the owner is ready: create a Cognito user for Rayden with the owner's email plus "+rayden" (Cognito emails a temporary password; nothing stored by us), add a `users` row with that `cognito_sub`, display name Rayden and `mirror_of` = the admin's id, then run `refreshMirrorsOf(admin id)` once. Then test friends, Compare with me and the public profile.
+
