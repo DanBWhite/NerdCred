@@ -42,7 +42,7 @@ export default async function Retro({ searchParams }) {
             the ones you already have, and ones you don't yet.</p>
           <ul className="retro-how">
             <li><b>Steam Deck:</b> Valve's official rating (Verified, Playable, Unsupported).</li>
-            <li><b>Android handhelds</b> (Retroid, AYN): reports from players on <a href="https://www.emuready.com" target="_blank" rel="noopener noreferrer">EmuReady</a>, for that exact device, with the emulator or app they used (PS2, GameCube, Switch, and PC games through apps like GameNative and GameHub).</li>
+            <li><b>Android handhelds</b> (Retroid, AYN): reports from players on <a href="https://www.emuready.com" target="_blank" rel="noopener noreferrer">EmuReady</a>, for that exact device. Recommendations are PC games you can buy (Steam, GOG) and play through apps like GameNative and GameHub, most popular first.</li>
             <li>It's in beta: answers are saved for a day, and new games may not have reports yet.</li>
           </ul>
         </section>
@@ -64,7 +64,7 @@ export default async function Retro({ searchParams }) {
             <section className="card">
               <h3>Recommended for your {pick.name} <span>games you don't have yet</span></h3>
               <Row items={recs?.recommended || []} empty="No picks yet. Check back soon." />
-              <p className="muted small">{recs?.source === 'valve' ? 'Ratings from Valve.' : <>Ratings from players on <a href="https://www.emuready.com" target="_blank" rel="noopener noreferrer">EmuReady</a> (Perfect or Great on this device).</>}</p>
+              <p className="muted small">{recs?.source === 'valve' ? 'Ratings from Valve.' : <>PC games rated Perfect or Great on this device by players on <a href="https://www.emuready.com" target="_blank" rel="noopener noreferrer">EmuReady</a>, most popular first.</>}</p>
             </section>
           </>
         )}
