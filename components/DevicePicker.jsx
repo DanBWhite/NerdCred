@@ -29,11 +29,17 @@ export default function DevicePicker({ devices, mine }) {
       <details className="dev-add">
         <summary className="dev-chip">+ Add a device</summary>
         <div className="dev-menu" role="group" aria-label="Choose your devices">
-          {devices.map(d => (
-            <label key={d.key}>
-              <input type="checkbox" checked={on.has(d.key)} disabled={busy} onChange={e => change(d.key, e.target.checked)} />
-              {d.name}
-            </label>
+          {/* Grouped by brand so a long list stays easy to scan */}
+          {[...new Set(devices.map(d => d.brand || 'Other'))].map(brand => (
+            <fieldset key={brand} className="dev-brand">
+              <legend>{brand}</legend>
+              {devices.filter(d => (d.brand || 'Other') === brand).map(d => (
+                <label key={d.key}>
+                  <input type="checkbox" checked={on.has(d.key)} disabled={busy} onChange={e => change(d.key, e.target.checked)} />
+                  {d.name.replace(new RegExp(`^${brand} `), '')}
+                </label>
+              ))}
+            </fieldset>
           ))}
           <button type="button" className="btn dev-done" onClick={() => window.location.reload()}>Done</button>
         </div>

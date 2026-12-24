@@ -1578,7 +1578,13 @@ a.badge:hover { border-color: var(--accent-line); }
 
 /* Retro Corner (beta) */
 .beta-tag { display: inline-block; font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; padding: 2px 6px; border-radius: 6px; background: var(--accent-dim); color: var(--accent); vertical-align: middle; margin-left: 6px; }
-.retro-how { margin: 8px 0 0; padding-left: 18px; line-height: 1.6; }
+.retro-hero { margin: 4px 0 18px; }
+.retro-hero h2 { font-size: clamp(24px, 4vw, 34px); line-height: 1.1; margin: 0 0 14px; }
+.retro-hero h2 span { color: var(--accent); }
+.retro-hero .welcome-tiles { grid-template-columns: repeat(3, 1fr); margin-bottom: 10px; }
+@media (max-width: 860px) { .retro-hero .welcome-tiles { grid-template-columns: 1fr; } }
+.dev-brand { border: 0; padding: 0; margin: 0 0 8px; display: flex; flex-direction: column; gap: 4px; }
+.dev-brand legend { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 0; margin-bottom: 2px; }
 .dev-picker { display: flex; flex-wrap: wrap; gap: 8px; }
 .dev-chip { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
 .dev-chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
@@ -1645,3 +1651,4 @@ a.badge:hover { border-color: var(--accent-line); }
 .ce-private input { margin-top: 3px; }
 .ce-private span { display: flex; flex-direction: column; gap: 2px; }
 .ce-private em { font-style: normal; font-size: 13px; color: var(--muted); }
+.dev-menu { max-height: 60vh; overflow-y: auto; }
