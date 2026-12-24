@@ -62,3 +62,12 @@ Slots are built: desktop right rail + footer, phones one in-page box + footer. O
 ## Test friend "Rayden" (Dec 2026)
 - The code is live (migration 27, `users.mirror_of`). Still to do when the owner is ready: create a Cognito user for Rayden with the owner's email plus "+rayden" (Cognito emails a temporary password; nothing stored by us), add a `users` row with that `cognito_sub`, display name Rayden and `mirror_of` = the admin's id, then run `refreshMirrorsOf(admin id)` once. Then test friends, Compare with me and the public profile.
 
+## Code review (Dec 2026)
+Suggestions from the cleanup PR that would change behaviour, so they weren't made there:
+- **One title normaliser.** Four versions match game names slightly differently: `normName` (igdb.js, drops apostrophes: "assassins"), `normTitle` (compat.js, turns them into spaces: "assassin s"), a private `norm` in series.js (keeps ™-stripping only), and `seriesKey` (recommend.js). The same game can match in one place and not another. Pick one and use it everywhere (changes some matches).
+- **Game page loads its data twice.** `generateMetadata` and the page each call `gamePage()` (and `igdbGame()` for IGDB pages). Wrap them in React's `cache()` per request, or build the title from a lighter query.
+- **Retro Corner reads all of `steam_store`** on every visit (`popularityFor` in retro.js) to match names in JS; its IGDB chunks also run one after another. Match in SQL (a normalised-name column or index) and run the chunks a few at a time within IGDB's 4 requests/second.
+- **Ties come back in any order.** Trending achievements (`ORDER BY hunters DESC, global_percent`) and the dashboard's recent unlocks have no final tie-breaker, so equal rows can swap between loads. Add `, a.id` (or the name) as the last sort key.
+- **`JSON.parse` without a guard** in gamepage.js (`trophy_groups`) and library.js (`stats`): a bad value would throw and break the page. Use `fromJsonb` from db.js.
+- **Legacy routes** `/api/recommendations` and `/api/trending` still serve sample data nobody reads (see Housekeeping); removing them changes public routes, so it was left out.
+- **Test harness:** test2, test13, test14, test32, test35 and test41 fail on `main` too (they test removed pages/modules or old wording). Delete or update them so a red run means something.
