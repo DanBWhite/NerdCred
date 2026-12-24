@@ -1570,3 +1570,5 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .hunt-list.loading { opacity: .5; transition: opacity .15s; }
 .t-badge { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: color-mix(in srgb, currentColor 14%, transparent); margin-bottom: 6px; }
 .t-locked { display: grid; place-items: center; }
+.retro-steps { margin: 0 0 10px; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.retro-steps li::marker { color: var(--accent); }
