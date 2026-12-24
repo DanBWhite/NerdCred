@@ -22,7 +22,7 @@ export default async function MyCard() {
           <CredCard card={card} />
           <div className="card-share"><ShareCard url={url} name={card.name} /><a href={url} className="btn-ghost">Open my card</a></div>
         </div>
-        <CardEditor themes={CARD_THEMES} theme={card.theme} pinned={card.pins} games={games} max={MAX_PINS} />
+        <CardEditor themes={CARD_THEMES} theme={card.theme} pinned={card.pins} games={games} max={MAX_PINS} private={card.private} />
       </div>
     </MeShell>
   )

@@ -32,7 +32,8 @@
 | `/api/profile` | POST `{title?, avatar?}` | member | Wear an earned title (`title` key or null) and/or set the avatar (`{type:'nerd', costume}` from earned outfits, `{type:'icon', achievementId}` from your unlocked achievements, or null). Everything is checked against what you've earned | `users`, achievements |
 | `/api/health` | GET | — | `{ok, db}` for the deploy health check | `SELECT 1` |
 | `/api/recommendations`, `/api/trending` | GET | — | **Legacy** sample data from `lib/data.js`; unused by the UI (see Follow-ups) | — |
-| `/api/card` (new) | GET `?game=<id>` / POST | member | GET: your unlocked achievements in one game (for picking favourites). POST: save your cred card: `{ theme?, pins? }` (up to 3 achievement ids you've unlocked). 400 with a message if invalid | `saveCard` |
+| `/api/card/[code]/game` (new) | GET `?game=<id>` | anyone | A member's achievements in one game for their public profile (`{left, unlocked}`); 404 if their profile is private, they're banned, or the game is on an unverified link | `gameAchievementsFor`, `unverifiedPlatforms` |
+| `/api/card` | GET `?game=<id>` / POST | member | GET: your unlocked achievements in one game (for picking favourites). POST: save your cred card: `{ theme?, pins?, private? }` (up to 3 achievement ids you've unlocked). 400 with a message if invalid | `saveCard` |
 | `/api/me/game-achievements` (new) | GET `?game=<id>` | member | Your achievements in one game you own: `{ left, unlocked }`; 404 if it isn't in your library | `gameAchievementsFor` |
 | `/api/guides/game` (new) | GET `?name=` | public | Whole-game guide: top YouTube 100% guide (shared 30 days via `topic_cache`, uses the daily YouTube budget) + search links | `gameGuideFor` |
 | `/api/me/devices` (new) | GET/POST/DELETE `{device}` | signed in | Your Retro Corner devices | `setDevice`, `myDevices` |
