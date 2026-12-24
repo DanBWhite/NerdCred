@@ -74,7 +74,7 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
       {extraRows}
 
       {/* ---------- Rare achievement challenges (Steam-wide, anonymous stats) ---------- */}
-      {challenges.length > 0 && (
+      {signedIn && challenges.length > 0 && (
         <Rail title="Can you get these?" subtitle="The rarest achievement in each of Steam’s most-played games">
           {challenges.map(c => (
             <article className="challenge" key={c.appid}>
@@ -184,9 +184,9 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
       </section>}
 
       {/* ---------- Rare unlocks by members (no names, a challenge) + top hunters (names, from 50 members) ---------- */}
-      {(rarest.length > 0 || hunters.length > 0) && (
+      {((signedIn && rarest.length > 0) || hunters.length > 0) && (
         <section className="duo" id="hunters">
-          {rarest.length > 0 && (
+          {signedIn && rarest.length > 0 && (
             <div className="card">
               <h3>Can you get these too?
                 <span>{{ week: 'Rare unlocks by NerdCred hunters this week', month: 'Rare unlocks by NerdCred hunters this month', all: 'Rarest unlocks by NerdCred hunters' }[rarest[0].period]} · % of players who have it</span></h3>
