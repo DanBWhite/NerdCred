@@ -1619,3 +1619,12 @@ a.badge:hover { border-color: var(--accent-line); }
   .welcome-card { transform: none; }
   .welcome-card .cred-card { max-width: 360px; }
 }
+
+/* ---------- Top trophies (Platinum, Full Steam, Good Old Glory, ...) ---------- */
+.top-trophy { display: inline-flex; align-items: center; gap: 5px; line-height: 1; }
+.top-trophy svg { filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
+.top-trophy.labelled b { font-size: 13px; font-weight: 600; letter-spacing: .01em; }
+.tt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.tt-grid > div { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 8px; border: 1px solid var(--line); border-radius: 12px; text-align: center; }
+.tt-grid b { font-size: 13px; }
+.tt-grid span { font-size: 12px; color: var(--muted); }

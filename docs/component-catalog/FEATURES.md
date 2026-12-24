@@ -52,7 +52,8 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - The site tints to your main platform (most achievements) unless you pick a colour in the profile menu. The choice is mirrored to an `nc_accent` cookie so every page is sent already tinted (no flicker between colours when you click around).
 
 ## Cred, levels & leaderboards
-- Each achievement is worth `10 + (100 − % of players who have it) × 0.9` cred; +100 for finishing a game to 100%.
+- Each achievement is worth `10 + (100 − % of players who have it) × 0.9` cred; **+300** for finishing a game to 100% (Sony's platinum points; was +100).
+- **Top trophies:** every game finished to 100% earns its platform's top trophy, all the same slim metal cup in their own colour: **Platinum** (PlayStation, ice blue), **Full Steam** (Steam, cobalt), **Good Old Glory** (GOG, amethyst), **Epic Legend** (Epic, ruby), **Pixel Perfect** (RetroAchievements, aqua), **Maxed Out** (Xbox, emerald). Shown on finished game rows (instead of the achievement count) and on About. Names and colours live in `lib/topTrophy.js`.
 - Level = √(cred ÷ 40) + 1. Titles: Newbie, Apprentice, Adept, Loremaster, Expert, Arch-Nerd, Grand Nerd, Mythic Nerd.
 - Leaderboards: friends (via invite links); global and Steam boards unlock at 50 members.
 

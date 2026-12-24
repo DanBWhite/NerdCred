@@ -48,7 +48,7 @@ export default async function Games({ searchParams }) {
       subtitle={series
         ? `${games.filter(g => g.complete).length} of ${games.length} finished · franchise cred · ${more.length} more to find`
         : completed
-        ? `${games.length} game${games.length === 1 ? '' : 's'} with every achievement unlocked · +100 cred each`
+        ? `${games.length} game${games.length === 1 ? '' : 's'} with every achievement unlocked · +300 cred each`
         : special
           ? `${games.length} game${games.length === 1 ? '' : 's'} with the ${show === 'platinum' ? 'platinum trophy' : 'Mythic earned'}`
           : `${games.length.toLocaleString()} games${platform ? ` on ${PLATFORM_NAMES[platform] || platform}` : ' in your library'}`}>
