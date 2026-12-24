@@ -22,6 +22,7 @@ Migrations live in `lib/schema.js` and run automatically on app start (advisory 
 | 22 | adult flag, again | same column with IF NOT EXISTS: live had already recorded id 21 for the reverted `art_covers` migration (#52), so 21 never ran there. Never reuse a migration id, even after a revert. |
 | 23 | topic cache | `topic_cache` (key text PK, value jsonb, fetched_at): shared topic-keyed answers from IGDB etc. |
 | 24 | Retro Corner | `user_devices` (user_id, device key); `compat_cache` (key, value jsonb, fetched_at): saved compatibility answers |
+| 29 | Popularity | `steam_store.reviews` (Steam review count from appdetails) |
 | 28 | Hunt Finder | `games.console` (PSN trophyTitlePlatform, e.g. 'PS4,PSVITA') |
 | 27 | Test friends | `users.mirror_of` (uuid → users): copy of another member's games and achievements |
 | 26 | Public profiles | `users.profile_private` (boolean, default false) |
