@@ -66,4 +66,4 @@ Styles for all of these live in `app/globals.css`, grouped by `/* ==== Section =
 | **DeviceCompat** (new) | client | Game page "On your devices" box (beta): Steam Deck rating + EmuReady best report per device | `/api/compat` | game page |
 | **DevicePicker** (new) | client | Your handhelds as chips (× removes) plus a compact "+ Add a device" drop-down checklist (pick several) | `/api/me/devices` | /retro |
 | **WelcomeHero** | server | Signed-out first screen: headline, one sign-in button, sample `CredCard`, six tiles ("Where do you rank?" links to the leaderboard, "Trending games" to the Trending games row) and an "Achievements from" platform-logo strip | — | / (signed out) |
-| **TopTrophy** (new) | A platform's top trophy (Platinum, Full Steam, Good Old Glory, Epic Legend, Pixel Perfect, Maxed Out): the slim metal `Cup` in that platform's colour, optional name | `lib/topTrophy.js` |
+| **TopTrophy** (new) | A platform's top trophy (Platinum, Full Steam, Good Old Glory, Epic Legend, Pixel Perfect; none for Xbox): the slim metal `Cup` in that platform's colour, optional name | `lib/topTrophy.js` |

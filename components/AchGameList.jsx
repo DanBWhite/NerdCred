@@ -1,5 +1,6 @@
 'use client'
 import TopTrophy from './TopTrophy'
+import { hasTopTrophy } from '@/lib/topTrophy'
 
 import { useState } from 'react'
 import GameArt from './GameArt'
@@ -63,7 +64,7 @@ export default function AchGameList({ games }) {
                     <span className="gr-trophies">
                       {Object.entries(g.trophies).map(([t, n]) => <span key={t} className={n ? '' : 'none'} title={t}><Cup color={TROPHY_COLORS[t]} /><b>{n}</b></span>)}
                     </span>
-                  ) : g.complete && g.platform && g.platform !== 'playstation'
+                  ) : g.complete && hasTopTrophy(g.platform)
                     ? <TopTrophy platform={g.platform} size={18} label />
                     : <span className="gr-meta">{g.unlocked} / {g.total} achievements</span>}
                   {p != null && <div className="gr-pct">{p}%</div>}

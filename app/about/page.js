@@ -46,7 +46,7 @@ export default async function About() {
         </p>
         <div className="tt-grid">
           {Object.entries(TOP_TROPHIES).map(([platform, t]) => (
-            <div key={platform}><TopTrophy platform={platform} size={44} /><b>{t.name}</b><span>{({ playstation: 'PlayStation', steam: 'Steam', gog: 'GOG', epic: 'Epic', retroachievements: 'RetroAchievements', xbox: 'Xbox' })[platform]}</span></div>
+            <div key={platform}><TopTrophy platform={platform} size={44} /><b>{t.name}</b><span>{({ playstation: 'PlayStation', steam: 'Steam', gog: 'GOG', epic: 'Epic', retroachievements: 'RetroAchievements' })[platform]}</span></div>
           ))}
         </div>
 
