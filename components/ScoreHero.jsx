@@ -10,7 +10,7 @@ export default function ScoreHero({ profile: p, user, card = null, cardUrl = nul
       <section className="hero-card">
         <CredCard card={card} links>
           <div className="cc-rank">
-            <span>{p.worldRank ? <>Rank <b>#{p.worldRank.toLocaleString()}</b> worldwide</> : 'Unranked: earn some cred to join the board'}
+            <span>{p.rankHidden ? 'Admins are hidden from the rankings' : p.worldRank ? <>Rank <b>#{p.worldRank.toLocaleString()}</b> worldwide</> : 'Unranked: earn some cred to join the board'}
               {p.friendRank ? <> · <b>#{p.friendRank}</b> among friends</> : null}</span>
             <span><b>{p.credToNextLevel.toLocaleString()}</b> to Level {p.level + 1}</span>
           </div>
@@ -41,7 +41,7 @@ function OldHero({ p, user }) {
         <div className="label">Total Nerd Cred{p.founding && <span className="founding-badge" title="One of NerdCred's first 100 members">★ Founding Hunter</span>}</div>
         <div className="big">{p.totalCred.toLocaleString()}<em>.</em></div>
         <div className="sub">
-          {p.worldRank ? <>Rank <b>#{p.worldRank.toLocaleString()}</b> worldwide</> : 'Unranked — earn some cred to join the board'}
+          {p.rankHidden ? 'Admins are hidden from the rankings' : p.worldRank ? <>Rank <b>#{p.worldRank.toLocaleString()}</b> worldwide</> : 'Unranked — earn some cred to join the board'}
           {p.friendRank ? <> · <b>#{p.friendRank}</b> among friends</> : null}
         </div>
       </div>
