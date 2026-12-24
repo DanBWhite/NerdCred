@@ -30,7 +30,7 @@ export default async function Home({ searchParams }) {
         <Nav user={null} canSignIn={authConfigured()} />
         {Object.keys(params).length > 0 && <Notice user={null} params={params} canSignIn={authConfigured()} hideDefault />}
         <WelcomeHero canSignIn={authConfigured()} />
-        <Landing data={await landingData()} canSignIn={authConfigured()} />
+        <Landing data={await landingData()} canSignIn={authConfigured()} hero={false} />
         <Footer signedIn={false} />
       </>
     )

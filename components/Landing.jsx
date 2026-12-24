@@ -5,7 +5,7 @@ const fmt = n => (n >= 999500 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${Math.
 
 // mode 'home': the signed-out home page (hero + world). mode 'explore': discovery, no hero; `intro` (For you rows)
 // goes first and `extraRows` (multiplayer / single-player / indie) after Trending games.
-export default function Landing({ data, canSignIn, signedIn = false, summary = null, mode = 'home', intro = null, extraRows = null }) {
+export default function Landing({ data, canSignIn, signedIn = false, summary = null, mode = 'home', intro = null, extraRows = null, hero = true }) {
   const { popular, challenges = [], trending, rarest, hunters, stats, scores = [], trendingAch = [], deals = [], everywhere = [] } = data
   const heroArt = popular.games.slice(0, 6)
   const cta = signedIn ? '/' : canSignIn ? '/api/auth/login' : '#'
@@ -15,7 +15,7 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
       {summary}
       {intro}
       {/* ---------- Hero ---------- */}
-      {mode === 'home' && <section className="hero-x">
+      {mode === 'home' && hero && <section className="hero-x">
         <div className="hero-collage" aria-hidden="true">
           {heroArt.map(g => <GameArt key={g.appid} sources={[g.header]} alt="" className="collage-img" />)}
         </div>
