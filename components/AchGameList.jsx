@@ -7,8 +7,9 @@ import GameArt from './GameArt'
 import { Cup, TROPHY_COLORS } from './GameRow'
 import { Guide } from './GameAchievements'
 import GameGuide from './GameGuide'
+import { pctText } from '@/lib/format'
 
-const pct = p => (p == null ? 'rarity unknown' : `${p < 1 ? p.toFixed(2) : p.toFixed(1)}% of players`)
+const pct = p => (p == null ? 'rarity unknown' : `${pctText(p)}% of players`)
 
 function Ach({ a }) {
   const [guide, setGuide] = useState(false)

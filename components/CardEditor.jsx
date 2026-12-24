@@ -3,8 +3,9 @@
 import { useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import GameArt from './GameArt'
+import { pctText } from '@/lib/format'
 
-const pct = p => (p == null ? '' : `${p < 1 ? p.toFixed(2) : p.toFixed(1)}%`)
+const pct = p => (p == null ? '' : `${pctText(p)}%`)
 
 // Card background + favourite achievements. Favourites: search your games (platinums and 100% first), open one,
 // then star achievements from it. Saves straight away and refreshes the preview.

@@ -6,12 +6,13 @@ import { myAchievements, myGames, myPlatforms, achievementSummary } from '@/lib/
 import AchSummary from '@/components/AchSummary'
 import AchGameList from '@/components/AchGameList'
 import FilterSelects from '@/components/FilterSelects'
+import { pctText } from '@/lib/format'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'My achievements · NerdCred' }
 
 const PLATFORM_NAMES = { steam: 'Steam', playstation: 'PlayStation', xbox: 'Xbox', gog: 'GOG', retro: 'RetroAchievements' }
-const pct = p => (p == null ? 'rarity unknown' : `${p < 1 ? p.toFixed(2) : p.toFixed(1)}% of players`)
+const pct = p => (p == null ? 'rarity unknown' : `${pctText(p)}% of players`)
 const day = d => (d ? new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Date unknown')
 
 export default async function Achievements({ searchParams }) {

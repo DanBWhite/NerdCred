@@ -1,6 +1,6 @@
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
-import GameArt from '@/components/GameArt'
+import DealCard from '@/components/DealCard'
 import WishButton from '@/components/WishButton'
 import AdSlot from '@/components/AdSlot'
 import { currentUser } from '@/lib/users'
@@ -15,32 +15,18 @@ const OFF = [[0, 'Any'], [25, '25%+'], [50, '50%+'], [75, '75%+'], [90, '90%+']]
 const UNDER = [[0, 'Any'], [5, 'Under $5'], [10, 'Under $10'], [20, 'Under $20'], [40, 'Under $40']]
 const SCORE = [[0, 'Any'], [70, '70+'], [80, '80+'], [90, '90+']]
 
-function DealCard({ d, wished, signedIn }) {
-  return (
-    <a className="deal" href={d.href} data-track="deal card">
-      <div className="deal-art">
-        <GameArt sources={[d.art.capsule, d.art.header]} alt={d.name} className="art-img" want="portrait" />
-        <span className="disc deal-badge">-{d.discount}%</span>
-        {signedIn && <span className="deal-heart"><WishButton platform="steam" externalId={d.appid} name={d.name} initial={wished} compact /></span>}
-      </div>
-      <div className="deal-body">
-        <b className="deal-name">{d.name}</b>
-        <div className="deal-meta">
-          {d.metacritic ? <span className={`mc ${d.metacritic >= 75 ? 'good' : d.metacritic >= 50 ? 'ok' : 'bad'}`} title="Metacritic">{d.metacritic}</span> : null}
-          {d.genres.map(g => <em key={g}>{g}</em>)}
-        </div>
-        <div className="deal-price"><s>{d.was}</s><b>{d.price}</b></div>
-      </div>
-    </a>
-  )
-}
-
 export default async function Deals({ searchParams }) {
   const sp = await searchParams
   const user = await currentUser()
-  const data = await dealsPage(sp)
+  // The deals and your wish list (for the hearts) don't depend on each other: ask for both at once
+  const [data, wishedIds] = await Promise.all([
+    dealsPage(sp),
+    user ? query(`SELECT external_id FROM wishlist WHERE user_id = $1 AND platform = 'steam'`, [user.id]).then(r => r.rows.map(x => x.external_id)) : [],
+  ])
   const f = data.filters
-  const wished = new Set(user ? (await query(`SELECT external_id FROM wishlist WHERE user_id = $1 AND platform = 'steam'`, [user.id])).rows.map(r => r.external_id) : [])
+  const wished = new Set(wishedIds)
+  // Wish-list heart over each card, for members
+  const heart = d => user && <span className="deal-heart"><WishButton platform="steam" externalId={d.appid} name={d.name} initial={wished.has(d.appid)} compact /></span>
   const href = change => {
     const next = { ...f, ...change }
     const q = Object.entries(next).filter(([k, v]) => v && !(k === 'sort' && v === 'discount')).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')
@@ -74,7 +60,7 @@ export default async function Deals({ searchParams }) {
           <section className="deal-row" key={r.id}>
             <h3>{r.title}{r.subtitle && <span>{r.subtitle}</span>}</h3>
             <div className="deal-rail">
-              {r.items.map(d => <DealCard key={d.appid} d={d} wished={wished.has(d.appid)} signedIn={Boolean(user)} />)}
+              {r.items.map(d => <DealCard key={d.appid} d={d} track="deal card" extra={heart(d)} />)}
             </div>
           </section>
         ))}
@@ -106,7 +92,7 @@ export default async function Deals({ searchParams }) {
           </details>
           {data.deals.length === 0
             ? <p className="card empty">{filtered ? 'No deals match those filters right now. Try widening them.' : 'Loading today’s deals from Steam. Check back in a minute.'}</p>
-            : <div className="deal-grid">{data.deals.map(d => <DealCard key={d.appid} d={d} wished={wished.has(d.appid)} signedIn={Boolean(user)} />)}</div>}
+            : <div className="deal-grid">{data.deals.map(d => <DealCard key={d.appid} d={d} track="deal card" extra={heart(d)} />)}</div>}
           <p className="muted small">Prices from the Steam store (US). PlayStation, Xbox, Nintendo and GOG deals are coming.</p>
         </section>
       </main>
