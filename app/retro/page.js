@@ -6,6 +6,7 @@ import Rail from '@/components/Rail'
 import { currentUser } from '@/lib/users'
 import { DEVICES, myDevices, deviceRecommendations } from '@/lib/retro'
 import { chipName, BRANDS } from '@/lib/devices'
+import { GamepadIcon, StarIcon, TagIcon } from '@/components/Icons'
 import { mcTone } from '@/lib/format'
 import { steamArt } from '@/lib/art'
 
@@ -46,9 +47,9 @@ export default async function Retro({ searchParams }) {
         <section className="retro-hero">
           <h2>Will it run on <span>your handheld?</span></h2>
           <ul className="retro-steps">
-            <li>Add your handheld</li>
-            <li>See which of your games run great</li>
-            <li>Find new games that work on it</li>
+            <li><GamepadIcon size={18} />Add your handheld</li>
+            <li><StarIcon size={18} />See which of your games run great</li>
+            <li><TagIcon size={18} />Find new games that work on it</li>
           </ul>
           <p className="muted small">Steam Deck ratings from Valve. Android handhelds use player reports from <a href="https://www.emuready.com" target="_blank" rel="noopener noreferrer">EmuReady</a>, pooled across handhelds with the same chip. Beta.</p>
         </section>
