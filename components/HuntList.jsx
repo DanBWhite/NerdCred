@@ -47,9 +47,10 @@ export default function HuntList({ initial, platform: p0, sort: s0, difficulty: 
                   <div className="gr-body">
                     <div className="gr-name">{g.name}</div>
                     <div className="gr-meta">{g.difficulty && <span className={`hunt-diff ${g.difficulty.tier}`} title="100% difficulty, 1-10">{g.difficulty.score}</span>}{g.tags.map(t => <span key={t} className="hunt-tag">{t}</span>)}
-                      {g.mine ? <span className="hunt-mine">{g.mine.done ? <TopTrophy platform={g.platform} size={16} label /> : `You: ${g.mine.progress}%`}</span> : null}</div>
+                      {/* Finished: just the trophy, right by the console tag; otherwise your progress */}
+                      {g.mine?.done ? <TopTrophy platform={g.platform} size={16} /> : g.mine ? <span className="hunt-mine">You: {g.mine.progress}%</span> : null}</div>
                   </div>
-                  <div className="hunt-pct"><b>{g.pct}%</b><span>{f.sort === 'popular' && g.owners ? `${g.owners} member${g.owners === 1 ? '' : 's'} own it` : g.platform === 'steam' ? 'finished' : 'got the platinum'}</span></div>
+                  <div className="hunt-pct"><b>{g.pct}%</b><span>{f.sort === 'popular' && g.owners ? `${g.owners} member${g.owners === 1 ? '' : 's'} own it` : 'earned it'}</span></div>
                 </a>
               </li>
             ))}

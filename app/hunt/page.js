@@ -30,7 +30,7 @@ export default async function HuntFinder({ searchParams }) {
       <main className="hunt">
         {/* Welcome-style intro: one line and three tiles that jump to each part */}
         <section className="hunt-hero">
-          <h1>What to <span>chase next</span></h1>
+          <h1>Hunters: What to <span>chase next</span></h1>
           <ul className="welcome-tiles">
             <li><a href={user ? '#next-up' : '/api/auth/login'}><StarIcon size={20} /><span>{user ? 'Your closest games' : 'Your closest games (sign in)'}</span></a></li>
             <li><a href={user ? '#franchises' : '/api/auth/login'}><LibraryIcon size={20} /><span>{user ? 'Your series' : 'Your series (sign in)'}</span></a></li>
