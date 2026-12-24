@@ -8,6 +8,7 @@ import { landingData } from '@/lib/landing'
 import { worldRows } from '@/lib/discover'
 import { currentUser } from '@/lib/users'
 import { authConfigured } from '@/lib/session'
+import { TrophyIcon } from '@/components/Icons'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Explore · NerdCred' }
@@ -26,7 +27,11 @@ export default async function Explore() {
       <p>{user
         ? 'Picks from what you play, then what everyone else is into.'
         : <>What the world is playing. <a href={authConfigured() ? '/api/auth/login' : '#'}>Sign in</a> for picks from your own library.</>}</p>
-      <a className="btn-ghost hunt-link" href="/hunt" data-track="explore: hunt finder">Hunters: find an easy platinum →</a>
+      <a className="hunt-banner" href="/hunt" data-track="explore: hunt finder">
+        <TrophyIcon size={20} aria-hidden="true" />
+        <span><b>Hunters:</b> Find your next platinum</span>
+        <span className="hunt-banner-go" aria-hidden="true">→</span>
+      </a>
       {user && <h2 className="explore-sec">For you</h2>}
       {user && <Suspense fallback={<ForYouSkeleton />}><ForYouRows userId={user.id} /></Suspense>}
       <h2 className="explore-sec">Around the world</h2>
