@@ -64,4 +64,4 @@ Styles for all of these live in `app/globals.css`, grouped by `/* ==== Section =
 | **ForYouRows** (new) | server (async) | Explore's "For you" rows, rendered inside `<Suspense>` so the page shows first; `ForYouSkeleton` = grey placeholder rows | `forYou()` | /explore |
 | **GameGuide** (new) | client | Collapsed "Game guide" box: whole-game 100% guide video + YouTube/web search links | `/api/guides/game` | game page |
 | **DeviceCompat** (new) | client | Game page "On your devices" box (beta): Steam Deck rating + EmuReady best report per device | `/api/compat` | game page |
-| **DevicePicker** (new) | client | Add/remove your handhelds | `/api/me/devices` | /retro |
+| **DevicePicker** (new) | client | Your handhelds as chips (× removes) plus a compact "+ Add a device" drop-down checklist (pick several) | `/api/me/devices` | /retro |

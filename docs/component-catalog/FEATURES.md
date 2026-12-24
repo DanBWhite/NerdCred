@@ -184,7 +184,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Achievement guides** also work from the Achievements page now: open a game, then tap any achievement you still need (or its "▶ Guide") to see its guide video and links. The game's whole-game **Game guide** box is there too, under the list. You don't need to own a game to see guides on its page.
 
 ## Retro Corner (beta)
-- In the menu as **Retro Corner · Beta**. The page explains how it works, lets you add your handhelds (Retroid Pocket Nova / 6 / 5 / Mini, AYN Thor / Odin 3 / Odin 2, Steam Deck), and for the chosen device shows **Works great on your <device>** (games you have) and **Recommended for your <device>** (games you don't have yet).
+- In the menu as **Retro Corner · Beta**. The page explains how it works, shows your handhelds as chips with a "+ Add a device" drop-down to pick one or more (Retroid Pocket Nova / 6 / 5 / Mini, AYN Thor / Odin 3 / Odin 2, Steam Deck), and for the chosen device shows **Works great on your <device>** (games you have) and **Recommended for your <device>** (games you don't have yet).
 - Game pages show an **On your devices** box (loads after the page) with a status per device you've added:
   - **Steam Deck:** Valve's official rating (Verified / Playable / Unsupported / not rated yet), saved 7 days.
   - **Android handhelds:** the best player report for that exact game on that exact device from **EmuReady** (e.g. "Great · NetherSX2"), with a link to all reports; saved 1 day. Covers console emulation and PC games through apps like GameNative/GameHub.
