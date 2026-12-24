@@ -1,3 +1,5 @@
+import TopTrophy from './TopTrophy'
+import { hasTopTrophy } from '@/lib/topTrophy'
 import GameArt from './GameArt'
 
 export const TROPHY_COLORS = { platinum: '#9fd4ff', gold: '#e6b84a', silver: '#c3c9d3', bronze: '#c9805a' }
@@ -54,7 +56,9 @@ export default function GameRow({ g }) {
               ))}
             </span>
           ) : (
-            <span className="gr-meta">{g.total > 0 ? `${g.unlocked} / ${g.total} achievements` : 'No achievements'}</span>
+            g.complete && hasTopTrophy(g.platform)
+              ? <TopTrophy platform={g.platform} size={18} label />
+              : <span className="gr-meta">{g.total > 0 ? `${g.unlocked} / ${g.total} achievements` : 'No achievements'}</span>
           )}
           {pct != null && <div className="gr-pct">{pct}%</div>}
         </div>

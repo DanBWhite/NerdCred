@@ -2,6 +2,8 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import { currentUser } from '@/lib/users'
 import { authConfigured } from '@/lib/session'
+import TopTrophy from '@/components/TopTrophy'
+import { TOP_TROPHIES, COMPLETE_BONUS } from '@/lib/topTrophy'
 
 export const dynamic = 'force-dynamic'
 export const metadata = {
@@ -36,6 +38,17 @@ export default async function About() {
           you find your next hunt: the games you're closest to finishing, the easiest achievements you're still missing,
           the next game in a series you love, and what's on sale.
         </p>
+
+        <h2>A top trophy on every platform</h2>
+        <p>
+          Finish any game to 100% and you earn that platform's top trophy, worth +{COMPLETE_BONUS} cred wherever you play.
+          PlayStation has its Platinum; everywhere else gets one just as shiny.
+        </p>
+        <div className="tt-grid">
+          {Object.entries(TOP_TROPHIES).map(([platform, t]) => (
+            <div key={platform}><TopTrophy platform={platform} size={44} /><b>{t.name}</b><span>{({ playstation: 'PlayStation', steam: 'Steam', gog: 'GOG', epic: 'Epic', retroachievements: 'RetroAchievements' })[platform]}</span></div>
+          ))}
+        </div>
 
         <h2>Show it off</h2>
         <p>
