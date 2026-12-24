@@ -34,7 +34,8 @@ function Ach({ a }) {
 }
 
 // Achievements page, by game: tap a game to open its achievements right here (still to get first, easiest on top)
-export default function AchGameList({ games }) {
+// source: where to load a game's achievements from (yours by default; a member's public profile passes theirs)
+export default function AchGameList({ games, source = '/api/me/game-achievements' }) {
   const [open, setOpen] = useState(null)
   const [data, setData] = useState({})
   const [showGot, setShowGot] = useState({})
@@ -43,7 +44,7 @@ export default function AchGameList({ games }) {
     if (data[id] && data[id] !== 'error') return
     setData(d => ({ ...d, [id]: 'loading' }))
     try {
-      const r = await fetch(`/api/me/game-achievements?game=${id}`)
+      const r = await fetch(`${source}?game=${id}`)
       setData(d => ({ ...d, [id]: r.ok ? null : 'error' }))
       if (r.ok) { const j = await r.json(); setData(d => ({ ...d, [id]: j })) }
     } catch { setData(d => ({ ...d, [id]: 'error' })) }

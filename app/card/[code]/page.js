@@ -2,7 +2,9 @@ import { notFound } from 'next/navigation'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import CredCard from '@/components/CredCard'
-import { cardFor } from '@/lib/card'
+import AchGameList from '@/components/AchGameList'
+import { cardFor, rankFor, unverifiedPlatforms } from '@/lib/card'
+import { myGames } from '@/lib/library'
 import { currentUser } from '@/lib/users'
 import { authConfigured, siteUrl } from '@/lib/session'
 
@@ -17,28 +19,72 @@ export async function generateMetadata({ params }) {
   return { title, description, openGraph: { title, description, url: `${siteUrl()}/card/${code}`, siteName: 'NerdCred' } }
 }
 
-// Someone's shared cred card, with a button to join and become friends
+const n = x => Number(x || 0).toLocaleString()
+
+// "You vs them": shown to signed-in visitors on someone else's profile
+function Compare({ me, them, myRank, theirRank }) {
+  const rows = [['Nerd Cred', me.cred, them.cred], ['Rank', myRank?.rank, theirRank?.rank, true], ['Achievements', me.achievements, them.achievements],
+    ['Games at 100%', me.completions, them.completions], ['Level', me.level, them.level]]
+  return (
+    <section className="card profile-compare" id="compare">
+      <h3>You vs {them.name}</h3>
+      <div className="pc-grid">
+        <b /><b>You</b><b>{them.name}</b>
+        {rows.map(([label, a, b, lowerWins]) => {
+          const win = a == null || b == null || a === b ? 0 : (lowerWins ? a < b : a > b) ? 1 : -1
+          return [<span key={label}>{label}</span>,
+            <span key={`${label}-a`} className={win > 0 ? 'win' : ''}>{label === 'Rank' && a ? '#' : ''}{a == null ? '–' : n(a)}</span>,
+            <span key={`${label}-b`} className={win < 0 ? 'win' : ''}>{label === 'Rank' && b ? '#' : ''}{b == null ? '–' : n(b)}</span>]
+        })}
+      </div>
+    </section>
+  )
+}
+
+// Someone's shared cred card, then (unless they made it private) their full profile: rank, every game with
+// achievements and what they've unlocked. Signed-in visitors also get "You vs them" and an Add friend button.
 export default async function CardPage({ params }) {
   const { code } = await params
   const [card, viewer] = await Promise.all([cardFor({ code }), currentUser()])
   if (!card) notFound()
   const own = viewer && viewer.invite_code === code
+  const open = own || !card.private
+  const [rank, hidden, games0, mine] = await Promise.all([
+    open ? rankFor(card.userId) : null,
+    open ? unverifiedPlatforms(card.userId) : [],
+    open ? myGames(card.userId, { sort: 'unlocked_recent' }) : [],
+    viewer && !own ? cardFor({ userId: viewer.id }) : null,
+  ])
+  const games = games0.filter(g => g.total > 0 && g.unlocked > 0 && !hidden.includes(g.platform))
+  const myRank = mine ? await rankFor(viewer.id) : null
   return (
     <>
       <Nav user={viewer} canSignIn={authConfigured()} active="explore" />
       <main className="card-page">
         <CredCard card={card} />
+        {open && rank && <p className="profile-rank">Ranked <b>#{n(rank.rank)}</b> of {n(rank.members)} members</p>}
         <div className="card-cta">
           {own ? (
-            <><p>This is your card. Anyone with the link sees it.</p><a className="btn-ghost" href="/me/card">Customize it</a></>
+            <><p>This is your card. {card.private ? 'Your profile is private: people with the link only see this card.' : 'Anyone with the link sees it, plus your games and achievements below.'}</p><a className="btn-ghost" href="/me/card">Customize it</a></>
           ) : (
             <>
               <h2>{viewer ? `Add ${card.name} as a friend` : `Join ${card.name} on NerdCred`}</h2>
               <p>Every achievement, every platform, one score. {viewer ? 'Compare cred on your friends leaderboard.' : 'Sign up free, link Steam or PlayStation, and see how your cred stacks up.'}</p>
-              <a className="btn-primary" href={`/invite/${code}`} data-track="card: join">{viewer ? 'Add friend' : 'Sign up and be friends'}</a>
+              <div className="cta-row">
+                <a className="btn-primary" href={`/invite/${code}`} data-track="card: join">{viewer ? 'Add friend' : 'Sign up and compare with me'}</a>
+                {mine && open && <a className="btn-ghost" href="#compare">Compare with me</a>}
+              </div>
             </>
           )}
         </div>
+        {mine && open && <Compare me={mine} them={card} myRank={myRank} theirRank={rank} />}
+        {open && games.length > 0 && (
+          <section className="profile-games">
+            <h2>{own ? 'Your' : `${card.name}’s`} games <small>{n(games.length)} · tap a game to see every achievement</small></h2>
+            <AchGameList games={games} source={`/api/card/${code}/game`} />
+          </section>
+        )}
+        {!open && <p className="muted profile-private">{card.name} keeps their games private.</p>}
       </main>
       <Footer signedIn={Boolean(viewer)} />
     </>

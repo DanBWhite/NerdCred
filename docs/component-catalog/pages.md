@@ -81,10 +81,10 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 ## `app/layout.js`
 - Global HTML shell. The theme is rendered on the server from the `nc_theme` cookie; an inline script also applies `nerdcred-theme`, `nerdcred-accent` and `nerdcred-main` from localStorage before paint and keeps the cookie in sync (so every page load, including Deals sort/filter links, keeps your theme). Loads `globals.css` and, when configured, the AdSense script.
 
-## `/card/[code]` — `app/card/[code]/page.js` (new)
-- **Key features:** someone's shared **cred card** (code = their invite code). Visitors get **Sign up and be friends** (signed out) or **Add friend** (signed in), both through `/invite/<code>`; the owner sees **Customize it**. Link previews (Open Graph) show name, cred, level and stats. 404 for unknown codes or banned members.
-- **Queries:** `cardFor({ code })`, `currentUser()`.
-- **Structure:** `Nav` → `CredCard` + call to action → `Footer`.
+## `/card/[code]` — `app/card/[code]/page.js`
+- **Key features:** someone's shared **cred card** (code = their invite code), then their **public profile** unless they turned on *Keep my profile private*: rank among members, and every game they've unlocked something in (tap to open the achievements, unlocked and still to get). Visitors get **Sign up and compare with me** (signed out) or **Add friend** + **Compare with me** (signed in), through `/invite/<code>`; signed-in visitors also see a **You vs them** table. The owner sees **Customize it**. Games on an unverified PlayStation link are left out. Link previews (Open Graph) show name, cred, level and stats. 404 for unknown codes or banned members.
+- **Queries:** `cardFor({ code })`, `rankFor(userId)`, `unverifiedPlatforms(userId)`, `myGames(userId, { sort: 'unlocked_recent' })`, `currentUser()`; the viewer's own `cardFor` + `rankFor` for the comparison.
+- **Structure:** `Nav` → `CredCard` → rank → call to action → `Compare` → `AchGameList source=/api/card/<code>/game` → `Footer`.
 
 ## `/me/card` — `app/me/card/page.js` (new)
 - **Key features:** edit your card (background, up to 3 pinned achievements) with a live preview, **Share my card** and **Open my card**.

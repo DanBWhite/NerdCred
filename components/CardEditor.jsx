@@ -8,9 +8,11 @@ const pct = p => (p == null ? '' : `${p < 1 ? p.toFixed(2) : p.toFixed(1)}%`)
 
 // Card background + favourite achievements. Favourites: search your games (platinums and 100% first), open one,
 // then star achievements from it. Saves straight away and refreshes the preview.
-export default function CardEditor({ themes, theme: initialTheme, pinned: initialPinned, games, max }) {
+export default function CardEditor({ themes, theme: initialTheme, pinned: initialPinned, games, max, private: initialPrivate = false }) {
   const router = useRouter()
   const [theme, setTheme] = useState(initialTheme)
+  const [priv, setPriv] = useState(initialPrivate)
+  const togglePrivate = async () => { const next = !priv; setPriv(next); if (!(await save({ private: next }))) setPriv(!next) }
   const [pinned, setPinned] = useState(initialPinned)        // [{ id, name, game, icon, percent }]
   const [q, setQ] = useState('')
   const [open, setOpen] = useState(null)                     // game id
@@ -52,6 +54,12 @@ export default function CardEditor({ themes, theme: initialTheme, pinned: initia
 
   return (
     <div className="card-editor">
+      <h3>Who sees your games</h3>
+      <label className="ce-private">
+        <input type="checkbox" checked={priv} onChange={togglePrivate} />
+        <span><b>Keep my profile private</b><em>{priv ? 'Your card link shows only your card.' : 'Your card link also shows your rank, games and achievements.'}</em></span>
+      </label>
+
       <h3>Background</h3>
       <div className="ce-themes">
         {themes.map(t => (
