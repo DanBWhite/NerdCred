@@ -9,6 +9,7 @@ import Leaderboard from '@/components/Leaderboard'
 import Trending from '@/components/Trending'
 import Notice from '@/components/Notice'
 import Landing from '@/components/Landing'
+import WelcomeHero from '@/components/WelcomeHero'
 import AccentSync from '@/components/AccentSync'
 import Footer from '@/components/Footer'
 import { landingData } from '@/lib/landing'
@@ -28,6 +29,7 @@ export default async function Home({ searchParams }) {
       <>
         <Nav user={null} canSignIn={authConfigured()} />
         {Object.keys(params).length > 0 && <Notice user={null} params={params} canSignIn={authConfigured()} hideDefault />}
+        <WelcomeHero canSignIn={authConfigured()} />
         <Landing data={await landingData()} canSignIn={authConfigured()} />
         <Footer signedIn={false} />
       </>
