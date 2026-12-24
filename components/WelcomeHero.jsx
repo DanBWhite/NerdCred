@@ -37,7 +37,7 @@ export default function WelcomeHero({ canSignIn }) {
           {TILES.map(([Icon, label, link]) => <li key={label}>{link
             ? <a href={link}><Icon size={20} /><span>{label}</span></a>
             : <><Icon size={20} /><span>{label}</span></>}</li>)}
-          <li className="welcome-plats"><span>Achievements from</span>{PLATFORMS.map(([id, color, name]) => <PlatformLogo key={id} id={id} color={color} linked size={22} title={name} />)}<span className="welcome-more">+ more</span></li>
+          <li className="welcome-plats"><span>Achievements from</span>{PLATFORMS.map(([id, color, name]) => <PlatformLogo key={id} id={id} color={color} linked size={20} title={name} />)}<span className="welcome-more">+ more</span></li>
         </ul>
       </div>
       <div className="welcome-card" aria-label="Example cred card"><CredCard card={SAMPLE} /></div>
