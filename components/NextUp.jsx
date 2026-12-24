@@ -15,13 +15,13 @@ export function PriceTag({ price }) {
 }
 
 // Recommendations, grouped: Almost there · Finish the series · Because you play <genre>.
-export default function NextUp({ groups = [] }) {
+export default function NextUp({ groups = [], id }) {
   const firstWithItems = groups.find(g => g.items.length)?.id || groups[0]?.id
   const [tab, setTab] = useState(firstWithItems)
   const group = groups.find(g => g.id === tab) || groups[0]
   if (!group) return null
   return (
-    <section className="card nextup">
+    <section className="card nextup" id={id}>
       <div className="nu-head">
         <h3>Next up for you <span>{group.subtitle}</span></h3>
         <div className="seg nu-tabs" role="tablist">

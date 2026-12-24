@@ -3,8 +3,8 @@
 All pages are server components with `dynamic = 'force-dynamic'` (rendered per request) unless noted.
 
 ## `/` — `app/page.js`
-- **Signed out:** the public landing page (`Landing` + `Footer`) built from `landingData()`.
-- **Signed in:** the dashboard — `ScoreHero`, `Platforms`, `FranchiseCreds` (your detected series), `NextUp` (three tabs of recommendations), `Leaderboard`, `Trending`, `Notice`, `AccentSync`.
+- **Signed out:** `WelcomeHero` then the landing rows (`Landing hero={false}`) built from `landingData()`.
+- **Signed in:** the dashboard — `ScoreHero`, `Platforms`, then `MiniSection` drop-downs (Next up → /hunt, Latest unlocks → /me/achievements?view=recent, On sale from your wish list → /deals, Franchise creds → /hunt, Friends just earned → /friends; 3-item previews from `todayFor` and `dashboardFor`), `Leaderboard`, `Trending`, `Notice`, `AccentSync`.
 - **Queries:** `dashboardFor(user)` and `leaderboard('friends')` from `lib/dashboard.js`; `landingData()` from `lib/landing.js`.
 - **Structure:** reads the session with `currentUser()`, picks one of the two layouts. Search params (`?friend=added`, `?steam=linked`, `?psn=linked`, …) drive the `Notice` banner.
 
@@ -91,7 +91,12 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 - **Queries:** `cardFor({ userId })`, `pinChoices(userId)`.
 - **Structure:** `MeShell active="profile"` → preview (`CredCard`, `ShareCard`) + `CardEditor`.
 
-## `/hunt` — `app/hunt/page.js` (new)
-- **Key features:** Hunt Finder: games by how many players earned the platinum (PlayStation) or finished it (Steam, rarest achievement), as a list with rank, art, platform tags, %, and your progress when signed in. Platform / Sort / Show drop-downs. Public.
-- **Queries:** `huntList(...)`, `currentUser()`.
+## `/hunt` — `app/hunt/page.js`
+- **Key features:** Hunters: signed in, `NextUp` (id next-up) and `FranchiseCreds` (id franchises) on top, then Easy platinums (id platinums): games by how many players earned the platinum (PlayStation) or finished it (Steam, rarest achievement), as a list with rank, art, platform tags, %, and your progress when signed in. Platform / Sort / Show drop-downs. Public.
+- **Queries:** `huntList(...)`, `recommendationsFor(userId)` (signed in), `currentUser()`.
 - **Structure:** `Nav` → heading → `FilterSelects` → `ol.hunt-list` of `game-row` links → `Footer`. Linked from `/explore` and `/me/achievements`.
+
+## `/friends` — `app/friends/page.js` (new)
+- **Key features:** your friends by cred (links to their `/card/<code>` profile), friends' unlocks in the last 30 days, invite link (`ShareCard`). Members only (redirects to sign-in).
+- **Queries:** `friendsOf(userId)`, `friendsActivity(userId, { limit: 40, days: 30 })`, `currentUser()`.
+- **Structure:** `MeShell active="friends"` → three cards.

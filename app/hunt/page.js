@@ -4,10 +4,13 @@ import GameArt from '@/components/GameArt'
 import FilterSelects from '@/components/FilterSelects'
 import { currentUser } from '@/lib/users'
 import { authConfigured } from '@/lib/session'
+import NextUp from '@/components/NextUp'
+import FranchiseCreds from '@/components/FranchiseCreds'
 import { huntList, HUNT_PLATFORMS, HUNT_SORTS } from '@/lib/hunt'
+import { recommendationsFor } from '@/lib/recommend'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Hunt Finder · NerdCred', description: 'Find your next easy platinum: games ranked by how many players earned the top trophy, by platform.' }
+export const metadata = { title: 'Hunters · NerdCred', description: 'Find your next easy platinum: games ranked by how many players earned the top trophy, by platform.' }
 
 // Hunt Finder: a plain list (not a grid) of games by how many players earned the platinum / finished them
 export default async function HuntFinder({ searchParams }) {
@@ -16,15 +19,21 @@ export default async function HuntFinder({ searchParams }) {
   const sort = HUNT_SORTS.some(([id]) => id === sp?.sort) ? sp.sort : 'easiest'
   const user = await currentUser()
   const hideDone = Boolean(user) && sp?.hide === 'done'
-  const games = await huntList({ platform, sort, userId: user?.id || null, hideDone }).catch(err => { console.error('[hunt] list failed', err); return [] })
+  const [games, recs] = await Promise.all([
+    huntList({ platform, sort, userId: user?.id || null, hideDone }).catch(err => { console.error('[hunt] list failed', err); return [] }),
+    user ? recommendationsFor(user.id).catch(err => { console.error('[hunt] picks failed', err); return null }) : null,
+  ])
   return (
     <>
-      <Nav user={user} canSignIn={authConfigured()} active="explore" />
+      <Nav user={user} canSignIn={authConfigured()} active="hunt" />
       <main className="hunt">
         <section className="explore-head">
-          <h1>Hunt Finder</h1>
-          <p>Your next easy platinum: games ranked by how many players earned the top trophy. On Steam that's the rarest achievement, about how many finished it.</p>
+          <h1>Hunters</h1>
+          <p>{user ? 'What to chase next: your closest games, your series, and the easiest platinums out there.' : 'Find your next easy platinum.'}</p>
         </section>
+        {recs && <NextUp groups={recs.groups} id="next-up" />}
+        {recs && <FranchiseCreds franchises={recs.franchises} id="franchises" />}
+        <h2 className="explore-sec" id="platinums">Easy platinums <small>ranked by how many players earned the top trophy · on Steam, the rarest achievement (about how many finished it)</small></h2>
         <div className="me-tools ach-filters">
           <FilterSelects fields={[
             { name: 'platform', label: 'Platform', value: platform, options: HUNT_PLATFORMS },

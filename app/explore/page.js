@@ -26,7 +26,7 @@ export default async function Explore() {
       <p>{user
         ? 'Picks from what you play, then what everyone else is into.'
         : <>What the world is playing. <a href={authConfigured() ? '/api/auth/login' : '#'}>Sign in</a> for picks from your own library.</>}</p>
-      <a className="btn-ghost hunt-link" href="/hunt" data-track="explore: hunt finder">Hunt Finder: find an easy platinum →</a>
+      <a className="btn-ghost hunt-link" href="/hunt" data-track="explore: hunt finder">Hunters: find an easy platinum →</a>
       {user && <h2 className="explore-sec">For you</h2>}
       {user && <Suspense fallback={<ForYouSkeleton />}><ForYouRows userId={user.id} /></Suspense>}
       <h2 className="explore-sec">Around the world</h2>
