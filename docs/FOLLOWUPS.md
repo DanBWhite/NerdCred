@@ -71,3 +71,8 @@ Suggestions from the cleanup PR that would change behaviour, so they weren't mad
 - **`JSON.parse` without a guard** in gamepage.js (`trophy_groups`) and library.js (`stats`): a bad value would throw and break the page. Use `fromJsonb` from db.js.
 - **Legacy routes** `/api/recommendations` and `/api/trending` still serve sample data nobody reads (see Housekeeping); removing them changes public routes, so it was left out.
 - **Test harness:** test2, test13, test14, test32, test35 and test41 fail on `main` too (they test removed pages/modules or old wording). Delete or update them so a red run means something.
+
+## PlayStation trophy data for games no member owns (Dec 2026)
+- Sony only returns trophy earned rates for games on the syncing account (tested: title trophy lists come back for any game but without percentages; the npTitleId lookup is empty for unplayed games; the apps lookup returns 503). So Platinums to chase grows with PlayStation members' syncs.
+- **To do (owner):** email Exophase and PlayStationTrophies.org asking for permission or a data feed (drafts written Dec 24). No scraping without a yes.
+
