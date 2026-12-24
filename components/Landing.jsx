@@ -10,6 +10,28 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
   const heroArt = popular.games.slice(0, 6)
   const cta = signedIn ? '/' : canSignIn ? '/api/auth/login' : '#'
 
+  // Most popular deals: right after Trending games for signed-out visitors, lower down for members
+  const dealsRail = deals.length > 0 && (
+        <Rail title="Most popular deals" subtitle={<>Popular games on sale right now · <a href="/deals">See all deals →</a></>}>
+          {deals.map(d => (
+            <a className="deal" key={d.appid} href={d.href} data-track="explore deal">
+              <div className="deal-art">
+                <GameArt sources={[d.art.capsule, d.art.header]} alt={d.name} className="art-img" want="portrait" />
+                <span className="disc deal-badge">-{d.discount}%</span>
+              </div>
+              <div className="deal-body">
+                <b className="deal-name">{d.name}</b>
+                <div className="deal-meta">
+                  {d.metacritic ? <span className={`mc ${d.metacritic >= 75 ? 'good' : d.metacritic >= 50 ? 'ok' : 'bad'}`} title="Metacritic">{d.metacritic}</span> : null}
+                  {d.genres.map(g => <em key={g}>{g}</em>)}
+                </div>
+                <div className="deal-price"><s>{d.was}</s><b>{d.price}</b></div>
+              </div>
+            </a>
+          ))}
+        </Rail>
+      )
+
   return (
     <div className="landing">
       {summary}
@@ -72,6 +94,9 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
       )}
 
       {extraRows}
+
+      {/* ---------- Most popular deals (signed out: here) ---------- */}
+      {!signedIn && dealsRail}
 
       {/* ---------- Rare achievement challenges (Steam-wide, anonymous stats) ---------- */}
       {signedIn && challenges.length > 0 && (
@@ -147,27 +172,8 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
         </Rail>
       )}
 
-      {/* ---------- Most popular deals ---------- */}
-      {deals.length > 0 && (
-        <Rail title="Most popular deals" subtitle={<>Popular games on sale right now · <a href="/deals">See all deals →</a></>}>
-          {deals.map(d => (
-            <a className="deal" key={d.appid} href={d.href} data-track="explore deal">
-              <div className="deal-art">
-                <GameArt sources={[d.art.capsule, d.art.header]} alt={d.name} className="art-img" want="portrait" />
-                <span className="disc deal-badge">-{d.discount}%</span>
-              </div>
-              <div className="deal-body">
-                <b className="deal-name">{d.name}</b>
-                <div className="deal-meta">
-                  {d.metacritic ? <span className={`mc ${d.metacritic >= 75 ? 'good' : d.metacritic >= 50 ? 'ok' : 'bad'}`} title="Metacritic">{d.metacritic}</span> : null}
-                  {d.genres.map(g => <em key={g}>{g}</em>)}
-                </div>
-                <div className="deal-price"><s>{d.was}</s><b>{d.price}</b></div>
-              </div>
-            </a>
-          ))}
-        </Rail>
-      )}
+      {/* ---------- Most popular deals (members: here) ---------- */}
+      {signedIn && dealsRail}
 
       {/* ---------- Sign-in nudge ---------- */}
       {!signedIn && hero && <section className="nudge" id="how">
