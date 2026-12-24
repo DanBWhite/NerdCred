@@ -21,8 +21,8 @@ export default function DeviceCompat({ name, appid }) {
         {list.map(d => {
           const [tone, text] = d.kind === 'deck' ? DECK[d.status] || DECK.unknown
             : d.status === 'great' || d.status === 'ok' || d.status === 'bad'
-              ? [d.status, `${d.label}${d.emulator ? ` · ${d.emulator}` : ''}`]
-              : ['none', d.status === 'none' ? 'No reports for this device yet' : 'Couldn’t check right now']
+              ? [d.status, `${d.label}${d.emulator ? ` · ${d.emulator}` : ''}${d.on && !d.device?.endsWith(d.on) ? ` · on ${d.on}` : ''}`]
+              : ['none', d.status === 'none' ? 'No reports for this chip yet' : 'Couldn’t check right now']
           return (
             <li key={d.key}>
               <b>{d.device}</b>
