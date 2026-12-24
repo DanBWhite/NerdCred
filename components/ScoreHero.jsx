@@ -33,7 +33,7 @@ function OldHero({ p, user }) {
     <section className="card hero">
       <div className="score">
         {user && (
-          <a className="hero-who" href="/me/profile" title="Change your title and avatar">
+          <a className="hero-who" href="/me/profile" title="Change your title">
             <UserAvatar user={user} size={44} />
             <span><b>{user.display_name}</b><em>{user.title_label || p.levelTitle}</em></span>
           </a>

@@ -4,7 +4,7 @@ import { saveProfile } from '@/lib/titles'
 
 export const dynamic = 'force-dynamic'
 
-// POST { title?: key|null, avatar?: { type: 'nerd', costume } | { type: 'icon', achievementId } | null }
+// POST { title?: key|null, avatar?: { type: 'icon', achievementId } | null (profile picture) }
 export async function POST(request) {
   const user = await userFromRequest(request)
   if (!user) return NextResponse.json({ error: 'Sign in first' }, { status: 401 })

@@ -114,9 +114,9 @@ Every feature in plain words: what it does, the rules and limits built into it, 
   - **Series**: every game you own in a series (2+) at 100% → "<Series> Completionist".
   - **Game**: a game at 100% → "<Game> Master".
   - **Rarity**: an achievement fewer than 1% of players have → Rare Hunter; 10 of them → Ultra-Rare Hunter.
-- **Avatar**: the pixel nerd (classic, plus the outfit of every title you've earned) or the icon of any achievement you've unlocked.
-- **Rules:** you can only wear titles, outfits and icons you've actually earned (checked on the server). Your title and avatar show in the menu, on your dashboard, on Explore, on leaderboards and on your community posts.
-- Art is NerdCred's own pixel nerd in genre outfits; never real characters.
+- **Profile picture**: the icon of any achievement you've unlocked, or your initial. (The pixel nerd was removed in Dec 2026; old choices are ignored, not deleted.)
+- **Rules:** you can only wear titles and icons you've actually earned (checked on the server). Your title and picture show in the menu, on your dashboard, on Explore, on leaderboards and on your community posts.
+- Titles show as a trophy in the title's colour.
 
 ## Cred card (sharing)
 - Your **cred card** shows your avatar, name, title, level, Total Nerd Cred, Founding Hunter badge, achievements, games, 100% completions and platinums, plus up to **3 favourite achievements** you pin: search your games (platinums and 100% at the top), tap one to open its achievements, and star the ones you want.
