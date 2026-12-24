@@ -18,3 +18,4 @@ export const HeartIcon = ({ filled, ...p }) => <I {...p}><path d="M12 20s-7-4.4-
 export const Chevron = () => <span className="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg></span>
 export const TagIcon = p => <I {...p}><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="8.5" r="1.5" /></I>
 export const ChatIcon = p => <I {...p}><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></I>
+export const RankIcon = p => <I {...p}><path d="M4 20v-6h4v6M10 20V8h4v12M16 20v-9h4v9" /></I>
