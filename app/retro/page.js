@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation'
 import MeShell from '@/components/MeShell'
 import DevicePicker from '@/components/DevicePicker'
 import GameArt from '@/components/GameArt'
+import Rail from '@/components/Rail'
 import { currentUser } from '@/lib/users'
 import { DEVICES, myDevices, deviceRecommendations } from '@/lib/retro'
 
@@ -22,6 +23,27 @@ function Row({ items, empty }) {
         </a>
       ))}
     </div>
+  )
+}
+
+const STEAM = id => `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${id}/library_600x900.jpg`
+
+// A scrolling row of up to 10 game tiles (same tiles as Explore)
+function PickRail({ title, subtitle, items, extra }) {
+  if (!items?.length) return null
+  return (
+    <Rail title={title} subtitle={subtitle}>
+      {items.map((g, i) => (
+        <a className="capsule" key={`${g.name}-${i}`} href={g.href}>
+          <GameArt sources={[g.appid && STEAM(g.appid), g.art].filter(Boolean)} alt={g.name} className="capsule-img" />
+          {extra?.(g)}
+          <div className="capsule-info">
+            <div className="capsule-name">{g.name}</div>
+            <div className="capsule-meta">{g.label}</div>
+          </div>
+        </a>
+      ))}
+    </Rail>
   )
 }
 
@@ -61,11 +83,17 @@ export default async function Retro({ searchParams }) {
               <h3>Works great on your {pick.name} <span>games you have</span></h3>
               <Row items={recs?.have || []} empty={`None of your games have a great-rated report on the ${pick.name} yet.`} />
             </section>
-            <section className="card">
-              <h3>Recommended for your {pick.name} <span>games you don't have yet</span></h3>
-              <Row items={recs?.recommended || []} empty="No picks yet. Check back soon." />
-              <p className="muted small">{recs?.source === 'valve' ? 'Ratings from Valve.' : <>PC games rated Perfect or Great on this device by players on <a href="https://www.emuready.com" target="_blank" rel="noopener noreferrer">EmuReady</a>, most popular first.</>}</p>
-            </section>
+            {['trending', 'popular', 'critics'].every(k => !recs?.rows?.[k]?.length)
+              ? <section className="card"><h3>Recommended for your {pick.name}</h3><p className="muted">No picks yet. Check back soon.</p></section>
+              : <>
+                <PickRail title={`Trending · works on your ${pick.name}`} subtitle="Climbing Steam's charts right now, games you don't have yet"
+                  items={recs.rows.trending} extra={g => <span className="capsule-rank">#{g.trendRank}</span>} />
+                <PickRail title={`Popular · works on your ${pick.name}`} subtitle="The most-played and most-rated, games you don't have yet"
+                  items={recs.rows.popular} />
+                <PickRail title={`Best critic scores · works on your ${pick.name}`} subtitle="Highest critic scores, games you don't have yet"
+                  items={recs.rows.critics} extra={g => <span className={`mc capsule-rank ${g.critic >= 75 ? 'good' : g.critic >= 50 ? 'ok' : 'bad'}`}>{g.critic}</span>} />
+              </>}
+            <p className="muted small">{recs?.source === 'valve' ? 'Steam Deck Verified games, rated by Valve.' : <>PC games rated Perfect or Great on this device by players on <a href="https://www.emuready.com" target="_blank" rel="noopener noreferrer">EmuReady</a>.</>}</p>
           </>
         )}
     </MeShell>
