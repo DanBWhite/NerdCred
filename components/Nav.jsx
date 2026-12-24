@@ -11,7 +11,7 @@ export default function Nav({ user, canSignIn, active = 'dashboard' }) {
         <MenuButton user={user} canSignIn={canSignIn} active={active} />
         <SearchButton />
       </div>
-      <a className="logo" href={user ? '/explore' : '/'}><BrandBadge section={SECTION_FOR[active] || DEFAULT_SECTION} /><span>nerd<b>cred</b></span></a>
+      <a className="logo" href={user ? '/' : '/explore'}><BrandBadge section={SECTION_FOR[active] || DEFAULT_SECTION} /><span>nerd<b>cred</b></span></a>
       <div className="nav-links">
         {user ? (
           <>
