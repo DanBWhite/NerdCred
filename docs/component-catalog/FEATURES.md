@@ -161,7 +161,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - A "Today" box on My cred with things that change every visit: **Knock this out tonight** (your game closest to 100%), **On sale from your wish list** (up to 4), **Your latest unlocks** (5) and **Friends just earned** (5, last 14 days). Empty sections are hidden.
 
 ## Achievements page controls
-- One view: your games with achievements (tap one to see **still to get** and **unlocked**, both listed with counts). One centred row of drop-downs: **Source** (All / each linked platform, when you've linked more than one), **Show** (All games, In progress, 100%) and **Sort** (Closest to 100%, Recently unlocked, Recently played, Most unlocked, A–Z).
+- One view: your games with achievements (tap one to see **still to get** and **unlocked**, both listed with counts). One centred row of drop-downs: **Source** (All / each linked platform, when you've linked more than one), **Show** (All games, In progress, 100%) and **Sort** (Recently played (default), Closest to 100%, Recently unlocked, Most unlocked, A–Z).
 - The flat list of unlocks still opens from links into one game (`?game=`) and old `?view=recent` links; old `?view=completed` links open Show: 100%.
 
 ## Game tile size

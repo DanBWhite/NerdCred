@@ -42,10 +42,10 @@ export default async function Achievements({ searchParams }) {
   )
   // One view: your games, with Source / Show / Sort drop-downs (old ?view=completed links land on Show: 100%)
   if (view !== 'recent') {
-    const SORTS = [['progress', 'Closest to 100%'], ['unlocked_recent', 'Recently unlocked'], ['recent', 'Recently played'], ['unlocked', 'Most unlocked'], ['name', 'A–Z']]
+    const SORTS = [['recent', 'Recently played'], ['progress', 'Closest to 100%'], ['unlocked_recent', 'Recently unlocked'], ['unlocked', 'Most unlocked'], ['name', 'A–Z']]
     const SHOWS = [['all', 'All games'], ['in-progress', 'In progress'], ['completed', '100%']]
     const show = SHOWS.some(([id]) => id === sp.show) ? sp.show : view === 'completed' ? 'completed' : 'all'
-    const sortBy = SORTS.some(([id]) => id === sp.sort) ? sp.sort : 'progress'
+    const sortBy = SORTS.some(([id]) => id === sp.sort) ? sp.sort : 'recent'   // default: recently played, platinums and 100%s included
     const all = await myGames(user.id, { sort: sortBy === 'unlocked' ? 'playtime' : sortBy, platform, show: show === 'all' ? 'all' : show })
     // The hunt: games with achievements, unfinished first (finished ones at the end unless sorting A-Z / recent)
     let games = all.filter(g => g.total > 0)
