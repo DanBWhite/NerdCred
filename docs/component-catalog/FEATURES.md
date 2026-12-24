@@ -168,6 +168,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 ## Logo
 - The top bar shows the NerdCred hexagon badge (in your theme colour) beside the wordmark. Today the whole site is the games catalog, so every page shows the games badge: a D-pad with arrow tips. Future Books and Movies sections will switch to their own symbol (open book, play button); a tick version is spare.
 - The browser tab icon is the games badge (cyan D-pad on dark).
+- Tapping the logo goes to **My cred** when you're signed in, and to **Explore** when you're not.
 
 ## My cred layout
 - **Your platforms** sits right under your cred card and starts collapsed: a row of platform logos, full colour when connected and a faint outline when not. Tap to open the usual details (sync now, connect).
@@ -184,9 +185,9 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Achievement guides** also work from the Achievements page now: open a game, then tap any achievement you still need (or its "▶ Guide") to see its guide video and links. The game's whole-game **Game guide** box is there too, under the list. You don't need to own a game to see guides on its page.
 
 ## Retro Corner (beta)
-- In the menu as **Retro Corner · Beta**. The page explains how it works, lets you add your handhelds (Retroid Pocket Nova / 6 / 5 / Mini, AYN Thor / Odin 3 / Odin 2, Steam Deck), and for the chosen device shows **Works great on your <device>** (games you have) and **Recommended for your <device>** (games you don't have yet).
+- In the menu as **Retro Corner · Beta**. The page explains how it works, shows your handhelds as chips with a "+ Add a device" drop-down to pick one or more (Retroid Pocket Nova / 6 / 5 / Mini, AYN Thor / Odin 3 / Odin 2, Steam Deck), and for the chosen device shows **Works great on your <device>** (games you have) and **Recommended for your <device>** (games you don't have yet).
 - Game pages show an **On your devices** box (loads after the page) with a status per device you've added:
   - **Steam Deck:** Valve's official rating (Verified / Playable / Unsupported / not rated yet), saved 7 days.
   - **Android handhelds:** the best player report for that exact game on that exact device from **EmuReady** (e.g. "Great · NetherSX2"), with a link to all reports; saved 1 day. Covers console emulation and PC games through apps like GameNative/GameHub.
-- Recommendations: EmuReady reports rated Perfect or Great on the device (up to 150 checked, saved a day); Steam Deck uses your 30 most-played Steam games and 20 popular games, Verified first.
+- Recommendations: EmuReady reports rated Perfect or Great on the device (up to 300 checked, saved a day), **only PC games you can buy** (Steam/GOG, played via GameNative/GameHub/DroidDeck); no console emulation (Switch, PS2…) and no Android games for now. Sorted **most popular first** (IGDB rating count / Steam chart); each opens our own game page (Steam or IGDB page with prices and where to buy); Steam Deck uses your 30 most-played Steam games and 20 popular games, Verified first.
 - All answers are saved in the database (`compat_cache`); if a source is slow or down, the last saved answer is shown. EmuReady is called through its public read-only API at most once every 1.9 seconds (under its 100 requests / 3 minutes limit). A partner API key is a follow-up.
