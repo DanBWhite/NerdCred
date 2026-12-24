@@ -28,7 +28,7 @@ export default function NextUp({ groups = [], id }) {
           <div className="nu-row rail-track">
             {group.items.map(r => (
               <a className="capsule nu-tile" key={r.id} href={r.href} data-track={`recommendation: ${group.id}`}>
-                {r.art ? <GameArt sources={[r.art.capsule, r.art.header, r.art.icon].filter(Boolean)} alt={r.gameName} className="capsule-img" /> : <div className="art-fallback capsule-img" />}
+                {r.art ? <GameArt sources={[r.art.capsule, r.art.header, r.art.icon].filter(Boolean)} alt={r.gameName} className="capsule-img" want="portrait" /> : <div className="art-fallback capsule-img" />}
                 <div className="capsule-info">
                   <div className="capsule-name">{r.gameName}</div>
                   <div className="capsule-meta">{r.reason}</div>
