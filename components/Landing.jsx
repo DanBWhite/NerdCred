@@ -63,7 +63,7 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
 
       {/* ---------- Trending games: every platform from IGDB when it has enough, else Steam's live chart ---------- */}
       {everywhere.length >= 6 ? (
-        <Rail title="Trending games" subtitle="What people are playing right now, on every platform">
+        <Rail id="trending" title="Trending games" subtitle="What people are playing right now, on every platform">
           {everywhere.map(g => (
             <a className="capsule" key={g.key} href={g.href}>
               <GameArt sources={[g.cover, g.steamId ? `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${g.steamId}/library_600x900.jpg` : null].filter(Boolean)} alt={g.name} className="capsule-img" />
@@ -77,6 +77,7 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
         </Rail>
       ) : (
       <Rail
+        id="trending"
         title="Trending games"
         subtitle={popular.live ? 'Most played right now · live from Steam’s charts, updated hourly' : 'Fan favourites on Steam'}
       >

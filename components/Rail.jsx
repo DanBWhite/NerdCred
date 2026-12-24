@@ -3,11 +3,11 @@
 import { useRef } from 'react'
 
 // Horizontally scrolling row with arrow buttons (swipe on touch screens).
-export default function Rail({ title, subtitle, children }) {
+export default function Rail({ title, subtitle, children, id }) {
   const ref = useRef(null)
   const scroll = dir => ref.current?.scrollBy({ left: dir * ref.current.clientWidth * 0.85, behavior: 'smooth' })
   return (
-    <section className="rail">
+    <section className="rail" id={id}>
       <div className="rail-head">
         <div>
           <h2>{title}</h2>

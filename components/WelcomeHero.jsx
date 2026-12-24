@@ -1,6 +1,6 @@
 import CredCard from './CredCard'
 import PlatformLogo from './PlatformLogo'
-import { TrophyIcon, TagIcon, StarIcon, GamepadIcon, RankIcon } from './Icons'
+import { TrophyIcon, TagIcon, StarIcon, GamepadIcon, RankIcon, CompassIcon } from './Icons'
 
 // First visit, signed out: one screen. The hook ("all your games, one score"), one button, a sample cred card
 // as the picture, and four tiny tiles for what you unlock. No paragraphs.
@@ -21,6 +21,7 @@ const TILES = [
   [StarIcon, 'Next achievements to chase'],
   [RankIcon, 'Where do you rank?', '#hunters'],
   [GamepadIcon, 'What runs on your handheld'],
+  [CompassIcon, 'Trending games', '#trending'],
 ]
 
 export default function WelcomeHero({ canSignIn }) {
