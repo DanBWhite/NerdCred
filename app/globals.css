@@ -1544,6 +1544,15 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .hunt-pct b { font-size: 20px; line-height: 1.1; }
 .hunt-pct span { font-size: 11px; color: var(--muted); }
 .hunt-link { display: inline-block; margin-top: 6px; }
+/* Explore: centred banner into Hunters, platinum-tinted like a finished game */
+.hunt-banner { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 16px auto 0; padding: 12px 18px; max-width: 520px;
+  border: 1px solid #b9dcff66; border-radius: 12px; background: linear-gradient(135deg, color-mix(in srgb, #b9dcff 12%, var(--panel)), var(--panel));
+  color: var(--text); font-weight: 600; text-align: center; transition: border-color .2s ease, transform .2s ease; }
+.hunt-banner svg { color: #b9dcff; flex: none; }
+.hunt-banner b { color: #b9dcff; }
+.hunt-banner-go { color: var(--muted); transition: transform .2s ease; }
+.hunt-banner:hover { border-color: #b9dcff; transform: translateY(-1px); }
+.hunt-banner:hover .hunt-banner-go { transform: translateX(3px); }
 .hunt-cta { text-align: center; margin: 10px 0 0; }
 
 /* ---------- My cred sections: 2 shown, Show more → up to 10, See more → full page ---------- */
