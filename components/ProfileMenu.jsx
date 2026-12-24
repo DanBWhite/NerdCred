@@ -34,7 +34,7 @@ const Gear = () => (
   </svg>
 )
 
-// The avatar (or a gear when signed out) opens a menu with appearance settings and account links.
+// Your initial (or a gear when signed out) opens a menu with appearance settings and account links.
 export default function ProfileMenu({ user, founding = false }) {
   const [open, setOpen] = useState(false)
   const [theme, setTheme] = useState('dark')

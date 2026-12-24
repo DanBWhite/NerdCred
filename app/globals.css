@@ -1568,3 +1568,5 @@ details[open] > summary .chev { transform: rotate(180deg); }
 }
 .hunt-mine .top-trophy.labelled b { font-size: 12px; }
 .hunt-list.loading { opacity: .5; transition: opacity .15s; }
+.t-badge { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: color-mix(in srgb, currentColor 14%, transparent); margin-bottom: 6px; }
+.t-locked { display: grid; place-items: center; }

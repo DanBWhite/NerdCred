@@ -69,7 +69,7 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 - **Queries:** `currentUser()` only.
 
 ## `/me/profile` — Profile & titles (new; replaces the old /mockup/titles)
-- **Key features:** preview of your avatar and worn title; **Your titles** (tap to wear); **Avatar** tabs: *Pixel nerd* (the classic nerd plus every earned title's outfit) or *Achievement icons* (any unlocked achievement's icon, rarest first); **Almost there** (titles you're closest to, with progress). Linked from the profile menu, the phone menu, the library tabs and the dashboard hero.
+- **Key features:** preview of your picture and worn title; **Your titles** (tap to wear); **Profile picture** (any unlocked achievement's icon, rarest first); **Almost there** (titles you're closest to, with progress). Linked from the profile menu, the phone menu, the library tabs and the dashboard hero.
 - **Queries:** `titlesFor()`, `iconChoices()` in `lib/titles.js`; saves via `/api/profile`.
 
 ## `/privacy` — `app/privacy/page.js`

@@ -41,7 +41,7 @@ export default function Leaderboard({ scopes, initialScope, initialRows = [], in
       {rows.map(r => (
         <div className={`lrow${r.isMe ? ' me' : ''}${r.rank <= 3 && !lonely ? ` r${r.rank}` : ''}`} key={`${scope}-${r.rank}-${r.username}`}>
           <span className="rank">{r.rank}</span>
-          {r.look?.avatar_icon || r.look?.avatar_costume
+          {r.look?.avatar_icon
             ? <UserAvatar user={r.look} size={34} />
             : <i className="pic" style={{ background: `linear-gradient(135deg, ${r.avatar[0]}, ${r.avatar[1]})` }} />}
           <div className="who">
