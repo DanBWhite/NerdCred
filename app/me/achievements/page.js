@@ -28,7 +28,7 @@ export default async function Achievements({ searchParams }) {
   const views = (
     <>
       <AchSummary s={summary} platformName={platform ? PLATFORM_NAMES[platform] : null} />
-      <p className="hunt-cta"><a className="btn-ghost hunt-link" href="/hunt" data-track="achievements: hunt finder">Hunt Finder: find your next easy platinum →</a></p>
+      <p className="hunt-cta"><a className="btn-ghost hunt-link" href="/hunt" data-track="achievements: hunt finder">Hunters: find your next easy platinum →</a></p>
     </>
   )
   // Source and Sort drop-downs, the same row on every view

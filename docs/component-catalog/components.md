@@ -57,7 +57,6 @@
 
 Styles for all of these live in `app/globals.css`, grouped by `/* ==== Section ==== */` headers. Platform accents use `[data-accent=steam|xbox|playstation|gog]`.
 | **DifficultyBadge** (new) | server | Hexagon with the 1–10 "100% difficulty" score, coloured by tier (green/yellow/red), plus the rarest achievement's % | `difficultyFor()` from `lib/difficulty.js` | game page |
-| **Today** (new) | server | My cred's "Today" box: tonight's pick, wish-list sales, your latest unlocks, friends' latest unlocks | `todayFor()` from `lib/today.js` | dashboard |
 | **FilterSelects** (new) | client | A row of drop-downs (e.g. Source + Sort) that submit a plain GET form, keeping other params as hidden fields | — | /me/achievements |
 | **BrandBadge** (new) | server | Hexagon logo mark in the theme colour; `section` = games (D-pad with arrow tips, the default everywhere today), books, movies, main (tick, spare). `SECTION_FOR` maps Nav's `active` to a section for future sections | — | Nav |
 | **PlatformLogo** (new) | server | Steam, PlayStation, Xbox, GOG logo shapes (Simple Icons CC0; Xbox from Font Awesome Free, CC BY 4.0): full colour when linked, outline when not | — | Platforms |
@@ -67,3 +66,5 @@ Styles for all of these live in `app/globals.css`, grouped by `/* ==== Section =
 | **DevicePicker** (new) | client | Checklist grouped by brand (scrolls when long). Your handhelds as chips (× removes) plus a compact "+ Add a device" drop-down checklist (pick several) | `/api/me/devices` | /retro |
 | **WelcomeHero** | server | Signed-out first screen: headline, one sign-in button, sample `CredCard`, six tiles ("Where do you rank?" links to the leaderboard, "Trending games" to the Trending games row) and an "Achievements from" platform-logo strip | — | / (signed out) |
 | **TopTrophy** (new) | A platform's top trophy (Platinum, Full Steam, Good Old Glory, Epic Legend, Pixel Perfect; none for Xbox): the slim metal `Cup` in that platform's colour, optional name | `lib/topTrophy.js` |
+| **MiniSection** (new) | server | A My cred drop-down (`<details>`, closed): title, optional count, preview children, **See more →** link | — |
+| **UnlockRows** (new) | server | `UnlockRows` (your or friends' recent unlocks), `SaleRows` (wish-list sales), `PickRows` (Next up picks) as game rows | — |

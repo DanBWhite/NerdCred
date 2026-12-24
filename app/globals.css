@@ -1532,3 +1532,17 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .hunt-pct span { font-size: 11px; color: var(--muted); }
 .hunt-link { display: inline-block; margin-top: 6px; }
 .hunt-cta { text-align: center; margin: 10px 0 0; }
+
+/* ---------- My cred drop-downs (mini pages) ---------- */
+details.mini > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+details.mini > summary::-webkit-details-marker { display: none; }
+details.mini > summary h3 { margin: 0; flex: 1; }
+.mini-count { font-style: normal; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
+.mini-chev { color: var(--muted); transition: transform .15s; }
+details.mini[open] .mini-chev { transform: rotate(180deg); }
+.mini-body { margin-top: 12px; }
+.mini-more { display: inline-block; margin-top: 10px; font-weight: 600; }
+.hunt .card { margin-bottom: 16px; }
+.hunt h2 small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 4px; }
+.friend-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.friend-list .game-row { display: flex; align-items: center; gap: 12px; }

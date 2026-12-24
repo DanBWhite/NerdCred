@@ -17,3 +17,4 @@ export const Chevron = () => <span className="chev" aria-hidden="true"><svg widt
 export const TagIcon = p => <I {...p}><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="8.5" r="1.5" /></I>
 export const ChatIcon = p => <I {...p}><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></I>
 export const RankIcon = p => <I {...p}><path d="M4 20v-6h4v6M10 20V8h4v12M16 20v-9h4v9" /></I>
+export const UsersIcon = p => <I {...p}><circle cx="9" cy="8" r="3.2" /><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" /><circle cx="17" cy="9" r="2.4" /><path d="M16.5 13.6c2.6.2 4.5 2 4.5 4.9" /></I>

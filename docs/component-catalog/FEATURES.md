@@ -157,8 +157,8 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 ## Day One Hunter
 - Shown on your cred card ("⚡ Day One Hunter ×N"): the number of games where you unlocked an achievement in the first 7 days after release (Steam release date). Recognition only; it doesn't change cred.
 
-## My cred: Today
-- A "Today" box on My cred with things that change every visit: **Knock this out tonight** (your game closest to 100%), **On sale from your wish list** (up to 4), **Your latest unlocks** (5) and **Friends just earned** (5, last 14 days). Empty sections are hidden.
+## My cred: drop-downs (mini pages)
+- The old "Today" box is gone. Below your card and platforms, My cred is a stack of drop-downs, closed until you tap one; each previews up to 3 items and has **See more** to its full page: **Next up for you** (count; closest to 100% covers "knock this out tonight") → Hunters, **Latest unlocks** → Achievements (recent unlocks), **On sale from your wish list** → Deals, **Franchise creds** (count) → Hunters, **Friends just earned** (last 14 days) → Friends.
 
 ## Achievements page controls
 - One view: your games with achievements (tap one to see **still to get** and **unlocked**, both listed with counts). One centred row of drop-downs: **Source** (All / each linked platform, when you've linked more than one), **Show** (All games, In progress, 100%) and **Sort** (Recently played (default), Closest to 100%, Recently unlocked, Most unlocked, A–Z).
@@ -200,9 +200,11 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 ## Welcome (first visit)
 - Signed-out visitors land on one screen first: **"All your games. One score."**, one button (**Link Steam or PlayStation**, which signs you in), "or just browse games", a sample cred card as the picture, and four tiles for what you unlock (your cred card, deals on your wish list, next achievements to chase, what runs on your handheld). The usual landing rows follow below (the old landing hero and the "Where do you rank?" sign-in box are hidden there, so the message isn't repeated; a "Where do you rank?" tile beside "Next achievements to chase" jumps to the leaderboard and a "Trending games" tile (next to "What runs on your handheld") jumps down to the Trending games row; a wide "Achievements from" strip shows the Steam, PlayStation, Xbox and GOG logos + more. The sample card uses real game art: a Minecraft avatar and The Last of Us / Elden Ring pins. Signed-out visitors don't see the two "Can you get these?" boxes).
 
-## Hunt Finder
-- **/hunt**, linked from Explore and the Achievements page: a plain list (one row per game, not a grid) of games ranked by how many players earned the top trophy, to find an easy platinum. PlayStation uses the platinum's earned rate; Steam (no platinum) uses the rarest achievement's rate, about how many players finished it (games with 5+ achievements, adult games hidden).
+## Hunters (Hunt Finder)
+- **/hunt** ("Hunters" in the top bar and menu; also linked from Explore and the Achievements page). Signed in, it starts with **Next up for you** and **Franchise creds**, then **Easy platinums**: a plain list (one row per game, not a grid) of games ranked by how many players earned the top trophy, to find an easy platinum. PlayStation uses the platinum's earned rate; Steam (no platinum) uses the rarest achievement's rate, about how many players finished it (games with 5+ achievements, adult games hidden).
 - Each row: rank, art, title, platform tags (PS5 / PS4 / PS3 / Vita / Steam), the % and, signed in, your progress ("You: 60%" or "You finished it"). Tapping opens our game page.
 - Drop-downs: **Platform** (All, PS5, PS4, PS3, Vita, Steam), **Sort** (Most earned first (default), Rarest first, A–Z), and signed in **Show** (All games / Hide ones I finished). Up to 100 games.
 - Only games a member has synced are listed (that's where the rates come from), so it grows as people join. The PlayStation console comes from each sync (`games.console`); older games get it on their next nightly sync.
 
+## Friends
+- **/friends** (menu → You → Friends; "See more" from Friends just earned on My cred): your friends ranked by Nerd Cred (level, achievements, games at 100%; tap one to open their public profile), **Friends just earned** (last 30 days, up to 40), and your invite link with Share. Members only.
