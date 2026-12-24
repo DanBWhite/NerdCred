@@ -39,7 +39,6 @@ function Ach({ a }) {
 export default function AchGameList({ games, source = '/api/me/game-achievements' }) {
   const [open, setOpen] = useState(null)
   const [data, setData] = useState({})
-  const [showGot, setShowGot] = useState({})
   async function toggle(id) {
     setOpen(open === id ? null : id)
     if (data[id] && data[id] !== 'error') return
@@ -79,12 +78,9 @@ export default function AchGameList({ games, source = '/api/me/game-achievements
               <div className="agl-panel">
                 {d === 'loading' || !d ? <p className="muted">Loading…</p> : d === 'error' ? <p className="form-error">Couldn’t load those. Try again.</p> : (
                   <>
-                    {d.left.length > 0 && <><h4>Still to get · easiest first</h4><ul>{d.left.map(a => <Ach key={a.id} a={a} />)}</ul></>}
-                    {d.unlocked.length > 0 && (
-                      showGot[g.id] || d.left.length === 0
-                        ? <><h4>Unlocked · newest first</h4><ul>{d.unlocked.map(a => <Ach key={a.id} a={a} />)}</ul></>
-                        : <button type="button" className="btn-ghost agl-more" onClick={() => setShowGot(s => ({ ...s, [g.id]: true }))}>Show {d.unlocked.length} unlocked</button>
-                    )}
+                    {d.left.length > 0 && <><h4>Still to get · {d.left.length} · easiest first</h4><ul>{d.left.map(a => <Ach key={a.id} a={a} />)}</ul></>}
+                    {/* Both lists, always: what's left, then everything you've unlocked */}
+                    {d.unlocked.length > 0 && <><h4>Unlocked · {d.unlocked.length} · newest first</h4><ul>{d.unlocked.map(a => <Ach key={a.id} a={a} />)}</ul></>}
                     <GameGuide name={g.name} />
                     <a className="agl-open" href={g.href}>Open the game page →</a>
                   </>
