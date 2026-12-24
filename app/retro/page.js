@@ -10,22 +10,6 @@ import { chipName } from '@/lib/devices'
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Retro Corner · NerdCred' }
 
-function Row({ items, empty }) {
-  if (!items.length) return <p className="muted">{empty}</p>
-  return (
-    <div className="game-list">
-      {items.map((g, i) => (
-        <a key={`${g.name}-${i}`} className="game-row" href={g.href} {...(g.href?.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-          <div className="gr-art">{g.art || g.appid ? <GameArt sources={[g.art, g.appid && `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${g.appid}/header.jpg`]} alt="" className="gr-img" /> : null}</div>
-          <div className="gr-body">
-            <div className="gr-name">{g.name}</div>
-            <div className="gr-meta"><span className="dc-pill great">{g.label}</span>{g.system ? ` ${g.system}` : ''}{g.emulator ? ` · ${g.emulator}` : ''}</div>
-          </div>
-        </a>
-      ))}
-    </div>
-  )
-}
 
 const STEAM = id => `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${id}/library_600x900.jpg`
 
@@ -80,10 +64,12 @@ export default async function Retro({ searchParams }) {
                 {mine.map(d => <a key={d.key} href={`/retro?device=${d.key}`} className={d.key === pick.key ? 'on' : ''}>{d.name}</a>)}
               </div>
             )}
-            <section className="card">
-              <h3>Works great on your {pick.name} <span>games you have{chipName(pick) ? ` · reports from all ${chipName(pick)} handhelds` : ''}</span></h3>
-              <Row items={recs?.have || []} empty={`None of your games have a great-rated report on the ${pick.name} yet.`} />
-            </section>
+            {/* Same scrolling row as Trending / Popular, with every game you have that works great */}
+            {recs?.have?.length
+              ? <PickRail title={`Works great on your ${pick.name}`}
+                  subtitle={`${recs.have.length} game${recs.have.length === 1 ? '' : 's'} you have${chipName(pick) ? ` · reports from all ${chipName(pick)} handhelds` : ''}`}
+                  items={recs.have} />
+              : <section className="card"><h3>Works great on your {pick.name}</h3><p className="muted">None of your games have a great-rated report on the {pick.name} yet.</p></section>}
             {['trending', 'popular', 'critics'].every(k => !recs?.rows?.[k]?.length)
               ? <section className="card"><h3>Recommended for your {pick.name}</h3><p className="muted">No picks yet. Check back soon.</p></section>
               : <>
