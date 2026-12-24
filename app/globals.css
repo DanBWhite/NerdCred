@@ -1601,5 +1601,8 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .rec .rec-foot { flex-wrap: nowrap; min-height: 22px; }
 .nu-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 6px; min-height: 22px; font-size: 12px; }
 .nu-foot .pts { color: var(--accent); font-weight: 700; }
-.nu-row .nu-tile { width: 172px; min-width: 0; overflow: hidden; } .nu-row .nu-tile .capsule-img { width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover; }
+.nu-row .nu-tile { width: 172px; min-width: 0; overflow: hidden; } .nu-row .nu-tile .capsule-img { width: 100%; aspect-ratio: 2 / 3; height: auto; object-fit: cover; }   /* portrait box art */
 .capsule-name { overflow-wrap: anywhere; }
+.fr-portrait { position: relative; aspect-ratio: 2 / 3; border-radius: 8px; overflow: hidden; display: grid; place-items: center; }
+.fr-portrait .capsule-img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+.fr-tile.complete .fr-portrait { box-shadow: 0 0 0 2px #b9dcff; }

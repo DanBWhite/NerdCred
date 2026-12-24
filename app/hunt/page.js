@@ -38,7 +38,7 @@ export default async function HuntFinder({ searchParams }) {
           </ul>
         </section>
         {recs && <NextUp groups={recs.groups} id="next-up" />}
-        {recs && <FranchiseCreds franchises={recs.franchises} id="franchises" />}
+        {recs && <FranchiseCreds franchises={recs.franchises} id="franchises" rail />}
         <section className="card hunt-plats" id="platinums">
           <div className="hunt-plats-head">
             <h3>Platinums to chase</h3>
