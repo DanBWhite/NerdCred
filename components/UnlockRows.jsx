@@ -47,7 +47,7 @@ export function PickRows({ items }) {
           <div className="gr-art">{r.art ? <GameArt sources={[r.art.capsule, r.art.header, r.art.icon].filter(Boolean)} alt="" className="gr-img" /> : null}</div>
           <div className="gr-body">
             <div className="gr-name">{r.gameName}</div>
-            <div className="gr-meta">{r.tag} · {r.reason}{r.cred ? ` · +${r.cred.toLocaleString()} cred` : ''}</div>
+            <div className="gr-meta">{r.reason}{r.cred ? ` · +${r.cred.toLocaleString()} cred` : ''}</div>
           </div>
         </a>
       ))}
