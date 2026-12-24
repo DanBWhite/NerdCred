@@ -5,6 +5,7 @@ import GameArt from '@/components/GameArt'
 import Rail from '@/components/Rail'
 import { currentUser } from '@/lib/users'
 import { DEVICES, myDevices, deviceRecommendations } from '@/lib/retro'
+import { chipName } from '@/lib/devices'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Retro Corner · NerdCred' }
@@ -64,7 +65,7 @@ export default async function Retro({ searchParams }) {
             the ones you already have, and ones you don't yet.</p>
           <ul className="retro-how">
             <li><b>Steam Deck:</b> Valve's official rating (Verified, Playable, Unsupported).</li>
-            <li><b>Android handhelds</b> (Retroid, AYN): reports from players on <a href="https://www.emuready.com" target="_blank" rel="noopener noreferrer">EmuReady</a>, for that exact device. Recommendations are PC games you can buy (Steam, GOG) and play through apps like GameNative and GameHub, most popular first.</li>
+            <li><b>Android handhelds</b> (Retroid, AYN): reports from players on <a href="https://www.emuready.com" target="_blank" rel="noopener noreferrer">EmuReady</a>, pooled across every handheld with the same graphics chip (a Retroid Pocket Nova also counts reports from the Pocket 6, AYN Thor and Odin 2, which all use the Adreno 740). Recommendations are PC games you can buy (Steam, GOG) and play through apps like GameNative and GameHub, most popular first.</li>
             <li>It's in beta: answers are saved for a day, and new games may not have reports yet.</li>
           </ul>
         </section>
@@ -80,7 +81,7 @@ export default async function Retro({ searchParams }) {
               </div>
             )}
             <section className="card">
-              <h3>Works great on your {pick.name} <span>games you have</span></h3>
+              <h3>Works great on your {pick.name} <span>games you have{chipName(pick) ? ` · reports from all ${chipName(pick)} handhelds` : ''}</span></h3>
               <Row items={recs?.have || []} empty={`None of your games have a great-rated report on the ${pick.name} yet.`} />
             </section>
             {['trending', 'popular', 'critics'].every(k => !recs?.rows?.[k]?.length)
@@ -93,7 +94,7 @@ export default async function Retro({ searchParams }) {
                 <PickRail title={`Best critic scores · works on your ${pick.name}`} subtitle="Highest critic scores, games you don't have yet"
                   items={recs.rows.critics} extra={g => <span className={`mc capsule-rank ${g.critic >= 75 ? 'good' : g.critic >= 50 ? 'ok' : 'bad'}`}>{g.critic}</span>} />
               </>}
-            <p className="muted small">{recs?.source === 'valve' ? 'Steam Deck Verified games, rated by Valve.' : <>PC games rated Perfect or Great on this device by players on <a href="https://www.emuready.com" target="_blank" rel="noopener noreferrer">EmuReady</a>.</>}</p>
+            <p className="muted small">{recs?.source === 'valve' ? 'Steam Deck Verified games, rated by Valve.' : <>PC games rated Perfect or Great on handhelds with the same chip as your device, by players on <a href="https://www.emuready.com" target="_blank" rel="noopener noreferrer">EmuReady</a>.</>}</p>
           </>
         )}
     </MeShell>
