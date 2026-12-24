@@ -5,7 +5,7 @@ import { currentUser } from '@/lib/users'
 import { authConfigured } from '@/lib/session'
 import NextUp from '@/components/NextUp'
 import FranchiseCreds from '@/components/FranchiseCreds'
-import { huntList, HUNT_PLATFORMS, HUNT_SORTS } from '@/lib/hunt'
+import { huntList, HUNT_PLATFORMS, HUNT_SORTS, HUNT_DIFFICULTY } from '@/lib/hunt'
 import { recommendationsFor } from '@/lib/recommend'
 import { StarIcon, TrophyIcon, LibraryIcon } from '@/components/Icons'
 
@@ -17,10 +17,11 @@ export default async function HuntFinder({ searchParams }) {
   const sp = await searchParams
   const platform = HUNT_PLATFORMS.some(([id]) => id === sp?.platform) ? sp.platform : 'all'
   const sort = HUNT_SORTS.some(([id]) => id === sp?.sort) ? sp.sort : 'easiest'
+  const difficulty = HUNT_DIFFICULTY.some(([id]) => id === sp?.difficulty) ? sp.difficulty : 'easy'
   const user = await currentUser()
   const hideDone = Boolean(user) && sp?.hide === 'done'
   const [games, recs] = await Promise.all([
-    huntList({ platform, sort, userId: user?.id || null, hideDone }).catch(err => { console.error('[hunt] list failed', err); return [] }),
+    huntList({ platform, sort, difficulty, userId: user?.id || null, hideDone }).catch(err => { console.error('[hunt] list failed', err); return [] }),
     user ? recommendationsFor(user.id).catch(err => { console.error('[hunt] picks failed', err); return null }) : null,
   ])
   return (
@@ -33,19 +34,19 @@ export default async function HuntFinder({ searchParams }) {
           <ul className="welcome-tiles">
             <li><a href={user ? '#next-up' : '/api/auth/login'}><StarIcon size={20} /><span>{user ? 'Your closest games' : 'Your closest games (sign in)'}</span></a></li>
             <li><a href={user ? '#franchises' : '/api/auth/login'}><LibraryIcon size={20} /><span>{user ? 'Your series' : 'Your series (sign in)'}</span></a></li>
-            <li><a href="#platinums"><TrophyIcon size={20} /><span>The easiest platinums</span></a></li>
+            <li><a href="#platinums"><TrophyIcon size={20} /><span>Platinums to chase</span></a></li>
           </ul>
         </section>
         {recs && <NextUp groups={recs.groups} id="next-up" />}
         {recs && <FranchiseCreds franchises={recs.franchises} id="franchises" />}
         <section className="card hunt-plats" id="platinums">
           <div className="hunt-plats-head">
-            <h3>Easy platinums</h3>
-            <p>Ranked by how many players earned the top trophy. On Steam, the rarest achievement (about how many finished it).</p>
+            <h3>Platinums to chase</h3>
+            <p>Easy ones first: pick a difficulty (the 1-10 hexagon from game pages), then sort by most earned or most popular. On Steam the top trophy is the rarest achievement.</p>
           </div>
           {/* Filters reload only this list, not the page */}
-          <HuntList initial={games} platform={platform} sort={sort} hideDone={hideDone} signedIn={Boolean(user)}
-            platforms={HUNT_PLATFORMS} sorts={HUNT_SORTS} />
+          <HuntList initial={games} platform={platform} sort={sort} difficulty={difficulty} hideDone={hideDone} signedIn={Boolean(user)}
+            platforms={HUNT_PLATFORMS} sorts={HUNT_SORTS} difficulties={HUNT_DIFFICULTY} />
         </section>
       </main>
       <Footer signedIn={Boolean(user)} />

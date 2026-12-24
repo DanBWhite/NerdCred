@@ -1573,3 +1573,33 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .retro-steps { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
 .retro-steps li { display: flex; align-items: center; gap: 10px; }
 .retro-steps svg { color: var(--accent); flex: none; }
+
+/* Hunters: the same gap between every block (header, Next up, Franchise creds, Easy platinums) */
+.hunt > section, .hunt > .card { margin: 0 !important; }
+.hunt { display: flex; flex-direction: column; gap: 20px; }
+.hunt-hero { padding-bottom: 0; }
+.hunt-diff { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 4px; margin-right: 6px; font-size: 11px; font-weight: 800; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); color: #0b0d12; }
+.hunt-diff.easy { background: #4ade80; } .hunt-diff.hard { background: #facc15; } .hunt-diff.brutal { background: #f87171; }
+
+/* Next up: one sideways-scrolling row per group */
+.nu-group { margin-top: 14px; }
+.nu-group h4 { margin: 0 0 8px; font-size: 15px; }
+.nu-group h4 span { font-weight: 400; font-size: 13px; color: var(--muted); margin-left: 6px; }
+.nu-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 6px; scrollbar-width: thin; }
+.nu-row .rec { flex: 0 0 170px; scroll-snap-align: start; }
+@media (max-width: 600px) { .nu-row .rec { flex-basis: 148px; } }
+.nu-row .rec .art { height: 150px; }
+
+/* Sideways rows: every tile lines up. Title = always 2 lines tall (clipped with …), description = 1 line (…),
+   so prices and footers sit at the same height on every tile */
+.capsule-name, .rec .ti, .deal-name, .wide-name {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  line-height: 1.25; min-height: 2.5em;
+}
+.capsule-meta, .rec .de, .deal-meta, .wide-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 1.4em; }
+.capsule-meta { display: block; }
+.rec, .deal { display: flex; flex-direction: column; }
+.rec .body, .deal-body { display: flex; flex-direction: column; flex: 1; }
+.rec .rec-foot, .deal-price { margin-top: auto; padding-top: 6px; }
+.deal-meta { flex-wrap: nowrap; }
+.rec .rec-foot { flex-wrap: nowrap; min-height: 22px; }
