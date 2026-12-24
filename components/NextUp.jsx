@@ -17,23 +17,22 @@ export function PriceTag({ price }) {
 // Each group is its own row that scrolls sideways (no tabs).
 export default function NextUp({ groups = [], id }) {
   const shown = groups.filter(g => g.items.length)
+  // Each group is its own card (Almost there · Finish the series · Because you play …)
+  if (shown.length === 0) return <section className="card nextup" id={id}><h3>Next up for you</h3><p className="empty">{EMPTY.almost}</p></section>
   return (
-    <section className="card nextup" id={id}>
-      <h3>Next up for you</h3>
-      {shown.length === 0 ? <p className="empty">{EMPTY.almost}</p> : shown.map(group => (
-        <div className="nu-group" key={group.id}>
-          <h4>{group.title} <span>{group.subtitle} · {group.items.length}</span></h4>
-          <div className="nu-row">
+    <div className="nu-cards" id={id}>
+      {shown.map(group => (
+        <section className="card nextup nu-group" key={group.id}>
+          <h3>{group.title} <span>{group.subtitle} · {group.items.length}</span></h3>
+          {/* Same tiles as Explore's rows: square art, name and one line under it, cred and price at the bottom */}
+          <div className="nu-row rail-track">
             {group.items.map(r => (
-              <a className="rec" key={r.id} href={r.href} data-track={`recommendation: ${r.tag}`}>
-                <div className="art">
-                  {r.art && <GameArt sources={[r.art.capsule, r.art.header, r.art.icon].filter(Boolean)} alt={r.gameName} className="art-img" want="portrait" />}
-                  <span className="tag">{r.tag}</span>
-                </div>
-                <div className="body">
-                  <div className="ti">{r.gameName}</div>
-                  <div className="de">{r.reason}</div>
-                  <div className="rec-foot">
+              <a className="capsule nu-tile" key={r.id} href={r.href} data-track={`recommendation: ${group.id}`}>
+                {r.art ? <GameArt sources={[r.art.capsule, r.art.header, r.art.icon].filter(Boolean)} alt={r.gameName} className="capsule-img" /> : <div className="art-fallback capsule-img" />}
+                <div className="capsule-info">
+                  <div className="capsule-name">{r.gameName}</div>
+                  <div className="capsule-meta">{r.reason}</div>
+                  <div className="nu-foot">
                     {r.cred ? <span className="pts">+{r.cred.toLocaleString()} cred</span> : <span />}
                     <PriceTag price={r.price} />
                   </div>
@@ -41,9 +40,9 @@ export default function NextUp({ groups = [], id }) {
               </a>
             ))}
           </div>
-        </div>
+        </section>
       ))}
-    </section>
+    </div>
   )
 }
 
