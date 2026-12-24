@@ -1,16 +1,22 @@
-// A My cred drop-down: tap to open a short preview (2-3 items) with "See more" to the full page
-export default function MiniSection({ title, subtitle, count, href, more = 'See more', children, track }) {
+'use client'
+import { useState } from 'react'
+
+// A My cred section: shows 2 items; "Show more" opens up to 10 right here, then "See more" goes to the full page.
+// first = the first 2 items, rest = items 3-10 (both rendered on the server; rest stays hidden until opened).
+export default function MiniSection({ title, subtitle, count, href, first, rest, empty, track }) {
+  const [open, setOpen] = useState(false)
   return (
-    <details className="card mini">
-      <summary>
+    <section className={`card mini${open ? ' open' : ''}`}>
+      <div className="mini-head">
         <h3>{title}{subtitle ? <span>{subtitle}</span> : null}</h3>
-        {count != null && <i className="mini-count">{count}</i>}
-        <span className="mini-chev" aria-hidden="true">▾</span>
-      </summary>
-      <div className="mini-body">
-        {children}
-        {href && <a className="mini-more" href={href} data-track={track ? `mycred: ${track} more` : undefined}>{more} →</a>}
+        {count ? <i className="mini-count">{count}</i> : null}
       </div>
-    </details>
+      {first || <p className="empty">{empty}</p>}
+      {open && rest}
+      <div className="mini-foot">
+        {rest && <button type="button" className="mini-toggle" onClick={() => setOpen(o => !o)} aria-expanded={open} data-track={track ? `mycred: ${track} ${open ? 'less' : 'more'}` : undefined}>{open ? 'Show less ▴' : 'Show more ▾'}</button>}
+        {href && (open || !rest) && <a className="mini-more" href={href} data-track={track ? `mycred: ${track} see more` : undefined}>See more →</a>}
+      </div>
+    </section>
   )
 }
