@@ -170,7 +170,7 @@ export default function Landing({ data, canSignIn, signedIn = false, summary = n
       )}
 
       {/* ---------- Sign-in nudge ---------- */}
-      {!signedIn && <section className="nudge" id="how">
+      {!signedIn && hero && <section className="nudge" id="how">
         <div>
           <h2>Where do <span>you</span> rank?</h2>
           <p>Sign in, connect Steam, and your whole library is scored in about a minute. Free, and no passwords shared with us. <b className="founding-note">The first 100 members get a permanent Founding Hunter badge.</b></p>
