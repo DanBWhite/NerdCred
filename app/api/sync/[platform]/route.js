@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { startSteamSync, steamConfigured } from '@/lib/steam'
 import { startPlayStationSync, psnConfigured } from '@/lib/psn'
+import { startXboxSync, xboxConfigured } from '@/lib/xbox'
 import { userFromRequest } from '@/lib/users'
 import { query } from '@/lib/db'
 
@@ -9,6 +10,7 @@ export const dynamic = 'force-dynamic'
 const PLATFORMS = {
   steam: { start: startSteamSync, configured: steamConfigured, name: 'Steam' },
   playstation: { start: startPlayStationSync, configured: psnConfigured, name: 'PlayStation' },
+  xbox: { start: startXboxSync, configured: xboxConfigured, name: 'Xbox' },
 }
 
 async function status(userId, platform) {

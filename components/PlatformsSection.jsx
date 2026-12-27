@@ -1,6 +1,7 @@
 import SyncButton from '@/components/SyncButton'
 import { steamConfigured } from '@/lib/steam'
 import { psnConfigured } from '@/lib/psn'
+import { xboxConfigured } from '@/lib/xbox'
 
 const PLATFORMS = [
   { id: 'steam', name: 'Steam', color: '#66c0f4' },
@@ -25,7 +26,7 @@ export default function PlatformsSection({ platforms = [] }) {
       <div className="plat-list">
         {PLATFORMS.map(pl => {
           const l = linked[pl.id]
-          const canLink = (pl.id === 'steam' && steamConfigured()) || (pl.id === 'playstation' && psnConfigured())
+          const canLink = (pl.id === 'steam' && steamConfigured()) || (pl.id === 'playstation' && psnConfigured()) || (pl.id === 'xbox' && xboxConfigured())
           return (
             <div className="plat-row card" key={pl.id} style={{ '--pc': pl.color }}>
               <div className="plat-row-brand"><i className="dot" style={{ background: pl.color }} />{pl.name}{pl.beta && <span className="beta">Beta</span>}</div>
@@ -43,7 +44,9 @@ export default function PlatformsSection({ platforms = [] }) {
                                 <a href={`https://psnprofiles.com/${encodeURIComponent(l.name || '')}`} target="_blank" rel="noopener">PSN: {l.name}</a>
                                 {!l.verified && <> · <span className="unverified">Unverified</span> · <a href="/link/playstation">Verify to count toward cred</a></>}
                               </>
-                            : l.accountId}
+                            : pl.id === 'xbox'
+                              ? <a href={`https://www.xbox.com/play/user/${encodeURIComponent(l.name || '')}`} target="_blank" rel="noopener">Gamertag: {l.name}</a>
+                              : l.accountId}
                       </div>
                     </div>
                   </div>
@@ -52,7 +55,7 @@ export default function PlatformsSection({ platforms = [] }) {
                     <div><b>{l.games.toLocaleString()}</b><span>games</span></div>
                     <div><b>{day(l.lastSynced)}</b><span>last synced</span></div>
                   </div>
-                  {(pl.id === 'steam' || pl.id === 'playstation') &&
+                  {['steam', 'playstation', 'xbox'].includes(pl.id) &&
                     <SyncButton platform={pl.id} initialStatus={l.syncStatus} initialMessage={l.syncMessage} />}
                 </>
               ) : canLink ? (
