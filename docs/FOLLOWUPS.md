@@ -89,3 +89,7 @@ Suggestions from the cleanup PR that would change behaviour, so they weren't mad
 - No critic scores or genres for Xbox-only deals, so they skip Critics' picks and the genre filter.
 - Game Pass is a yes/no flag (console or PC). Showing which tier (Ultimate, PC, Standard) and "leaving soon" would need the other Game Pass lists.
 - Wish-list hearts are still Steam only.
+
+## Logo (Dec 2026)
+- Revisit the badge symbol: a plain plus in a hexagon reads a little like a first-aid sign. Mock-ups of a rounded D-pad, a tilted X-style pad and a neon trophy are on the logo canvas. Swap `NeonBadge` in components/BrandBadge.jsx (and the badge in the share picture) once one is picked.
+- Seasonal "Cred": keep "Nerd" fixed and dress "Cred" for big releases (inspired by the game, never its real logo), with the plain neon version as the default.

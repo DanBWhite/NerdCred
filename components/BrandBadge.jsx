@@ -6,7 +6,22 @@ const HEX = '20,2 35.6,11 35.6,29 20,38 4.4,29 4.4,11'
 export const SECTION_FOR = {}
 export const DEFAULT_SECTION = 'games'
 
-export default function BrandBadge({ section = DEFAULT_SECTION, size = 26 }) {
+// neon: the header's neon-sign version (glass tubes: a coloured tube with a white-hot core, glowing in the
+// member's platform colour via --accent; the D-pad tube stays pink). Only the games badge has a neon version.
+function NeonBadge({ size }) {
+  const dpad = 'M17 11h6v6h6v6h-6v6h-6v-6h-6v-6h6z'
+  return (
+    <svg className="brand-badge neon" width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
+      <polygon points={HEX} fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round" />
+      <polygon points={HEX} fill="none" stroke="#fff" strokeWidth=".9" strokeLinejoin="round" opacity=".85" />
+      <path className="neon-dpad" d={dpad} fill="none" stroke="#ff4fa3" strokeWidth="2.2" strokeLinejoin="round" />
+      <path d={dpad} fill="none" stroke="#fff" strokeWidth=".8" strokeLinejoin="round" opacity=".8" />
+    </svg>
+  )
+}
+
+export default function BrandBadge({ section = DEFAULT_SECTION, size = 26, neon = false }) {
+  if (neon && section === 'games') return <NeonBadge size={size} />
   return (
     <svg className="brand-badge" width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
       <polygon points={HEX} fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
