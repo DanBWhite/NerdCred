@@ -7,17 +7,17 @@ export const SECTION_FOR = {}
 export const DEFAULT_SECTION = 'games'
 
 // neon: the header's neon-sign version (glass tubes: a coloured tube with a white-hot core, glowing in the
-// member's platform colour via --accent; the trophy tube stays pink). Only the games badge has a neon version.
+// member's platform colour via --accent; the trophy, centred and a little smaller, is a white tube with a white glow,
+// so it looks right whatever the platform colour). Only the games badge has a neon version.
 // A trophy, not the D-pad: a plus in a hexagon read like a first-aid sign. Our own chunky cup, not PlayStation's.
-export const NEON_TROPHY = 'M14.4 12H25.6V16.8Q25.6 22.4 20 23.2Q14.4 22.4 14.4 16.8ZM14.4 13.6H10.8Q10.8 18.4 14.8 18.8M25.6 13.6H29.2Q29.2 18.4 25.2 18.8M20 23.2V26.4M16 28.8H24M17.2 28.8V26.4H22.8V28.8'
+export const NEON_TROPHY = 'M15.52 13.28H24.48V17.12Q24.48 21.6 20 22.24Q15.52 21.6 15.52 17.12ZM15.52 14.56H12.64Q12.64 18.4 15.84 18.72M24.48 14.56H27.36Q27.36 18.4 24.16 18.72M20 22.24V24.8M16.8 26.72H23.2M17.76 26.72V24.8H22.24V26.72'
 function NeonBadge({ size }) {
   const dpad = NEON_TROPHY
   return (
     <svg className="brand-badge neon" width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
       <polygon points={HEX} fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round" />
       <polygon points={HEX} fill="none" stroke="#fff" strokeWidth=".9" strokeLinejoin="round" opacity=".85" />
-      <path className="neon-dpad" d={dpad} fill="none" stroke="#ff4fa3" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-      <path d={dpad} fill="none" stroke="#fff" strokeWidth=".7" strokeLinejoin="round" strokeLinecap="round" opacity=".8" />
+      <path className="neon-trophy" d={dpad} fill="none" stroke="#fff" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" />
     </svg>
   )
 }
