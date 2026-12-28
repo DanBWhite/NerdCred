@@ -2,7 +2,7 @@
 
 **https://nerdcred.app** · one score ("cred") for every achievement you unlock, across platforms.
 
-- Sign in (Amazon Cognito), link **Steam** and **PlayStation (Beta)**, and your unlocks become cred. Rarer unlocks are worth more; finishing a game to 100% adds a bonus.
+- Sign in (Amazon Cognito), link **Steam**, **PlayStation** and **Xbox**, and your unlocks become cred. Rarer unlocks are worth more; finishing a game to 100% adds a bonus.
 - Levels and titles (Newbie → Mythic Nerd), leaderboards with friends (global boards open at 50 members), invite links, Founding Hunter badge for the first 100 members.
 - Library pages for your achievements, games and platforms; a public Explore page with picks from your own library when you're signed in.
 - **Next up** recommendations from the database: closest to 100%, finish the series, and popular games in your favourite genre. Each opens a **game page** with your progress, the easiest achievements left, Steam's price and % off, and links to other stores.
@@ -90,7 +90,7 @@ The data stack creates a monthly budget for this AWS account (default **$25**, p
 | `/nerdcred/steam-api-key` | Steam linking and syncing |
 | `/nerdcred/openxbl-public-key` | Xbox linking. The public key of NerdCred's OpenXBL app (xbl.io); plain String, not secret. The app's callback is `https://nerdcred.app/api/auth/xbox/callback` and it uses a free Azure app registration made through xbl.io. Free tier: ~150 requests/hour |
 | `/nerdcred/openxbl-app-key` | Optional. The owner's personal OpenXBL API key (SecureString), used only for manual tests; the site doesn't read it |
-| `/nerdcred/psn-npsso` | PlayStation linking (Beta). The NPSSO token of a separate NerdCred PlayStation account; renew about every 2 months |
+| `/nerdcred/psn-npsso` | PlayStation linking. The NPSSO token of a separate NerdCred PlayStation account; renew about every 2 months |
 | `/nerdcred/preview/psn-npsso` | Same, for previews |
 | `/nerdcred/adsense-client`, `/nerdcred/adsense-slot` | Google AdSense (plain String parameters, not secret): publisher ID `ca-pub-…` and ad unit ID. Without them no ads load; `/ads/preview` shows grey placeholders |
 | `/nerdcred/youtube-api-key`, `/nerdcred/igdb-client-id`, `/nerdcred/igdb-client-secret` | Achievement guide videos (YouTube Data API v3, free: ~100 searches/day). Without it, guides show search links only |

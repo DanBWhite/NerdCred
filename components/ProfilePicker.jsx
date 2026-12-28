@@ -11,7 +11,7 @@ async function save(body) {
 }
 
 // Wear an earned title; pick a profile picture from your unlocked achievement icons.
-export default function ProfilePicker({ name, initial, earned, next, icons }) {
+export default function ProfilePicker({ name, initial, earned, next, icons, afterCard = null }) {
   const [title, setTitle] = useState(initial.titleKey)
   const [avatar, setAvatar] = useState(initial.avatar)          // { type: 'icon', icon, id } | null
   const [msg, setMsg] = useState(null)
@@ -33,6 +33,7 @@ export default function ProfilePicker({ name, initial, earned, next, icons }) {
           {msg && <p className="pp-msg">{msg}</p>}
         </div>
       </section>
+      {afterCard /* e.g. "Link your first platform" for members with nothing linked */}
 
       <section className="card">
         <h3>Your titles <span>Tap one to wear it</span></h3>

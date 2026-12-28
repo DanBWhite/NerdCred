@@ -6,7 +6,7 @@ import { xboxConfigured } from '@/lib/xbox'
 const PLATFORMS = [
   { id: 'steam', name: 'Steam', color: '#66c0f4' },
   { id: 'xbox', name: 'Xbox', color: '#3bd16f' },
-  { id: 'playstation', name: 'PlayStation', color: '#3d8bff', beta: true },
+  { id: 'playstation', name: 'PlayStation', color: '#3d8bff' },
   { id: 'gog', name: 'GOG', color: '#b06bff' },
   { id: 'retro', name: 'RetroAchievements', color: '#f5b335' },
 ]
@@ -14,19 +14,33 @@ const day = d => (d ? new Date(d).toLocaleString('en-US', { month: 'short', day:
 
 // Linked platforms (link, sync, verify), shown on the Profile page
 // `platforms` comes from myPlatforms(userId), loaded by the page
-export default function PlatformsSection({ platforms = [] }) {
+// `first`: the member has nothing linked, so this shows right under their card as a "get started" block,
+// with the platforms they can link now ahead of the "coming soon" ones
+const canLinkNow = id => (id === 'steam' && steamConfigured()) || (id === 'playstation' && psnConfigured()) || (id === 'xbox' && xboxConfigured())
+
+export default function PlatformsSection({ platforms = [], first = false }) {
   const linked = Object.fromEntries(platforms.map(p => [p.platform, p]))
   const count = Object.keys(linked).length
+  const list = first ? [...PLATFORMS].sort((a, b) => canLinkNow(b.id) - canLinkNow(a.id)) : PLATFORMS
   return (
-    <section id="platforms" className="profile-platforms">
+    <section id="platforms" className={`profile-platforms${first ? ' plat-first' : ''}`}>
       <div className="section-head">
-        <h2>Platforms</h2>
-        <p className="muted">{count} linked · each one you add counts toward your total cred</p>
+        {first ? (
+          <>
+            <h2>Link your first platform</h2>
+            <p>Nothing counts toward your cred or the rankings until you link an account. It takes about a minute.</p>
+          </>
+        ) : (
+          <>
+            <h2>Platforms</h2>
+            <p className="muted">{count} linked · each one you add counts toward your total cred</p>
+          </>
+        )}
       </div>
       <div className="plat-list">
-        {PLATFORMS.map(pl => {
+        {list.map(pl => {
           const l = linked[pl.id]
-          const canLink = (pl.id === 'steam' && steamConfigured()) || (pl.id === 'playstation' && psnConfigured()) || (pl.id === 'xbox' && xboxConfigured())
+          const canLink = canLinkNow(pl.id)
           return (
             <div className="plat-row card" key={pl.id} style={{ '--pc': pl.color }}>
               <div className="plat-row-brand"><i className="dot" style={{ background: pl.color }} />{pl.name}{pl.beta && <span className="beta">Beta</span>}</div>
@@ -59,7 +73,7 @@ export default function PlatformsSection({ platforms = [] }) {
                     <SyncButton platform={pl.id} initialStatus={l.syncStatus} initialMessage={l.syncMessage} />}
                 </>
               ) : canLink ? (
-                <a className="btn-primary plat-connect" href={pl.id === 'playstation' ? '/link/playstation' : `/api/link/${pl.id}`}>Connect {pl.name}</a>
+                <a className="btn-primary plat-connect" href={pl.id === 'playstation' ? '/link/playstation' : `/api/link/${pl.id}`} aria-label={`Connect ${pl.name}`}>Connect</a>
               ) : (
                 <span className="soon-label">Coming soon</span>
               )}
@@ -67,9 +81,11 @@ export default function PlatformsSection({ platforms = [] }) {
           )
         })}
       </div>
-      <p className="muted small me-note">
-        To unlink everything and delete your data, see <a href="/privacy#delete">Privacy &amp; your data</a>.
-      </p>
+      {!first && (
+        <p className="muted small me-note">
+          To unlink everything and delete your data, see <a href="/privacy#delete">Privacy &amp; your data</a>.
+        </p>
+      )}
     </section>
   )
 }

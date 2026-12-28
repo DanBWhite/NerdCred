@@ -26,8 +26,10 @@ export default async function Profile() {
     : null
   return (
     <MeShell user={user} active="profile" title="Profile" subtitle={`Titles, picture and linked platforms · ${earned.length} title${earned.length === 1 ? '' : 's'} earned`}>
-      <ProfilePicker name={user.display_name} initial={{ titleKey: u.title_key, avatar }} earned={earned} next={next} icons={icons} />
-      <PlatformsSection platforms={platforms} />
+      {/* Nothing linked yet: linking comes first, right under the card. Otherwise Platforms sits at the bottom. */}
+      <ProfilePicker name={user.display_name} initial={{ titleKey: u.title_key, avatar }} earned={earned} next={next} icons={icons}
+        afterCard={platforms.length === 0 ? <PlatformsSection platforms={platforms} first /> : null} />
+      {platforms.length > 0 && <PlatformsSection platforms={platforms} />}
     </MeShell>
   )
 }

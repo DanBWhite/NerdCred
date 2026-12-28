@@ -42,7 +42,7 @@ Slots are built: desktop right rail + footer, phones one in-page box + footer. O
 - **Xbox**: live through OpenXBL (Dec 2026). If more members join than ~150 requests/hour covers, OpenXBL's paid tier is $35 per 3 months for 5,000/hour (no spending until NerdCred is popular). Longer term, Microsoft's official Xbox sign-in needs enrolment in an Xbox developer program.
 - GOG
 - **PlayStation token**: saved 2026-12-19. Renew about every 2 months. The NerdCred PSN account must have finished its PlayStation Network setup (Online ID, terms), or lookups fail with "Needs to upgrade for PSN access".
-- PlayStation: move out of Beta once linking and syncing have run reliably for a while; consider a friend-request based verify as an alternative to the About me code.
+- PlayStation: out of Beta (Dec 2026). Still worth considering a friend-request based verify as an alternative to the About me code.
 - **IGDB** (needs a free Twitch developer key → SecureString `/nerdcred/igdb-client-id` + `/nerdcred/igdb-client-secret`): add as a search provider in `lib/search.js` (all platforms, incl. PlayStation games nobody has synced) and use it for complete series lists. Before launch: credit "IGDB.com" on the site, and because of affiliate links apply for IGDB's free commercial partnership.
 
 ## Product
