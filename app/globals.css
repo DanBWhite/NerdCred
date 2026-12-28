@@ -1412,6 +1412,14 @@ details[open] > summary .chev { transform: rotate(180deg); }
 /* Logo: hexagon badge (symbol changes by section) beside the wordmark */
 .logo { display: inline-flex; align-items: center; gap: 8px; }
 .logo .brand-badge { color: var(--accent); flex: none; }
+/* Neon-sign header logo: white glass letters and badge glowing in the member's platform colour (--accent) */
+.logo-neon { font-family: var(--font-neon), 'Arial Black', sans-serif; font-weight: 400; font-size: 21px; letter-spacing: 1px; line-height: 1; color: #fff;
+  text-shadow: 0 0 2px #fff, 0 0 8px var(--accent), 0 0 18px var(--accent); }
+.brand-badge.neon { overflow: visible; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px var(--accent)); }
+.brand-badge.neon .neon-dpad { filter: drop-shadow(0 0 3px #ff4fa3); }
+[data-theme="light"] .logo-neon { color: var(--text); text-shadow: 0 0 1px var(--accent), 0 0 6px var(--accent-line); }
+[data-theme="light"] .brand-badge.neon { filter: none; }
+@media (max-width: 720px) { .logo-neon { font-size: 18px; } }
 
 /* My cred: platforms box collapses to a row of logos (full colour = connected, outline = not) */
 .plat-box > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }

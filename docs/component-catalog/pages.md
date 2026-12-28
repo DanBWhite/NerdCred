@@ -100,3 +100,7 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 - **Key features:** your friends by cred (links to their `/card/<code>` profile), friends' unlocks in the last 30 days, invite link (`ShareCard`). Members only (redirects to sign-in).
 - **Queries:** `friendsOf(userId)`, `friendsActivity(userId, { limit: 40, days: 30 })`, `currentUser()`.
 - **Structure:** `MeShell active="friends"` → three cards.
+
+## `/card/[code]/opengraph-image` — `app/card/[code]/opengraph-image.js` (new)
+- **Key features:** the link-preview picture for a member's card (1200×630 PNG, built per request with `next/og`): neon badge + wordmark, name, level/title, rank, Nerd Cred, top-trophy count, games at 100%, verified platforms, nerdcred.app. Private or unknown → generic picture.
+- **Queries:** `cardFor({code})`, `rankFor(userId)`, `cardPreviewExtras(userId)` in `lib/card.js` (`linked_accounts` verified, `user_game_progress` completions by platform → `topTrophyFor`).

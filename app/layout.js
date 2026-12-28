@@ -1,4 +1,5 @@
 import './globals.css'
+import { Monoton } from 'next/font/google'
 import { cookies } from 'next/headers'
 import { adsenseClient } from '@/lib/ads'
 import Tracker from '@/components/Tracker'
@@ -29,6 +30,9 @@ try {
 
 // The theme is kept in localStorage and mirrored to the nc_theme cookie, so the server can send
 // every page already in the right theme (no flash, and nothing can fall back to dark).
+// The neon NERDCRED wordmark in the header (self-hosted by Next at build time, no request to Google from visitors)
+const neon = Monoton({ weight: '400', subsets: ['latin'], display: 'swap', variable: '--font-neon' })
+
 export default async function RootLayout({ children }) {
   const jar = await cookies()
   const theme = jar.get('nc_theme')?.value === 'light' ? 'light' : 'dark'
@@ -36,7 +40,7 @@ export default async function RootLayout({ children }) {
   const accentCookie = jar.get('nc_accent')?.value
   const accent = ACCENTS.includes(accentCookie) ? accentCookie : undefined
   return (
-    <html lang="en" data-theme={theme} data-accent={accent} suppressHydrationWarning>
+    <html lang="en" className={neon.variable} data-theme={theme} data-accent={accent} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {adsenseClient() && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient()}`} crossOrigin="anonymous" />}
