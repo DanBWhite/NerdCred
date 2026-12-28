@@ -15,10 +15,12 @@ export default function DealCard({ d, track, extra = null }) {
       </div>
       <div className="deal-body">
         <b className="deal-name">{d.name}</b>
-        <div className="deal-meta">
-          {d.metacritic ? <span className={`mc ${mcTone(d.metacritic)}`} title="Metacritic">{d.metacritic}</span> : null}
-          {d.genres.map(g => <em key={g}>{g}</em>)}
-        </div>
+        {(d.metacritic || d.genres.length > 0) && (
+          <div className="deal-meta">
+            {d.metacritic ? <span className={`mc ${mcTone(d.metacritic)}`} title="Metacritic">{d.metacritic}</span> : null}
+            {d.genres.map(g => <em key={g}>{g}</em>)}
+          </div>
+        )}
         <div className="deal-price"><s>{d.was}</s><b>{d.price}</b>
           {d.difficulty && <span className={`deal-diff ${d.difficulty.tier}`} title="100% / platinum difficulty, 1-10">{d.difficulty.score}/10</span>}
         </div>
