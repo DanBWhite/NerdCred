@@ -8,6 +8,7 @@ import { authConfigured } from '@/lib/session'
 import { dealsPage, SORTS, PLATFORMS, consolesFor, PRICE_RANGES, DEAL_DIFFICULTY } from '@/lib/deals'
 import { query } from '@/lib/db'
 import PlatformLogo from '@/components/PlatformLogo'
+import DealFilters from '@/components/DealFilters'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Deals · NerdCred', description: 'Games on sale right now: biggest discounts, popular games and critics’ picks, with filters by price, discount, score and genre.' }
@@ -34,13 +35,30 @@ export default async function Deals({ searchParams }) {
       .filter(([k, v]) => v && !(k === 'sort' && v === 'discount')).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')
     return q ? `/deals?${q}` : '/deals'
   }
-  const filtered = f.off || f.price.length || f.score || f.genre || f.diff || f.pass
-  const chips = (label, key, opts) => (
-    <div className="fgroup">
-      <span className="flabel">{label}</span>
-      {opts.map(([v, t]) => <a key={v} className={`chip${f[key] === v ? ' on' : ''}`} href={href({ [key]: v })}>{t}</a>)}
-    </div>
-  )
+  const filtered = f.off || f.price.length || f.score || f.genre || f.diff || f.pass || f.console
+  // Drop-downs (Platform stays as bubbles above them)
+  const consoles = consolesFor(f.store)
+  const groups = [
+    { key: 'console', label: 'Console', options: [['', 'All'], ...consoles.map(c => [c.id, c.name])] },
+    { key: 'price', label: 'Price', multi: true, options: PRICE_RANGES },
+    { key: 'diff', label: 'Difficulty', options: [['', 'All'], ...DEAL_DIFFICULTY] },
+    ...(!f.store || f.store === 'xbox' ? [{ key: 'pass', label: 'Game Pass', options: [['', 'Any'], ['1', 'In Game Pass']] }] : []),
+    { key: 'off', label: 'Discount', options: OFF },
+    { key: 'score', label: 'Critic score', options: SCORE },
+    ...(data.genres.length ? [{ key: 'genre', label: 'Genre', options: [['', 'Any'], ...data.genres.map(g => [g, g])] }] : []),
+    { key: 'sort', label: 'Sort', options: Object.entries(SORTS).map(([k, x]) => [k, x.label]) },
+  ]
+  // The picks, as pills (tap to remove)
+  const label = (opts, v) => (opts.find(([k]) => String(k) === String(v)) || [])[1]
+  const pills = [
+    f.console && { key: 'console', text: consoles.find(c => c.id === f.console)?.name, href: href({ console: '' }) },
+    ...f.price.map(k => ({ key: `price-${k}`, text: label(PRICE_RANGES, k), href: href({ price: f.price.filter(x => x !== k) }) })),
+    f.diff && { key: 'diff', text: label(DEAL_DIFFICULTY, f.diff), href: href({ diff: '' }) },
+    f.pass && { key: 'pass', text: 'In Game Pass', href: href({ pass: '' }) },
+    f.off && { key: 'off', text: `${label(OFF, f.off)} off`, href: href({ off: 0 }) },
+    f.score && { key: 'score', text: `Critic ${label(SCORE, f.score)}`, href: href({ score: 0 }) },
+    f.genre && { key: 'genre', text: f.genre, href: href({ genre: '' }) },
+  ].filter(Boolean)
 
   return (
     <>
@@ -52,8 +70,8 @@ export default async function Deals({ searchParams }) {
           <p>Games on sale right now, updated through the day. Tap one for prices and where to buy.</p>
         </div>
 
-        {/* Platform (store) and Console filters. Picking a platform resets the console; the consoles offered
-            follow the platform (Steam: PC; PlayStation: PS5, PS4; Xbox: Series X|S, Xbox One, PC; All: every one). */}
+        {/* Platform (store) bubbles. Picking a platform resets the console; the Console drop-down below
+            follows the platform (Steam: PC; PlayStation: PS5, PS4; Xbox: Series X|S, Xbox One, PC; All: every one). */}
         <div className="deal-top-filters">
           <div className="fgroup">
             <span className="flabel">Platform</span>
@@ -64,34 +82,15 @@ export default async function Deals({ searchParams }) {
                 </a>
               : <span key={p.id} className="chip soon plat-chip" title="Coming soon"><PlatformLogo id={p.id} color={p.color} size={16} title={p.label} />{p.label} <i>soon</i></span>)}
           </div>
-          <div className="fgroup">
-            <span className="flabel">Console</span>
-            <a className={`chip${!f.console ? ' on' : ''}`} href={href({ console: '' })}>All</a>
-            {consolesFor(f.store).map(c => <a key={c.id} className={`chip${f.console === c.id ? ' on' : ''}`} href={href({ console: c.id })}>{c.name}</a>)}
-          </div>
-          {/* Game Pass: on sale, and also included with a Game Pass subscription (console or PC) */}
-          {(!f.store || f.store === 'xbox') && (
-            <div className="fgroup">
-              <span className="flabel">Game Pass</span>
-              <a className={`chip${!f.pass ? ' on' : ''}`} href={href({ pass: '' })}>Any</a>
-              <a className={`chip${f.pass ? ' on' : ''}`} href={href({ pass: '1' })} aria-pressed={Boolean(f.pass)}>In Game Pass</a>
-            </div>
-          )}
-          {/* Price ranges stack: each tap adds or removes a range */}
-          <div className="fgroup">
-            <span className="flabel">Price</span>
-            <a className={`chip${!f.price.length ? ' on' : ''}`} href={href({ price: [] })}>Any</a>
-            {PRICE_RANGES.map(([k, t]) => {
-              const on = f.price.includes(k)
-              return <a key={k} className={`chip${on ? ' on' : ''}`} href={href({ price: on ? f.price.filter(x => x !== k) : [...f.price, k] })} aria-pressed={on}>{t}</a>
-            })}
-          </div>
-          <div className="fgroup">
-            <span className="flabel" title="How hard the platinum / 100% is, 1-10">Difficulty</span>
-            <a className={`chip${!f.diff ? ' on' : ''}`} href={href({ diff: '' })}>All</a>
-            {DEAL_DIFFICULTY.map(([k, t]) => <a key={k} className={`chip diff-${k}${f.diff === k ? ' on' : ''}`} href={href({ diff: k })}>{t}</a>)}
-          </div>
         </div>
+        {/* Every other filter is a drop-down; what's picked shows as pills you tap to remove */}
+        <DealFilters f={f} groups={groups} />
+        {pills.length > 0 && (
+          <div className="deal-pills">
+            {pills.map(p => <a key={p.key} className="chip on deal-pill" href={p.href} aria-label={`Remove ${p.text}`}>{p.text} <i aria-hidden="true">×</i></a>)}
+            <a className="clear" href={f.store ? `/deals?store=${f.store}` : '/deals'}>Clear all</a>
+          </div>
+        )}
 
         {!filtered && data.rows.map(r => (
           <section className="deal-row" key={r.id}>
@@ -106,26 +105,8 @@ export default async function Deals({ searchParams }) {
 
         <section className="deal-all" id="all">
           <div className="deal-all-head">
-            <h3>{filtered ? `${data.deals.length} deals` : 'All deals'}</h3>
-            <div className="sorts">
-              {Object.entries(SORTS).map(([k, s]) => <a key={k} className={`chip${f.sort === k ? ' on' : ''}`} href={href({ sort: k }) + '#all'}>{s.label}</a>)}
-            </div>
+            <h3>{filtered ? `${data.deals.length} deals` : 'All deals'}<span>{SORTS[f.sort].label}</span></h3>
           </div>
-          <details className="filters" open={Boolean(filtered)}>
-            <summary className="chip">Filters{filtered ? ' · on' : ''}</summary>
-            <div className="filter-body">
-              {chips('Discount', 'off', OFF)}
-              {chips('Critic score', 'score', SCORE)}
-              {data.genres.length > 0 && (
-                <div className="fgroup">
-                  <span className="flabel">Genre</span>
-                  <a className={`chip${!f.genre ? ' on' : ''}`} href={href({ genre: '' })}>Any</a>
-                  {data.genres.map(g => <a key={g} className={`chip${f.genre === g ? ' on' : ''}`} href={href({ genre: g })}>{g}</a>)}
-                </div>
-              )}
-              {filtered && <a className="clear" href="/deals">Clear filters</a>}
-            </div>
-          </details>
           {data.deals.length === 0
             ? <p className="card empty">{filtered ? 'No deals match those filters right now. Try widening them.' : 'Loading today’s deals. Check back in a minute.'}</p>
             : <div className="deal-grid">{data.deals.map(d => <DealCard key={d.key} d={d} track="deal card" extra={heart(d)} />)}</div>}
