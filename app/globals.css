@@ -827,7 +827,7 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .deal-store.steam { color: #66c0f4; border-color: rgba(102, 192, 244, .4); }
 .deal-store.playstation { color: #5b9dff; border-color: rgba(61, 139, 255, .45); }
 .plat-chip { display: inline-flex; align-items: center; gap: 6px; }
-.deal-stores-filter { margin-bottom: 14px; }
+.deal-top-filters { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
 .deal-heart .wish-btn.compact { width: 32px; height: 32px; }
 .deal-body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .deal-name { font-size: 14px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
@@ -1642,3 +1642,9 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .addon-price s { color: var(--muted); font-size: 12px; }
 .addon-price .disc, .st-price .disc { font-style: normal; font-size: 11px; padding: 1px 6px; }
 @media (max-width: 560px) { .addon-list li { grid-template-columns: 40px 1fr; } .addon-price, .addon-list .st-go { grid-column: 2; } }
+
+/* Deals: 100% difficulty pill on tiles (same colours as game pages) */
+.deal-diff { margin-left: auto; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px; }
+.deal-diff.easy { background: rgba(59, 209, 111, .16); color: #3bd16f; }
+.deal-diff.hard { background: rgba(255, 196, 0, .16); color: #ffc400; }
+.deal-diff.brutal { background: rgba(255, 90, 95, .16); color: #ff5a5f; }
