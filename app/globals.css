@@ -867,6 +867,11 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .deal-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: -10px; }
 .deal-pill i { font-style: normal; opacity: .7; margin-left: 2px; }
 .deal-all-head h3 span { margin-left: 10px; font-size: 12px; font-weight: 600; color: var(--dim); text-transform: none; letter-spacing: 0; }
+/* Light mode only: each Deals section (Biggest discounts, Popular, Critics' picks, All deals) sits in its own white
+   box so the page feels contained; tiles inside get a faint lavender so they stand off the box */
+[data-theme="light"] .deal-row, [data-theme="light"] .deal-all { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); min-width: 0; }
+[data-theme="light"] .deal-row .deal, [data-theme="light"] .deal-all .deal { background: var(--panel2); }
+@media (max-width: 720px) { [data-theme="light"] .deal-row, [data-theme="light"] .deal-all { padding: 14px 12px; border-radius: 14px; } }
 [data-theme="light"] .deal-row h3, [data-theme="light"] .deal-all-head h3 { padding-bottom: 8px; border-bottom: 2px solid transparent;
   border-image: linear-gradient(90deg, var(--accent), transparent 70%) 1; }
 .filters > summary { list-style: none; }
