@@ -7,6 +7,7 @@ import { myAchievements, myGames, myPlatforms, achievementSummary } from '@/lib/
 import AchSummary from '@/components/AchSummary'
 import AchGameList from '@/components/AchGameList'
 import FilterSelects from '@/components/FilterSelects'
+import PlatformPicker from '@/components/PlatformPicker'
 import { pctText } from '@/lib/format'
 
 export const dynamic = 'force-dynamic'
@@ -39,14 +40,17 @@ export default async function Achievements({ searchParams }) {
       </a>
     </>
   )
-  // Source and Sort drop-downs, the same row on every view
-  const sourceField = linked.length > 1
-    ? [{ name: 'platform', label: 'Source', value: platform || '', options: [['', 'All'], ...linked.map(id => [id, PLATFORM_NAMES[id] || id])] }]
-    : []
+  // Source: a centred row of platform icons; Show / Sort drop-downs centred right below it (same on every view)
+  const picker = keepParams => (
+    <PlatformPicker linked={linked} value={platform} track="achievements"
+      hrefFor={id => `?${new URLSearchParams(Object.fromEntries(Object.entries({ ...keepParams, platform: id }).filter(([, v]) => v)))}`} />
+  )
   const filters = (sorts, sortValue, extraKeep = {}) => (
-    <div className="me-tools ach-filters">
-      <FilterSelects fields={[...sourceField, { name: 'sort', label: 'Sort', value: sortValue, options: sorts }]}
-        keep={{ view, ...(sourceField.length ? {} : { platform }), ...extraKeep }} />
+    <div className="me-filters">
+      {picker({ view, sort: sortValue, ...extraKeep })}
+      <div className="me-tools ach-filters">
+        <FilterSelects fields={[{ name: 'sort', label: 'Sort', value: sortValue, options: sorts }]} keep={{ view, platform, ...extraKeep }} />
+      </div>
     </div>
   )
   // One view: your games, with Source / Show / Sort drop-downs (old ?view=completed links land on Show: 100%)
@@ -64,9 +68,12 @@ export default async function Achievements({ searchParams }) {
       <MeShell user={user} active="achievements" title="Achievements"
         subtitle={`${summary.achievements.toLocaleString()} unlocked across ${games.length.toLocaleString()} games · tap a game to see what’s left`}>
         {views}
-        <div className="me-tools ach-filters">
-          <FilterSelects fields={[...sourceField, { name: 'show', label: 'Show', value: show, options: SHOWS }, { name: 'sort', label: 'Sort', value: sortBy, options: SORTS }]}
-            keep={sourceField.length ? {} : { platform }} />
+        <div className="me-filters">
+          {picker({ show, sort: sortBy })}
+          <div className="me-tools ach-filters">
+            <FilterSelects fields={[{ name: 'show', label: 'Show', value: show, options: SHOWS }, { name: 'sort', label: 'Sort', value: sortBy, options: SORTS }]}
+              keep={{ platform }} />
+          </div>
         </div>
         {games.length === 0
           ? <p className="empty card">{show === 'completed' ? 'No 100% games yet. Sort by “Closest to 100%” to see the ones you’re nearest.' : 'No achievements yet. Link Steam or PlayStation on your Profile and sync to see them here.'}</p>
