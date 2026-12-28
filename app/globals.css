@@ -1054,6 +1054,10 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .profile-platforms .section-head { margin-bottom: 14px; }
 .profile-platforms .section-head h2 { font-size: 22px; font-weight: 800; letter-spacing: -.3px; }
 .profile-platforms .section-head p { margin-top: 4px; }
+/* Nothing linked yet: the same section, first under the card, louder */
+.profile-platforms.plat-first { margin: 0; padding: 20px; border: 1px solid var(--accent-line); border-radius: 14px; background: var(--accent-dim); }
+.profile-platforms.plat-first .section-head h2 { font-size: 28px; color: var(--accent); }
+.profile-platforms.plat-first .section-head p { font-size: 15px; color: var(--text); }
 
 /* Library rows: PlayStation-app style (no box, just art; trophy icons over counts; % beside a thin bar) */
 .game-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 6px 28px; }

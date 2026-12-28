@@ -118,6 +118,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Profile picture**: the icon of any achievement you've unlocked, or your initial. (The pixel nerd was removed in Dec 2026; old choices are ignored, not deleted.)
 - **Rules:** you can only wear titles and icons you've actually earned (checked on the server). Your title and picture show in the menu, on your dashboard, on Explore, on leaderboards and on your community posts.
 - Titles show as a trophy in the title's colour.
+- **Nothing linked yet:** Platforms moves up to sit right under your profile card as a highlighted "Link your first platform" block (bigger heading in the accent colour, a line saying nothing counts until you link), with Steam, PlayStation and Xbox ahead of the coming-soon platforms. Once anything is linked it goes back to the bottom of the page.
 
 ## Cred card (sharing)
 - Your **cred card** shows your avatar, name, title, level, Total Nerd Cred, Founding Hunter badge, achievements, games, 100% completions and platinums, plus up to **3 favourite achievements** you pin: search your games (platinums and 100% at the top), tap one to open its achievements, and star the ones you want.
