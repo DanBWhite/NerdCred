@@ -19,7 +19,9 @@ export default function DealCard({ d, track, extra = null }) {
           {d.metacritic ? <span className={`mc ${mcTone(d.metacritic)}`} title="Metacritic">{d.metacritic}</span> : null}
           {d.genres.map(g => <em key={g}>{g}</em>)}
         </div>
-        <div className="deal-price"><s>{d.was}</s><b>{d.price}</b></div>
+        <div className="deal-price"><s>{d.was}</s><b>{d.price}</b>
+          {d.difficulty && <span className={`deal-diff ${d.difficulty.tier}`} title="100% / platinum difficulty, 1-10">{d.difficulty.score}/10</span>}
+        </div>
         {d.stores?.length > 0 && (
           <div className="deal-stores">
             {d.stores.map(s => <span key={s.id} className={`deal-store ${s.id}`} title={`${s.label}: ${s.price}`}>{s.label === 'PlayStation' ? 'PS Store' : s.label} -{s.discount}%</span>)}

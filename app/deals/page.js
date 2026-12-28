@@ -5,7 +5,7 @@ import WishButton from '@/components/WishButton'
 import AdSlot from '@/components/AdSlot'
 import { currentUser } from '@/lib/users'
 import { authConfigured } from '@/lib/session'
-import { dealsPage, SORTS, PLATFORMS } from '@/lib/deals'
+import { dealsPage, SORTS, PLATFORMS, consolesFor, PRICE_RANGES, DEAL_DIFFICULTY } from '@/lib/deals'
 import { query } from '@/lib/db'
 import PlatformLogo from '@/components/PlatformLogo'
 
@@ -13,7 +13,6 @@ export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Deals · NerdCred', description: 'Games on sale right now: biggest discounts, popular games and critics’ picks, with filters by price, discount, score and genre.' }
 
 const OFF = [[0, 'Any'], [25, '25%+'], [50, '50%+'], [75, '75%+'], [90, '90%+']]
-const UNDER = [[0, 'Any'], [5, 'Under $5'], [10, 'Under $10'], [20, 'Under $20'], [40, 'Under $40']]
 const SCORE = [[0, 'Any'], [70, '70+'], [80, '80+'], [90, '90+']]
 
 export default async function Deals({ searchParams }) {
@@ -30,10 +29,12 @@ export default async function Deals({ searchParams }) {
   const heart = d => user && d.appid && <span className="deal-heart"><WishButton platform="steam" externalId={d.appid} name={d.name} initial={wished.has(d.appid)} compact /></span>
   const href = change => {
     const next = { ...f, ...change }
-    const q = Object.entries(next).filter(([k, v]) => v && !(k === 'sort' && v === 'discount')).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')
+    const q = Object.entries(next)
+      .map(([k, v]) => [k, Array.isArray(v) ? v.join(',') : v])
+      .filter(([k, v]) => v && !(k === 'sort' && v === 'discount')).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')
     return q ? `/deals?${q}` : '/deals'
   }
-  const filtered = f.off || f.under || f.score || f.genre
+  const filtered = f.off || f.price.length || f.score || f.genre || f.diff
   const chips = (label, key, opts) => (
     <div className="fgroup">
       <span className="flabel">{label}</span>
@@ -51,21 +52,44 @@ export default async function Deals({ searchParams }) {
           <p>Games on sale right now, updated through the day. Tap one for prices and where to buy.</p>
         </div>
 
-        {/* Store filter: tap a logo to see only that store's deals; All shows every store, one tile per game */}
-        <div className="plat-chips deal-stores-filter">
-          <a className={`chip${!f.store ? ' on' : ''}`} href={href({ store: '' })}>All</a>
-          {PLATFORMS.map(p => p.live
-            ? <a key={p.id} className={`chip plat-chip${f.store === p.id ? ' on' : ''}`} href={href({ store: p.id })} aria-label={`${p.label} deals`}>
-                <PlatformLogo id={p.id} color={p.color} linked size={16} title={p.label} />{p.label}
-              </a>
-            : <span key={p.id} className="chip soon plat-chip" title="Coming soon"><PlatformLogo id={p.id} color={p.color} size={16} title={p.label} />{p.label} <i>soon</i></span>)}
+        {/* Platform (store) and Console filters. Picking a platform resets the console; the consoles offered
+            follow the platform (Steam: PC; PlayStation: PS5, PS4; All: every one). */}
+        <div className="deal-top-filters">
+          <div className="fgroup">
+            <span className="flabel">Platform</span>
+            <a className={`chip${!f.store ? ' on' : ''}`} href={href({ store: '', console: '' })}>All</a>
+            {PLATFORMS.map(p => p.live
+              ? <a key={p.id} className={`chip plat-chip${f.store === p.id ? ' on' : ''}`} href={href({ store: p.id, console: '' })} aria-label={`${p.label} deals`}>
+                  <PlatformLogo id={p.id} color={p.color} linked size={16} title={p.label} />{p.label}
+                </a>
+              : <span key={p.id} className="chip soon plat-chip" title="Coming soon"><PlatformLogo id={p.id} color={p.color} size={16} title={p.label} />{p.label} <i>soon</i></span>)}
+          </div>
+          <div className="fgroup">
+            <span className="flabel">Console</span>
+            <a className={`chip${!f.console ? ' on' : ''}`} href={href({ console: '' })}>All</a>
+            {consolesFor(f.store).map(c => <a key={c.id} className={`chip${f.console === c.id ? ' on' : ''}`} href={href({ console: c.id })}>{c.label}</a>)}
+          </div>
+          {/* Price ranges stack: each tap adds or removes a range */}
+          <div className="fgroup">
+            <span className="flabel">Price</span>
+            <a className={`chip${!f.price.length ? ' on' : ''}`} href={href({ price: [] })}>Any</a>
+            {PRICE_RANGES.map(([k, t]) => {
+              const on = f.price.includes(k)
+              return <a key={k} className={`chip${on ? ' on' : ''}`} href={href({ price: on ? f.price.filter(x => x !== k) : [...f.price, k] })} aria-pressed={on}>{t}</a>
+            })}
+          </div>
+          <div className="fgroup">
+            <span className="flabel" title="How hard the platinum / 100% is, 1-10">Difficulty</span>
+            <a className={`chip${!f.diff ? ' on' : ''}`} href={href({ diff: '' })}>All</a>
+            {DEAL_DIFFICULTY.map(([k, t]) => <a key={k} className={`chip diff-${k}${f.diff === k ? ' on' : ''}`} href={href({ diff: k })}>{t}</a>)}
+          </div>
         </div>
 
         {!filtered && data.rows.map(r => (
           <section className="deal-row" key={r.id}>
             <h3>{r.title}{r.subtitle && <span>{r.subtitle}</span>}</h3>
             <div className="deal-rail">
-              {r.items.map(d => <DealCard key={d.appid} d={d} track="deal card" extra={heart(d)} />)}
+              {r.items.map(d => <DealCard key={d.key} d={d} track="deal card" extra={heart(d)} />)}
             </div>
           </section>
         ))}
@@ -83,7 +107,6 @@ export default async function Deals({ searchParams }) {
             <summary className="chip">Filters{filtered ? ' · on' : ''}</summary>
             <div className="filter-body">
               {chips('Discount', 'off', OFF)}
-              {chips('Price', 'under', UNDER)}
               {chips('Critic score', 'score', SCORE)}
               {data.genres.length > 0 && (
                 <div className="fgroup">
@@ -97,7 +120,7 @@ export default async function Deals({ searchParams }) {
           </details>
           {data.deals.length === 0
             ? <p className="card empty">{filtered ? 'No deals match those filters right now. Try widening them.' : 'Loading today’s deals. Check back in a minute.'}</p>
-            : <div className="deal-grid">{data.deals.map(d => <DealCard key={d.appid} d={d} track="deal card" extra={heart(d)} />)}</div>}
+            : <div className="deal-grid">{data.deals.map(d => <DealCard key={d.key} d={d} track="deal card" extra={heart(d)} />)}</div>}
           <p className="muted small">Prices from the Steam store and the PlayStation Store (US), refreshed daily. A game on sale in both shows once, with both stores. Xbox, Nintendo and GOG deals are coming.</p>
         </section>
       </main>

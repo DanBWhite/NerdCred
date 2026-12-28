@@ -82,7 +82,12 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 
 ## Deals (Steam + PlayStation Store)
 - Rows: Biggest discounts, Popular games on sale, Critics' picks (Metacritic 80+); All deals with sorts and filters (discount, price, critic score, genre).
-- **Store filter:** the platform logos at the top are the filter: **All**, **Steam** or **PlayStation**. Xbox, Nintendo and GOG show as "soon".
+- **Filters at the top:**
+  - **Platform:** the store logos: **All**, **Steam** or **PlayStation** (Xbox, Nintendo and GOG show as "soon").
+  - **Console:** follows the platform: Steam → PC; PlayStation → PS5, PS4; All → all three. Changing platform resets it. A game on both stores shows the price of the store that sells that console's version.
+  - **Price:** the PlayStation Store's own ranges, in its order (Under $1.99, $2–4.99, $5–9.99, $10–19.99, $20–39.99, $40–59.99, $60–79.99, $80–99.99, $100–129.99, $130–149.99). **Stackable:** tap several to add them together; tap again to remove. Applies to the sale price.
+  - **Difficulty:** Easy (1–3), Hard (4–6), Brutal (7–10): the same platinum / 100% difficulty score as game pages and Hunters. Only games we have achievement data for get a score (shown as a small "x/10" on the tile); the rest drop out while this filter is on.
+  - Discount, critic score and genre stay under **All deals → Filters**.
 - **One tile per game:** a game on sale on both stores shows once, with the best discount as the headline and a small chip per store ("Steam -50%", "PS Store -40%"), best first. Each tile shows the consoles it's for on the art (PC, PS5, PS4). Tapping goes to the game page, which lists each store's price; a PlayStation game we don't have a page for opens the PlayStation Store.
 - **PlayStation Store deals:** the store's US "All Deals" list (about 9,000 items: games, editions, bundles, add-ons), read **once a night**, logged out with no account, 100 items a page with a pause between pages, from the same unofficial endpoint the store's website uses (no permission from Sony, like the trophy sync). The Deals page lists full games only; editions, bundles and add-ons show on game pages. Not shown: critic scores and genres for PlayStation-only games, sale end dates.
 - **Rules:** Steam refreshed from Steam's specials every 6 hours and nightly; a sale not seen for 36 hours is treated as over. A full PlayStation pass drops anything no longer on sale.
