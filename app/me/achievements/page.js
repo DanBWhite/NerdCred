@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation'
 import MeShell from '@/components/MeShell'
+import { TrophyIcon } from '@/components/Icons'
 import GameArt from '@/components/GameArt'
 import { currentUser } from '@/lib/users'
 import { myAchievements, myGames, myPlatforms, achievementSummary } from '@/lib/library'
@@ -28,7 +29,14 @@ export default async function Achievements({ searchParams }) {
   const views = (
     <>
       <AchSummary s={summary} platformName={platform ? PLATFORM_NAMES[platform] : null} />
-      <p className="hunt-cta"><a className="btn-ghost hunt-link" href="/hunt" data-track="achievements: hunt finder">Hunters: find your next easy platinum →</a></p>
+      <a className="hunt-card" href="/hunt" data-track="achievements: hunt finder">
+        <span className="hunt-card-icon" aria-hidden="true"><TrophyIcon size={26} /></span>
+        <span className="hunt-card-text">
+          <b>Find your next easy platinum</b>
+          <span>Hunters ranks games by how many players finished them, with the ones you own first.</span>
+        </span>
+        <span className="hunt-card-go" aria-hidden="true">→</span>
+      </a>
     </>
   )
   // Source and Sort drop-downs, the same row on every view

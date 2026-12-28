@@ -21,7 +21,7 @@ export default function DeviceCompat({ name, appid }) {
   return (
     <details className="card dev-compat collapsible" open={works.length > 0}>
       <summary>
-        <h3>On your devices <span className="beta-tag">Beta</span></h3>
+        <h3>On your devices</h3>
         <span className="gp-sum">
           <span className={`dc-sum${works.length ? ' works' : ''}`}>
             {works.length ? `Works on ${works.map(d => d.device).join(', ')}` : 'Not reported working on your devices yet'}
