@@ -39,7 +39,7 @@ Slots are built: desktop right rail + footer, phones one in-page box + footer. O
 
 ## Platforms
 - **RetroAchievements** (shown as "coming soon" since 2026-12-19): fan-made achievements for classic consoles (NES, SNES, N64, Game Boy, DS, Sega, PlayStation 1/2 and more), earned through emulators like RetroArch. Free public API at retroachievements.org: members link by RetroAchievements username plus their personal Web API key, or we use our own key with their username (check RA's API terms first). Unique angle, since modern Nintendo (Switch, Switch 2) has no achievements at all.
-- Xbox (via OpenXBL or the official Xbox APIs)
+- **Xbox**: live through OpenXBL (Dec 2026). If more members join than ~150 requests/hour covers, OpenXBL's paid tier is $35 per 3 months for 5,000/hour (no spending until NerdCred is popular). Longer term, Microsoft's official Xbox sign-in needs enrolment in an Xbox developer program.
 - GOG
 - **PlayStation token**: saved 2026-12-19. Renew about every 2 months. The NerdCred PSN account must have finished its PlayStation Network setup (Online ID, terms), or lookups fail with "Needs to upgrade for PSN access".
 - PlayStation: move out of Beta once linking and syncing have run reliably for a while; consider a friend-request based verify as an alternative to the About me code.
@@ -76,3 +76,5 @@ Suggestions from the cleanup PR that would change behaviour, so they weren't mad
 - Sony only returns trophy earned rates for games on the syncing account (tested: title trophy lists come back for any game but without percentages; the npTitleId lookup is empty for unplayed games; the apps lookup returns 503). So Platinums to chase grows with PlayStation members' syncs.
 - **To do (owner):** email Exophase and PlayStationTrophies.org asking for permission or a data feed (drafts written Dec 24). No scraping without a yes.
 
+## Creator outreach (Dec 2026)
+- **After the new platforms are added (you):** send the creator messages. The list of 50 trophy hunters on X (profile, tier, a personal opening line, the full message, Status) is in the "NerdCred creator outreach" sheet among your artifacts. First change the card's display name from "admin", link your other platforms, then send by hand from your own X account, a few a day. Only PlatinumBro lists a business email. Check the Notes column (brand risk, possible competitors).

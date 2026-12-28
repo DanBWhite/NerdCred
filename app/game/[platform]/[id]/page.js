@@ -91,7 +91,7 @@ export default async function GamePage({ params }) {
             <GameArt sources={[g.art?.capsule, g.art?.header, g.art?.icon].filter(Boolean)} alt={g.name} className="art-img" />
           </div>
           <div className="gp-info">
-            <div className="gp-plat">{g.platform === 'playstation' ? 'PlayStation' : 'Steam'}{g.popularRank ? ` · #${g.popularRank} most played on Steam` : ''}</div>
+            <div className="gp-plat">{g.platform === 'playstation' ? 'PlayStation' : g.platform === 'xbox' ? 'Xbox' : 'Steam'}{g.popularRank ? ` · #${g.popularRank} most played on Steam` : ''}</div>
             <div className="gp-title">
               <h1>{g.name}</h1>
               {!g.owned && <WishButton platform={g.platform} externalId={g.externalId} name={g.name} initial={wished} signedIn={Boolean(user)} />}

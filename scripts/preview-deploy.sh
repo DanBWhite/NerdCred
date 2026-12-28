@@ -56,6 +56,12 @@ PSN_NPSSO=$($AWS ssm get-parameter --name /nerdcred/preview/psn-npsso --with-dec
               --query Parameter.Value --output text 2>/dev/null || true)
 [ -n "$PSN_NPSSO" ] && echo "PlayStation token found" || echo "No PlayStation token at /nerdcred/preview/psn-npsso - PlayStation linking disabled"
 
+# Optional: OpenXBL app public key (plain String). Preview-specific first, else the live one (it isn't secret).
+# Linking only completes if the xbl.io app's callback points at this preview while testing.
+XBOX_PUBLIC_KEY=$($AWS ssm get-parameter --name /nerdcred/preview/openxbl-public-key --query Parameter.Value --output text 2>/dev/null \
+  || $AWS ssm get-parameter --name /nerdcred/openxbl-public-key --query Parameter.Value --output text 2>/dev/null || true)
+[ -n "$XBOX_PUBLIC_KEY" ] && echo "Xbox (OpenXBL) app key found" || echo "No OpenXBL public key - Xbox linking disabled"
+
 # Optional: YouTube Data API key for achievement guide videos (SecureString). Without it, guides show links only.
 YOUTUBE_API_KEY=$($AWS ssm get-parameter --name /nerdcred/preview/youtube-api-key --with-decryption \
               --query Parameter.Value --output text 2>/dev/null || true)
@@ -81,6 +87,7 @@ STEAM_API_KEY=$STEAM_API_KEY
 ADSENSE_CLIENT=$ADSENSE_CLIENT
 ADSENSE_SLOT=$ADSENSE_SLOT
 PSN_NPSSO=$PSN_NPSSO
+XBOX_PUBLIC_KEY=$XBOX_PUBLIC_KEY
 YOUTUBE_API_KEY=$YOUTUBE_API_KEY
 NERDCRED_PREVIEW=$SLUG
 EOF

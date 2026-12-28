@@ -33,7 +33,7 @@ export default function Platforms({ platforms, lastSynced, signedIn }) {
               <div className="n">{pl.count.toLocaleString()}</div>
               <div className="t">{pl.unit} · {pl.games} games</div>
               <div className="bar thin"><i style={{ width: `${Math.round(pl.progress * 100)}%` }} /></div>
-              {signedIn && (pl.id === 'steam' || pl.id === 'playstation') && (
+              {signedIn && ['steam', 'playstation', 'xbox'].includes(pl.id) && (
                 <SyncButton platform={pl.id} initialStatus={pl.syncStatus} initialMessage={pl.syncMessage} />
               )}
             </div>

@@ -23,6 +23,7 @@ Migrations live in `lib/schema.js` and run automatically on app start (advisory 
 | 23 | topic cache | `topic_cache` (key text PK, value jsonb, fetched_at): shared topic-keyed answers from IGDB etc. |
 | 24 | Retro Corner | `user_devices` (user_id, device key); `compat_cache` (key, value jsonb, fetched_at): saved compatibility answers |
 | 29 | Popularity | `steam_store.reviews` (Steam review count from appdetails) |
+| 30 | Xbox | `linked_accounts.secret_enc`: the member's OpenXBL key, encrypted (AES-256-GCM, lib/xbox.js) |
 | 28 | Hunt Finder | `games.console` (PSN trophyTitlePlatform, e.g. 'PS4,PSVITA') |
 | 27 | Test friends | `users.mirror_of` (uuid → users): copy of another member's games and achievements |
 | 26 | Public profiles | `users.profile_private` (boolean, default false) |

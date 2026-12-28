@@ -31,7 +31,7 @@ export default async function Wishlist() {
               </div>
               <div className="wish-body">
                 <b>{g.name}</b>
-                <em>{g.platform === 'playstation' ? 'PlayStation' : 'Steam'}{g.achievements ? ` · ${g.achievements} achievements` : ''}</em>
+                <em>{g.platform === 'playstation' ? 'PlayStation' : g.platform === 'xbox' ? 'Xbox' : 'Steam'}{g.achievements ? ` · ${g.achievements} achievements` : ''}</em>
                 <div className="wish-foot">
                   {g.price ? (
                     <span className="price">{g.price.discount ? <span className="disc">-{g.price.discount}%</span> : null}{g.price.was && <s>{g.price.was}</s>}<b>{g.price.text}</b></span>

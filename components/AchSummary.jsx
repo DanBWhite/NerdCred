@@ -34,6 +34,18 @@ export default function AchSummary({ s, platformName }) {
       </section>
     )
   }
+  if (s.platform === 'xbox') {
+    return (
+      <section className="ach-summary">
+        <div className="as-top">
+          <div className="as-cell"><div className="as-big">{s.gamerscore != null ? n(s.gamerscore) : '–'}</div><div className="as-label">Gamerscore</div></div>
+          <div className="as-cell"><div className="as-big">{n(s.achievements)}</div><div className="as-label">Achievements</div></div>
+          <div className="as-cell"><div className="as-big">{n(s.mythics ?? s.completions)}</div><div className="as-label">{s.mythics != null ? 'Mythics' : 'At 100%'}</div></div>
+        </div>
+        <div className="as-foot">{n(s.cred)} NerdCred from Xbox · {n(s.completions)} at 100%</div>
+      </section>
+    )
+  }
   if (s.platform) {
     return (
       <section className="ach-summary">
