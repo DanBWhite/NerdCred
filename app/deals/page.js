@@ -7,6 +7,7 @@ import { currentUser } from '@/lib/users'
 import { authConfigured } from '@/lib/session'
 import { dealsPage, SORTS, PLATFORMS } from '@/lib/deals'
 import { query } from '@/lib/db'
+import PlatformLogo from '@/components/PlatformLogo'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Deals · NerdCred', description: 'Games on sale right now: biggest discounts, popular games and critics’ picks, with filters by price, discount, score and genre.' }
@@ -26,7 +27,7 @@ export default async function Deals({ searchParams }) {
   const f = data.filters
   const wished = new Set(wishedIds)
   // Wish-list heart over each card, for members
-  const heart = d => user && <span className="deal-heart"><WishButton platform="steam" externalId={d.appid} name={d.name} initial={wished.has(d.appid)} compact /></span>
+  const heart = d => user && d.appid && <span className="deal-heart"><WishButton platform="steam" externalId={d.appid} name={d.name} initial={wished.has(d.appid)} compact /></span>
   const href = change => {
     const next = { ...f, ...change }
     const q = Object.entries(next).filter(([k, v]) => v && !(k === 'sort' && v === 'discount')).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')
@@ -50,10 +51,14 @@ export default async function Deals({ searchParams }) {
           <p>Games on sale right now, updated through the day. Tap one for prices and where to buy.</p>
         </div>
 
-        <div className="plat-chips">
+        {/* Store filter: tap a logo to see only that store's deals; All shows every store, one tile per game */}
+        <div className="plat-chips deal-stores-filter">
+          <a className={`chip${!f.store ? ' on' : ''}`} href={href({ store: '' })}>All</a>
           {PLATFORMS.map(p => p.live
-            ? <span key={p.id} className="chip on">{p.label}</span>
-            : <span key={p.id} className="chip soon" title="Coming soon">{p.label} <i>soon</i></span>)}
+            ? <a key={p.id} className={`chip plat-chip${f.store === p.id ? ' on' : ''}`} href={href({ store: p.id })} aria-label={`${p.label} deals`}>
+                <PlatformLogo id={p.id} color={p.color} linked size={16} title={p.label} />{p.label}
+              </a>
+            : <span key={p.id} className="chip soon plat-chip" title="Coming soon"><PlatformLogo id={p.id} color={p.color} size={16} title={p.label} />{p.label} <i>soon</i></span>)}
         </div>
 
         {!filtered && data.rows.map(r => (
@@ -91,9 +96,9 @@ export default async function Deals({ searchParams }) {
             </div>
           </details>
           {data.deals.length === 0
-            ? <p className="card empty">{filtered ? 'No deals match those filters right now. Try widening them.' : 'Loading today’s deals from Steam. Check back in a minute.'}</p>
+            ? <p className="card empty">{filtered ? 'No deals match those filters right now. Try widening them.' : 'Loading today’s deals. Check back in a minute.'}</p>
             : <div className="deal-grid">{data.deals.map(d => <DealCard key={d.appid} d={d} track="deal card" extra={heart(d)} />)}</div>}
-          <p className="muted small">Prices from the Steam store (US). PlayStation, Xbox, Nintendo and GOG deals are coming.</p>
+          <p className="muted small">Prices from the Steam store and the PlayStation Store (US), refreshed daily. A game on sale in both shows once, with both stores. Xbox, Nintendo and GOG deals are coming.</p>
         </section>
       </main>
       <aside className="rail"><AdSlot kind="rail" /></aside>

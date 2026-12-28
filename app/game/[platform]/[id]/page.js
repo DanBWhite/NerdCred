@@ -11,6 +11,7 @@ import { difficultyFor } from '@/lib/difficulty'
 import GameAchievements from '@/components/GameAchievements'
 import GameGuide from '@/components/GameGuide'
 import DeviceCompat from '@/components/DeviceCompat'
+import AddOnDeals from '@/components/AddOnDeals'
 import WishButton from '@/components/WishButton'
 import AdSlot from '@/components/AdSlot'
 import GameCommunity from '@/components/GameCommunity'
@@ -132,8 +133,8 @@ export default async function GamePage({ params }) {
                 {g.price.discount ? <span className="disc big">-{g.price.discount}%</span> : null}
                 <div>
                   <div className="gp-now">{g.price.now}</div>
-                  {g.price.discount ? <div className="gp-was">Usually <s>{g.price.regular}</s> on Steam</div>
-                    : <div className="gp-was">{g.price.free ? 'Free to play on Steam' : 'Regular price on Steam'}</div>}
+                  {g.price.discount ? <div className="gp-was">Usually <s>{g.price.regular}</s> on {g.price.store === 'Steam' ? 'Steam' : 'the PlayStation Store'}</div>
+                    : <div className="gp-was">{g.price.free ? `Free to play on ${g.price.store}` : `Regular price on ${g.price.store}`}</div>}
                 </div>
               </div>
             ) : <p className="gp-was">No price available yet — check the stores.</p>}
@@ -141,14 +142,15 @@ export default async function GamePage({ params }) {
               {g.stores.map(s => (
                 <li key={s.store}>
                   <span className="st-name">{s.store}</span>
-                  <span className="st-price">{s.price ? s.price.now : 'Check price'}</span>
+                  <span className="st-price">{s.price ? <>{s.price.discount ? <em className="disc">-{s.price.discount}%</em> : null} {s.price.now}</> : 'Check price'}</span>
                   <a className="st-go" data-track={`store: ${s.store}`} href={s.url} target="_blank" rel="noopener noreferrer sponsored">{s.price ? 'View' : 'Search'} →</a>
                 </li>
               ))}
             </ul>
           </div>
-          <p className="muted small">Prices from the Steam store (US). Deals from more stores are coming soon.</p>
+          <p className="muted small">Prices from Steam and the PlayStation Store (US), refreshed daily.</p>
         </details>
+        {g.addOns?.length > 0 && <AddOnDeals items={g.addOns} />}
         <AdSlot kind="inline" />
 
         {user && <DeviceCompat name={g.name} appid={platform === 'steam' ? id : null} />}
