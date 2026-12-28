@@ -3,10 +3,15 @@ import { Monoton } from 'next/font/google'
 import { cookies } from 'next/headers'
 import { adsenseClient } from '@/lib/ads'
 import Tracker from '@/components/Tracker'
+import { siteUrl } from '@/lib/session'
 
-export const metadata = {
-  title: 'NerdCred',
-  description: 'Every achievement, every platform, one score. Track your games and compete with friends.',
+// metadataBase: link previews (og:image and friends) point at the real site, read at request time from SITE_URL
+export function generateMetadata() {
+  return {
+    metadataBase: new URL(siteUrl()),
+    title: 'NerdCred',
+    description: 'Every achievement, every platform, one score. Track your games and compete with friends.',
+  }
 }
 
 const ACCENTS = ['steam', 'xbox', 'playstation', 'gog']
