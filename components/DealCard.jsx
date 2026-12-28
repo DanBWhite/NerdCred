@@ -3,7 +3,7 @@ import { mcTone } from '@/lib/format'
 
 // One deal tile (art, -% badge, name, Metacritic + genres, was/now price). Used on Deals and Explore;
 // `extra` goes over the art (Deals puts the wish-list heart there).
-// `consoles` (PC / PS5 / PS4) sits on the art; `stores` lists every store it's on sale at, best deal first.
+// `consoles` (PC / PS5 / PS4 / XSX / XB1) sits on the art, with a Game Pass flag under it; `stores` lists every store it's on sale at, best deal first.
 export default function DealCard({ d, track, extra = null }) {
   return (
     <a className="deal" href={d.href} data-track={track} {...(d.external ? { target: '_blank', rel: 'noopener noreferrer sponsored' } : {})}>
@@ -11,6 +11,7 @@ export default function DealCard({ d, track, extra = null }) {
         <GameArt sources={[d.art.capsule, d.art.header]} alt={d.name} className="art-img" want="portrait" />
         <span className="disc deal-badge">-{d.discount}%</span>
         {d.consoles?.length > 0 && <span className="deal-consoles">{d.consoles.join(' · ')}</span>}
+        {d.gamePass && <span className="deal-pass" title="Also included with Xbox Game Pass">Game Pass</span>}
         {extra}
       </div>
       <div className="deal-body">

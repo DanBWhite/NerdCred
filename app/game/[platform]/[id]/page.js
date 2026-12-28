@@ -22,6 +22,7 @@ import { currentUser } from '@/lib/users'
 import { authConfigured } from '@/lib/session'
 import { gamePage } from '@/lib/gamepage'
 import { psCatalogFor } from '@/lib/psDeals'
+import { xboxFor } from '@/lib/xboxStore'
 
 export const dynamic = 'force-dynamic'
 
@@ -44,13 +45,14 @@ export default async function GamePage({ params }) {
     if (ig.steamId) redirect(`/game/steam/${ig.steamId}`)
     // On PlayStation per IGDB? Its PlayStation Store price, from the nightly catalogue
     const ps = ig.platforms.some(x => /^PS[45]$|PlayStation [45]/i.test(x)) ? await psCatalogFor(ig.name).catch(() => null) : null
+    const xbox = ig.platforms.some(x => /XONE|Series X|Xbox One|^XSX/i.test(x)) ? await xboxFor(ig.name).catch(() => null) : null
     return (
       <>
         <Nav user={user} canSignIn={authConfigured()} active="explore" />
         <div className="with-rail">
           <main className="game-page">
             <nav className="crumbs" aria-label="Breadcrumb"><span><a href="/explore">Explore</a><i>›</i></span><b aria-current="page">{ig.name}</b></nav>
-            <IgdbGame g={ig} ps={ps} signedIn={Boolean(user)} />
+            <IgdbGame g={ig} ps={ps} xbox={xbox} signedIn={Boolean(user)} />
           </main>
           <aside className="rail"><AdSlot kind="rail" /></aside>
         </div>
@@ -136,7 +138,7 @@ export default async function GamePage({ params }) {
                 {g.price.discount ? <span className="disc big">-{g.price.discount}%</span> : null}
                 <div>
                   <div className="gp-now">{g.price.now}</div>
-                  {g.price.discount ? <div className="gp-was">Usually <s>{g.price.regular}</s> on {g.price.store === 'Steam' ? 'Steam' : 'the PlayStation Store'}</div>
+                  {g.price.discount ? <div className="gp-was">Usually <s>{g.price.regular}</s> on {g.price.store === 'Steam' ? 'Steam' : g.price.store === 'Xbox Store' ? 'the Xbox Store' : 'the PlayStation Store'}</div>
                     : <div className="gp-was">{g.price.free ? `Free to play on ${g.price.store}` : `Regular price on ${g.price.store}`}</div>}
                 </div>
               </div>
@@ -144,14 +146,14 @@ export default async function GamePage({ params }) {
             <ul className="stores">
               {g.stores.map(s => (
                 <li key={s.store}>
-                  <span className="st-name">{s.store}</span>
+                  <span className="st-name">{s.store}{s.price?.gamePass ? <em className="st-pass" title="Included with Xbox Game Pass (console or PC)">Game Pass</em> : null}</span>
                   <span className="st-price">{s.price ? <>{s.price.discount ? <em className="disc">-{s.price.discount}%</em> : null} {s.price.now}</> : 'Check price'}</span>
                   <a className="st-go" data-track={`store: ${s.store}`} href={s.url} target="_blank" rel="noopener noreferrer sponsored">{s.price ? 'View' : 'Search'} →</a>
                 </li>
               ))}
             </ul>
           </div>
-          <p className="muted small">Prices from Steam and the PlayStation Store (US), refreshed daily.</p>
+          <p className="muted small">Prices from Steam, the PlayStation Store and the Xbox Store (US), refreshed daily.</p>
         </details>
         {g.addOns?.length > 0 && <AddOnDeals items={g.addOns} />}
         <AdSlot kind="inline" />

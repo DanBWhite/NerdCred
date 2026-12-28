@@ -1,3 +1,4 @@
+import { Chevron } from './Icons'
 import SyncButton from './SyncButton'
 import PlatformLogo from './PlatformLogo'
 
@@ -13,7 +14,7 @@ export default function Platforms({ platforms, lastSynced, signedIn }) {
               title={`${pl.name}: ${pl.linked ? 'connected' : 'not connected'}`} />
           ))}
         </span>
-        <span className="plat-caret" aria-hidden="true">▾</span>
+        <Chevron />
       </summary>
       <div className="plats">
         {shown.map(pl => {

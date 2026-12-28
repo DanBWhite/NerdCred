@@ -80,18 +80,20 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - ♡ any game; /me/wish list shows price and % off, biggest discounts first.
 - **Rule:** a game is removed automatically once it shows up in your library (after each sync and nightly).
 
-## Deals (Steam + PlayStation Store)
+## Deals (Steam + PlayStation Store + Xbox Store)
 - Rows: Biggest discounts, Popular games on sale, Critics' picks (Metacritic 80+); All deals with sorts and filters (discount, price, critic score, genre).
 - **Filters at the top:**
-  - **Platform:** the store logos: **All**, **Steam** or **PlayStation** (Xbox, Nintendo and GOG show as "soon").
-  - **Console:** follows the platform: Steam → PC; PlayStation → PS5, PS4; All → all three. Changing platform resets it. A game on both stores shows the price of the store that sells that console's version.
+  - **Platform:** the store logos: **All**, **Steam**, **PlayStation** or **Xbox** (Nintendo and GOG show as "soon").
+  - **Console:** follows the platform: Steam → PC; PlayStation → PS5, PS4; Xbox → PC, Xbox Series X|S, Xbox One; All → all five. Tiles shorten the Xbox consoles to XSX and XB1. Changing platform resets it. A game on both stores shows the price of the store that sells that console's version.
   - **Price:** the PlayStation Store's own ranges, in its order (Under $1.99, $2–4.99, $5–9.99, $10–19.99, $20–39.99, $40–59.99, $60–79.99, $80–99.99, $100–129.99, $130–149.99). **Stackable:** tap several to add them together; tap again to remove. Applies to the sale price.
   - **Difficulty:** Easy (1–3), Hard (4–6), Brutal (7–10): the same platinum / 100% difficulty score as game pages and Hunters. Only games we have achievement data for get a score (shown as a small "x/10" on the tile); the rest drop out while this filter is on.
+  - **Game Pass** (with All or Xbox picked): **In Game Pass** shows only games on sale that are also included with an Xbox Game Pass subscription (console or PC).
   - Discount, critic score and genre stay under **All deals → Filters**.
-- **Rows mix both stores:** Biggest discounts and Popular alternate Steam and PlayStation. **Popularity:** Steam by most played (then NerdCred members who own it); PlayStation by the store's own **Best Selling** order (last 30 days), saved nightly as each deal's rank. Critics' picks stays Steam-only: the PlayStation Store list has no critic scores.
+- **Rows mix both stores:** Biggest discounts and Popular take turns between Steam, PlayStation and Xbox. **Popularity:** Steam by most played (then NerdCred members who own it); PlayStation by the store's own **Best Selling** order (last 30 days), saved nightly as each deal's rank; Xbox by the store's own **Most Popular** order among games on sale. Critics' picks stays Steam-only: the PlayStation and Xbox lists have no critic scores.
 - Tiles keep their size; the price sits right under the name, so tiles without a score or genre have no gap.
-- **One tile per game:** a game on sale on both stores shows once, with the best discount as the headline and a small chip per store ("Steam -50%", "PS Store -40%"), best first. Each tile shows the consoles it's for on the art (PC, PS5, PS4). Tapping goes to the game page, which lists each store's price; a PlayStation game we don't have a page for opens the PlayStation Store.
+- **One tile per game:** a game on sale on both stores shows once, with the best discount as the headline and a small chip per store ("Steam -50%", "PS Store -40%", "Xbox -30%"), best first. Each tile shows the consoles it's for on the art (PC, PS5, PS4, XSX, XB1), and a green **Game Pass** flag when it's in Game Pass. An Xbox game opens the Xbox Store. Tapping goes to the game page, which lists each store's price; a PlayStation game we don't have a page for opens the PlayStation Store.
 - **PlayStation Store deals:** the store's US "All Deals" list (about 9,000 items: games, editions, bundles, add-ons), read **once a night**, logged out with no account, 100 items a page with a pause between pages, from the same unofficial endpoint the store's website uses (no permission from Sony, like the trophy sync). The Deals page lists full games only; editions, bundles and add-ons show on game pages. Not shown: critic scores and genres for PlayStation-only games, sale end dates.
+- **Xbox Store deals:** read logged out with no account from the public browse service the Xbox website's game catalogue uses (no permission from Microsoft), sorted by Most Popular, 25 games a page with a pause between pages. **Every night:** just the games on sale (about 3,600, ~4 minutes). **Sundays (and by hand, `nerdcred-job xbox-store`):** the whole catalogue (about 18,000 games, ~18 minutes) for regular prices. **Game Pass:** the store's two public Game Pass lists (console ~630, PC ~520 games), read with every run. A sale missing from a full nightly sale list is over: the game goes back to its regular price.
 - **Rules:** Steam refreshed from Steam's specials every 6 hours and nightly; a sale not seen for 36 hours is treated as over. A full PlayStation pass drops anything no longer on sale.
 
 ## Community
@@ -138,7 +140,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Keep my profile private** (My cred card): off by default. When on, your card link shows only your card.
 
 ## Search (every platform)
-- Search covers every platform through **IGDB**: PlayStation, Xbox, Nintendo, PC and retro. Results show their platforms and year; a game sold on PlayStation also shows its consoles (PS5 / PS4) and, when there's no Steam price, its **PlayStation Store price** (labelled PS Store). Games that are on Steam open the full Steam page (achievements, prices); others open an info page with developer, series, modes, release date and **where to find it** (PlayStation Store, Xbox, Nintendo); when IGDB lists PS5 or PS4 and the game is in the PlayStation catalogue, the PlayStation Store link becomes a row with its consoles, price and View button. Achievements come from linked Steam, PlayStation and Xbox accounts.
+- Search covers every platform through **IGDB**: PlayStation, Xbox, Nintendo, PC and retro. Results show their platforms and year; a game sold on PlayStation or Xbox also shows its consoles (PS5 / PS4 / XSX / XB1) and "Game Pass" when it's included, and, when there's no Steam price, the **PlayStation Store** or **Xbox Store** price (labelled). Games that are on Steam open the full Steam page (achievements, prices); others open an info page with developer, series, modes, release date and **where to find it** (PlayStation Store, Xbox, Nintendo); when IGDB lists PS5 or PS4 and the game is in the PlayStation catalogue, the PlayStation Store link becomes a row with its consoles, price and View button. Achievements come from linked Steam, PlayStation and Xbox accounts.
 
 ## Look and feel
 - Game art everywhere is **square** with small rounded corners and **no borders or boxes**, like the PlayStation Store: Explore and home rows, deals, dashboard picks, challenges and the game page header. Names and prices sit under the art. On phones, rows show two big tiles per screen with 16px gaps. Square crops use Steam's tall cover art (or PlayStation's square icon), so nothing gets squashed.
@@ -187,6 +189,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - Tapping the logo goes to **My cred** when you're signed in, and to **Explore** when you're not.
 
 ## My cred layout
+- Drop-downs on the dashboard (Your platforms, Show more / Show less) use the same larger arrow as game pages.
 - **Your platforms** sits right under your cred card and starts collapsed: a row of platform logos, full colour when connected and a faint outline when not. Tap to open the usual details (sync now, connect).
 - **Franchise creds** are list rows like the achievements page: series art on the left (no circle or box), name and progress on the right; unearned ones are greyed.
 - **Today**: wish-list sales, your latest unlocks and friends' unlocks use the same rows as the game list.
@@ -201,6 +204,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Achievement guides** also work from the Achievements page now: open a game, then tap any achievement you still need (or its "▶ Guide") to see its guide video and links. The game's whole-game **Game guide** box is there too, under the list. You don't need to own a game to see guides on its page.
 
 ## Game page: PlayStation prices and DLC
+- **Where to buy** also has an **Xbox Store** row for every game sold on Xbox (sale or regular price, consoles, and a **Game Pass** flag when it's included), matched by name like PlayStation; IGDB pages that list Xbox get the same row in place of the Xbox search link.
 - **Where to buy** shows the PlayStation Store price next to Steam's for **every game sold on PlayStation**, on sale or not (on PlayStation game pages it's the headline price), with the discount when there is one. Sale prices come from the deals list; regular prices from the **PlayStation catalogue**: every PS5 and PS4 game in the US store (about 17,000 games, editions and bundles; no add-ons), read logged out each night in about 6 minutes and kept in our own database. Matched by name, so a game whose PlayStation name differs a lot from Steam's won't show.
 - **DLC & add-ons** (only when some are on sale): a closed drop-down with an **On sale · up to -X%** banner and the count; opens to a scrolling list (picture, name, type, consoles, was/now price, **View →** to the PlayStation Store). Add-ons are matched to the game by its store title ID or by name ("Cyberpunk 2077: Phantom Liberty" → Cyberpunk 2077). Only discounted add-ons are known for now (we read the deals list, not every game's full catalog).
 

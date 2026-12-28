@@ -34,7 +34,7 @@ export default async function Deals({ searchParams }) {
       .filter(([k, v]) => v && !(k === 'sort' && v === 'discount')).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')
     return q ? `/deals?${q}` : '/deals'
   }
-  const filtered = f.off || f.price.length || f.score || f.genre || f.diff
+  const filtered = f.off || f.price.length || f.score || f.genre || f.diff || f.pass
   const chips = (label, key, opts) => (
     <div className="fgroup">
       <span className="flabel">{label}</span>
@@ -53,13 +53,13 @@ export default async function Deals({ searchParams }) {
         </div>
 
         {/* Platform (store) and Console filters. Picking a platform resets the console; the consoles offered
-            follow the platform (Steam: PC; PlayStation: PS5, PS4; All: every one). */}
+            follow the platform (Steam: PC; PlayStation: PS5, PS4; Xbox: Series X|S, Xbox One, PC; All: every one). */}
         <div className="deal-top-filters">
           <div className="fgroup">
             <span className="flabel">Platform</span>
-            <a className={`chip${!f.store ? ' on' : ''}`} href={href({ store: '', console: '' })}>All</a>
+            <a className={`chip${!f.store ? ' on' : ''}`} href={href({ store: '', console: '', pass: '' })}>All</a>
             {PLATFORMS.map(p => p.live
-              ? <a key={p.id} className={`chip plat-chip${f.store === p.id ? ' on' : ''}`} href={href({ store: p.id, console: '' })} aria-label={`${p.label} deals`}>
+              ? <a key={p.id} className={`chip plat-chip${f.store === p.id ? ' on' : ''}`} href={href({ store: p.id, console: '', pass: p.id === 'xbox' ? f.pass : '' })} aria-label={`${p.label} deals`}>
                   <PlatformLogo id={p.id} color={p.color} linked size={16} title={p.label} />{p.label}
                 </a>
               : <span key={p.id} className="chip soon plat-chip" title="Coming soon"><PlatformLogo id={p.id} color={p.color} size={16} title={p.label} />{p.label} <i>soon</i></span>)}
@@ -67,8 +67,16 @@ export default async function Deals({ searchParams }) {
           <div className="fgroup">
             <span className="flabel">Console</span>
             <a className={`chip${!f.console ? ' on' : ''}`} href={href({ console: '' })}>All</a>
-            {consolesFor(f.store).map(c => <a key={c.id} className={`chip${f.console === c.id ? ' on' : ''}`} href={href({ console: c.id })}>{c.label}</a>)}
+            {consolesFor(f.store).map(c => <a key={c.id} className={`chip${f.console === c.id ? ' on' : ''}`} href={href({ console: c.id })}>{c.name}</a>)}
           </div>
+          {/* Game Pass: on sale, and also included with a Game Pass subscription (console or PC) */}
+          {(!f.store || f.store === 'xbox') && (
+            <div className="fgroup">
+              <span className="flabel">Game Pass</span>
+              <a className={`chip${!f.pass ? ' on' : ''}`} href={href({ pass: '' })}>Any</a>
+              <a className={`chip${f.pass ? ' on' : ''}`} href={href({ pass: '1' })} aria-pressed={Boolean(f.pass)}>In Game Pass</a>
+            </div>
+          )}
           {/* Price ranges stack: each tap adds or removes a range */}
           <div className="fgroup">
             <span className="flabel">Price</span>
@@ -121,7 +129,7 @@ export default async function Deals({ searchParams }) {
           {data.deals.length === 0
             ? <p className="card empty">{filtered ? 'No deals match those filters right now. Try widening them.' : 'Loading today’s deals. Check back in a minute.'}</p>
             : <div className="deal-grid">{data.deals.map(d => <DealCard key={d.key} d={d} track="deal card" extra={heart(d)} />)}</div>}
-          <p className="muted small">Prices from the Steam store and the PlayStation Store (US), refreshed daily. A game on sale in both shows once, with both stores. Xbox, Nintendo and GOG deals are coming.</p>
+          <p className="muted small">Prices from Steam, the PlayStation Store and the Xbox Store (US), refreshed daily. A game on sale in more than one shows once, with every store. Game Pass marks games you can also play with a Game Pass subscription. Nintendo and GOG deals are coming.</p>
         </section>
       </main>
       <aside className="rail"><AdSlot kind="rail" /></aside>
