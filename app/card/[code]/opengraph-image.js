@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og'
 import { cardFor, rankFor, cardPreviewExtras } from '@/lib/card'
+import { NEON_TROPHY } from '@/components/BrandBadge'
 
 // The picture that pops up when someone pastes a NerdCred card link into Discord, X, iMessage and the like:
 // built on the fly for each member (1200×630). Name, cred, rank, level, their top-trophy count in their main
@@ -14,13 +15,13 @@ const PINK = '#ff4fa3'
 
 function Badge({ color, px }) {
   const hex = '20,2 35.6,11 35.6,29 20,38 4.4,29 4.4,11'
-  const dpad = 'M17 11h6v6h6v6h-6v6h-6v-6h-6v-6h6z'
+  const dpad = NEON_TROPHY
   return (
     <svg width={px} height={px} viewBox="0 0 40 40">
       <polygon points={hex} fill="none" stroke={color} strokeWidth="2.6" strokeLinejoin="round" />
       <polygon points={hex} fill="none" stroke="#fff" strokeWidth=".9" strokeLinejoin="round" />
-      <path d={dpad} fill="none" stroke={PINK} strokeWidth="2.2" strokeLinejoin="round" />
-      <path d={dpad} fill="none" stroke="#fff" strokeWidth=".8" strokeLinejoin="round" />
+      <path d={dpad} fill="none" stroke={PINK} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+      <path d={dpad} fill="none" stroke="#fff" strokeWidth=".7" strokeLinejoin="round" strokeLinecap="round" />
     </svg>
   )
 }

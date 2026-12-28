@@ -91,5 +91,5 @@ Suggestions from the cleanup PR that would change behaviour, so they weren't mad
 - Wish-list hearts are still Steam only.
 
 ## Logo (Dec 2026)
-- Revisit the badge symbol: a plain plus in a hexagon reads a little like a first-aid sign. Mock-ups of a rounded D-pad, a tilted X-style pad and a neon trophy are on the logo canvas. Swap `NeonBadge` in components/BrandBadge.jsx (and the badge in the share picture) once one is picked.
+- Badge symbol: the neon trophy was picked (Dec 28): header, share picture and browser-tab icon (app/icon.svg, neon blue; the tab icon can't follow each member's colour).
 - Seasonal "Cred": keep "Nerd" fixed and dress "Cred" for big releases (inspired by the game, never its real logo), with the plain neon version as the default.
