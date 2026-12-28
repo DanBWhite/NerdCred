@@ -1,5 +1,6 @@
 'use client'
 
+import BrandBadge from './BrandBadge'
 import { useEffect, useState } from 'react'
 import SearchBox from './SearchBox'
 import { MenuIcon, SearchIcon, CloseIcon, HomeIcon, CompassIcon, TrophyIcon, GamepadIcon, ShieldIcon, HeartIcon, TagIcon, ChatIcon, UsersIcon } from './Icons'
@@ -24,7 +25,7 @@ export function MenuButton({ user, canSignIn, active }) {
       {open && <div className="drawer-scrim" onClick={() => setOpen(false)} />}
       <aside className={`drawer${open ? ' open' : ''}`} aria-hidden={!open} aria-label="Pages">
         <div className="drawer-head">
-          <a className="logo" href={user ? '/explore' : '/'}>nerd<b>cred</b></a>
+          <a className="logo" href={user ? '/explore' : '/'}><BrandBadge neon size={26} /><span className="logo-neon">NERD<b>CRED</b></span></a>
           <button className="mnav-btn" aria-label="Close menu" onClick={() => setOpen(false)}><CloseIcon size={22} /></button>
         </div>
         {user ? (
