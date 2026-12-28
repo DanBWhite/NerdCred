@@ -102,5 +102,5 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 - **Structure:** `MeShell active="friends"` → three cards.
 
 ## `/card/[code]/opengraph-image` — `app/card/[code]/opengraph-image.js` (new)
-- **Key features:** the link-preview picture for a member's card (1200×630 PNG, built per request with `next/og`): neon badge + wordmark, name, level/title, rank, Nerd Cred, top-trophy count, games at 100%, verified platforms, nerdcred.app. Private or unknown → generic picture.
+- **Key features:** the link-preview picture for a member's card (1200×630 PNG, built per request with `next/og`): neon badge + wordmark, name, level/title, rank, Nerd Cred, top-trophy count, games at 100%, verified platforms, nerdcred.app. Private or unknown → generic picture. The root layout's `metadataBase` (from `SITE_URL`) makes its address absolute (https://nerdcred.app/…), so Discord and X can fetch it.
 - **Queries:** `cardFor({code})`, `rankFor(userId)`, `cardPreviewExtras(userId)` in `lib/card.js` (`linked_accounts` verified, `user_game_progress` completions by platform → `topTrophyFor`).
