@@ -78,3 +78,8 @@ Suggestions from the cleanup PR that would change behaviour, so they weren't mad
 
 ## Creator outreach (Dec 2026)
 - **After the new platforms are added (you):** send the creator messages. The list of 50 trophy hunters on X (profile, tier, a personal opening line, the full message, Status) is in the "NerdCred creator outreach" sheet among your artifacts. First change the card's display name from "admin", link your other platforms, then send by hand from your own X account, a few a day. Only PlatinumBro lists a business email. Check the Notes column (brand risk, possible competitors).
+
+## PlayStation catalogue (Dec 2026)
+- PlayStation-only games that IGDB doesn't return can't be searched yet: search could add catalogue names as results (they'd need a page: an IGDB lookup by name, or a simple store-only page).
+- Matching is by name only (`normTitle`), so editions with very different names on Steam and PlayStation miss. A small alias table, or IGDB's PlayStation Store ids, would fix those.
+- The catalogue has no add-ons (we skip them). The DLC drop-down still shows only add-ons on sale.

@@ -3,6 +3,14 @@
 import { useEffect, useRef, useState } from 'react'
 
 // Search-as-you-type for games. Results open the game page.
+// "Steam · PS5 · PS4": where the game is, IGDB's list if we have it, else its platform plus PlayStation Store consoles
+function whereOf(r) {
+  if (r.platforms?.length) return r.platforms.slice(0, 4).join(' · ')
+  const consoles = r.ps?.consoles || []
+  if (r.platform === 'playstation') return consoles.length ? consoles.join(' · ') : 'PlayStation'
+  return ['Steam', ...consoles].join(' · ')
+}
+
 export default function SearchBox({ className = '', autoFocus = false, onEscape }) {
   const [q, setQ] = useState('')
   const [results, setResults] = useState([])
@@ -56,11 +64,12 @@ export default function SearchBox({ className = '', autoFocus = false, onEscape 
                 {r.image ? <img src={r.image} alt="" loading="lazy" onError={e => { e.currentTarget.style.visibility = 'hidden' }} /> : <span className="sr-img" />}
                 <span className="sr-main">
                   <b>{r.name}</b>
-                  <em>{r.platforms?.length ? r.platforms.slice(0, 4).join(' · ') : r.platform === 'playstation' ? 'PlayStation' : 'Steam'}{r.year ? ` · ${r.year}` : ''}{r.achievements ? ` · ${r.achievements} achievements` : ''}</em>
+                  <em>{whereOf(r)}{r.year ? ` · ${r.year}` : ''}{r.achievements ? ` · ${r.achievements} achievements` : ''}</em>
                 </span>
-                {r.price && (
-                  <span className="price">{r.price.discount ? <span className="disc">-{r.price.discount}%</span> : null}<b>{r.price.text}</b></span>
-                )}
+                {(r.price || r.ps) && (() => {
+                  const p = r.price || r.ps   // no Steam price → the PlayStation Store's
+                  return <span className="price">{p.discount ? <span className="disc">-{p.discount}%</span> : null}<b>{p.text}</b>{!r.price && <small className="sr-store">PS Store</small>}</span>
+                })()}
               </a>
             </li>
           ))}
