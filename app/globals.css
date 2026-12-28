@@ -26,10 +26,10 @@
 }
 
 [data-theme="light"] {
-  --bg: #eceaf5;                  /* pale cool lavender-grey, so white cards stand off the page */
+  --bg: #e4ddc8;                  /* 90s computer beige (old tower case / keyboard), so white cards stand off the page */
   --panel: #ffffff;
-  --panel2: #f4f3fa;
-  --line: #dddaec;
+  --panel2: #f6f2e7;
+  --line: #d8cfb6;
   --text: #111623;
   --muted: #5b6478;
   --dim: #949cb0;
@@ -40,7 +40,7 @@
   --bar: linear-gradient(90deg, #2f6bff, #2bd4ff);
   --hero-glow: rgba(43, 212, 255, .16);
   --rec-art: linear-gradient(135deg, #e3f2fd, #d6e4ff);
-  --shadow: 0 1px 2px rgba(60, 40, 120, .06), 0 8px 24px rgba(60, 40, 120, .08);
+  --shadow: 0 1px 2px rgba(90, 70, 30, .08), 0 8px 24px rgba(90, 70, 30, .10);
   --nav-bg: #ffffff;
   --gold: #d99a00;
   --silver: #8b95a8;
