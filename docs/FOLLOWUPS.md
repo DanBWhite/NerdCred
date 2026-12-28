@@ -83,3 +83,9 @@ Suggestions from the cleanup PR that would change behaviour, so they weren't mad
 - PlayStation-only games that IGDB doesn't return can't be searched yet: search could add catalogue names as results (they'd need a page: an IGDB lookup by name, or a simple store-only page).
 - Matching is by name only (`normTitle`), so editions with very different names on Steam and PlayStation miss. A small alias table, or IGDB's PlayStation Store ids, would fix those.
 - The catalogue has no add-ons (we skip them). The DLC drop-down still shows only add-ons on sale.
+
+## Xbox Store (Dec 2026)
+- Xbox-only games open the Xbox Store from Deals (no NerdCred page for them yet unless a member owns the game).
+- No critic scores or genres for Xbox-only deals, so they skip Critics' picks and the genre filter.
+- Game Pass is a yes/no flag (console or PC). Showing which tier (Ultimate, PC, Standard) and "leaving soon" would need the other Game Pass lists.
+- Wish-list hearts are still Steam only.

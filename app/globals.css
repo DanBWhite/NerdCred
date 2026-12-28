@@ -711,6 +711,7 @@ details.gp-buy[open] > summary { margin-bottom: 14px; }
 .search-results .price { flex-wrap: wrap; justify-content: flex-end; row-gap: 0; }
 .search-results .price small.sr-store { flex-basis: 100%; font-size: 10px; color: var(--muted); text-align: right; font-weight: 400; }
 .igdb-ps { margin: 0 0 12px; }
+.st-pass { font-style: normal; font-size: 10px; font-weight: 800; margin-left: 8px; padding: 1px 6px; border-radius: 6px; background: #107c10; color: #fff; vertical-align: middle; }
 .sr-empty { padding: 14px 10px; color: var(--muted); font-size: 13px; }
 .msearch .searchbox { flex: 1; }
 .msearch .search-results { position: fixed; top: 120px; left: 10px; right: 10px; min-width: 0; }
@@ -829,6 +830,8 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .deal-store { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--line, rgba(255,255,255,.12)); color: var(--muted); }
 .deal-store.steam { color: #66c0f4; border-color: rgba(102, 192, 244, .4); }
 .deal-store.playstation { color: #5b9dff; border-color: rgba(61, 139, 255, .45); }
+.deal-store.xbox { color: #3ddc84; border-color: rgba(61, 220, 132, .45); }
+.deal-pass { position: absolute; left: 8px; top: 30px; font-size: 10px; font-weight: 800; letter-spacing: .3px; padding: 2px 6px; border-radius: 6px; background: #107c10; color: #fff; }
 .plat-chip { display: inline-flex; align-items: center; gap: 6px; }
 .deal-top-filters { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
 .deal-heart .wish-btn.compact { width: 32px; height: 32px; }
@@ -1417,8 +1420,6 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .plat-logos { display: inline-flex; gap: 14px; align-items: center; margin-left: auto; }
 .plat-logo { color: var(--dim); opacity: .55; }
 .plat-logo.on { opacity: 1; }
-.plat-caret { color: var(--muted); transition: transform .15s ease; }
-.plat-box[open] .plat-caret { transform: rotate(180deg); }
 .plat-box[open] > summary { margin-bottom: 14px; }
 
 /* Franchise creds as list rows: series art, no circle or box */
@@ -1578,6 +1579,9 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .card.mini .game-list { grid-template-columns: 1fr; }
 .mini-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
 .mini-toggle { background: none; border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.mini-toggle { display: inline-flex; align-items: center; gap: 6px; }
+.mini-chev { transition: transform .15s ease; }
+.mini-chev.up { transform: rotate(180deg); }
 .mini-toggle:hover { border-color: var(--accent); color: var(--accent); }
 .mini-more { font-weight: 600; margin-left: auto; }
 .hunt .card { margin-bottom: 16px; }

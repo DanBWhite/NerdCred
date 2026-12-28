@@ -6,9 +6,10 @@ import { useEffect, useRef, useState } from 'react'
 // "Steam · PS5 · PS4": where the game is, IGDB's list if we have it, else its platform plus PlayStation Store consoles
 function whereOf(r) {
   if (r.platforms?.length) return r.platforms.slice(0, 4).join(' · ')
-  const consoles = r.ps?.consoles || []
-  if (r.platform === 'playstation') return consoles.length ? consoles.join(' · ') : 'PlayStation'
-  return ['Steam', ...consoles].join(' · ')
+  const consoles = [...(r.ps?.consoles || []), ...(r.xbox?.consoles || []).filter(c => c !== 'PC')]
+  const pass = r.xbox?.gamePass ? ' · Game Pass' : ''
+  if (r.platform === 'playstation' || r.platform === 'xbox') return (consoles.length ? consoles.join(' · ') : r.platform === 'xbox' ? 'Xbox' : 'PlayStation') + pass
+  return ['Steam', ...consoles].join(' · ') + pass
 }
 
 export default function SearchBox({ className = '', autoFocus = false, onEscape }) {
@@ -66,9 +67,9 @@ export default function SearchBox({ className = '', autoFocus = false, onEscape 
                   <b>{r.name}</b>
                   <em>{whereOf(r)}{r.year ? ` · ${r.year}` : ''}{r.achievements ? ` · ${r.achievements} achievements` : ''}</em>
                 </span>
-                {(r.price || r.ps) && (() => {
-                  const p = r.price || r.ps   // no Steam price → the PlayStation Store's
-                  return <span className="price">{p.discount ? <span className="disc">-{p.discount}%</span> : null}<b>{p.text}</b>{!r.price && <small className="sr-store">PS Store</small>}</span>
+                {(r.price || r.ps || r.xbox) && (() => {
+                  const p = r.price || r.ps || r.xbox   // no Steam price → the PlayStation Store's, then the Xbox Store's
+                  return <span className="price">{p.discount ? <span className="disc">-{p.discount}%</span> : null}<b>{p.text}</b>{!r.price && <small className="sr-store">{p === r.ps ? 'PS Store' : 'Xbox Store'}</small>}</span>
                 })()}
               </a>
             </li>
