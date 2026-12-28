@@ -6,7 +6,7 @@ import { xboxConfigured } from '@/lib/xbox'
 const PLATFORMS = [
   { id: 'steam', name: 'Steam', color: '#66c0f4' },
   { id: 'xbox', name: 'Xbox', color: '#3bd16f' },
-  { id: 'playstation', name: 'PlayStation', color: '#3d8bff', beta: true },
+  { id: 'playstation', name: 'PlayStation', color: '#3d8bff' },
   { id: 'gog', name: 'GOG', color: '#b06bff' },
   { id: 'retro', name: 'RetroAchievements', color: '#f5b335' },
 ]
@@ -73,7 +73,7 @@ export default function PlatformsSection({ platforms = [], first = false }) {
                     <SyncButton platform={pl.id} initialStatus={l.syncStatus} initialMessage={l.syncMessage} />}
                 </>
               ) : canLink ? (
-                <a className="btn-primary plat-connect" href={pl.id === 'playstation' ? '/link/playstation' : `/api/link/${pl.id}`}>Connect {pl.name}</a>
+                <a className="btn-primary plat-connect" href={pl.id === 'playstation' ? '/link/playstation' : `/api/link/${pl.id}`} aria-label={`Connect ${pl.name}`}>Connect</a>
               ) : (
                 <span className="soon-label">Coming soon</span>
               )}

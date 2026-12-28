@@ -25,7 +25,7 @@ export default async function Privacy() {
         <ul>
           <li><b>Your NerdCred account:</b> your email address and a display name, provided by our sign-in service (Amazon Cognito). Your password is handled by Amazon Cognito; we never see it.</li>
           <li><b>Your linked Steam account</b> (only if you connect it): your Steam ID, Steam display name and avatar, the games you own and your playtime, and which achievements you've unlocked and when. We get this from the Steam Web API, only for accounts that have been connected by their owner.</li>
-          <li><b>Your linked PlayStation account</b> (Beta, only if you connect it): your PSN Online ID, account ID and avatar, your trophy list and when you earned each trophy. While linking, we read your public "About me" once or twice to check the code you added, and we don't keep it. NerdCred reads this using its own PlayStation account, the same way sites like PSNProfiles do; Sony doesn't provide an official API for this.</li>
+          <li><b>Your linked PlayStation account</b> (only if you connect it): your PSN Online ID, account ID and avatar, your trophy list and when you earned each trophy. While linking, we read your public "About me" once or twice to check the code you added, and we don't keep it. NerdCred reads this using its own PlayStation account, the same way sites like PSNProfiles do; Sony doesn't provide an official API for this.</li>
           <li><b>Game information</b> that isn't about you: game names, achievement names and icons, and how rare each achievement is across all players.</li>
           <li><b>Friends:</b> who you've connected with through an invite link.</li>
           <li><b>Cookies:</b> one sign-in cookie to keep you logged in, and short-lived cookies during sign-in and invites. Your light/dark and colour choices are saved only in your own browser. We don't use advertising or tracking cookies.</li>
@@ -98,7 +98,7 @@ export default async function Privacy() {
         </p>
         <h2>PlayStation</h2>
         <p>
-          PlayStation support is in Beta and uses Sony's unofficial trophy endpoints. NerdCred is not affiliated with or endorsed by
+          PlayStation support uses Sony's unofficial trophy endpoints. NerdCred is not affiliated with or endorsed by
           Sony Interactive Entertainment. PlayStation and PSN are trademarks of Sony Interactive Entertainment Inc.
         </p>
         <h2>Steam</h2>

@@ -73,7 +73,7 @@ export default async function About() {
         <h2>How it works</h2>
         <ul>
           <li>We only look up gaming data for people who sign in and connect their own accounts.</li>
-          <li>Steam data comes from the official Steam Web API. PlayStation support is in Beta.</li>
+          <li>Steam data comes from the official Steam Web API, PlayStation from Sony's trophy service and Xbox through OpenXBL.</li>
           <li>You can delete your account and all your data at any time. See our <a href="/privacy">privacy policy</a>.</li>
         </ul>
 

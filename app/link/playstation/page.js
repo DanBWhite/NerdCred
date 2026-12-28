@@ -17,7 +17,7 @@ export default async function LinkPlayStation() {
       <main className="me link-psn">
         <a className="back" href="/me/profile#platforms">← Platforms</a>
         <div className="me-head">
-          <h1>Connect PlayStation <span className="beta big">Beta</span></h1>
+          <h1>Connect PlayStation</h1>
           <p>Sony doesn’t offer an official way to share trophies, so — like PSNProfiles and Exophase — NerdCred reads your
             public trophy list. Link with just your PSN name, then verify with a short “About me” code whenever you want your
             trophies to count toward cred and the leaderboards.</p>
