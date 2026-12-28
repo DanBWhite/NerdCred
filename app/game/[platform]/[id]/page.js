@@ -21,6 +21,7 @@ import { isWished } from '@/lib/wishlist'
 import { currentUser } from '@/lib/users'
 import { authConfigured } from '@/lib/session'
 import { gamePage } from '@/lib/gamepage'
+import { psCatalogFor } from '@/lib/psDeals'
 
 export const dynamic = 'force-dynamic'
 
@@ -41,13 +42,15 @@ export default async function GamePage({ params }) {
     const ig = igdbConfigured() ? await igdbGame(id).catch(err => { console.error('[igdb] game failed', id, err.message); return null }) : null
     if (!ig) notFound()
     if (ig.steamId) redirect(`/game/steam/${ig.steamId}`)
+    // On PlayStation per IGDB? Its PlayStation Store price, from the nightly catalogue
+    const ps = ig.platforms.some(x => /^PS[45]$|PlayStation [45]/i.test(x)) ? await psCatalogFor(ig.name).catch(() => null) : null
     return (
       <>
         <Nav user={user} canSignIn={authConfigured()} active="explore" />
         <div className="with-rail">
           <main className="game-page">
             <nav className="crumbs" aria-label="Breadcrumb"><span><a href="/explore">Explore</a><i>›</i></span><b aria-current="page">{ig.name}</b></nav>
-            <IgdbGame g={ig} signedIn={Boolean(user)} />
+            <IgdbGame g={ig} ps={ps} signedIn={Boolean(user)} />
           </main>
           <aside className="rail"><AdSlot kind="rail" /></aside>
         </div>

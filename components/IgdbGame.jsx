@@ -3,8 +3,9 @@ import { whereToFind } from '@/lib/series'
 
 // Game page for a game we only know from IGDB (consoles, Nintendo, retro…): info and where to find it.
 // No achievements here: those come from linked platforms (Steam, PlayStation) only.
-export default function IgdbGame({ g, signedIn }) {
-  const links = whereToFind(g.name)
+export default function IgdbGame({ g, ps = null, signedIn }) {
+  // A PlayStation Store match (from the nightly catalogue) replaces the plain PlayStation search link
+  const links = whereToFind(g.name).filter(l => !(ps && l.id === 'playstation'))
   return (
     <>
       <section className="gp-hero card">
@@ -31,10 +32,19 @@ export default function IgdbGame({ g, signedIn }) {
       {g.summary && <section className="card igdb-summary"><h3>About</h3><p>{g.summary}</p></section>}
       <section className="card igdb-where">
         <h3>Where to find it</h3>
+        {ps && (
+          <ul className="stores igdb-ps">
+            <li>
+              <span className="st-name">PlayStation Store<small className="muted"> · {ps.consoles.join(' · ')}</small></span>
+              <span className="st-price">{ps.discount ? <em className="disc">-{ps.discount}%</em> : null} {ps.now}{ps.discount ? <s className="muted small"> {ps.was}</s> : null}</span>
+              <a className="st-go" data-track="store: PlayStation Store" href={ps.url} target="_blank" rel="noopener noreferrer sponsored">View →</a>
+            </li>
+          </ul>
+        )}
         <div className="igdb-links">
           {links.map(l => <a key={l.id} className="btn-ghost" href={l.href} target="_blank" rel="noopener" data-track={`igdb ${l.id}`}>{l.label} ↗</a>)}
         </div>
-        <p className="muted small">Game info from <a href={`https://www.igdb.com/games/${g.slug || ''}`} target="_blank" rel="noopener">IGDB.com</a>.</p>
+        <p className="muted small">{ps ? 'PlayStation price from the PlayStation Store (US), refreshed daily. ' : ''}Game info from <a href={`https://www.igdb.com/games/${g.slug || ''}`} target="_blank" rel="noopener">IGDB.com</a>.</p>
       </section>
     </>
   )

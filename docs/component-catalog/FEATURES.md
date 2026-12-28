@@ -138,7 +138,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Keep my profile private** (My cred card): off by default. When on, your card link shows only your card.
 
 ## Search (every platform)
-- Search covers every platform through **IGDB**: PlayStation, Xbox, Nintendo, PC and retro. Results show their platforms and year. Games that are on Steam open the full Steam page (achievements, prices); others open an info page with developer, series, modes, release date and **where to find it** (PlayStation Store, Xbox, Nintendo). Achievements come from linked Steam, PlayStation and Xbox accounts.
+- Search covers every platform through **IGDB**: PlayStation, Xbox, Nintendo, PC and retro. Results show their platforms and year; a game sold on PlayStation also shows its consoles (PS5 / PS4) and, when there's no Steam price, its **PlayStation Store price** (labelled PS Store). Games that are on Steam open the full Steam page (achievements, prices); others open an info page with developer, series, modes, release date and **where to find it** (PlayStation Store, Xbox, Nintendo); when IGDB lists PS5 or PS4 and the game is in the PlayStation catalogue, the PlayStation Store link becomes a row with its consoles, price and View button. Achievements come from linked Steam, PlayStation and Xbox accounts.
 
 ## Look and feel
 - Game art everywhere is **square** with small rounded corners and **no borders or boxes**, like the PlayStation Store: Explore and home rows, deals, dashboard picks, challenges and the game page header. Names and prices sit under the art. On phones, rows show two big tiles per screen with 16px gaps. Square crops use Steam's tall cover art (or PlayStation's square icon), so nothing gets squashed.
@@ -201,7 +201,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Achievement guides** also work from the Achievements page now: open a game, then tap any achievement you still need (or its "▶ Guide") to see its guide video and links. The game's whole-game **Game guide** box is there too, under the list. You don't need to own a game to see guides on its page.
 
 ## Game page: PlayStation prices and DLC
-- **Where to buy** shows the PlayStation Store price next to Steam's when the game is on sale there (on PlayStation game pages it's the headline price), with the discount.
+- **Where to buy** shows the PlayStation Store price next to Steam's for **every game sold on PlayStation**, on sale or not (on PlayStation game pages it's the headline price), with the discount when there is one. Sale prices come from the deals list; regular prices from the **PlayStation catalogue**: every PS5 and PS4 game in the US store (about 17,000 games, editions and bundles; no add-ons), read logged out each night in about 6 minutes and kept in our own database. Matched by name, so a game whose PlayStation name differs a lot from Steam's won't show.
 - **DLC & add-ons** (only when some are on sale): a closed drop-down with an **On sale · up to -X%** banner and the count; opens to a scrolling list (picture, name, type, consoles, was/now price, **View →** to the PlayStation Store). Add-ons are matched to the game by its store title ID or by name ("Cyberpunk 2077: Phantom Liberty" → Cyberpunk 2077). Only discounted add-ons are known for now (we read the deals list, not every game's full catalog).
 
 ## Retro Corner (beta)
