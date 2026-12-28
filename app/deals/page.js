@@ -80,7 +80,7 @@ export default async function Deals({ searchParams }) {
           </div>
           <div className="fgroup">
             <span className="flabel" title="How hard the platinum / 100% is, 1-10">Difficulty</span>
-            <a className={`chip${!f.diff ? ' on' : ''}`} href={href({ diff: '' })}>Any</a>
+            <a className={`chip${!f.diff ? ' on' : ''}`} href={href({ diff: '' })}>All</a>
             {DEAL_DIFFICULTY.map(([k, t]) => <a key={k} className={`chip diff-${k}${f.diff === k ? ' on' : ''}`} href={href({ diff: k })}>{t}</a>)}
           </div>
         </div>
