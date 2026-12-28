@@ -1,7 +1,8 @@
 # Jobs, deploys & infrastructure
 
 ## Background jobs
-- **steam-refresh** (nightly systemd timer → `POST /api/jobs/steam-refresh` with `x-job-token`). Re-syncs linked Steam and PlayStation accounts, then refreshes Steam store info (genres, prices, most played) used for recommendations and the game page, refreshes Steam deals, spends the day's leftover YouTube searches on guide videos, then on community videos for members' most-played games. Then adds up to 40 popular Steam games to Hunters (`seedHuntGames`), refreshes Retro Corner's "works great" list for every chip a member has added. Installed by `scripts/install-job-timers.sh`; enabled when a Steam key or PSN token exists. Can be run by hand with the **Run job** GitHub Action.
+- **ps-deals** (by hand: `nerdcred-job ps-deals`): just the PlayStation Store deals, also part of the nightly run.
+- **steam-refresh** (nightly systemd timer → `POST /api/jobs/steam-refresh` with `x-job-token`). Re-syncs linked Steam and PlayStation accounts, then refreshes Steam store info (genres, prices, most played) used for recommendations and the game page, refreshes Steam deals and the PlayStation Store deals (~95 requests, about 2 minutes), spends the day's leftover YouTube searches on guide videos, then on community videos for members' most-played games. Then adds up to 40 popular Steam games to Hunters (`seedHuntGames`), refreshes Retro Corner's "works great" list for every chip a member has added. Installed by `scripts/install-job-timers.sh`; enabled when a Steam key or PSN token exists. Can be run by hand with the **Run job** GitHub Action.
 
 ## Errors & analytics
 - `instrumentation.js` sends every uncaught server error to `error_log` (Next.js `onRequestError`); browser errors come through `/api/track`. Both show on /admin with a red dot on the admin's avatar until marked seen.

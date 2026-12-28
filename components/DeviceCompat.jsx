@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { Chevron } from './Icons'
 
 const DECK = { verified: ['great', 'Verified'], playable: ['ok', 'Playable'], unsupported: ['bad', 'Unsupported'], unknown: ['none', 'Not rated yet'] }
 
@@ -14,9 +15,20 @@ export default function DeviceCompat({ name, appid }) {
     return () => { live = false }
   }, [name, appid])
   if (!list || !list.length) return null
+  // Open only when the game runs on at least one of your devices (Deck Verified/Playable, or a Great/OK report);
+  // otherwise it stays closed so it doesn't take up the page
+  const works = list.filter(d => (d.kind === 'deck' ? ['verified', 'playable'].includes(d.status) : ['great', 'ok'].includes(d.status)))
   return (
-    <section className="card dev-compat">
-      <h3>On your devices <span className="beta-tag">Beta</span></h3>
+    <details className="card dev-compat collapsible" open={works.length > 0}>
+      <summary>
+        <h3>On your devices <span className="beta-tag">Beta</span></h3>
+        <span className="gp-sum">
+          <span className={`dc-sum${works.length ? ' works' : ''}`}>
+            {works.length ? `Works on ${works.map(d => d.device).join(', ')}` : 'Not reported working on your devices yet'}
+          </span>
+          <Chevron />
+        </span>
+      </summary>
       <ul>
         {list.map(d => {
           const [tone, text] = d.kind === 'deck' ? DECK[d.status] || DECK.unknown
@@ -34,6 +46,6 @@ export default function DeviceCompat({ name, appid }) {
         })}
       </ul>
       <p className="muted small">Steam Deck ratings from Valve · handheld reports from <a href="https://www.emuready.com" target="_blank" rel="noopener noreferrer">EmuReady</a>, by players. <a href="/retro">Retro Corner</a></p>
-    </section>
+    </details>
   )
 }

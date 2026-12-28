@@ -16,7 +16,7 @@ Next up once NerdCred is making money or getting popular. No new spending until 
 
 ## Deals: more stores
 Deals launched Steam-only (Dec 2026). To add:
-- **PlayStation**: PlatPrices API (free, ask them for a key) has PS4/PS5 prices, sales and price history. Avoid scraping the PlayStation Store.
+- **PlayStation**: live (Dec 2026) from the PlayStation Store's own deals list, read nightly logged out (your decision: PlatPrices' free key is non-commercial only and Indie is $19/month). If Sony changes the endpoint or the persisted-query hash, the nightly log will show "PlayStation Store deals: 0 (…)". Next: sale badges in Platinums to chase; full DLC catalogs per game (not just discounted ones); sale end dates; other regions.
 - **Xbox**: no official price feed. Check whether IsThereAnyDeal covers the Microsoft Store (PC); otherwise wait for a clean source.
 - **Nintendo**: no official feed either; look for a licensed source before adding.
 - **GOG**: covered by IsThereAnyDeal (free key). Also gives **all-time lows** for every PC store, for an "All-time low" row on Deals.

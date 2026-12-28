@@ -3,12 +3,14 @@ import { mcTone } from '@/lib/format'
 
 // One deal tile (art, -% badge, name, Metacritic + genres, was/now price). Used on Deals and Explore;
 // `extra` goes over the art (Deals puts the wish-list heart there).
+// `consoles` (PC / PS5 / PS4) sits on the art; `stores` lists every store it's on sale at, best deal first.
 export default function DealCard({ d, track, extra = null }) {
   return (
-    <a className="deal" href={d.href} data-track={track}>
+    <a className="deal" href={d.href} data-track={track} {...(d.external ? { target: '_blank', rel: 'noopener noreferrer sponsored' } : {})}>
       <div className="deal-art">
         <GameArt sources={[d.art.capsule, d.art.header]} alt={d.name} className="art-img" want="portrait" />
         <span className="disc deal-badge">-{d.discount}%</span>
+        {d.consoles?.length > 0 && <span className="deal-consoles">{d.consoles.join(' · ')}</span>}
         {extra}
       </div>
       <div className="deal-body">
@@ -18,6 +20,11 @@ export default function DealCard({ d, track, extra = null }) {
           {d.genres.map(g => <em key={g}>{g}</em>)}
         </div>
         <div className="deal-price"><s>{d.was}</s><b>{d.price}</b></div>
+        {d.stores?.length > 0 && (
+          <div className="deal-stores">
+            {d.stores.map(s => <span key={s.id} className={`deal-store ${s.id}`} title={`${s.label}: ${s.price}`}>{s.label === 'PlayStation' ? 'PS Store' : s.label} -{s.discount}%</span>)}
+          </div>
+        )}
       </div>
     </a>
   )

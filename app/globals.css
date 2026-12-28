@@ -821,6 +821,13 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .deal-art .art-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .deal-badge { position: absolute; left: 8px; bottom: 8px; font-size: 13px; padding: 2px 7px; }
 .deal-heart { position: absolute; top: 6px; right: 6px; }
+.deal-consoles { position: absolute; left: 8px; top: 8px; font-size: 10px; font-weight: 800; letter-spacing: .4px; padding: 2px 6px; border-radius: 6px; background: rgba(11, 13, 18, .78); color: #fff; }
+.deal-stores { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+.deal-store { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--line, rgba(255,255,255,.12)); color: var(--muted); }
+.deal-store.steam { color: #66c0f4; border-color: rgba(102, 192, 244, .4); }
+.deal-store.playstation { color: #5b9dff; border-color: rgba(61, 139, 255, .45); }
+.plat-chip { display: inline-flex; align-items: center; gap: 6px; }
+.deal-stores-filter { margin-bottom: 14px; }
 .deal-heart .wish-btn.compact { width: 32px; height: 32px; }
 .deal-body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .deal-name { font-size: 14px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
@@ -1461,6 +1468,8 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .dev-chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
 .dev-compat ul { list-style: none; margin: 8px 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .dev-compat li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dc-sum { font-size: 13px; color: var(--muted); }
+.dc-sum.works { color: #3ddc84; font-weight: 700; }
 .dc-pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--panel2); color: var(--muted); }
 .dc-pill.great { background: rgba(61, 220, 132, .16); color: #3ddc84; }
 .dc-pill.ok { background: rgba(245, 197, 66, .16); color: #f5c542; }
@@ -1621,3 +1630,15 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .fr-portrait { position: relative; aspect-ratio: 2 / 3; border-radius: 8px; overflow: hidden; display: grid; place-items: center; }
 .fr-portrait .capsule-img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
 .fr-tile.complete .fr-portrait { box-shadow: 0 0 0 2px #b9dcff; }
+
+/* Game page: DLC & add-ons on sale (PlayStation Store) */
+.sale-banner { font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: rgba(255, 90, 95, .16); color: #ff5a5f; }
+.addon-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; max-height: 420px; overflow-y: auto; }
+.addon-list li { display: grid; grid-template-columns: 48px 1fr auto auto; align-items: center; gap: 12px; }
+.addon-list img, .addon-img { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; background: var(--panel2); display: block; }
+.addon-main { display: flex; flex-direction: column; min-width: 0; }
+.addon-main b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.addon-price { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.addon-price s { color: var(--muted); font-size: 12px; }
+.addon-price .disc, .st-price .disc { font-style: normal; font-size: 11px; padding: 1px 6px; }
+@media (max-width: 560px) { .addon-list li { grid-template-columns: 40px 1fr; } .addon-price, .addon-list .st-go { grid-column: 2; } }
