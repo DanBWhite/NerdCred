@@ -20,8 +20,7 @@ function Badge({ color, px }) {
     <svg width={px} height={px} viewBox="0 0 40 40">
       <polygon points={hex} fill="none" stroke={color} strokeWidth="2.6" strokeLinejoin="round" />
       <polygon points={hex} fill="none" stroke="#fff" strokeWidth=".9" strokeLinejoin="round" />
-      <path d={dpad} fill="none" stroke={PINK} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-      <path d={dpad} fill="none" stroke="#fff" strokeWidth=".7" strokeLinejoin="round" strokeLinecap="round" />
+      <path d={dpad} fill="none" stroke="#fff" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" />
     </svg>
   )
 }

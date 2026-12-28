@@ -1414,10 +1414,14 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .logo .brand-badge { color: var(--accent); flex: none; }
 /* Neon-sign header logo: white glass letters and badge glowing in the member's platform colour (--accent) */
 .logo-neon { font-family: var(--font-neon), 'Arial Black', sans-serif; font-weight: 400; font-size: 21px; letter-spacing: 1px; line-height: 1; color: #fff;
-  text-shadow: 0 0 2px #fff, 0 0 8px var(--accent), 0 0 18px var(--accent); }
+  text-shadow: 0 0 2px #fff, 0 0 8px rgba(255, 255, 255, .55); }
+/* "NERD" white glass; "CRED" glows in the member's platform colour */
+.logo-neon b { font-weight: 400; color: var(--accent); text-shadow: 0 0 2px var(--accent), 0 0 8px var(--accent), 0 0 18px var(--accent); }
 .brand-badge.neon { overflow: visible; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px var(--accent)); }
-.brand-badge.neon .neon-dpad { filter: drop-shadow(0 0 3px #ff4fa3); }
-[data-theme="light"] .logo-neon { color: var(--text); text-shadow: 0 0 1px var(--accent), 0 0 6px var(--accent-line); }
+.brand-badge.neon .neon-trophy { filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 3px rgba(255, 255, 255, .45)); }
+[data-theme="light"] .brand-badge.neon .neon-trophy { stroke: var(--text); filter: none; }
+[data-theme="light"] .logo-neon { color: var(--text); text-shadow: none; }
+[data-theme="light"] .logo-neon b { color: var(--accent); text-shadow: 0 0 6px var(--accent-line); }
 [data-theme="light"] .brand-badge.neon { filter: none; }
 @media (max-width: 720px) { .logo-neon { font-size: 18px; } }
 
