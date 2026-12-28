@@ -1,7 +1,8 @@
 import { redirect } from 'next/navigation'
 import MeShell from '@/components/MeShell'
 import GameRow from '@/components/GameRow'
-import SortSelect from '@/components/SortSelect'
+import FilterSelects from '@/components/FilterSelects'
+import PlatformPicker from '@/components/PlatformPicker'
 import GameArt from '@/components/GameArt'
 import { currentUser } from '@/lib/users'
 import { myGames, myPlatforms } from '@/lib/library'
@@ -52,20 +53,16 @@ export default async function Games({ searchParams }) {
         : special
           ? `${games.length} game${games.length === 1 ? '' : 's'} with the ${show === 'platinum' ? 'platinum trophy' : 'Mythic earned'}`
           : `${games.length.toLocaleString()} games${platform ? ` on ${PLATFORM_NAMES[platform] || platform}` : ' in your library'}`}>
-      {linked.length > 1 && (
-        <div className="me-tools">
-          <span>Platform:</span>
-          <a href={qs({ platform: '', show: show === 'platinum' || show === 'mythic' ? 'all' : show })} className={!platform ? 'on' : ''}>All</a>
-          {linked.map(id => (
-            <a key={id} href={qs({ platform: id, show: (show === 'platinum' || show === 'mythic') ? 'all' : show })}
-              className={platform === id ? 'on' : ''}>{PLATFORM_NAMES[id] || id}</a>
-          ))}
+      {/* Source: a centred row of platform icons; Show / Sort drop-downs centred right below it.
+          Platinums / Mythics only exist on one platform, so switching platform drops back to All. */}
+      <div className="me-filters">
+        <PlatformPicker linked={linked} value={platform} track="games"
+          hrefFor={id => qs({ platform: id, show: special ? 'all' : show })} />
+        <div className="me-tools ach-filters">
+          <FilterSelects fields={[{ name: 'show', label: 'Show', value: show, options: shows },
+            { name: 'sort', label: 'Sort', value: sort, options: platform === 'playstation' ? SORTS.map(([id, l]) => [id, id === 'playtime' ? 'Most trophies earned' : l]) : SORTS }]}
+            keep={{ platform, series }} />
         </div>
-      )}
-      <div className="me-tools">
-        <span>Show:</span>
-        {shows.map(([id, label]) => <a key={id} href={qs({ show: id })} className={show === id ? 'on' : ''}>{label}</a>)}
-        <SortSelect value={sort} options={platform === 'playstation' ? SORTS.map(([id, l]) => [id, id === 'playtime' ? 'Most trophies earned' : l]) : SORTS} keep={{ show, platform, series }} />
       </div>
       {games.length === 0 ? (
         <p className="empty card">{show === 'platinum'

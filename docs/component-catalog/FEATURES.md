@@ -24,7 +24,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 
 ## Achievements page
 - **By game** (default): your games with achievements, unfinished first. Tap one to see what's left (easiest first) right there, then your unlocked ones. **Recent unlocks** keeps the newest-first list; **100% completions** lists finished games.
-- **Source** bubbles (All / Steam / PlayStation) narrow the list and the 100% view.
+- **Source**: a centred row of platform icons (All + each linked platform, like Deals) narrows the list and the 100% view; **Show** and **Sort** drop-downs sit centred right below it.
 - The header shows your **Total NerdCred**, level, achievements and 100%s. Pick PlayStation and it becomes PlayStation's own card: PSN level, progress to next level, total trophies, and platinum / gold / silver / bronze counts. Pick Steam for your Steam level, achievements and 100%s. Platform levels arrive with each sync.
 
 ## Wish list across platforms
@@ -174,7 +174,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - The old "Today" box is gone. Below your card and platforms, My cred is a stack of sections; each shows **2 items**, **Show more** opens up to 10 in place, then **See more** goes to its full page: **Next up for you** (count; closest to 100% covers "knock this out tonight") → Hunters, **Latest unlocks** → Achievements (recent unlocks), **On sale from your wish list** → Deals, **Franchise creds** (count) → Hunters, **Friends just earned** (last 14 days) → Friends.
 
 ## Achievements page controls
-- One view: your games with achievements (tap one to see **still to get** and **unlocked**, both listed with counts). One centred row of drop-downs: **Source** (All / each linked platform, when you've linked more than one), **Show** (All games, In progress, 100%) and **Sort** (Recently played (default), Closest to 100%, Recently unlocked, Most unlocked, A–Z).
+- One view: your games with achievements (tap one to see **still to get** and **unlocked**, both listed with counts). Filters: a centred row of **platform icons** (All / each linked platform, when you've linked 2+), then **Show** and **Sort** drop-downs centred right below. The Games page uses the same layout (Show adds Platinums with PlayStation picked, Mythics with Xbox; switching platform drops those back to All).
 - The flat list of unlocks still opens from links into one game (`?game=`) and old `?view=recent` links; old `?view=completed` links open Show: 100%.
 
 ## Game tile size

@@ -1390,6 +1390,9 @@ details[open] > summary .chev { transform: rotate(180deg); }
 
 /* Achievements: centred view buttons with a label, and one row of Source / Sort drop-downs */
 .ach-filters { justify-content: center; }
+/* Achievements / Games: platform icons centred, Show and Sort centred right below */
+.me-filters { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 4px 0 14px; }
+.plat-picker { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .filter-selects { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .filter-selects label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
 .filter-selects select { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font: inherit; }
