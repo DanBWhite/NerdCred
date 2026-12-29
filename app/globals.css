@@ -835,9 +835,9 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .deal-store.steam { color: #66c0f4; border-color: rgba(102, 192, 244, .4); }
 .deal-store.playstation { color: #5b9dff; border-color: rgba(61, 139, 255, .45); }
 .deal-store.xbox { color: #3ddc84; border-color: rgba(61, 220, 132, .45); }
-.deal-store-icons { position: absolute; left: 8px; top: 8px; display: flex; gap: 4px; }
+.deal-store-icons { display: flex; gap: 4px; margin-bottom: 2px; }
 .deal-store-icon { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: rgba(11, 13, 18, .82); box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
-.deal-pass { position: absolute; left: 8px; top: 38px; font-size: 10px; font-weight: 800; letter-spacing: .3px; padding: 2px 6px; border-radius: 6px; background: #107c10; color: #fff; }
+.deal-pass { position: absolute; left: 8px; top: 8px; font-size: 10px; font-weight: 800; letter-spacing: .3px; padding: 2px 6px; border-radius: 6px; background: #107c10; color: #fff; }
 .plat-chip { display: inline-flex; align-items: center; gap: 6px; }
 .deal-top-filters { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
 .deal-heart .wish-btn.compact { width: 32px; height: 32px; }
@@ -853,18 +853,27 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .deal-all-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
 .deal-all-head h3 { margin: 0; }
 .filters { margin-bottom: 14px; }
-/* Deals: every filter but Platform as a drop-down, picks as removable pills */
-.deal-selects { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
-.deal-select { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--dim); text-transform: uppercase; letter-spacing: .6px; }
-.deal-select select { text-transform: none; letter-spacing: 0; font: inherit; font-weight: 600; font-size: 13px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
-.deal-select.on select { border-color: var(--accent-line); color: var(--accent); }
+/* Deals: Filters button + pop-up; picks as removable pills */
+.deal-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: -14px; }
+.deal-filters-btn { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font: inherit; font-weight: 700; }
+/* Deals filters pop-up (a native <dialog>): centred card; a bottom sheet on phones */
+.deal-modal { margin: auto; border: 1px solid var(--line); border-radius: 18px; padding: 0; width: min(560px, calc(100vw - 32px)); max-height: min(80vh, 720px);
+  background: var(--panel); color: var(--text); box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+.deal-modal::backdrop { background: rgba(8, 10, 16, .6); backdrop-filter: blur(2px); }
+.deal-modal-body { display: flex; flex-direction: column; gap: 14px; padding: 18px 20px 20px; }
+.deal-modal-head { display: flex; justify-content: space-between; align-items: center; }
+.deal-modal-head h2 { margin: 0; font-size: 20px; }
+.deal-modal-x { background: none; border: 0; color: var(--dim); font-size: 26px; line-height: 1; cursor: pointer; padding: 4px 8px; }
+.deal-modal-group { display: flex; flex-direction: column; gap: 6px; }
+.deal-modal-group .flabel { width: auto; }
+.deal-modal-group select { font: inherit; font-size: 14px; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; }
+.deal-modal-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.deal-modal-chips .chip { cursor: pointer; font: inherit; font-size: 13px; }
+.deal-modal-foot { display: flex; justify-content: space-between; align-items: center; margin: 4px -20px -20px; padding: 12px 20px 16px; position: sticky; bottom: -20px; background: var(--panel); border-top: 1px solid var(--line); }
+.deal-modal-foot .clear { background: none; border: 0; cursor: pointer; font: inherit; }
 @media (max-width: 720px) {
-  .deal-selects { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .deal-select { flex-direction: column; align-items: stretch; gap: 4px; font-size: 11px; }
-  .deal-select select { width: 100%; }
+  .deal-modal { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 18px 18px 0 0; max-height: 85vh; }
 }
-.deal-top-filters + .deal-selects { margin-top: -14px; }
-.deal-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: -10px; }
 .deal-pill i { font-style: normal; opacity: .7; margin-left: 2px; }
 .deal-all-head h3 span { margin-left: 10px; font-size: 12px; font-weight: 600; color: var(--dim); text-transform: none; letter-spacing: 0; }
 /* Light mode only: each Deals section (Biggest discounts, Popular, Critics' picks, All deals) sits in its own white
