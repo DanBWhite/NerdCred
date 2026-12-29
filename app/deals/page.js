@@ -83,14 +83,14 @@ export default async function Deals({ searchParams }) {
               : <span key={p.id} className="chip soon plat-chip" title="Coming soon"><PlatformLogo id={p.id} color={p.color} size={16} title={p.label} />{p.label} <i>soon</i></span>)}
           </div>
         </div>
-        {/* Every other filter is a drop-down; what's picked shows as pills you tap to remove */}
-        <DealFilters f={f} groups={groups} />
-        {pills.length > 0 && (
-          <div className="deal-pills">
+        {/* Every other filter lives behind the Filters button (a pop-up); what's picked shows as pills you tap to remove */}
+        <div className="deal-pills">
+          <DealFilters f={f} groups={groups} count={pills.length} />
+          {pills.length > 0 && <>
             {pills.map(p => <a key={p.key} className="chip on deal-pill" href={p.href} aria-label={`Remove ${p.text}`}>{p.text} <i aria-hidden="true">×</i></a>)}
             <a className="clear" href={f.store ? `/deals?store=${f.store}` : '/deals'}>Clear all</a>
-          </div>
-        )}
+          </>}
+        </div>
 
         {!filtered && data.rows.map(r => (
           <section className="deal-row" key={r.id}>
