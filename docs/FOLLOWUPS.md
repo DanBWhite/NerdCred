@@ -93,3 +93,6 @@ Suggestions from the cleanup PR that would change behaviour, so they weren't mad
 ## Logo (Dec 2026)
 - Badge symbol: the neon trophy was picked (Dec 28): header, share picture and browser-tab icon (app/icon.svg, neon blue; the tab icon can't follow each member's colour).
 - Seasonal "Cred": keep "Nerd" fixed and dress "Cred" for big releases (inspired by the game, never its real logo), with the plain neon version as the default.
+
+## Wish list (Dec 29 2026)
+- **Shareable wish list for gift ideas:** a public link to your wish list (like the card link), so friends and family can see what you want and where it's cheapest right now. Opt-in, with a "Share my wish list" switch; private by default. Show each game's best current price across Steam / PlayStation / Xbox and a buy link; maybe a link preview picture like the card. Needs PlayStation and Xbox hearts first (wish list is Steam-only today).
