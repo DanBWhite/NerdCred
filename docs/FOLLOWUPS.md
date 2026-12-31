@@ -9,8 +9,7 @@ Things we've decided to come back to. Newest first within each category.
 3. **Start promoting (you):** Reddit posts (r/Trophies, r/RetroHandhelds and similar) and the creator messages from the outreach sheet. Lead with the solo-useful parts: Deals, Easiest platinums, handheld pages.
 4. **"Buy the dev a coffee" button:** Ko-fi or a Stripe Payment Link (customer picks the amount), in the footer and About page.
 5. **AdSense:** waiting on Google's review. When approved, create one Display ad unit and save its number as `/nerdcred/adsense-slot`; keep Auto ads off.
-6. **Rotate the IGDB client secret (you):** it was pasted in chat once (see Store prices & affiliates).
-7. **Platinum pages' year:** "(2026)" only changes when the server restarts; make it update by itself.
+6. **Platinum pages' year:** "(2026)" only changes when the server restarts; make it update by itself.
 
 ## Fast follow
 Next up once NerdCred is making money or getting popular. No new spending until then.
@@ -38,7 +37,6 @@ Slots are built: desktop right rail + footer, phones one in-page box + footer. O
 5. Never click your own ads.
 
 ## Store prices & affiliates
-- **Rotate the IGDB client secret (you)**: it was pasted in chat once. Twitch console → New Secret → update `/nerdcred/igdb-client-secret` → redeploy.
 - **Migrate game metadata from Steam to IGDB**: mostly done (search, game info for members' games, For you, franchises, Trending). Still on Steam on purpose: achievements, prices/deals, Metacritic (Steam's copy of it), "Can you get these?" (Steam's global unlock %), and the Multiplayer / Single-player / Indie rows (they show Steam prices). Could move those three rows to IGDB game modes once the query is checked against live data.
 - **Explore: critic scores beyond Steam** (optional): OpenCritic's official API (small free tier) for PlayStation/Xbox/Nintendo exclusives. Metacritic has no API and its terms forbid scraping.
 - **IGDB partnership before affiliates** (waiting on you): before turning on affiliate links, email partner@igdb.com (from hello@nerdcred.app) describing NerdCred and the affiliate links; wait for their OK; keep the "IGDB.com" credit visible.
