@@ -5,7 +5,8 @@ import { currentUser } from '@/lib/users'
 import { authConfigured } from '@/lib/session'
 import NextUp from '@/components/NextUp'
 import FranchiseCreds from '@/components/FranchiseCreds'
-import { huntList, HUNT_PLATFORMS, HUNT_SORTS, HUNT_DIFFICULTY } from '@/lib/hunt'
+import { huntList, isDevicePick, HUNT_PLATFORMS, HUNT_SORTS, HUNT_DIFFICULTY } from '@/lib/hunt'
+import { myDevices } from '@/lib/retro'
 import { recommendationsFor } from '@/lib/recommend'
 import { StarIcon, TrophyIcon, LibraryIcon } from '@/components/Icons'
 
@@ -15,11 +16,13 @@ export const metadata = { title: 'Hunters · NerdCred', description: 'Find your 
 // Hunt Finder: a plain list (not a grid) of games by how many players earned the platinum / finished them
 export default async function HuntFinder({ searchParams }) {
   const sp = await searchParams
-  const platform = HUNT_PLATFORMS.some(([id]) => id === sp?.platform) ? sp.platform : 'all'
+  const platform = HUNT_PLATFORMS.some(([id]) => id === sp?.platform) || isDevicePick(sp?.platform) ? sp.platform : 'all'
   const sort = HUNT_SORTS.some(([id]) => id === sp?.sort) ? sp.sort : 'easiest'
   const difficulty = HUNT_DIFFICULTY.some(([id]) => id === sp?.difficulty) ? sp.difficulty : 'easy'
   const user = await currentUser()
   const hideDone = Boolean(user) && sp?.hide === 'done'
+  // Your Retro Corner handhelds go under a divider in the Platform drop-down (no divider if you have none)
+  const devices = user ? (await myDevices(user.id).catch(() => [])).map(d => [`device:${d.key}`, d.name]) : []
   const [games, recs] = await Promise.all([
     huntList({ platform, sort, difficulty, userId: user?.id || null, hideDone }).catch(err => { console.error('[hunt] list failed', err); return [] }),
     user ? recommendationsFor(user.id).catch(err => { console.error('[hunt] picks failed', err); return null }) : null,
@@ -46,7 +49,7 @@ export default async function HuntFinder({ searchParams }) {
           </div>
           {/* Filters reload only this list, not the page */}
           <HuntList initial={games} platform={platform} sort={sort} difficulty={difficulty} hideDone={hideDone} signedIn={Boolean(user)}
-            platforms={HUNT_PLATFORMS} sorts={HUNT_SORTS} difficulties={HUNT_DIFFICULTY} />
+            platforms={HUNT_PLATFORMS} devices={devices} sorts={HUNT_SORTS} difficulties={HUNT_DIFFICULTY} />
         </section>
       </main>
       <Footer signedIn={Boolean(user)} />
