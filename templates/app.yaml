@@ -20,9 +20,12 @@ Parameters:
     Type: String
     Default: https://github.com/DanBWhite/NerdCred.git
   AmiId:
-    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
-    Default: /aws/service/canonical/ubuntu/server/22.04/stable/current/arm64/hvm/ebs-gp2/ami-id
-    Description: Latest Ubuntu 22.04 ARM image. A new image replaces the server on the next deploy; the database disk moves over.
+    Type: AWS::EC2::Image::Id
+    Default: ami-04019e81c82c247d7
+    Description: >-
+      Pinned Ubuntu 22.04 ARM image (set by AMI_ID in .github/workflows/deploy.yml). Pinned so a deploy never swaps
+      the server by surprise. Changing it replaces the server on the next deploy (the database disk moves over):
+      do that on purpose, about monthly. See docs/component-catalog/ops.md.
 
 Resources:
   WebServer:

@@ -23,6 +23,9 @@ env:
   APP_STACK: nerdcred-app
   SITE_DOMAIN: ${{ vars.SITE_DOMAIN || 'nerdcred.app' }}
   INSTANCE_TYPE: ${{ vars.EC2_INSTANCE_TYPE || 't4g.micro' }}
+  # Pinned Ubuntu 22.04 ARM image for the web server. Changing it replaces the server (data disk moves over), so
+  # update it on purpose about once a month: see docs/component-catalog/ops.md ("Updating the server image").
+  AMI_ID: ami-04019e81c82c247d7
 
 jobs:
   deploy:
@@ -117,7 +120,7 @@ jobs:
             --stack-name "$APP_STACK" \
             --region "$AWS_REGION" \
             --no-confirm-changeset --no-fail-on-empty-changeset \
-            --parameter-overrides "DataStackName=$DATA_STACK" "InstanceType=$INSTANCE_TYPE"
+            --parameter-overrides "DataStackName=$DATA_STACK" "InstanceType=$INSTANCE_TYPE" "AmiId=$AMI_ID"
           id=$(aws cloudformation describe-stacks --stack-name "$APP_STACK" \
                  --query "Stacks[0].Outputs[?OutputKey=='InstanceId'].OutputValue" --output text)
           echo "INSTANCE_ID=$id" >> "$GITHUB_ENV"

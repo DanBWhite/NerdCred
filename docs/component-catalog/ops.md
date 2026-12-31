@@ -30,3 +30,7 @@ See the README table: `nerdcred-data` (kept: database disk + snapshots, Cognito,
 ## IGDB credentials
 - SecureStrings `/nerdcred/igdb-client-id` and `/nerdcred/igdb-client-secret` (a Twitch developer app). `scripts/instance-deploy.sh` reads them into `IGDB_CLIENT_ID` / `IGDB_CLIENT_SECRET`; without them IGDB search is off. To rotate: Twitch console → app → New Secret → update the parameter → redeploy.
 - The nightly job also runs `fillGameMeta` (IGDB game info for members' games, up to 400 a night, ~4 requests a second).
+
+## Updating the server image (monthly, on purpose)
+- The web server's Ubuntu image is **pinned** (`AMI_ID` in `.github/workflows/deploy.yml`, passed as `AmiId` to `templates/app.yaml`). Before Dec 31 2026 it followed Canonical's "latest" parameter, so a deploy after a new Ubuntu image quietly replaced the server (that's how i-018f… became i-06f76…).
+- To update (about monthly, at a quiet time, no jobs running): look up the newest image with `aws ssm get-parameter --name /aws/service/canonical/ubuntu/server/22.04/stable/current/arm64/hvm/ebs-gp2/ami-id`, put that id in `AMI_ID`, merge. The deploy replaces the server (a few minutes down); the database disk moves over. Update the instance id anywhere it's written down.

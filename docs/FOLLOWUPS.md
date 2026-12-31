@@ -52,6 +52,7 @@ Live: Steam, PlayStation, Xbox, RetroAchievements (Dec 2026). Apple Game Center,
 - Marketing plan from the research session (communities, share loops, 30-day plan)
 
 ## Housekeeping
+- Update the pinned server image about monthly (see ops.md, "Updating the server image").
 - Legal review of the privacy policy
 - Delete the orphaned 10 GB EBS volume `vol-0d13c971c6c7a2d55` (unattached, tagged nerdcred-db-data, from the first failed data-stack attempt; the live database is on `vol-0f61a76cd23f611df`), and check for leftover Cognito pools
 - Remove the legacy sample-data routes `/api/recommendations` and `/api/trending` and `lib/data.js` once nothing uses them
