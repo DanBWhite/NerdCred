@@ -23,6 +23,8 @@ import { authConfigured } from '@/lib/session'
 import { gamePage } from '@/lib/gamepage'
 import { psCatalogFor } from '@/lib/psDeals'
 import { releasedOn } from '@/lib/releasedOn'
+import { myDevices } from '@/lib/retro'
+import { systemSupport, SUPPORT_LABEL } from '@/lib/emuTiers'
 import { xboxFor } from '@/lib/xboxStore'
 
 export const dynamic = 'force-dynamic'
@@ -68,6 +70,10 @@ export default async function GamePage({ params }) {
   const consoles = await Promise.race([
     releasedOn(g).catch(() => []), new Promise(r => setTimeout(() => r([]), 2500)),
   ])
+  // Retro games: how it runs on each of your handhelds, from the system and the device's chip
+  const onDevices = user && g.platform === 'retro' && g.console
+    ? (await myDevices(user.id).catch(() => [])).map(d => ({ name: d.name, support: systemSupport(d, g.console) })).filter(d => d.support)
+    : []
   const wished = user && !g.owned ? await isWished(user.id, g.platform, g.externalId) : false
   // Own it on PlayStation (say) but not on Steam? Offer the Steam version for the wish list
   let steamAlt = null
