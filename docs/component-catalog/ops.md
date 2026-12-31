@@ -34,3 +34,6 @@ See the README table: `nerdcred-data` (kept: database disk + snapshots, Cognito,
 ## Updating the server image (monthly, on purpose)
 - The web server's Ubuntu image is **pinned** (`AMI_ID` in `.github/workflows/deploy.yml`, passed as `AmiId` to `templates/app.yaml`). Before Dec 31 2026 it followed Canonical's "latest" parameter, so a deploy after a new Ubuntu image quietly replaced the server (that's how i-018f… became i-06f76…).
 - To update (about monthly, at a quiet time, no jobs running): look up the newest image with `aws ssm get-parameter --name /aws/service/canonical/ubuntu/server/22.04/stable/current/arm64/hvm/ebs-gp2/ami-id`, put that id in `AMI_ID`, merge. The deploy replaces the server (a few minutes down); the database disk moves over. Update the instance id anywhere it's written down.
+
+## Sign-in page look
+- Managed login branding for the `nerdcred-web` client. To change colours or the logo, edit `scripts/cognito_branding.py` and run it with AWS credentials (`python3 scripts/cognito_branding.py`). It resets to Cognito's defaults and re-applies, so it's safe to re-run. The preview pool isn't branded.
