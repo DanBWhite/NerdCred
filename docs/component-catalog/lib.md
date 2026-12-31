@@ -43,6 +43,7 @@
 | **community.js** (gate) | Posting needs a verified Steam, PlayStation, Xbox or RetroAchievements link | `linked_accounts` | community |
 | **dashboard.js** (levels) | `levelFloor(L) = 4115 × (1.22^(L−1) − 1)`, exported; `levelFor` inverts it with a log (titles.js uses `levelFloor` for goals) | — | everywhere levels show |
 | **hunt.js** (devices) | `isDevicePick('device:<key>')`; `huntList` with a device returns Steam games from the list that EmuReady rates great on its chip (or Deck Verified/Playable, first 120 checked) | compat.js | Hunters |
+| **analytics.js** (`trafficSplit`) | Page views split into you (admin/mirror users and their browsers) vs everyone else, per day for N days, with totals and per-day/per-visit averages | `events`, `users` | admin |
 | **seo.js** (new) | `gameTitle`, `gameDescription`, `gameMetadata` (title, description, canonical, Open Graph, Twitter) and `gameJsonLd` (VideoGame + BreadcrumbList) for game pages | — | game page |
 | **emuTiers.js** (new) | `systemLevel(console)` (1 light / 2 mid / 3 heavy, null for non-systems), `systemSupport(device, console)` → 'great' / 'should' / null from the device's chip (`POWER`), `SUPPORT_LABEL` | — | Retro Corner, retro game pages |
 | **retro.js** (system tiers) | `systemsFor(device)`: every RetroAchievements system with its level, support and game count; `fillRetro` tops up the Earn RetroAchievements row from great systems; `deviceRecommendations` returns `systems` (Steam Deck too) | `ra_games` | Retro Corner |

@@ -1794,3 +1794,9 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .handheld-cta .btn-primary { display: inline-flex; margin-top: 6px; }
 .handhelds .handheld-brand { margin: 10px 0; }
 .handhelds .handheld-brand ul { columns: 2; }
+
+/* Admin: you vs everyone else */
+.split-stats { margin: 6px 0 10px; }
+.split-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+.split-table th, .split-table td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--line); }
+.split-table th:first-child, .split-table td:first-child { text-align: left; }
