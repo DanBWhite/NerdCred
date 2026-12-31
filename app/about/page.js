@@ -8,7 +8,7 @@ import { TOP_TROPHIES, COMPLETE_BONUS } from '@/lib/topTrophy'
 export const dynamic = 'force-dynamic'
 export const metadata = {
   title: 'About · NerdCred',
-  description: 'The one-stop shop for nerds: track your games, movies and books, see what is trending, get recommendations, and turn your achievements into cred to show off to your friends.',
+  description: 'Every achievement from Steam, PlayStation, Xbox and RetroAchievements in one place, turned into cred. Deals, Retro Corner and leaderboards with friends.',
 }
 
 const CONTACT = 'hello@nerdcred.app'
@@ -20,67 +20,86 @@ export default async function About() {
       <Nav user={user} canSignIn={authConfigured()} active="explore" />
       <main className="legal about">
         <h1>About NerdCred</h1>
-        <p className="lede">
-          The one-stop shop for nerds. Track it, discover what's next, and show your friends how big of a nerd you truly are.
-        </p>
+        <p className="lede">Every achievement you've earned, from every platform, in one place. Then turn it into cred.</p>
 
-        <h2>Everything you're into, in one place</h2>
-        <p>
-          Games, movies and books all live in separate apps that don't talk to each other. NerdCred brings them together:
-          one place to keep track of what you've played, watched and read, see what's trending right now, and get
-          recommendations that actually fit your taste.
-        </p>
+        {/* Short, scannable cards: a highlighted heading and a few lines each */}
+        <div className="about-cards">
+          <section className="about-card">
+            <h2>Link your platforms</h2>
+            <div className="about-plats">
+              <span className="chip">Steam</span><span className="chip">PlayStation</span><span className="chip">Xbox</span>
+              <span className="chip">RetroAchievements</span><span className="chip soon">GOG · soon</span>
+            </div>
+            <p>Connect your own accounts and your achievements sync in. Nightly, or tap Sync any time.</p>
+          </section>
 
-        <h2>Built for achievement hunters</h2>
-        <p>
-          Gaming is where it starts. Link your Steam and PlayStation accounts and every achievement you've unlocked
-          becomes <b>cred</b>. Rare ones are worth more, and finishing a game to 100% earns a bonus. NerdCred also helps
-          you find your next hunt: the games you're closest to finishing, the easiest achievements you're still missing,
-          the next game in a series you love, and what's on sale.
-        </p>
+          <section className="about-card">
+            <h2>Earn cred</h2>
+            <ul>
+              <li>Every achievement is worth <b>cred</b>. Rarer ones are worth more.</li>
+              <li>Finish a game to 100% for its platform's <b>top trophy</b>: +{COMPLETE_BONUS} cred.</li>
+              <li>RetroAchievements counts <b>hardcore</b> unlocks. Softcore ones still show.</li>
+            </ul>
+          </section>
+
+          <section className="about-card">
+            <h2>Find your next hunt</h2>
+            <ul>
+              <li>Games you're closest to finishing, and the easiest achievements you're missing.</li>
+              <li>The next game in a series you love, plus what's trending.</li>
+              <li><b>Deals</b> from Steam, the PlayStation Store and the Xbox Store, Game Pass included.</li>
+            </ul>
+          </section>
+
+          <section className="about-card">
+            <h2>Retro Corner</h2>
+            <ul>
+              <li>Add your handheld (Retroid, AYN, Anbernic, AYANEO, Steam Deck).</li>
+              <li>See which games and classic systems run great on it.</li>
+              <li>Find classics that earn RetroAchievements.</li>
+            </ul>
+          </section>
+
+          <section className="about-card">
+            <h2>Show it off</h2>
+            <ul>
+              <li>Level up from <i>Newbie</i> to <i>Mythic Nerd</i> and wear titles you've earned.</li>
+              <li>Climb the leaderboard with friends.</li>
+              <li>Share your cred card anywhere.</li>
+            </ul>
+          </section>
+
+          <section className="about-card">
+            <h2>Coming next</h2>
+            <ul>
+              <li>GOG, plus movies and books.</li>
+              <li>Achievement guides and member tips.</li>
+            </ul>
+          </section>
+        </div>
 
         <h2>A top trophy on every platform</h2>
-        <p>
-          Finish any game to 100% and you earn that platform's top trophy, worth +{COMPLETE_BONUS} cred wherever you play.
-          PlayStation has its Platinum; everywhere else gets one just as shiny.
-        </p>
         <div className="tt-grid">
           {Object.entries(TOP_TROPHIES).map(([platform, t]) => (
             <div key={platform}><TopTrophy platform={platform} size={44} /><b>{t.name}</b><span>{({ playstation: 'PlayStation', steam: 'Steam', gog: 'GOG', epic: 'Epic', retroachievements: 'RetroAchievements' })[platform]}</span></div>
           ))}
         </div>
 
-        <h2>Show it off</h2>
-        <p>
-          Level up from <i>Newbie</i> to <i>Mythic Nerd</i>, climb the leaderboard with your friends, and prove once and
-          for all who the biggest nerd in your group is.
-        </p>
-
-        <h2>What's coming</h2>
-        <ul>
-          <li><b>Movies and books:</b> track what you've watched and read, see what's trending, and earn cred for it too.</li>
-          <li><b>More platforms:</b> Xbox and GOG alongside Steam and PlayStation.</li>
-          <li><b>Achievement guides:</b> videos and member tips for the achievement you're hunting right now.</li>
-        </ul>
-
-        <h2>Who's behind it</h2>
-        <p>
-          NerdCred is an independent, self-funded project, founded in December 2026 in the United States by Dan, a
-          lifelong gamer and achievement hunter who built the site he always wanted. Early members help decide what
-          comes next.
-        </p>
-
-        <h2>How it works</h2>
-        <ul>
-          <li>We only look up gaming data for people who sign in and connect their own accounts.</li>
-          <li>Steam data comes from the official Steam Web API, PlayStation from Sony's trophy service and Xbox through OpenXBL.</li>
-          <li>You can delete your account and all your data at any time. See our <a href="/privacy">privacy policy</a>.</li>
-        </ul>
-
-        <h2>Contact</h2>
-        <p>
-          Questions, ideas, partnerships or press: <a href={`mailto:${CONTACT}`}>{CONTACT}</a>
-        </p>
+        <div className="about-cards two">
+          <section className="about-card">
+            <h2>Your data</h2>
+            <ul>
+              <li>We only read data for people who link their own accounts.</li>
+              <li>Official sources: the Steam Web API, Sony's trophy service, OpenXBL for Xbox, RetroAchievements' Web API.</li>
+              <li>Delete your account and data any time. See the <a href="/privacy">privacy policy</a>.</li>
+            </ul>
+          </section>
+          <section className="about-card">
+            <h2>Who's behind it</h2>
+            <p>An independent, self-funded project started in December 2026 by Dan, a lifelong achievement hunter. Early members help decide what's next.</p>
+            <p>Questions, ideas or press: <a href={`mailto:${CONTACT}`}>{CONTACT}</a></p>
+          </section>
+        </div>
 
         <div className="about-cta">
           <a className="btn-primary" href={user ? '/' : '/api/auth/login'}>{user ? 'Go to my dashboard' : 'Get my cred'}</a>

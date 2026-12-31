@@ -1,6 +1,9 @@
 import { Chevron } from './Icons'
 import SyncButton from './SyncButton'
 import PlatformLogo from './PlatformLogo'
+import SyncAllButton from './SyncAllButton'
+
+const SYNCABLE = ['steam', 'playstation', 'xbox', 'retro']
 
 export default function Platforms({ platforms, lastSynced, signedIn }) {
   const shown = signedIn ? platforms : platforms.filter(p => p.linked)
@@ -16,6 +19,7 @@ export default function Platforms({ platforms, lastSynced, signedIn }) {
         </span>
         <Chevron />
       </summary>
+      {signedIn && <SyncAllButton platforms={platforms.filter(p => p.linked && SYNCABLE.includes(p.id)).map(p => p.id)} />}
       <div className="plats">
         {shown.map(pl => {
           if (signedIn && !pl.linked) {
@@ -34,7 +38,7 @@ export default function Platforms({ platforms, lastSynced, signedIn }) {
               <div className="n">{pl.count.toLocaleString()}</div>
               <div className="t">{pl.unit} · {pl.games} games</div>
               <div className="bar thin"><i style={{ width: `${Math.round(pl.progress * 100)}%` }} /></div>
-              {signedIn && ['steam', 'playstation', 'xbox', 'retro'].includes(pl.id) && (
+              {signedIn && SYNCABLE.includes(pl.id) && (
                 <SyncButton platform={pl.id} initialStatus={pl.syncStatus} initialMessage={pl.syncMessage} />
               )}
             </div>

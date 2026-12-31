@@ -1760,3 +1760,27 @@ details[open] > summary .chev { transform: rotate(180deg); }
 [data-theme="light"] .flabel.sys-should, [data-theme="light"] .chip.sys-should { color: #a86b00; }
 .gp-on-devices { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
 .gp-on-devices .chip { cursor: default; font-size: 12px; }
+
+/* About: short cards with a highlighted heading */
+.about-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 18px 0 8px; }
+.about-cards.two { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin-top: 22px; }
+.about-card { border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 12px; padding: 14px 16px; background: var(--card, transparent); }
+.legal .about-card h2 { margin: 0 0 8px; font-size: 16px; color: var(--accent); }
+.about-card p, .about-card li { font-size: 14px; line-height: 1.45; margin: 4px 0; }
+.about-card ul { margin: 0; padding-left: 18px; }
+.about-plats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.about-plats .chip { cursor: default; font-size: 12px; }
+.about-plats .chip.soon { opacity: .6; }
+
+/* My cred platforms box: caret always on the right; "Sync all now" centred at the top when open */
+.plat-box > summary h3 { flex: 1 1 auto; }
+.plat-box > summary .chev { order: 3; margin-left: auto !important; }
+.plat-box > summary .plat-logos { order: 2; }
+@media (max-width: 720px) {
+  .plat-box > summary { flex-wrap: wrap; }
+  .plat-box > summary h3 { order: 0; }
+  .plat-box > summary .chev { order: 1; }
+  .plat-box > summary .plat-logos { order: 2; flex-basis: 100%; margin-left: 0; }
+}
+.sync-all { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0 0 14px; }
+.sync-all-btn { padding: 8px 18px; }
