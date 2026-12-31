@@ -252,3 +252,4 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Home page, Most popular deals:** the same mix as the Deals page's Popular row, so Steam, PlayStation and Xbox deals take turns (one tile per game with every store).
 - **Welcome / signed-out wording** lists today's platforms: "Achievements from" Steam, PlayStation, Xbox and RetroAchievements (+ more); link prompts say Steam, PlayStation, Xbox or RetroAchievements; the footer credits Steam, PlayStation, Xbox, RetroAchievements and IGDB.
 - **Community posting** is open to any member with a verified Steam, PlayStation, Xbox or RetroAchievements account.
+- **Sign-in page** (Cognito managed login, Essentials plan we're already on, no extra cost): dark NerdCred colours, neon-blue buttons and links, the NC icon as logo and tab icon. Styled by `scripts/cognito_branding.py` (re-runnable); `templates/data.yaml` keeps `ManagedLoginVersion: 2`.
