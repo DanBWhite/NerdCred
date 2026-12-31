@@ -41,6 +41,8 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 - **Queries:** `gamePage()` in `lib/gamepage.js` → `games`, `user_game_progress`, `user_games`, `achievements` LEFT JOIN `user_achievements` (up to 500), `steam_store` (fetches Steam `appdetails` on demand if missing or older than a day).
 - **Structure:** `platform` is `steam` (id = app id) or `playstation` (id = npCommunicationId). 404 for anything else or unknown games. Page title is the game name.
 
+- Retro pages: an **on sale** pill under the difficulty badge when an official version or collection is discounted (`g.sale`), linking to `#get` (Where to get it).
+
 ## `/deals` — `app/deals/page.js` (new)
 - **Key features:** games on sale from Steam, the PlayStation Store and the Xbox Store (Nintendo and GOG shown as "soon"), one tile per game. Top filters: Platform bubbles, then a **Filters** button (`DealFilters`) that opens a pop-up with Console, Price (stacks), Difficulty, Game Pass, Discount, Critic score, Genre and Sort, with the picks as removable pills beside it. The old "All deals → Filters" panel and sort chips are gone. Without filters: rows for **Biggest discounts**, **Popular games on sale** (Steam most-played + NerdCred members' games and wish lists) and **Critics' picks** (Metacritic 80+). Then **All deals** with sorts (biggest discount, most popular, best rated, lowest price) and filters (discount %, price, critic score, genre) as plain links, so filtered views can be shared. Cards show art, % off, old/new price, Metacritic, genres, and a ♡ wish list button when signed in. Linked from the nav (tag icon) and the phone menu.
 - **Queries:** `dealsPage(filters)` in `lib/deals.js` → `steam_store` (+ `wishlist`, `user_games` for popularity), `ps_store_offers`, `xbox_store`; your `wishlist` for hearts.
@@ -111,3 +113,6 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 
 ## `/game/retro/<id>`
 - **Key features:** any RetroAchievements game with a set (`ensureRetroGame` saves it and reads its list weekly): system, achievements with rarity, your progress; "Play it with RetroAchievements" card instead of Where to buy; no wish-list heart.
+
+## App icon and manifest — `app/icon.svg`, `app/apple-icon.png`, `app/manifest.js`
+- Next.js serves these automatically: `/icon.svg` (tab icon), `/apple-icon.png` (iOS home screen) and `/manifest.webmanifest` (name NerdCred, standalone, dark theme, icons `/icon-192.png` and `/icon-512.png` from `public/`).

@@ -104,6 +104,11 @@ export default async function GamePage({ params }) {
               {steamAlt && <WishButton platform="steam" externalId={steamAlt.appid} name={steamAlt.name} initial={steamAlt.wished} label="Wish list on Steam" />}
             </div>
             <DifficultyBadge d={difficultyFor(g.achievements)} />
+            {g.sale && (
+              <a className="gp-retro-sale" href="#get">
+                <em className="disc">-{g.sale.discount}%</em> On sale {g.sale.collection ? <>in <b>{g.sale.title}</b></> : 'now'} on {g.sale.store} · {g.sale.now}
+              </a>
+            )}
             {g.genres.length > 0 && <div className="gp-genres">{g.genres.slice(0, 5).map(x => <span key={x}>{x}</span>)}</div>}
             {p ? (
               <div className="gp-progress">
@@ -123,7 +128,7 @@ export default async function GamePage({ params }) {
 
         {g.platform === 'retro' ? (
           // Retro games aren't sold in a store: point to the game on RetroAchievements (sets, leaderboards, how to play)
-          <section className="card gp-buy gp-retro">
+          <section className="card gp-buy gp-retro" id="get">
             <h3>Where to get it</h3>
             {g.buy?.digital?.length > 0 && (
               <>

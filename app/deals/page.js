@@ -42,7 +42,7 @@ export default async function Deals({ searchParams }) {
     { key: 'console', label: 'Console', options: [['', 'All'], ...consoles.map(c => [c.id, c.name])] },
     { key: 'price', label: 'Price', multi: true, options: PRICE_RANGES },
     { key: 'diff', label: 'Difficulty', options: [['', 'All'], ...DEAL_DIFFICULTY] },
-    ...(!f.store || f.store === 'xbox' ? [{ key: 'pass', label: 'Game Pass', options: [['', 'Any'], ['1', 'In Game Pass']] }] : []),
+    ...(!f.store.length || f.store.includes('xbox') ? [{ key: 'pass', label: 'Game Pass', options: [['', 'Any'], ['1', 'In Game Pass']] }] : []),
     { key: 'off', label: 'Discount', options: OFF },
     { key: 'score', label: 'Critic score', options: SCORE },
     ...(data.genres.length ? [{ key: 'genre', label: 'Genre', options: [['', 'Any'], ...data.genres.map(g => [g, g])] }] : []),
@@ -70,17 +70,22 @@ export default async function Deals({ searchParams }) {
           <p>Games on sale right now, updated through the day. Tap one for prices and where to buy.</p>
         </div>
 
-        {/* Platform (store) bubbles. Picking a platform resets the console; the Console drop-down below
-            follows the platform (Steam: PC; PlayStation: PS5, PS4; Xbox: Series X|S, Xbox One, PC; All: every one). */}
+        {/* Platform (store) bubbles: tap to add or remove each one (any mix; none = All). Changing them resets the
+            console; the Console drop-down follows the platforms picked (Steam: PC; PlayStation: PS5, PS4; Xbox: Series X|S, Xbox One, PC). */}
         <div className="deal-top-filters">
           <div className="fgroup">
             <span className="flabel">Platform</span>
-            <a className={`chip${!f.store ? ' on' : ''}`} href={href({ store: '', console: '', pass: '' })}>All</a>
-            {PLATFORMS.map(p => p.live
-              ? <a key={p.id} className={`chip plat-chip${f.store === p.id ? ' on' : ''}`} href={href({ store: p.id, console: '', pass: p.id === 'xbox' ? f.pass : '' })} aria-label={`${p.label} deals`}>
+            <a className={`chip${!f.store.length ? ' on' : ''}`} href={href({ store: [], console: '', pass: '' })}>All</a>
+            {PLATFORMS.map(p => {
+              if (!p.live) return <span key={p.id} className="chip soon plat-chip" title="Coming soon"><PlatformLogo id={p.id} color={p.color} size={16} title={p.label} />{p.label} <i>soon</i></span>
+              const on = f.store.includes(p.id)
+              const next = on ? f.store.filter(s => s !== p.id) : PLATFORMS.map(x => x.id).filter(id => id === p.id || f.store.includes(id))
+              return <a key={p.id} className={`chip plat-chip${on ? ' on' : ''}`} aria-pressed={on}
+                  href={href({ store: next, console: '', pass: !next.length || next.includes('xbox') ? f.pass : '' })}
+                  aria-label={`${on ? 'Remove' : 'Add'} ${p.label} deals`}>
                   <PlatformLogo id={p.id} color={p.color} linked size={16} title={p.label} />{p.label}
                 </a>
-              : <span key={p.id} className="chip soon plat-chip" title="Coming soon"><PlatformLogo id={p.id} color={p.color} size={16} title={p.label} />{p.label} <i>soon</i></span>)}
+            })}
           </div>
         </div>
         {/* Every other filter lives behind the Filters button (a pop-up); what's picked shows as pills you tap to remove */}
@@ -88,7 +93,7 @@ export default async function Deals({ searchParams }) {
           <DealFilters f={f} groups={groups} count={pills.length} />
           {pills.length > 0 && <>
             {pills.map(p => <a key={p.key} className="chip on deal-pill" href={p.href} aria-label={`Remove ${p.text}`}>{p.text} <i aria-hidden="true">×</i></a>)}
-            <a className="clear" href={f.store ? `/deals?store=${f.store}` : '/deals'}>Clear all</a>
+            <a className="clear" href={f.store.length ? `/deals?store=${f.store.join(',')}` : '/deals'}>Clear all</a>
           </>}
         </div>
 
