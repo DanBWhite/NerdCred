@@ -95,7 +95,7 @@ Suggestions from the cleanup PR that would change behaviour, so they weren't mad
 
 ## Physical game deals and affiliates (Dec 31 2026)
 - **Best Buy (you):** free official developer API (developer.bestbuy.com): new physical games for PS5, PS4, Xbox, Switch with sale and regular prices. Make a free account, save the key as SecureString `/nerdcred/bestbuy-api-key`, then Deals gets physical deals (a disc icon on the tile). Affiliate commission is a separate application to Best Buy's affiliate program.
-- **Walmart (you):** apply to the Walmart affiliate program (via Impact). Its product API is for approved affiliates, so physical Walmart deals wait on approval.
+- **Walmart (you):** apply to the Walmart affiliate program. Its product API is for approved affiliates, so physical Walmart deals wait on approval.
 - **Amazon (you):** apply to Amazon Associates. Its product price API only opens after a few qualifying sales, so start with plain affiliate links, then add prices.
 
 ## Retro game prices (Dec 31 2026)
