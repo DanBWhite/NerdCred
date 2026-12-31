@@ -35,11 +35,11 @@ export default async function Deals({ searchParams }) {
       .filter(([k, v]) => v && !(k === 'sort' && v === 'discount')).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')
     return q ? `/deals?${q}` : '/deals'
   }
-  const filtered = f.off || f.price.length || f.score || f.genre || f.diff || f.pass || f.console
+  const filtered = f.off || f.price.length || f.score || f.genre || f.diff || f.pass || f.console.length
   // Drop-downs (Platform stays as bubbles above them)
   const consoles = consolesFor(f.store)
   const groups = [
-    { key: 'console', label: 'Console', options: [['', 'All'], ...consoles.map(c => [c.id, c.name])] },
+    { key: 'console', label: 'Console', multi: true, options: consoles.map(c => [c.id, c.name]) },
     { key: 'price', label: 'Price', multi: true, options: PRICE_RANGES },
     { key: 'diff', label: 'Difficulty', options: [['', 'All'], ...DEAL_DIFFICULTY] },
     ...(!f.store.length || f.store.includes('xbox') ? [{ key: 'pass', label: 'Game Pass', options: [['', 'Any'], ['1', 'In Game Pass']] }] : []),
@@ -51,7 +51,7 @@ export default async function Deals({ searchParams }) {
   // The picks, as pills (tap to remove)
   const label = (opts, v) => (opts.find(([k]) => String(k) === String(v)) || [])[1]
   const pills = [
-    f.console && { key: 'console', text: consoles.find(c => c.id === f.console)?.name, href: href({ console: '' }) },
+    ...f.console.map(id => ({ key: `console-${id}`, text: consoles.find(c => c.id === id)?.name, href: href({ console: f.console.filter(x => x !== id) }) })),
     ...f.price.map(k => ({ key: `price-${k}`, text: label(PRICE_RANGES, k), href: href({ price: f.price.filter(x => x !== k) }) })),
     f.diff && { key: 'diff', text: label(DEAL_DIFFICULTY, f.diff), href: href({ diff: '' }) },
     f.pass && { key: 'pass', text: 'In Game Pass', href: href({ pass: '' }) },
@@ -75,13 +75,13 @@ export default async function Deals({ searchParams }) {
         <div className="deal-top-filters">
           <div className="fgroup">
             <span className="flabel">Platform</span>
-            <a className={`chip${!f.store.length ? ' on' : ''}`} href={href({ store: [], console: '', pass: '' })}>All</a>
+            <a className={`chip${!f.store.length ? ' on' : ''}`} href={href({ store: [], console: [], pass: '' })}>All</a>
             {PLATFORMS.map(p => {
               if (!p.live) return <span key={p.id} className="chip soon plat-chip" title="Coming soon"><PlatformLogo id={p.id} color={p.color} size={16} title={p.label} />{p.label} <i>soon</i></span>
               const on = f.store.includes(p.id)
               const next = on ? f.store.filter(s => s !== p.id) : PLATFORMS.map(x => x.id).filter(id => id === p.id || f.store.includes(id))
               return <a key={p.id} className={`chip plat-chip${on ? ' on' : ''}`} aria-pressed={on}
-                  href={href({ store: next, console: '', pass: !next.length || next.includes('xbox') ? f.pass : '' })}
+                  href={href({ store: next, console: [], pass: !next.length || next.includes('xbox') ? f.pass : '' })}
                   aria-label={`${on ? 'Remove' : 'Add'} ${p.label} deals`}>
                   <PlatformLogo id={p.id} color={p.color} linked size={16} title={p.label} />{p.label}
                 </a>
