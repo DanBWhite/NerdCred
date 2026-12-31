@@ -12,6 +12,7 @@ const ACCENTS = [
   { id: 'steam', label: 'Steam', color: '#66c0f4' },
   { id: 'xbox', label: 'Xbox', color: '#3bd16f' },
   { id: 'playstation', label: 'PlayStation', color: '#3d8bff' },
+  { id: 'retro', label: 'RetroAchievements gold', color: '#f5b335' },
   { id: 'gog', label: 'GOG', color: '#b06bff' },
 ]
 

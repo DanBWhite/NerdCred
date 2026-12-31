@@ -8,8 +8,8 @@ const PLATFORMS = [
   { id: 'steam', name: 'Steam', color: '#66c0f4' },
   { id: 'xbox', name: 'Xbox', color: '#3bd16f' },
   { id: 'playstation', name: 'PlayStation', color: '#3d8bff' },
-  { id: 'gog', name: 'GOG', color: '#b06bff' },
   { id: 'retro', name: 'RetroAchievements', color: '#f5b335' },
+  { id: 'gog', name: 'GOG', color: '#b06bff' },          // coming soon, so last
 ]
 const day = d => (d ? new Date(d).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'never')
 

@@ -43,7 +43,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 
 ## RetroAchievements
 - **What it is:** achievements for classic games played on emulators (retroachievements.org). Read through RetroAchievements' official Web API with NerdCred's own key (`/nerdcred/retroachievements-api-key`); without the key it shows "Coming soon".
-- **Linking (/link/retro):** type your RetroAchievements username, then prove it's yours by pasting a short code (NERD-XXXXXX) into your RetroAchievements **profile motto** and tapping Check (the code lasts a day; remove it afterwards). There's no "Sign in with RetroAchievements", and nothing is read until the account is verified. One NerdCred member per RetroAchievements account.
+- **Linking (/link/retro):** type your RetroAchievements username, then prove it's yours by pasting a short code (NERD-XXXXXX) into your RetroAchievements **profile motto** (or, if your account has no motto box, posting it as a comment on your **own profile wall**; only a comment written by that account counts) and tapping Check (the code lasts a day; remove it afterwards). There's no "Sign in with RetroAchievements", and nothing is read until the account is verified. One NerdCred member per RetroAchievements account.
 - **Syncing:** every game you've played that has achievements: unlocks (hardcore date if you have it, else softcore), rarity % (earned ÷ players), badges, and your points and masteries. Up to 150 game lists per sync (most recent first, unchanged games skipped); the rest load on the next one. Sync button on Profile and the dashboard; re-synced nightly with the other platforms.
 - **Catalogue:** every game that has an achievement set, on every system, saved nightly (subsets and test sets left out). It's how the site lists classics: only games you can actually earn achievements in.
   - **Search** shows classics with sets (labelled with the system and "RetroAchievements"), and drops the plain IGDB result for the same game.
@@ -59,6 +59,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - Pack names and groups arrive with each PlayStation sync (existing members get them on their next sync).
 
 ## Accent colour
+- **RetroAchievements gold** (#f5b335) is a colour choice too, and the automatic colour turns gold when RetroAchievements is your main platform.
 - The site tints to your main platform (most achievements) unless you pick a colour in the profile menu. The choice is mirrored to an `nc_accent` cookie so every page is sent already tinted (no flicker between colours when you click around).
 
 ## Cred, levels & leaderboards
