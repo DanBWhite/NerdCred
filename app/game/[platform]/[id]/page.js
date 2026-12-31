@@ -97,10 +97,10 @@ export default async function GamePage({ params }) {
             <GameArt sources={[g.art?.capsule, g.art?.header, g.art?.icon].filter(Boolean)} alt={g.name} className="art-img" />
           </div>
           <div className="gp-info">
-            <div className="gp-plat">{g.platform === 'playstation' ? 'PlayStation' : g.platform === 'xbox' ? 'Xbox' : 'Steam'}{g.popularRank ? ` · #${g.popularRank} most played on Steam` : ''}</div>
+            <div className="gp-plat">{g.platform === 'playstation' ? 'PlayStation' : g.platform === 'xbox' ? 'Xbox' : g.platform === 'retro' ? `RetroAchievements${g.console ? ` · ${g.console}` : ''}` : 'Steam'}{g.popularRank ? ` · #${g.popularRank} most played on Steam` : ''}</div>
             <div className="gp-title">
               <h1>{g.name}</h1>
-              {!g.owned && <WishButton platform={g.platform} externalId={g.externalId} name={g.name} initial={wished} signedIn={Boolean(user)} />}
+              {!g.owned && g.platform !== 'retro' && <WishButton platform={g.platform} externalId={g.externalId} name={g.name} initial={wished} signedIn={Boolean(user)} />}
               {steamAlt && <WishButton platform="steam" externalId={steamAlt.appid} name={steamAlt.name} initial={steamAlt.wished} label="Wish list on Steam" />}
             </div>
             <DifficultyBadge d={difficultyFor(g.achievements)} />
@@ -121,40 +121,73 @@ export default async function GamePage({ params }) {
           </div>
         </section>
 
-        <details className="card gp-buy" id="sale">
-          <summary>
-            <h3>{g.price?.discount ? 'On sale now' : 'Where to buy'}</h3>
-            <span className="gp-sum">
-              {g.price?.discount ? <span className="disc">-{g.price.discount}%</span> : null}
-              {g.price && <b>{g.price.now}</b>}
-              {g.price?.discount ? <s>{g.price.regular}</s> : null}
-              <em>{g.stores.length} store{g.stores.length === 1 ? '' : 's'}</em>
-              <Chevron />
-            </span>
-          </summary>
-          <div className="gp-buy-grid">
-            {g.price ? (
-              <div className="gp-price">
-                {g.price.discount ? <span className="disc big">-{g.price.discount}%</span> : null}
-                <div>
-                  <div className="gp-now">{g.price.now}</div>
-                  {g.price.discount ? <div className="gp-was">Usually <s>{g.price.regular}</s> on {g.price.store === 'Steam' ? 'Steam' : g.price.store === 'Xbox Store' ? 'the Xbox Store' : 'the PlayStation Store'}</div>
-                    : <div className="gp-was">{g.price.free ? `Free to play on ${g.price.store}` : `Regular price on ${g.price.store}`}</div>}
-                </div>
-              </div>
-            ) : <p className="gp-was">No price available yet — check the stores.</p>}
+        {g.platform === 'retro' ? (
+          // Retro games aren't sold in a store: point to the game on RetroAchievements (sets, leaderboards, how to play)
+          <section className="card gp-buy gp-retro">
+            <h3>Where to get it</h3>
+            {g.buy?.digital?.length > 0 && (
+              <>
+                <p className="muted small">Official versions and collections on today’s stores</p>
+                <ul className="stores">
+                  {g.buy.digital.map(s => (
+                    <li key={`${s.store}:${s.title || ''}`}>
+                      <span className="st-name">{s.store}{s.kind === 'collection' ? <small className="muted"> · {s.title} (may include this game)</small> : s.consoles?.length ? <small className="muted"> · {s.consoles.join(' · ')}</small> : null}{s.gamePass ? <em className="st-pass">Game Pass</em> : null}</span>
+                      <span className="st-price">{s.price?.discount ? <em className="disc">-{s.price.discount}%</em> : null} {s.price?.now}</span>
+                      <a className="st-go" data-track={`store: ${s.store}`} href={s.url} target="_blank" rel="noopener noreferrer sponsored">View →</a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <p className="muted small">Physical copies</p>
             <ul className="stores">
-              {g.stores.map(s => (
+              {g.buy?.physical?.map(s => (
                 <li key={s.store}>
-                  <span className="st-name">{s.store}{s.price?.gamePass ? <em className="st-pass" title="Included with Xbox Game Pass (console or PC)">Game Pass</em> : null}</span>
-                  <span className="st-price">{s.price ? <>{s.price.discount ? <em className="disc">-{s.price.discount}%</em> : null} {s.price.now}</> : 'Check price'}</span>
-                  <a className="st-go" data-track={`store: ${s.store}`} href={s.url} target="_blank" rel="noopener noreferrer sponsored">{s.price ? 'View' : 'Search'} →</a>
+                  <span className="st-name">{s.store}{s.note ? <small className="muted"> · {s.note}</small> : null}</span>
+                  <span className="st-price">Search</span>
+                  <a className="st-go" data-track={`store: ${s.store}`} href={s.url} target="_blank" rel="noopener noreferrer sponsored">Search →</a>
                 </li>
               ))}
             </ul>
-          </div>
-          <p className="muted small">Prices from Steam, the PlayStation Store and the Xbox Store (US), refreshed daily.</p>
-        </details>
+            <p className="muted small">Achievements for this classic come from RetroAchievements: play it on a supported emulator signed in to your
+              RetroAchievements account, then sync here. <a href={g.stores[0].url} target="_blank" rel="noopener noreferrer" data-track="store: RetroAchievements">Open on RetroAchievements ↗</a></p>
+          </section>
+        ) : (
+          <details className="card gp-buy" id="sale">
+            <summary>
+              <h3>{g.price?.discount ? 'On sale now' : 'Where to buy'}</h3>
+              <span className="gp-sum">
+                {g.price?.discount ? <span className="disc">-{g.price.discount}%</span> : null}
+                {g.price && <b>{g.price.now}</b>}
+                {g.price?.discount ? <s>{g.price.regular}</s> : null}
+                <em>{g.stores.length} store{g.stores.length === 1 ? '' : 's'}</em>
+                <Chevron />
+              </span>
+            </summary>
+            <div className="gp-buy-grid">
+              {g.price ? (
+                <div className="gp-price">
+                  {g.price.discount ? <span className="disc big">-{g.price.discount}%</span> : null}
+                  <div>
+                    <div className="gp-now">{g.price.now}</div>
+                    {g.price.discount ? <div className="gp-was">Usually <s>{g.price.regular}</s> on {g.price.store === 'Steam' ? 'Steam' : g.price.store === 'Xbox Store' ? 'the Xbox Store' : 'the PlayStation Store'}</div>
+                      : <div className="gp-was">{g.price.free ? `Free to play on ${g.price.store}` : `Regular price on ${g.price.store}`}</div>}
+                  </div>
+                </div>
+              ) : <p className="gp-was">No price available yet — check the stores.</p>}
+              <ul className="stores">
+                {g.stores.map(s => (
+                  <li key={s.store}>
+                    <span className="st-name">{s.store}{s.price?.gamePass ? <em className="st-pass" title="Included with Xbox Game Pass (console or PC)">Game Pass</em> : null}</span>
+                    <span className="st-price">{s.price ? <>{s.price.discount ? <em className="disc">-{s.price.discount}%</em> : null} {s.price.now}</> : 'Check price'}</span>
+                    <a className="st-go" data-track={`store: ${s.store}`} href={s.url} target="_blank" rel="noopener noreferrer sponsored">{s.price ? 'View' : 'Search'} →</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <p className="muted small">Prices from Steam, the PlayStation Store and the Xbox Store (US), refreshed daily.</p>
+          </details>
+        )}
         {g.addOns?.length > 0 && <AddOnDeals items={g.addOns} />}
         <AdSlot kind="inline" />
 

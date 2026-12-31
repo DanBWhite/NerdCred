@@ -52,6 +52,11 @@ XBOX_PUBLIC_KEY=$($AWS ssm get-parameter --name /nerdcred/openxbl-public-key \
               --query Parameter.Value --output text 2>/dev/null || true)
 [ -n "$XBOX_PUBLIC_KEY" ] && echo "Xbox (OpenXBL) app key found" || echo "No OpenXBL public key at /nerdcred/openxbl-public-key - Xbox linking disabled"
 
+# Optional: RetroAchievements Web API key (SecureString). Without it, RetroAchievements shows "Coming soon".
+RA_API_KEY=$($AWS ssm get-parameter --name /nerdcred/retroachievements-api-key --with-decryption \
+              --query Parameter.Value --output text 2>/dev/null || true)
+[ -n "$RA_API_KEY" ] && echo "RetroAchievements key found" || echo "No RetroAchievements key at /nerdcred/retroachievements-api-key - RetroAchievements disabled"
+
 # Optional: YouTube Data API key for achievement guide videos (SecureString). Without it, guides show links only.
 YOUTUBE_API_KEY=$($AWS ssm get-parameter --name /nerdcred/youtube-api-key --with-decryption \
               --query Parameter.Value --output text 2>/dev/null || true)
@@ -84,6 +89,7 @@ ADSENSE_CLIENT=$ADSENSE_CLIENT
 ADSENSE_SLOT=$ADSENSE_SLOT
 PSN_NPSSO=$PSN_NPSSO
 XBOX_PUBLIC_KEY=$XBOX_PUBLIC_KEY
+RA_API_KEY=$RA_API_KEY
 YOUTUBE_API_KEY=$YOUTUBE_API_KEY
 IGDB_CLIENT_ID=$IGDB_CLIENT_ID
 IGDB_CLIENT_SECRET=$IGDB_CLIENT_SECRET
@@ -116,7 +122,7 @@ sudo -u ubuntu -H bash -c "
 "
 
 echo "=== Leaderboard jobs ==="
-bash "$SRC/scripts/install-job-timers.sh" "$([ -n "$STEAM_API_KEY$PSN_NPSSO$XBOX_PUBLIC_KEY" ] && echo enable || echo disable)"
+bash "$SRC/scripts/install-job-timers.sh" "$([ -n "$STEAM_API_KEY$PSN_NPSSO$XBOX_PUBLIC_KEY$RA_API_KEY" ] && echo enable || echo disable)"
 
 echo "=== Health check ==="
 for i in $(seq 1 20); do

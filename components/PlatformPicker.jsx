@@ -3,7 +3,7 @@ import PlatformLogo from './PlatformLogo'
 // Source filter as a centred row of platform chips (logo + name), like the Deals page: "All" plus each platform
 // you've linked. Plain links, so it works without JavaScript. hrefFor(id) builds the link ('' = All).
 const NAMES = { steam: 'Steam', playstation: 'PlayStation', xbox: 'Xbox', gog: 'GOG', retro: 'RetroAchievements' }
-const COLORS = { steam: '#66c0f4', playstation: '#3d8bff', xbox: '#3ddc84', gog: '#a855f7' }
+const COLORS = { steam: '#66c0f4', playstation: '#3d8bff', xbox: '#3ddc84', gog: '#a855f7', retro: '#f5b335' }
 
 export default function PlatformPicker({ linked, value, hrefFor, track }) {
   if (linked.length < 2) return null

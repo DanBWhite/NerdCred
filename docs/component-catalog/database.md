@@ -27,6 +27,7 @@ Migrations live in `lib/schema.js` and run automatically on app start (advisory 
 | 31 | PlayStation deals | `ps_store_offers`: one row per PlayStation Store product on sale (US): title ID, name + normalised name, kind (FULL_GAME, ADD_ON_PACK…), consoles, was/now cents, discount, picture, matched `game_id`, `seen_at` |
 | 32 | PlayStation popularity | `ps_store_offers.store_rank`: position in the store's Best Selling order |
 | 33 | PlayStation catalogue | `ps_store_catalog`: every PS5/PS4 game, edition and bundle in the US store, on sale or not (same columns as `ps_store_offers` minus `game_id`); `store_rank` is the better of its PS5/PS4 Best Selling positions. Refilled nightly by `refreshPsCatalog`, ~17,000 rows |
+| 35 | RetroAchievements | `ra_games`: every RetroAchievements game with a set (id, title, `norm`, system, icon, achievement count, points; nightly). `ra_link_requests`: a member's pending motto code (username, ULID, code; 1 day) |
 | 34 | Xbox Store | `xbox_store`: Xbox Store games (US): name, `norm`, consoles (XSX/XB1/PC), regular and sale price, % off, sale end, art, `store_rank` (catalogue Most Popular, weekly), `sale_rank` (Most Popular among sales, nightly), `game_pass`, `deal_seen_at` |
 | 28 | Hunt Finder | `games.console` (PSN trophyTitlePlatform, e.g. 'PS4,PSVITA') |
 | 27 | Test friends | `users.mirror_of` (uuid → users): copy of another member's games and achievements |
