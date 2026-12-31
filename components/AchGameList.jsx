@@ -78,13 +78,14 @@ export default function AchGameList({ games, source = '/api/me/game-achievements
             </button>
             {open === g.id && (
               <div className="agl-panel">
+                <a className="agl-open agl-open-top" href={g.href}>Go to game page →</a>
                 {d === 'loading' || !d ? <p className="muted">Loading…</p> : d === 'error' ? <p className="form-error">Couldn’t load those. Try again.</p> : (
                   <>
                     {d.left.length > 0 && <><h4>Still to get · {d.left.length} · easiest first</h4><ul>{d.left.map(a => <Ach key={a.id} a={a} />)}</ul></>}
                     {/* Both lists, always: what's left, then everything you've unlocked */}
                     {d.unlocked.length > 0 && <><h4>Unlocked · {d.unlocked.length} · newest first</h4><ul>{d.unlocked.map(a => <Ach key={a.id} a={a} />)}</ul></>}
                     <GameGuide name={g.name} />
-                    <a className="agl-open" href={g.href}>Open the game page →</a>
+                    <a className="agl-open" href={g.href}>Go to game page →</a>
                   </>
                 )}
               </div>

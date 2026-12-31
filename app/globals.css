@@ -1784,3 +1784,4 @@ details[open] > summary .chev { transform: rotate(180deg); }
 }
 .sync-all { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0 0 14px; }
 .sync-all-btn { padding: 8px 18px; }
+.agl-panel .agl-open-top { display: inline-block; margin: 2px 0 10px; font-weight: 600; }
