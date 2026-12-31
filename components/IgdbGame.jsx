@@ -2,7 +2,7 @@ import GameArt from './GameArt'
 import { whereToFind } from '@/lib/series'
 
 // Game page for a game we only know from IGDB (consoles, Nintendo, retro…): info and where to find it.
-// No achievements here: those come from linked platforms (Steam, PlayStation) only.
+// No achievements here: those come from linked platforms (Steam, PlayStation, Xbox, RetroAchievements) only.
 export default function IgdbGame({ g, ps = null, xbox = null, signedIn }) {
   // A PlayStation Store match (from the nightly catalogue) replaces the plain PlayStation search link
   const links = whereToFind(g.name).filter(l => !(ps && l.id === 'playstation') && !(xbox && l.id === 'xbox'))
@@ -25,8 +25,8 @@ export default function IgdbGame({ g, ps = null, xbox = null, signedIn }) {
             {g.rating != null && <><dt>Rating</dt><dd>{g.rating}/100 on IGDB</dd></>}
           </dl>
           <p className="gp-not-owned">{signedIn
-            ? 'No achievements to show: NerdCred tracks achievements from linked Steam and PlayStation accounts.'
-            : 'Sign in and link Steam or PlayStation to track your achievements.'}</p>
+            ? 'No achievements to show: NerdCred tracks achievements from linked Steam, PlayStation, Xbox and RetroAchievements accounts.'
+            : 'Sign in and link Steam, PlayStation, Xbox or RetroAchievements to track your achievements.'}</p>
         </div>
       </section>
       {g.summary && <section className="card igdb-summary"><h3>About</h3><p>{g.summary}</p></section>}

@@ -76,7 +76,7 @@ export default async function Achievements({ searchParams }) {
           </div>
         </div>
         {games.length === 0
-          ? <p className="empty card">{show === 'completed' ? 'No 100% games yet. Sort by “Closest to 100%” to see the ones you’re nearest.' : 'No achievements yet. Link Steam or PlayStation on your Profile and sync to see them here.'}</p>
+          ? <p className="empty card">{show === 'completed' ? 'No 100% games yet. Sort by “Closest to 100%” to see the ones you’re nearest.' : 'No achievements yet. Link Steam, PlayStation, Xbox or RetroAchievements on your Profile and sync to see them here.'}</p>
           : <AchGameList games={games} />}
       </MeShell>
     )

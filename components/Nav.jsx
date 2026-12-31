@@ -1,3 +1,4 @@
+import ThemeToggle from './ThemeToggle'
 import ProfileMenu from './ProfileMenu'
 import { GamepadIcon, HomeIcon, CompassIcon, LibraryIcon, TagIcon, ChatIcon, TrophyIcon } from './Icons'
 import { MenuButton, SearchButton } from './MobileNav'
@@ -38,8 +39,11 @@ export default function Nav({ user, canSignIn, active = 'dashboard' }) {
       </div>
       <SearchBox className="desk-search" />
       <div className="mnav-right">
-        {!user && canSignIn && <a className="signin" href="/api/auth/login">Sign in</a>}
-        <ProfileMenu user={user} founding={Boolean(user?.founding)} />
+        {/* Signed out: light/dark toggle, then Sign in on the far right. Signed in: the profile menu */}
+        {user ? <ProfileMenu user={user} founding={Boolean(user?.founding)} /> : <>
+          <ThemeToggle />
+          {canSignIn && <a className="signin" href="/api/auth/login">Sign in</a>}
+        </>}
       </div>
     </nav>
   )

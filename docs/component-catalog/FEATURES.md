@@ -248,3 +248,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 ## About page (/about)
 - Short and scannable: one-line intro, then cards with a highlighted heading (accent left edge) and two or three lines each: Link your platforms (Steam, PlayStation, Xbox, RetroAchievements; GOG soon), Earn cred (rarity, top trophies, hardcore-only RetroAchievements), Find your next hunt (incl. Deals from Steam / PlayStation / Xbox), Retro Corner, Show it off, Coming next. Then the top-trophy grid and two cards: Your data and Who's behind it (with the contact email).
 - **Achievements page:** opening a game shows its achievements with a **Go to game page →** link at the top (and again at the bottom).
+- **Signed out, top bar:** a small sun / moon button switches light and dark mode (the settings menu is for members), and **Sign in** sits on the far right.
+- **Home page, Most popular deals:** the same mix as the Deals page's Popular row, so Steam, PlayStation and Xbox deals take turns (one tile per game with every store).
+- **Welcome / signed-out wording** lists today's platforms: "Achievements from" Steam, PlayStation, Xbox and RetroAchievements (+ more); link prompts say Steam, PlayStation, Xbox or RetroAchievements; the footer credits Steam, PlayStation, Xbox, RetroAchievements and IGDB.
+- **Community posting** is open to any member with a verified Steam, PlayStation, Xbox or RetroAchievements account.

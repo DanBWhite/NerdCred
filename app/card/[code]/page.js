@@ -69,7 +69,7 @@ export default async function CardPage({ params }) {
           ) : (
             <>
               <h2>{viewer ? `Add ${card.name} as a friend` : `Join ${card.name} on NerdCred`}</h2>
-              <p>Every achievement, every platform, one score. {viewer ? 'Compare cred on your friends leaderboard.' : 'Sign up free, link Steam or PlayStation, and see how your cred stacks up.'}</p>
+              <p>Every achievement, every platform, one score. {viewer ? 'Compare cred on your friends leaderboard.' : 'Sign up free, link Steam, PlayStation, Xbox or RetroAchievements, and see how your cred stacks up.'}</p>
               <div className="cta-row">
                 <a className="btn-primary" href={`/invite/${code}`} data-track="card: join">{viewer ? 'Add friend' : 'Sign up and compare with me'}</a>
                 {mine && open && <a className="btn-ghost" href="#compare">Compare with me</a>}
