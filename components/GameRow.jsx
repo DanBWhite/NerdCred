@@ -58,7 +58,7 @@ export default function GameRow({ g }) {
           ) : (
             g.complete && hasTopTrophy(g.platform)
               ? <TopTrophy platform={g.platform} size={18} label />
-              : <span className="gr-meta">{g.total > 0 ? `${g.unlocked} / ${g.total} achievements` : 'No achievements'}</span>
+              : <span className="gr-meta">{g.total > 0 ? (g.softcore != null ? `Hardcore ${g.unlocked} / ${g.total} · Softcore ${g.softcore} / ${g.total}` : `${g.unlocked} / ${g.total} achievements`) : 'No achievements'}</span>
           )}
           {pct != null && <div className="gr-pct">{pct}%</div>}
         </div>

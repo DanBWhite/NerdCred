@@ -69,7 +69,7 @@ export default function AchGameList({ games, source = '/api/me/game-achievements
                     </span>
                   ) : g.complete && hasTopTrophy(g.platform)
                     ? <TopTrophy platform={g.platform} size={18} label />
-                    : <span className="gr-meta">{g.unlocked} / {g.total} achievements</span>}
+                    : <span className="gr-meta">{g.softcore != null ? `Hardcore ${g.unlocked} / ${g.total} · Softcore ${g.softcore} / ${g.total}` : `${g.unlocked} / ${g.total} achievements`}</span>}
                   {p != null && <div className="gr-pct">{p}%</div>}
                 </div>
                 {p != null && <div className="gr-bar"><i style={{ width: `${p}%` }} /></div>}
