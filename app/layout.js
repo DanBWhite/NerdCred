@@ -14,7 +14,7 @@ export function generateMetadata() {
   }
 }
 
-const ACCENTS = ['steam', 'xbox', 'playstation', 'gog']
+const ACCENTS = ['steam', 'xbox', 'playstation', 'gog', 'retro']
 
 // Runs before the page paints so the saved theme never flashes the wrong colours.
 const themeScript = `

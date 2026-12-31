@@ -59,6 +59,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - Pack names and groups arrive with each PlayStation sync (existing members get them on their next sync).
 
 ## Accent colour
+- **RetroAchievements gold** (#f5b335) is a colour choice too, and the automatic colour turns gold when RetroAchievements is your main platform.
 - The site tints to your main platform (most achievements) unless you pick a colour in the profile menu. The choice is mirrored to an `nc_accent` cookie so every page is sent already tinted (no flicker between colours when you click around).
 
 ## Cred, levels & leaderboards
