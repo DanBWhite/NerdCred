@@ -4,7 +4,7 @@ import Footer from '@/components/Footer'
 import TrafficChart from '@/components/TrafficChart'
 import { SeenButton } from '@/components/AdminBits'
 import { currentUser } from '@/lib/users'
-import { overview, traffic, topGames, topClicks, topPages, recentErrors, alerts } from '@/lib/analytics'
+import { overview, traffic, trafficSplit, topGames, topClicks, topPages, recentErrors, alerts } from '@/lib/analytics'
 import { moderationQueue } from '@/lib/community'
 
 export const dynamic = 'force-dynamic'
@@ -16,9 +16,10 @@ export default async function Admin({ searchParams }) {
   const user = await currentUser()
   if (!user?.is_admin) notFound()
   const range = (await searchParams)?.range === 'week' ? 'week' : 'day'
-  const [o, t, games, clicks, pages, errors, a, flagged] = await Promise.all([
-    overview(), traffic(range), topGames(), topClicks(), topPages(), recentErrors(), alerts(user.id), moderationQueue(),
+  const [o, t, games, clicks, pages, errors, a, flagged, split] = await Promise.all([
+    overview(), traffic(range), topGames(), topClicks(), topPages(), recentErrors(), alerts(user.id), moderationQueue(), trafficSplit(30),
   ])
+  const RPM = 3   // rough ad money per 1,000 page views, for scale only
   const stat = (label, value, href) => <a className={`astat${href ? ' link' : ''}`} href={href || undefined}><b>{value.toLocaleString()}</b><span>{label}</span></a>
   return (
     <>
@@ -43,6 +44,25 @@ export default async function Admin({ searchParams }) {
           <div className="gp-sec-head"><h3>Visitors <span>bars = unique visitors · line = page views</span></h3>
             <div className="sorts"><a className={`chip${range === 'day' ? ' on' : ''}`} href="/admin">Daily</a><a className={`chip${range === 'week' ? ' on' : ''}`} href="/admin?range=week">Weekly</a></div></div>
           <TrafficChart data={t} range={range} />
+        </section>
+
+        {/* You vs everyone else: your own use is a stand-in for one engaged member */}
+        <section className="card">
+          <div className="gp-sec-head"><h3>You vs everyone else <span>page views, last 30 days</span></h3></div>
+          <div className="astats split-stats">
+            {stat('Your page views', split.my.views)}{stat('Days you used it', split.my.activeDays)}{stat('Your views per active day', split.my.perActiveDay)}
+            {stat('Everyone else: page views', split.others.views)}{stat('Everyone else: visitor-days', split.others.visitorDays)}{stat('Their views per visit', split.others.perVisitorDay)}
+          </div>
+          <p className="muted small">
+            If every member used NerdCred like you do ({split.my.perActiveDay} views on a day you use it), 100 daily members would make about {(split.my.perActiveDay * 100).toLocaleString()} page views a day,
+            roughly ${Math.round(split.my.perActiveDay * 100 * 30 / 1000 * RPM).toLocaleString()} a month from ads at ~${RPM} per 1,000 views. &ldquo;You&rdquo; = admin and test accounts, plus any browser ever signed in as one.
+          </p>
+          <table className="split-table">
+            <thead><tr><th>Day</th><th>You</th><th>Everyone else</th><th>Their visitors</th></tr></thead>
+            <tbody>{[...split.days].reverse().filter(r => r.myViews || r.otherViews).slice(0, 14).map(r => (
+              <tr key={String(r.day)}><td>{new Date(r.day).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</td><td>{r.myViews}</td><td>{r.otherViews}</td><td>{r.otherVisitors}</td></tr>
+            ))}</tbody>
+          </table>
         </section>
 
         <div className="admin-grid">
