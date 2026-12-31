@@ -1745,3 +1745,7 @@ details[open] > summary .chev { transform: rotate(180deg); }
   border: 1px solid var(--accent); color: inherit; text-decoration: none; font-size: 13px; }
 .gp-retro-sale:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
 .gp-retro-sale .disc { font-style: normal; font-weight: 700; color: var(--accent); }
+
+/* Game page: every console it came out on */
+.gp-consoles { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }
+.gp-consoles .chip { font-size: 12px; padding: 2px 9px; cursor: default; }

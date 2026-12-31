@@ -22,6 +22,7 @@ import { currentUser } from '@/lib/users'
 import { authConfigured } from '@/lib/session'
 import { gamePage } from '@/lib/gamepage'
 import { psCatalogFor } from '@/lib/psDeals'
+import { releasedOn } from '@/lib/releasedOn'
 import { xboxFor } from '@/lib/xboxStore'
 
 export const dynamic = 'force-dynamic'
@@ -63,6 +64,10 @@ export default async function GamePage({ params }) {
   const g = await gamePage(platform, decodeURIComponent(id), user?.id)
   if (!g) notFound()
   const p = g.progress
+  // Every console it came out on (IGDB, saved a week); never blocks the page for long
+  const consoles = await Promise.race([
+    releasedOn(g).catch(() => []), new Promise(r => setTimeout(() => r([]), 2500)),
+  ])
   const wished = user && !g.owned ? await isWished(user.id, g.platform, g.externalId) : false
   // Own it on PlayStation (say) but not on Steam? Offer the Steam version for the wish list
   let steamAlt = null
@@ -110,6 +115,12 @@ export default async function GamePage({ params }) {
               </a>
             )}
             {g.genres.length > 0 && <div className="gp-genres">{g.genres.slice(0, 5).map(x => <span key={x}>{x}</span>)}</div>}
+            {consoles.length > 0 && (
+              <div className="gp-consoles" aria-label="Released on">
+                <span className="muted small">Released on</span>
+                {consoles.map(c => <span key={c} className="chip">{c}</span>)}
+              </div>
+            )}
             {p ? (
               <div className="gp-progress">
                 <div className="gp-nums">

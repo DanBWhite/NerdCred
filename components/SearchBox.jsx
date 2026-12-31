@@ -69,7 +69,7 @@ export default function SearchBox({ className = '', autoFocus = false, onEscape 
                 </span>
                 {(r.price || r.ps || r.xbox) && (() => {
                   const p = r.price || r.ps || r.xbox   // no Steam price → the PlayStation Store's, then the Xbox Store's
-                  return <span className="price">{p.discount ? <span className="disc">-{p.discount}%</span> : null}<b>{p.text}</b>{!r.price && <small className="sr-store">{p === r.ps ? 'PS Store' : 'Xbox Store'}</small>}</span>
+                  return <span className="price">{p.discount ? <span className="disc">-{p.discount}%</span> : null}<b>{p.text}</b></span>
                 })()}
               </a>
             </li>
