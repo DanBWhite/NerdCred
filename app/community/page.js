@@ -8,7 +8,7 @@ import { authConfigured } from '@/lib/session'
 import { listThreads, openGameBoards, posterStatus, GAME_BOARD_MIN_PLAYERS } from '@/lib/community'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Community · NerdCred', description: 'The NerdCred hunting board: talk achievements, share tips and find your next hunt.' }
+export const metadata = { title: 'Community · NerdCred', description: 'The NerdCred hunting board: talk achievements, share tips and find your next hunt.', alternates: { canonical: '/community' } }
 
 export default async function Community() {
   const user = await currentUser()

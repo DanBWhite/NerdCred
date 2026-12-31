@@ -1,37 +1,17 @@
 import { redirect } from 'next/navigation'
 import MeShell from '@/components/MeShell'
 import DevicePicker from '@/components/DevicePicker'
-import GameArt from '@/components/GameArt'
-import Rail from '@/components/Rail'
+import PickRail from '@/components/PickRail'
+import SystemTiers from '@/components/SystemTiers'
 import { currentUser } from '@/lib/users'
 import { DEVICES, myDevices, deviceRecommendations } from '@/lib/retro'
 import { chipName, BRANDS } from '@/lib/devices'
 import { GamepadIcon, StarIcon, TagIcon } from '@/components/Icons'
 import { mcTone } from '@/lib/format'
-import { steamArt } from '@/lib/art'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Retro Corner · NerdCred' }
+export const metadata = { title: 'Retro Corner · NerdCred', robots: { index: false } }
 
-
-// A scrolling row of up to 10 game tiles (same tiles as Explore)
-function PickRail({ title, subtitle, items, extra }) {
-  if (!items?.length) return null
-  return (
-    <Rail title={title} subtitle={subtitle}>
-      {items.map((g, i) => (
-        <a className="capsule" key={`${g.name}-${i}`} href={g.href}>
-          <GameArt sources={[g.appid && steamArt(g.appid).capsule, g.art].filter(Boolean)} alt={g.name} className="capsule-img" />
-          {extra?.(g)}
-          <div className="capsule-info">
-            <div className="capsule-name">{g.name}</div>
-            <div className="capsule-meta">{g.label}</div>
-          </div>
-        </a>
-      ))}
-    </Rail>
-  )
-}
 
 export default async function Retro({ searchParams }) {
   const user = await currentUser()
@@ -51,7 +31,7 @@ export default async function Retro({ searchParams }) {
             <li><StarIcon size={18} />See which of your games run great</li>
             <li><TagIcon size={18} />Find new games that work on it</li>
           </ul>
-          <p className="muted small">Steam Deck ratings from Valve. Android handhelds use player reports from <a href="https://www.emuready.com" target="_blank" rel="noopener noreferrer">EmuReady</a>, pooled across handhelds with the same chip. Beta.</p>
+          <p className="muted small"><a href="/handhelds">Browse every handheld →</a> Steam Deck ratings from Valve. Android handhelds use player reports from <a href="https://www.emuready.com" target="_blank" rel="noopener noreferrer">EmuReady</a>, pooled across handhelds with the same chip. Beta.</p>
         </section>
         <section className="card">
           <h3>Your devices</h3>
@@ -86,23 +66,7 @@ export default async function Retro({ searchParams }) {
                 items={recs.rows.retro} extra={g => <span className="capsule-rank">{g.achievements} 🏆</span>} />
             )}
             {/* Which classic systems this handheld can emulate, from its chip (no API needed) */}
-            {recs?.systems?.some(s => s.support) && (
-              <section className="card retro-systems">
-                <h3>Classic systems on your {pick.name}</h3>
-                {[['great', 'Works great', 'Every game with achievements for these systems should play well.'],
-                  ['should', 'Should run', 'Usually runs, but it depends on the game: check player reports before you start.']].map(([k, label, note]) => {
-                  const list = recs.systems.filter(s => s.support === k)
-                  return list.length > 0 && (
-                    <div key={k} className="retro-sys-group">
-                      <span className={`flabel sys-${k}`}>{label}</span>
-                      <div className="retro-sys-chips">{list.map(s => <span key={s.console} className="chip">{s.console} <i>{s.games.toLocaleString()}</i></span>)}</div>
-                      <p className="muted small">{note}</p>
-                    </div>
-                  )
-                })}
-                <p className="muted small">Based on how much power each system takes to emulate and your device's chip. Numbers are games with a RetroAchievements set.</p>
-              </section>
-            )}
+            <SystemTiers systems={recs?.systems} title={`Classic systems on your ${pick.name}`} />
             <p className="muted small">{recs?.source === 'valve' ? 'Steam Deck Verified games, rated by Valve.' : <>PC games rated Perfect or Great on handhelds with the same chip as your device, by players on <a href="https://www.emuready.com" target="_blank" rel="noopener noreferrer">EmuReady</a>.</>}</p>
           </>
         )}

@@ -11,7 +11,11 @@ import PlatformLogo from '@/components/PlatformLogo'
 import DealFilters from '@/components/DealFilters'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Deals · NerdCred', description: 'Games on sale right now: biggest discounts, popular games and critics’ picks, with filters by price, discount, score and genre.' }
+export const metadata = {
+  title: 'Game Deals Today: Steam, PlayStation & Xbox Sales · NerdCred',
+  description: 'Games on sale right now on Steam, the PlayStation Store and the Xbox Store: biggest discounts, popular games, Game Pass and critics’ picks, with filters by price, discount, score and genre.',
+  alternates: { canonical: '/deals' },
+}
 
 const OFF = [[0, 'Any'], [25, '25%+'], [50, '50%+'], [75, '75%+'], [90, '90%+']]
 const SCORE = [[0, 'Any'], [70, '70+'], [80, '80+'], [90, '90+']]

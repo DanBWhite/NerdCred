@@ -1785,3 +1785,12 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .sync-all { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0 0 14px; }
 .sync-all-btn { padding: 8px 18px; }
 .agl-panel .agl-open-top { display: inline-block; margin: 2px 0 10px; font-weight: 600; }
+
+/* SEO landing pages: platform links, handheld pages */
+.hunt-plat-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0 0; font-size: 14px; }
+.handheld-page { max-width: 1100px; margin: 0 auto; padding: 16px; }
+.handheld-page .retro-hero p { max-width: 760px; color: var(--muted); }
+.handheld-cta { text-align: center; }
+.handheld-cta .btn-primary { display: inline-flex; margin-top: 6px; }
+.handhelds .handheld-brand { margin: 10px 0; }
+.handhelds .handheld-brand ul { columns: 2; }

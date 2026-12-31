@@ -126,3 +126,12 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 
 ## `/about` — `app/about/page.js`
 - Rewritten as scannable cards (`.about-cards` / `.about-card`) with today's platforms; top-trophy grid; Your data and Who's behind it cards; CTA button.
+
+## `/hunt/[platform]` — `app/hunt/[platform]/page.js` (new)
+- Public landing page per platform (`HUNT_PAGES` in lib/hunt.js: ps5, ps4, ps3, vita, steam, xbox). `huntList` easiest first, any difficulty, 100 games; HuntList for filters; ItemList JSON-LD; links to the other platforms.
+
+## `/handhelds` and `/handhelds/[device]` — `app/handhelds/` (new)
+- Index of every device by brand; per-device page from `deviceRecommendations(null, key)` (no personal data): SystemTiers, PickRails (popular, trending, critics, RetroAchievements), breadcrumb JSON-LD, sign-in CTA to Retro Corner.
+
+## `robots.txt` and `sitemap.xml` — `app/robots.js`, `app/sitemap.js` (new)
+- See FEATURES → Search engines.
