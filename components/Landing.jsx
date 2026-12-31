@@ -15,8 +15,8 @@ export default function Landing({ data, canSignIn, signedIn = false, mode = 'hom
 
   // Most popular deals: right after Trending games for signed-out visitors, lower down for members
   const dealsRail = deals.length > 0 && (
-        <Rail title="Most popular deals" subtitle={<>Popular games on sale right now · <a href="/deals">See all deals →</a></>}>
-          {deals.map(d => <DealCard key={d.appid} d={d} track="explore deal" />)}
+        <Rail title="Most popular deals" subtitle={<>Popular games on sale on Steam, PlayStation and Xbox · <a href="/deals">See all deals →</a></>}>
+          {deals.map(d => <DealCard key={d.key || d.appid} d={d} track="explore deal" />)}
         </Rail>
       )
 
@@ -31,7 +31,7 @@ export default function Landing({ data, canSignIn, signedIn = false, mode = 'hom
         <div className="hero-x-inner">
           <div className="eyebrow">Achievement hunters, assemble</div>
           <h1>Every achievement.<br />Every platform.<br /><span>One score.</span></h1>
-          <p>Link Steam or PlayStation and NerdCred turns every unlock into cred — rarer achievements are worth more. Climb the leaderboard and see what to chase next.</p>
+          <p>Link Steam, PlayStation, Xbox or RetroAchievements and NerdCred turns every unlock into cred — rarer achievements are worth more. Climb the leaderboard and see what to chase next.</p>
           <div className="hero-actions">
             <a className="btn-primary" href={cta}>{signedIn ? 'Go to my dashboard' : 'Sign in free'}</a>
             {hunters.length > 0
@@ -223,7 +223,7 @@ export default function Landing({ data, canSignIn, signedIn = false, mode = 'hom
         <section className="final-cta">
           <h2>Your trophies deserve an audience.</h2>
           <a className="btn-primary" href={cta}>Sign in free</a>
-          <p>Xbox, GOG and more platforms are on the way.</p>
+          <p>GOG and more platforms are on the way.</p>
         </section>
       )}
     </div>

@@ -3,7 +3,7 @@ import { userFromRequest } from '@/lib/users'
 
 const REASONS = {
   signin: 'Sign in first.',
-  link: 'Link Steam or PlayStation to join the conversation.',
+  link: 'Link Steam, PlayStation, Xbox or RetroAchievements to join the conversation.',
   rules: 'Please confirm you’re 13+ and accept the community rules first.',
 }
 

@@ -13,7 +13,7 @@ const SAMPLE = {
   ],
 }
 
-const PLATFORMS = [['steam', '#c7d5e0', 'Steam'], ['playstation', '#0070d1', 'PlayStation'], ['xbox', '#107c10', 'Xbox'], ['gog', '#a855f7', 'GOG']]
+const PLATFORMS = [['steam', '#c7d5e0', 'Steam'], ['playstation', '#0070d1', 'PlayStation'], ['xbox', '#107c10', 'Xbox'], ['retro', '#f5b335', 'RetroAchievements']]
 
 const TILES = [
   [TrophyIcon, 'Your cred card'],
@@ -30,8 +30,8 @@ export default function WelcomeHero({ canSignIn }) {
     <section className="welcome">
       <div className="welcome-copy">
         <h1>All your games.<br /><span>One score.</span></h1>
-        <p>Steam, PlayStation, Xbox and more, in one place.</p>
-        <a className="btn-primary welcome-cta" href={href} data-track="welcome: link">Link Steam or PlayStation</a>
+        <p>Steam, PlayStation, Xbox and RetroAchievements, in one place.</p>
+        <a className="btn-primary welcome-cta" href={href} data-track="welcome: link">Link a platform</a>
         <a className="welcome-browse" href="/explore">or just browse games →</a>
         <ul className="welcome-tiles">
           {TILES.map(([Icon, label, link]) => <li key={label}>{link
