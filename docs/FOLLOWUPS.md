@@ -93,5 +93,10 @@ Suggestions from the cleanup PR that would change behaviour, so they weren't mad
 ## Wish list (Dec 29 2026)
 - **Shareable wish list for gift ideas:** a public link to your wish list (like the card link), so friends and family can see what you want and where it's cheapest right now. Opt-in, with a "Share my wish list" switch; private by default. Show each game's best current price across Steam / PlayStation / Xbox and a buy link; maybe a link preview picture like the card. Needs PlayStation and Xbox hearts first (wish list is Steam-only today).
 
+## Physical game deals and affiliates (Dec 31 2026)
+- **Best Buy (you):** free official developer API (developer.bestbuy.com): new physical games for PS5, PS4, Xbox, Switch with sale and regular prices. Make a free account, save the key as SecureString `/nerdcred/bestbuy-api-key`, then Deals gets physical deals (a disc icon on the tile). Affiliate commission is a separate application to Best Buy's affiliate program.
+- **Walmart (you):** apply to the Walmart affiliate program (via Impact). Its product API is for approved affiliates, so physical Walmart deals wait on approval.
+- **Amazon (you):** apply to Amazon Associates. Its product price API only opens after a few qualifying sales, so start with plain affiliate links, then add prices.
+
 ## Retro game prices (Dec 31 2026)
 - **eBay prices on retro game pages (chosen):** show "from $X on eBay", the cheapest current Buy It Now listing for the title + system, using eBay's free Browse API (5,000 calls/day; active listings only, no sold prices). Needs: a free eBay Developers Program account, production access for the Buy APIs (eBay approves it), and the app's client ID and secret saved in Parameter Store (SecureString). Cache each game's price in our database for a day. PriceCharting (about $49/month) was passed over for now.
