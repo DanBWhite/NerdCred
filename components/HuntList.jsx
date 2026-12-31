@@ -5,7 +5,7 @@ import TopTrophy from './TopTrophy'
 
 // Easy platinums list with its own Platform / Sort / Show drop-downs. Changing one fetches just this list
 // (/api/hunt) and updates the address, without reloading the page.
-export default function HuntList({ initial, platform: p0, sort: s0, difficulty: d0, hideDone: h0, signedIn, platforms, sorts, difficulties }) {
+export default function HuntList({ initial, platform: p0, sort: s0, difficulty: d0, hideDone: h0, signedIn, platforms, devices = [], sorts, difficulties }) {
   const [games, setGames] = useState(initial)
   const [f, setF] = useState({ platform: p0, sort: s0, difficulty: d0, hide: h0 ? 'done' : '' })
   const [loading, setLoading] = useState(false)
@@ -19,17 +19,20 @@ export default function HuntList({ initial, platform: p0, sort: s0, difficulty: 
       window.history.replaceState(null, '', `/hunt${qs.toString() ? `?${qs}` : ''}#platinums`)
     } finally { setLoading(false) }
   }
-  const select = (key, label, options) => (
+  // `extra`: options under a divider (your handhelds on Platform); no divider when there are none
+  const select = (key, label, options, extra = []) => (
     <label>{label}
       <select value={f[key]} onChange={e => change(key, e.target.value)} disabled={loading}>
         {options.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+        {extra.length > 0 && <option disabled value="">──────────</option>}
+        {extra.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
       </select>
     </label>
   )
   return (
     <>
       <div className="filter-selects">
-        {select('platform', 'Platform', platforms)}
+        {select('platform', 'Platform', platforms, devices)}
         {select('difficulty', 'Difficulty', difficulties)}
         {select('sort', 'Sort', sorts)}
         {signedIn && select('hide', 'Show', [['', 'All games'], ['done', 'Hide ones I finished']])}

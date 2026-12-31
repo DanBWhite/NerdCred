@@ -118,8 +118,8 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 ## `/game/retro/<id>`
 - **Key features:** any RetroAchievements game with a set (`ensureRetroGame` saves it and reads its list weekly): system, achievements with rarity, your progress; "Play it with RetroAchievements" card instead of Where to buy; no wish-list heart.
 
-## App icon and manifest — `app/icon.svg`, `app/apple-icon.png`, `app/manifest.js`
-- Next.js serves these automatically: `/icon.svg` (tab icon), `/apple-icon.png` (iOS home screen) and `/manifest.webmanifest` (name NerdCred, standalone, dark theme, icons `/icon-192.png` and `/icon-512.png` from `public/`).
+## App icon and manifest — `app/icon.png`, `app/apple-icon.png`, `app/manifest.js`
+- Next.js serves these automatically: `/icon.png` (tab icon), `/apple-icon.png` (iOS home screen) and `/manifest.webmanifest` (name NerdCred, standalone, dark theme, icons `/icon-192.png` and `/icon-512.png` from `public/`).
 
 ## `/retro` — Retro Corner (system tiers)
 - Below the rails, **Classic systems on your <device>**: Works great / Should run chips per RetroAchievements system with game counts, from `systemsFor` (lib/retro.js, lib/emuTiers.js). The Earn RetroAchievements row is topped up from great systems.
