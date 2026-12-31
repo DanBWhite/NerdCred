@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { raProfile, linkRaAccount, startRetroSync, codeOnOwnWall } from '@/lib/retroAchievements'
+import { raProfile, linkRaAccount, startRetroSync } from '@/lib/retroAchievements'
 import { userFromRequest } from '@/lib/users'
 import { query } from '@/lib/db'
 
@@ -21,10 +21,8 @@ export async function POST(request) {
     return NextResponse.json({ error: 'Couldn’t reach RetroAchievements right now. Try again in a minute.' }, { status: 424 })
   }
   if (!profile || profile.ulid !== req.ulid) return NextResponse.json({ error: 'That RetroAchievements account has changed. Start again.' }, { status: 409 })
-  // The code in their motto, or (if their account can't set a motto) in a comment they posted on their own profile wall
-  const proved = profile.motto.toUpperCase().includes(req.code) || await codeOnOwnWall(profile, req.code)
-  if (!proved) {
-    return NextResponse.json({ verified: false, error: `We can’t see ${req.code} in your motto or on your profile wall yet. Save it on RetroAchievements, then try again.` })
+  if (!profile.motto.toUpperCase().includes(req.code)) {
+    return NextResponse.json({ verified: false, error: `We can’t see ${req.code} in your motto yet. Save it on RetroAchievements, then try again.` })
   }
   const linked = await linkRaAccount(user.id, profile)
   if (linked.error) return NextResponse.json({ error: linked.error }, { status: 409 })

@@ -71,9 +71,8 @@ export default function RetroLinkFlow() {
             {info.code} <span>{copied ? '✓ Copied' : 'Copy'}</span>
           </button>
           <ol className="psn-how">
-            <li>On retroachievements.org, open <b>Settings → Profile</b> and paste the code into <b>User Motto</b>, then save.</li>
-            <li><b>No motto box?</b> Some accounts can’t set one yet. Instead, open your own profile page and post the code as a
-              comment on your <b>wall</b>.</li>
+            <li>On retroachievements.org, open <b>Settings → Profile</b> and paste the code into <b>User Motto</b>, then save.
+              Don’t see it? Deal with any account warning first (like a password reset), then reload Settings.</li>
             <li>Come back and tap <b>Check</b>. You can remove the code afterwards.</li>
           </ol>
           <button type="button" className="btn-primary" onClick={verify} disabled={busy}>{busy ? 'Checking…' : 'Check'}</button>
