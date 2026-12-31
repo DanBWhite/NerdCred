@@ -2,6 +2,7 @@ import SyncButton from '@/components/SyncButton'
 import { steamConfigured } from '@/lib/steam'
 import { psnConfigured } from '@/lib/psn'
 import { xboxConfigured } from '@/lib/xbox'
+import { raConfigured, raUserUrl } from '@/lib/retroAchievements'
 
 const PLATFORMS = [
   { id: 'steam', name: 'Steam', color: '#66c0f4' },
@@ -16,7 +17,8 @@ const day = d => (d ? new Date(d).toLocaleString('en-US', { month: 'short', day:
 // `platforms` comes from myPlatforms(userId), loaded by the page
 // `first`: the member has nothing linked, so this shows right under their card as a "get started" block,
 // with the platforms they can link now ahead of the "coming soon" ones
-const canLinkNow = id => (id === 'steam' && steamConfigured()) || (id === 'playstation' && psnConfigured()) || (id === 'xbox' && xboxConfigured())
+const canLinkNow = id => (id === 'steam' && steamConfigured()) || (id === 'playstation' && psnConfigured()) || (id === 'xbox' && xboxConfigured()) || (id === 'retro' && raConfigured())
+const connectHref = id => (id === 'playstation' ? '/link/playstation' : id === 'retro' ? '/link/retro' : `/api/link/${id}`)
 
 export default function PlatformsSection({ platforms = [], first = false }) {
   const linked = Object.fromEntries(platforms.map(p => [p.platform, p]))
@@ -60,7 +62,9 @@ export default function PlatformsSection({ platforms = [], first = false }) {
                               </>
                             : pl.id === 'xbox'
                               ? <a href={`https://www.xbox.com/play/user/${encodeURIComponent(l.name || '')}`} target="_blank" rel="noopener">Gamertag: {l.name}</a>
-                              : l.accountId}
+                              : pl.id === 'retro'
+                                ? <a href={raUserUrl(l.name || '')} target="_blank" rel="noopener">RetroAchievements: {l.name}</a>
+                                : l.accountId}
                       </div>
                     </div>
                   </div>
@@ -69,11 +73,11 @@ export default function PlatformsSection({ platforms = [], first = false }) {
                     <div><b>{l.games.toLocaleString()}</b><span>games</span></div>
                     <div><b>{day(l.lastSynced)}</b><span>last synced</span></div>
                   </div>
-                  {['steam', 'playstation', 'xbox'].includes(pl.id) &&
+                  {['steam', 'playstation', 'xbox', 'retro'].includes(pl.id) &&
                     <SyncButton platform={pl.id} initialStatus={l.syncStatus} initialMessage={l.syncMessage} />}
                 </>
               ) : canLink ? (
-                <a className="btn-primary plat-connect" href={pl.id === 'playstation' ? '/link/playstation' : `/api/link/${pl.id}`} aria-label={`Connect ${pl.name}`}>Connect</a>
+                <a className="btn-primary plat-connect" href={connectHref(pl.id)} aria-label={`Connect ${pl.name}`}>Connect</a>
               ) : (
                 <span className="soon-label">Coming soon</span>
               )}

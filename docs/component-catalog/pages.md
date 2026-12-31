@@ -104,3 +104,10 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 ## `/card/[code]/opengraph-image` — `app/card/[code]/opengraph-image.js` (new)
 - **Key features:** the link-preview picture for a member's card (1200×630 PNG, built per request with `next/og`): neon trophy badge + wordmark, name, level/title, rank, Nerd Cred, top-trophy count, games at 100%, verified platforms, nerdcred.app. Private or unknown → generic picture. The root layout's `metadataBase` (from `SITE_URL`) makes its address absolute (https://nerdcred.app/…), so Discord and X can fetch it.
 - **Queries:** `cardFor({code})`, `rankFor(userId)`, `cardPreviewExtras(userId)` in `lib/card.js` (`linked_accounts` verified, `user_game_progress` completions by platform → `topTrophyFor`).
+
+## `/link/retro` — `app/link/retro/page.js` (new)
+- **Key features:** Connect RetroAchievements (`RetroLinkFlow`): username, then a code in your profile motto. "Not switched on yet" without `RA_API_KEY`.
+- **API:** `POST /api/link/retro/start` (`raProfile`, saves `ra_link_requests`), `POST /api/link/retro/verify` (checks the motto, `linkRaAccount`, `startRetroSync`); `/api/sync/retro` (Sync button).
+
+## `/game/retro/<id>`
+- **Key features:** any RetroAchievements game with a set (`ensureRetroGame` saves it and reads its list weekly): system, achievements with rarity, your progress; "Play it with RetroAchievements" card instead of Where to buy; no wish-list heart.

@@ -80,6 +80,11 @@ export default async function Retro({ searchParams }) {
                 <PickRail title={`Best critic scores · works on your ${pick.name}`} subtitle="Highest critic scores, games you don't have yet"
                   items={recs.rows.critics} extra={g => <span className={`mc capsule-rank ${mcTone(g.critic)}`}>{g.critic}</span>} />
               </>}
+            {/* Only classics with a RetroAchievements set, so every pick here can earn achievements */}
+            {recs?.rows?.retro?.length > 0 && (
+              <PickRail title={`Earn RetroAchievements on your ${pick.name}`} subtitle="Classics rated great on it that have an achievement set"
+                items={recs.rows.retro} extra={g => <span className="capsule-rank">{g.achievements} 🏆</span>} />
+            )}
             <p className="muted small">{recs?.source === 'valve' ? 'Steam Deck Verified games, rated by Valve.' : <>PC games rated Perfect or Great on handhelds with the same chip as your device, by players on <a href="https://www.emuready.com" target="_blank" rel="noopener noreferrer">EmuReady</a>.</>}</p>
           </>
         )}

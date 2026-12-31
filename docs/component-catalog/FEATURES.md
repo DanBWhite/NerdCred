@@ -15,7 +15,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Steam**: link via Steam sign-in; full library, achievements and global rarity. Nightly refresh.
 - **PlayStation** (out of Beta, Dec 2026): enter your PSN name and tap **Link now**: trophies show straight away as **unverified** (they don't count toward cred, leaderboards or community posting). To count them, put a `NERD-XXXXXX` code in "About me" and tap Check, now or later from Platforms. Verifying claims the account back from anyone who linked it unverified (their link and its trophies are removed); a verified account can't be linked by anyone else. Needs NerdCred's own PSN token (`/nerdcred/psn-npsso`, renew ~every 2 months).
 - **Xbox**: tap **Connect Xbox** (Platforms), sign in with your own Xbox account on OpenXBL's "Sign in with Xbox" page, and you're sent back linked. Games, achievements, each achievement's rarity (% of players) and your progress per game come in, Xbox 360 games included; the Achievements page shows Gamerscore and Mythics. **Limit:** OpenXBL allows about 150 requests an hour shared by all members, so a sync only re-reads games with new unlocks (or not read for 30 days), most recently played first; a big first sync carries on by itself an hour later (and the nightly refresh) until done. No top trophy for Xbox (Microsoft has Mythics). Your Xbox key is stored encrypted. **Admin setup:** an OpenXBL app (xbl.io) whose callback is `https://nerdcred.app/api/auth/xbox/callback`, its public key saved as `/nerdcred/openxbl-public-key` (plain String); without it Xbox shows "Coming soon".
-- **Coming soon:** GOG, RetroAchievements. (Apple was dropped: Game Center has no web API, only inside apps on the device. Google Play Games is the same: per-game only, nothing a website can read.)
+- **Coming soon:** GOG. (Apple was dropped: Game Center has no web API, only inside apps on the device. Google Play Games is the same: per-game only, nothing a website can read.)
 - **Rules:** we only ever look up data for people who linked their own account (Steam terms §2).
 
 ## Your pages
@@ -40,6 +40,15 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - Filter by platform (shown once you have 2+ linked), by progress (all, in progress, 100%). Sorted by **recently played** by default, then most played, closest to 100%, A–Z.
 - **Platinums**: only appears with PlayStation picked. Lists games where you earned the platinum trophy; those cards wear a 🏆 Platinum badge. Trophy types arrive with each PlayStation sync (existing members get them on their next sync).
 - **Mythics**: only appears with Xbox picked. Xbox Mythics come at 100%, so this shows completed Xbox games.
+
+## RetroAchievements
+- **What it is:** achievements for classic games played on emulators (retroachievements.org). Read through RetroAchievements' official Web API with NerdCred's own key (`/nerdcred/retroachievements-api-key`); without the key it shows "Coming soon".
+- **Linking (/link/retro):** type your RetroAchievements username, then prove it's yours by pasting a short code (NERD-XXXXXX) into your RetroAchievements **profile motto** and tapping Check (the code lasts a day; remove it afterwards). There's no "Sign in with RetroAchievements", and nothing is read until the account is verified. One NerdCred member per RetroAchievements account.
+- **Syncing:** every game you've played that has achievements: unlocks (hardcore date if you have it, else softcore), rarity % (earned ÷ players), badges, and your points and masteries. Up to 150 game lists per sync (most recent first, unchanged games skipped); the rest load on the next one. Sync button on Profile and the dashboard; re-synced nightly with the other platforms.
+- **Catalogue:** every game that has an achievement set, on every system, saved nightly (subsets and test sets left out). It's how the site lists classics: only games you can actually earn achievements in.
+  - **Search** shows classics with sets (labelled with the system and "RetroAchievements"), and drops the plain IGDB result for the same game.
+  - **Game pages** (`/game/retro/<id>`) work for any game with a set, not just ones members played: achievements with rarity, your progress, and "Play it with RetroAchievements" in place of Where to buy (no wish-list heart).
+  - **Retro Corner** adds "Earn RetroAchievements on your <device>": classics rated great on that handheld that have a set (only those).
 
 ## PlayStation sync
 - One game failing (timeout, PlayStation rate limit, hidden title) no longer stops the whole sync: the other games finish, and the status says how many couldn't be read ("will retry on the next sync"). Rate limits and server hiccups are retried twice (4s, 8s) first.

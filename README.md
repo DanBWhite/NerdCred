@@ -88,6 +88,7 @@ The data stack creates a monthly budget for this AWS account (default **$25**, p
 | Parameter | Turns on |
 |---|---|
 | `/nerdcred/steam-api-key` | Steam linking and syncing |
+| `/nerdcred/retroachievements-api-key` | RetroAchievements linking, syncing and the classics catalogue. The Web API key from retroachievements.org → Settings → Applications. Free |
 | `/nerdcred/openxbl-public-key` | Xbox linking. The public key of NerdCred's OpenXBL app (xbl.io); plain String, not secret. The app's callback is `https://nerdcred.app/api/auth/xbox/callback` and it uses a free Azure app registration made through xbl.io. Free tier: ~150 requests/hour |
 | `/nerdcred/openxbl-app-key` | Optional. The owner's personal OpenXBL API key (SecureString), used only for manual tests; the site doesn't read it |
 | `/nerdcred/psn-npsso` | PlayStation linking. The NPSSO token of a separate NerdCred PlayStation account; renew about every 2 months |

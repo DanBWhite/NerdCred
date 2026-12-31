@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { startSteamSync, steamConfigured } from '@/lib/steam'
 import { startPlayStationSync, psnConfigured } from '@/lib/psn'
 import { startXboxSync, xboxConfigured } from '@/lib/xbox'
+import { startRetroSync, raConfigured } from '@/lib/retroAchievements'
 import { userFromRequest } from '@/lib/users'
 import { query } from '@/lib/db'
 
@@ -11,6 +12,7 @@ const PLATFORMS = {
   steam: { start: startSteamSync, configured: steamConfigured, name: 'Steam' },
   playstation: { start: startPlayStationSync, configured: psnConfigured, name: 'PlayStation' },
   xbox: { start: startXboxSync, configured: xboxConfigured, name: 'Xbox' },
+  retro: { start: startRetroSync, configured: raConfigured, name: 'RetroAchievements' },
 }
 
 async function status(userId, platform) {
