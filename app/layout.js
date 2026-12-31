@@ -9,8 +9,10 @@ import { siteUrl } from '@/lib/session'
 export function generateMetadata() {
   return {
     metadataBase: new URL(siteUrl()),
-    title: 'NerdCred',
-    description: 'Every achievement, every platform, one score. Track your games and compete with friends.',
+    title: 'NerdCred: Achievement & Trophy Tracker for Steam, PlayStation, Xbox and RetroAchievements',
+    description: 'Track every achievement and trophy from Steam, PlayStation, Xbox and RetroAchievements in one place. Find easy platinums, games on sale and what runs on your handheld, and earn cred.',
+    alternates: { canonical: '/' },
+    openGraph: { siteName: 'NerdCred', type: 'website', images: [{ url: '/icon-512.png', width: 512, height: 512 }] },
   }
 }
 

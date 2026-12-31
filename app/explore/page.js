@@ -11,7 +11,11 @@ import { authConfigured } from '@/lib/session'
 import { TrophyIcon } from '@/components/Icons'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Explore · NerdCred' }
+export const metadata = {
+  title: 'Explore Games: Trending, Rare Achievements & Top Hunters · NerdCred',
+  description: 'Trending games, the rarest achievements people are chasing, and top hunters across Steam, PlayStation, Xbox and RetroAchievements.',
+  alternates: { canonical: '/explore' },
+}
 
 // Explore = discovery. Your own score lives on My cred (/); here: picks for you, then what the world is playing.
 export default async function Explore() {

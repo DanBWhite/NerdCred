@@ -11,7 +11,11 @@ import { recommendationsFor } from '@/lib/recommend'
 import { StarIcon, TrophyIcon, LibraryIcon } from '@/components/Icons'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Hunters · NerdCred', description: 'Find your next easy platinum: games ranked by how many players earned the top trophy, by platform.' }
+export const metadata = {
+  title: 'Easiest Platinums & 100% Games to Hunt · NerdCred',
+  description: 'Find your next easy platinum: PlayStation, Steam and Xbox games ranked by how many players earned the platinum or finished them, with 100% difficulty scores.',
+  alternates: { canonical: '/hunt' },
+}
 
 // Hunt Finder: a plain list (not a grid) of games by how many players earned the platinum / finished them
 export default async function HuntFinder({ searchParams }) {
@@ -46,6 +50,7 @@ export default async function HuntFinder({ searchParams }) {
           <div className="hunt-plats-head">
             <h3>Platinums to chase</h3>
             <p>Easy ones first: pick a difficulty (the 1-10 hexagon from game pages), then sort by most earned or most popular. On Steam the top trophy is the rarest achievement.</p>
+            <p className="hunt-plat-links">Easiest by platform: <a href="/hunt/ps5">PS5</a> · <a href="/hunt/ps4">PS4</a> · <a href="/hunt/ps3">PS3</a> · <a href="/hunt/vita">Vita</a> · <a href="/hunt/steam">Steam</a> · <a href="/hunt/xbox">Xbox</a></p>
           </div>
           {/* Filters reload only this list, not the page */}
           <HuntList initial={games} platform={platform} sort={sort} difficulty={difficulty} hideDone={hideDone} signedIn={Boolean(user)}

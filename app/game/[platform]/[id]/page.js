@@ -26,6 +26,8 @@ import { releasedOn } from '@/lib/releasedOn'
 import { myDevices } from '@/lib/retro'
 import { systemSupport, SUPPORT_LABEL } from '@/lib/emuTiers'
 import { xboxFor } from '@/lib/xboxStore'
+import { gameMetadata, gameJsonLd } from '@/lib/seo'
+import { siteUrl } from '@/lib/session'
 
 export const dynamic = 'force-dynamic'
 
@@ -34,7 +36,13 @@ export async function generateMetadata({ params }) {
   const g = platform === 'igdb'
     ? (igdbConfigured() ? await igdbGame(id).catch(() => null) : null)
     : await gamePage(platform, decodeURIComponent(id), null).catch(() => null)
-  return { title: g ? `${g.name} · NerdCred` : 'Game · NerdCred' }
+  if (!g) return { title: 'Game · NerdCred' }
+  if (platform === 'igdb') {
+    // Games known only from IGDB: their own page, but a short description from IGDB's data
+    const desc = `${g.name}${g.platforms?.length ? ` on ${g.platforms.slice(0, 4).join(', ')}` : ''}: where to find it, series and details on NerdCred.`
+    return { title: `${g.name} · NerdCred`, description: desc, alternates: { canonical: `/game/igdb/${id}` } }
+  }
+  return gameMetadata(g)
 }
 
 // Game page: breadcrumb → header (art, progress) → where to buy (collapsible) → your achievements.
@@ -65,6 +73,7 @@ export default async function GamePage({ params }) {
   }
   const g = await gamePage(platform, decodeURIComponent(id), user?.id)
   if (!g) notFound()
+  const ld = gameJsonLd(g, siteUrl())
   const p = g.progress
   // Every console it came out on (IGDB, saved a week); never blocks the page for long
   const consoles = await Promise.race([
@@ -98,6 +107,7 @@ export default async function GamePage({ params }) {
       <Nav user={user} canSignIn={authConfigured()} active={g.owned ? 'library' : 'explore'} />
       <div className="with-rail">
       <main className="game-page">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
         <nav className="crumbs" aria-label="Breadcrumb">
           {crumbs.map(([label, href]) => <span key={href}><a href={href}>{label}</a><i>›</i></span>)}
           <b aria-current="page">{g.name}</b>
