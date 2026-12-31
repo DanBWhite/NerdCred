@@ -7,11 +7,10 @@ import json, os, boto3
 REGION = os.environ.get('AWS_REGION', 'us-east-1')
 POOL_STACK = os.environ.get('DATA_STACK', 'nerdcred-data')
 HERE = os.path.dirname(os.path.abspath(__file__))
-import base64
-ICON_PNG = open(os.path.join(HERE, '..', 'app', 'icon.png'), 'rb').read()
-# Favicons must be SVG or ICO: wrap the PNG in a tiny SVG
-ICON_SVG = ('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">'
-            f'<image width="512" height="512" href="data:image/png;base64,{base64.b64encode(ICON_PNG).decode()}"/></svg>').encode()
+import struct
+ICON_PNG = open(os.path.join(HERE, '..', 'public', 'icon-192.png'), 'rb').read()
+# Favicons must be SVG or ICO, and Cognito's SVG check refuses embedded images: wrap the PNG in a one-image .ico
+ICON_ICO = struct.pack('<HHH', 0, 1, 1) + struct.pack('<BBBBHHII', 192, 192, 0, 0, 1, 32, len(ICON_PNG), 22) + ICON_PNG
 
 BG, PANEL, LINE, ACCENT, ACCENT_HI, INK, TEXT, MUTED = '07090fff', '0d1120ff', '2a3145ff', '2bd4ffff', '7fe6ffff', '05070eff', 'e6e9f2ff', 'a3abc0ff'
 
@@ -41,12 +40,13 @@ def style(s):
     cc['focusState']['darkMode'] = {'borderColor': ACCENT}
     cc['optionControls']['darkMode']['selected'] = {'backgroundColor': ACCENT, 'foregroundColor': INK}
     cc['divider']['darkMode'] = {'borderColor': LINE}
+    c['favicon'] = {'enabledTypes': ['ICO']}
     return s
 
 
 ASSETS = [
     {'Category': 'FORM_LOGO', 'ColorMode': 'DARK', 'Extension': 'PNG', 'Bytes': ICON_PNG},
-    {'Category': 'FAVICON_SVG', 'ColorMode': 'DARK', 'Extension': 'SVG', 'Bytes': ICON_SVG},
+    {'Category': 'FAVICON_ICO', 'ColorMode': 'DARK', 'Extension': 'ICO', 'Bytes': ICON_ICO},
 ]
 
 
