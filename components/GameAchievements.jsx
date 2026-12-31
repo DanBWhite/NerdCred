@@ -1,4 +1,5 @@
 'use client'
+import HardcoreMark from './HardcoreMark'
 
 import { useEffect, useState } from 'react'
 import GameArt from './GameArt'
@@ -45,8 +46,9 @@ function AchList({ list }) {
           <li key={`${a.name}-${i}`} className={`${a.unlocked ? '' : 'locked'}${openId === a.id ? ' open' : ''}`}>
             {a.icon ? <GameArt sources={[a.icon]} alt="" className="ach-icon" /> : <div className="ach-icon art-fallback" />}
             <div className="ga-main">
-              <b>{a.name}</b>
+              <b>{a.name}{a.hardcore && <HardcoreMark />}</b>
               {a.description && <span>{a.description}</span>}
+              {a.softcoreAt && <span className="sc-note">Unlocked in softcore {day(a.softcoreAt)} · earn it in hardcore to count</span>}
             </div>
             <div className="ga-side">
               <b>+{a.cred}</b>

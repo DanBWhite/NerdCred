@@ -1734,3 +1734,8 @@ details[open] > summary .chev { transform: rotate(180deg); }
 
 /* Hunters: the jump tiles land with the section's heading just below the sticky top bar */
 .hunt [id] { scroll-margin-top: 84px; }
+
+/* RetroAchievements: hardcore flame on unlocks, softcore note */
+.hc-mark { display: inline-flex; vertical-align: -2px; margin-left: 6px; color: #f5b335; filter: drop-shadow(0 0 3px rgba(245,179,53,.55)); }
+:root[data-theme="light"] .hc-mark { color: #a86b00; filter: none; }
+.sc-note { display: block; font-size: 12px; color: var(--muted); font-style: italic; margin-top: 2px; }
