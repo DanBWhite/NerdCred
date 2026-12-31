@@ -123,3 +123,6 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 
 ## `/retro` — Retro Corner (system tiers)
 - Below the rails, **Classic systems on your <device>**: Works great / Should run chips per RetroAchievements system with game counts, from `systemsFor` (lib/retro.js, lib/emuTiers.js). The Earn RetroAchievements row is topped up from great systems.
+
+## `/about` — `app/about/page.js`
+- Rewritten as scannable cards (`.about-cards` / `.about-card`) with today's platforms; top-trophy grid; Your data and Who's behind it cards; CTA button.

@@ -130,7 +130,11 @@ export default async function GamePage({ params }) {
             {p ? (
               <div className="gp-progress">
                 <div className="gp-nums">
-                  <div><b>{p.unlocked}/{p.total}</b><span>achievements</span></div>
+                  {g.platform === 'retro' ? <>
+                    {/* RetroAchievements: hardcore (counts toward cred) and softcore (every unlock, any mode) */}
+                    <div><b>{p.unlocked}/{p.total}</b><span>hardcore</span></div>
+                    <div><b>{p.unlocked + g.achievements.filter(a => a.softcoreAt).length}/{p.total}</b><span>softcore</span></div>
+                  </> : <div><b>{p.unlocked}/{p.total}</b><span>achievements</span></div>}
                   <div><b>{Math.round(p.pct * 100)}%</b><span>complete</span></div>
                   <div><b>{p.earned.toLocaleString()}</b><span>cred earned</span></div>
                   <div><b className="accent">+{p.left.toLocaleString()}</b><span>cred left</span></div>
