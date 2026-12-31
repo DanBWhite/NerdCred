@@ -45,6 +45,8 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 
 - **Released on** pills under the genres: every console the game came out on (`releasedOn`, waits at most 2.5 s, else hidden).
 
+- Retro pages, signed in: "Works great / Should run on your <device>" chips for each of your handhelds (`systemSupport`).
+
 ## `/deals` — `app/deals/page.js` (new)
 - **Key features:** games on sale from Steam, the PlayStation Store and the Xbox Store (Nintendo and GOG shown as "soon"), one tile per game. Top filters: Platform bubbles, then a **Filters** button (`DealFilters`) that opens a pop-up with Console, Price (stacks), Difficulty, Game Pass, Discount, Critic score, Genre and Sort, with the picks as removable pills beside it. The old "All deals → Filters" panel and sort chips are gone. Without filters: rows for **Biggest discounts**, **Popular games on sale** (Steam most-played + NerdCred members' games and wish lists) and **Critics' picks** (Metacritic 80+). Then **All deals** with sorts (biggest discount, most popular, best rated, lowest price) and filters (discount %, price, critic score, genre) as plain links, so filtered views can be shared. Cards show art, % off, old/new price, Metacritic, genres, and a ♡ wish list button when signed in. Linked from the nav (tag icon) and the phone menu.
 - **Queries:** `dealsPage(filters)` in `lib/deals.js` → `steam_store` (+ `wishlist`, `user_games` for popularity), `ps_store_offers`, `xbox_store`; your `wishlist` for hearts.
@@ -118,3 +120,6 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 
 ## App icon and manifest — `app/icon.svg`, `app/apple-icon.png`, `app/manifest.js`
 - Next.js serves these automatically: `/icon.svg` (tab icon), `/apple-icon.png` (iOS home screen) and `/manifest.webmanifest` (name NerdCred, standalone, dark theme, icons `/icon-192.png` and `/icon-512.png` from `public/`).
+
+## `/retro` — Retro Corner (system tiers)
+- Below the rails, **Classic systems on your <device>**: Works great / Should run chips per RetroAchievements system with game counts, from `systemsFor` (lib/retro.js, lib/emuTiers.js). The Earn RetroAchievements row is topped up from great systems.

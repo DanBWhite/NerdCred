@@ -1749,3 +1749,14 @@ details[open] > summary .chev { transform: rotate(180deg); }
 /* Game page: every console it came out on */
 .gp-consoles { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }
 .gp-consoles .chip { font-size: 12px; padding: 2px 9px; cursor: default; }
+/* Retro Corner: classic systems a handheld can emulate */
+.retro-sys-group { margin: 10px 0; }
+.retro-sys-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; }
+.retro-sys-chips .chip { cursor: default; font-size: 13px; }
+.retro-sys-chips .chip i { font-style: normal; opacity: .6; margin-left: 4px; font-size: 12px; }
+.flabel.sys-great, .chip.sys-great { color: #3ddc84; }
+.flabel.sys-should, .chip.sys-should { color: #f5b335; }
+[data-theme="light"] .flabel.sys-great, [data-theme="light"] .chip.sys-great { color: #13804a; }
+[data-theme="light"] .flabel.sys-should, [data-theme="light"] .chip.sys-should { color: #a86b00; }
+.gp-on-devices { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.gp-on-devices .chip { cursor: default; font-size: 12px; }

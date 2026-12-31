@@ -82,8 +82,26 @@ export default async function Retro({ searchParams }) {
               </>}
             {/* Only classics with a RetroAchievements set, so every pick here can earn achievements */}
             {recs?.rows?.retro?.length > 0 && (
-              <PickRail title={`Earn RetroAchievements on your ${pick.name}`} subtitle="Classics rated great on it that have an achievement set"
+              <PickRail title={`Earn RetroAchievements on your ${pick.name}`} subtitle="Classics that run great on it and have an achievement set: player-rated first, then from systems it handles easily"
                 items={recs.rows.retro} extra={g => <span className="capsule-rank">{g.achievements} 🏆</span>} />
+            )}
+            {/* Which classic systems this handheld can emulate, from its chip (no API needed) */}
+            {recs?.systems?.some(s => s.support) && (
+              <section className="card retro-systems">
+                <h3>Classic systems on your {pick.name}</h3>
+                {[['great', 'Works great', 'Every game with achievements for these systems should play well.'],
+                  ['should', 'Should run', 'Usually runs, but it depends on the game: check player reports before you start.']].map(([k, label, note]) => {
+                  const list = recs.systems.filter(s => s.support === k)
+                  return list.length > 0 && (
+                    <div key={k} className="retro-sys-group">
+                      <span className={`flabel sys-${k}`}>{label}</span>
+                      <div className="retro-sys-chips">{list.map(s => <span key={s.console} className="chip">{s.console} <i>{s.games.toLocaleString()}</i></span>)}</div>
+                      <p className="muted small">{note}</p>
+                    </div>
+                  )
+                })}
+                <p className="muted small">Based on how much power each system takes to emulate and your device's chip. Numbers are games with a RetroAchievements set.</p>
+              </section>
             )}
             <p className="muted small">{recs?.source === 'valve' ? 'Steam Deck Verified games, rated by Valve.' : <>PC games rated Perfect or Great on handhelds with the same chip as your device, by players on <a href="https://www.emuready.com" target="_blank" rel="noopener noreferrer">EmuReady</a>.</>}</p>
           </>
