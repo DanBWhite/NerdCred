@@ -124,10 +124,33 @@ export default async function GamePage({ params }) {
         {g.platform === 'retro' ? (
           // Retro games aren't sold in a store: point to the game on RetroAchievements (sets, leaderboards, how to play)
           <section className="card gp-buy gp-retro">
-            <h3>Play it with RetroAchievements</h3>
-            <p className="muted">Achievements for this classic come from RetroAchievements. Play it on a supported emulator signed in to
-              your RetroAchievements account, then sync here.</p>
-            <a className="btn-ghost" href={g.stores[0].url} target="_blank" rel="noopener noreferrer" data-track="store: RetroAchievements">Open on RetroAchievements ↗</a>
+            <h3>Where to get it</h3>
+            {g.buy?.digital?.length > 0 && (
+              <>
+                <p className="muted small">Official versions and collections on today’s stores</p>
+                <ul className="stores">
+                  {g.buy.digital.map(s => (
+                    <li key={`${s.store}:${s.title || ''}`}>
+                      <span className="st-name">{s.store}{s.kind === 'collection' ? <small className="muted"> · {s.title} (may include this game)</small> : s.consoles?.length ? <small className="muted"> · {s.consoles.join(' · ')}</small> : null}{s.gamePass ? <em className="st-pass">Game Pass</em> : null}</span>
+                      <span className="st-price">{s.price?.discount ? <em className="disc">-{s.price.discount}%</em> : null} {s.price?.now}</span>
+                      <a className="st-go" data-track={`store: ${s.store}`} href={s.url} target="_blank" rel="noopener noreferrer sponsored">View →</a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <p className="muted small">Physical copies</p>
+            <ul className="stores">
+              {g.buy?.physical?.map(s => (
+                <li key={s.store}>
+                  <span className="st-name">{s.store}{s.note ? <small className="muted"> · {s.note}</small> : null}</span>
+                  <span className="st-price">Search</span>
+                  <a className="st-go" data-track={`store: ${s.store}`} href={s.url} target="_blank" rel="noopener noreferrer sponsored">Search →</a>
+                </li>
+              ))}
+            </ul>
+            <p className="muted small">Achievements for this classic come from RetroAchievements: play it on a supported emulator signed in to your
+              RetroAchievements account, then sync here. <a href={g.stores[0].url} target="_blank" rel="noopener noreferrer" data-track="store: RetroAchievements">Open on RetroAchievements ↗</a></p>
           </section>
         ) : (
           <details className="card gp-buy" id="sale">
