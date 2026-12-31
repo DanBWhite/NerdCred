@@ -46,6 +46,22 @@ export default function AchSummary({ s, platformName }) {
       </section>
     )
   }
+  if (s.platform === 'retro' && s.retro) {
+    const r = s.retro
+    return (
+      <section className="ach-summary">
+        <div className="as-top">
+          <div className="as-cell"><div className="as-big">{r.points != null ? n(r.points) : '–'}</div><div className="as-label">Hardcore points</div></div>
+          <div className="as-cell"><div className="as-big">{n(s.achievements)}</div><div className="as-label">Hardcore achievements</div></div>
+          <div className="as-cell"><div className="as-big">{n(r.mastered ?? s.completions)}</div><div className="as-label">Mastered</div></div>
+        </div>
+        <div className="as-foot">
+          {n(s.cred)} NerdCred from RetroAchievements (hardcore only)
+          {(r.softcore > 0 || r.softPoints > 0) && <> · Softcore: {n(r.softcore)} unlocks{r.softPoints ? `, ${n(r.softPoints)} points` : ''}{r.completed ? `, ${n(r.completed)} completed` : ''} (don’t count)</>}
+        </div>
+      </section>
+    )
+  }
   if (s.platform) {
     return (
       <section className="ach-summary">

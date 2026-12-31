@@ -4,6 +4,7 @@ import { hasTopTrophy } from '@/lib/topTrophy'
 
 import { useState } from 'react'
 import GameArt from './GameArt'
+import HardcoreMark from './HardcoreMark'
 import { Cup, TROPHY_COLORS } from './GameRow'
 import { Guide } from './GameAchievements'
 import GameGuide from './GameGuide'
@@ -18,8 +19,9 @@ function Ach({ a }) {
       onClick={!a.unlocked && a.id ? e => { if (!e.target.closest('.agl-guide')) setGuide(g => !g) } : undefined}>
       {a.icon ? <GameArt sources={[a.icon]} alt="" className="agl-icon" /> : <div className="agl-icon art-fallback" />}
       <div className="agl-main">
-        <b>{a.name}{a.dlc && <span className="dlc-tag">DLC</span>}</b>
+        <b>{a.name}{a.hardcore && <HardcoreMark />}{a.dlc && <span className="dlc-tag">DLC</span>}</b>
         {a.description && <span>{a.description}</span>}
+        {a.softcoreAt && <span className="sc-note">Unlocked in softcore · earn it in hardcore to count</span>}
       </div>
       <div className="agl-side">
         <span className="agl-cred">+{a.cred}</span>
