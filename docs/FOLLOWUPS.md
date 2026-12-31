@@ -15,10 +15,9 @@ Next up once NerdCred is making money or getting popular. No new spending until 
 - **AI-powered recommendations** (deferred 2026-12-18). Use an LLM to suggest what to play or chase next from a member's library, franchises and play style. For now, recommendations come from database queries only (see `lib/dashboard.js` → recommendations).
 
 ## Deals: more stores
-Deals launched Steam-only (Dec 2026). To add:
-- **PlayStation**: live (Dec 2026) from the PlayStation Store's own deals list, read nightly logged out (your decision: PlatPrices' free key is non-commercial only and Indie is $19/month). If Sony changes the endpoint or the persisted-query hash, the nightly log will show "PlayStation Store deals: 0 (…)". Next: sale badges in Platinums to chase; full DLC catalogs per game (not just discounted ones); sale end dates; other regions.
-- **Xbox**: no official price feed. Check whether IsThereAnyDeal covers the Microsoft Store (PC); otherwise wait for a clean source.
-- **Nintendo**: no official feed either; look for a licensed source before adding.
+Steam, PlayStation and Xbox are live (Dec 2026). Still to add or improve:
+- **PlayStation extras**: sale badges in Platinums to chase; sale end dates; other regions. If Sony changes the endpoint or the persisted-query hash, the nightly log shows "PlayStation Store deals: 0 (…)".
+- **Nintendo**: no official feed; look for a licensed source before adding.
 - **GOG**: covered by IsThereAnyDeal (free key). Also gives **all-time lows** for every PC store, for an "All-time low" row on Deals.
 
 ## Ads (waiting on you)
@@ -30,7 +29,7 @@ Slots are built: desktop right rail + footer, phones one in-page box + footer. O
 5. Never click your own ads.
 
 ## Store prices & affiliates
-- **IGDB search switch**: done (key saved 2026-12-20). Rotate the client secret once (it was pasted in chat): Twitch console → New Secret → update `/nerdcred/igdb-client-secret` → redeploy.
+- **Rotate the IGDB client secret (you)**: it was pasted in chat once. Twitch console → New Secret → update `/nerdcred/igdb-client-secret` → redeploy.
 - **Migrate game metadata from Steam to IGDB**: mostly done (search, game info for members' games, For you, franchises, Trending). Still on Steam on purpose: achievements, prices/deals, Metacritic (Steam's copy of it), "Can you get these?" (Steam's global unlock %), and the Multiplayer / Single-player / Indie rows (they show Steam prices). Could move those three rows to IGDB game modes once the query is checked against live data.
 - **Explore: critic scores beyond Steam** (optional): OpenCritic's official API (small free tier) for PlayStation/Xbox/Nintendo exclusives. Metacritic has no API and its terms forbid scraping.
 - **IGDB partnership before affiliates** (waiting on you): before turning on affiliate links, email partner@igdb.com (from hello@nerdcred.app) describing NerdCred and the affiliate links; wait for their OK; keep the "IGDB.com" credit visible.
@@ -38,29 +37,27 @@ Slots are built: desktop right rail + footer, phones one in-page box + footer. O
 - **IsThereAnyDeal prices** (needs a free API key → save as SecureString `/nerdcred/itad-api-key`). Adds prices across ~30 stores and the historical low, for a real "% off vs market" on the game page. Today only Steam's own price and sale % are shown.
 
 ## Platforms
-- **RetroAchievements** (shown as "coming soon" since 2026-12-19): fan-made achievements for classic consoles (NES, SNES, N64, Game Boy, DS, Sega, PlayStation 1/2 and more), earned through emulators like RetroArch. Free public API at retroachievements.org: members link by RetroAchievements username plus their personal Web API key, or we use our own key with their username (check RA's API terms first). Unique angle, since modern Nintendo (Switch, Switch 2) has no achievements at all.
-- **Xbox**: live through OpenXBL (Dec 2026). If more members join than ~150 requests/hour covers, OpenXBL's paid tier is $35 per 3 months for 5,000/hour (no spending until NerdCred is popular). Longer term, Microsoft's official Xbox sign-in needs enrolment in an Xbox developer program.
-- GOG
-- **PlayStation token**: saved 2026-12-19. Renew about every 2 months. The NerdCred PSN account must have finished its PlayStation Network setup (Online ID, terms), or lookups fail with "Needs to upgrade for PSN access".
-- PlayStation: out of Beta (Dec 2026). Still worth considering a friend-request based verify as an alternative to the About me code.
-- **IGDB** (needs a free Twitch developer key → SecureString `/nerdcred/igdb-client-id` + `/nerdcred/igdb-client-secret`): add as a search provider in `lib/search.js` (all platforms, incl. PlayStation games nobody has synced) and use it for complete series lists. Before launch: credit "IGDB.com" on the site, and because of affiliate links apply for IGDB's free commercial partnership.
+Live: Steam, PlayStation, Xbox, RetroAchievements (Dec 2026). Apple Game Center, Google Play Games and Epic are off the list: none lets a website read a player's achievements.
+- **GOG** (shows "Coming soon"): no official API; only GOG Galaxy's private sign-in, which sends people to a GOG page, so members would copy a code from the address bar back to NerdCred. Parked until someone can test with a GOG Galaxy account.
+- **Xbox**: if more members join than ~150 requests/hour covers, OpenXBL's paid tier is $35 per 3 months for 5,000/hour (no spending until NerdCred is popular). Longer term, Microsoft's official Xbox sign-in needs enrolment in an Xbox developer program.
+- **PlayStation token**: renew about every 2 months (saved 2026-12-19). The NerdCred PSN account must have finished its PlayStation Network setup, or lookups fail with "Needs to upgrade for PSN access".
+- **PlayStation verify**: consider a friend-request based verify as an alternative to the About me code.
 
 ## Product
 - **Member tips** for achievements: members write tips, others upvote, good tips earn cred. Long-term guide content of our own (like TrueAchievements).
 - **YouTube API key** (needs action): Google Cloud console → new project → enable "YouTube Data API v3" → Credentials → API key (restrict it to that API) → save as SecureString `/nerdcred/youtube-api-key` → redeploy.
 - Books and movies categories (the nav already shows them as "soon")
 - Franchise creds: earn a badge for finishing a whole series (series are detected by name today; IGDB would make them exact)
-- Shareable cred cards (image for social posts)
 - Discord bot
 - Marketing plan from the research session (communities, share loops, 30-day plan)
 
 ## Housekeeping
 - Legal review of the privacy policy
-- Check for an orphaned EBS volume / Cognito pools from the first failed data-stack attempt
+- Delete the orphaned 10 GB EBS volume `vol-0d13c971c6c7a2d55` (unattached, tagged nerdcred-db-data, from the first failed data-stack attempt; the live database is on `vol-0f61a76cd23f611df`), and check for leftover Cognito pools
 - Remove the legacy sample-data routes `/api/recommendations` and `/api/trending` and `lib/data.js` once nothing uses them
 
 ## Test friend "Rayden" (Dec 2026)
-- The code is live (migration 27, `users.mirror_of`). Still to do when the owner is ready: create a Cognito user for Rayden with the owner's email plus "+rayden" (Cognito emails a temporary password; nothing stored by us), add a `users` row with that `cognito_sub`, display name Rayden and `mirror_of` = the admin's id, then run `refreshMirrorsOf(admin id)` once. Then test friends, Compare with me and the public profile.
+- The code is live and Rayden's `users` row exists (mirroring the admin). Still to do when the owner is ready: create a Cognito user for Rayden with the owner's email plus "+rayden" (Cognito emails a temporary password; nothing stored by us), put its `cognito_sub` on Rayden's row, then test friends, Compare with me and the public profile.
 
 ## Code review (Dec 2026)
 Suggestions from the cleanup PR that would change behaviour, so they weren't made there:
@@ -77,7 +74,7 @@ Suggestions from the cleanup PR that would change behaviour, so they weren't mad
 - **To do (owner):** email Exophase and PlayStationTrophies.org asking for permission or a data feed (drafts written Dec 24). No scraping without a yes.
 
 ## Creator outreach (Dec 2026)
-- **After the new platforms are added (you):** send the creator messages. The list of 50 trophy hunters on X (profile, tier, a personal opening line, the full message, Status) is in the "NerdCred creator outreach" sheet among your artifacts. First change the card's display name from "admin", link your other platforms, then send by hand from your own X account, a few a day. Only PlatinumBro lists a business email. Check the Notes column (brand risk, possible competitors).
+- **Send the creator messages (you):** the platforms are in and your name is Nerd Prime, so this is ready. The list of 50 trophy hunters on X (profile, tier, a personal opening line, the full message, Status) is in the "NerdCred creator outreach" sheet among your artifacts. Send by hand from your own X account, a few a day. Only PlatinumBro lists a business email. Check the Notes column (brand risk, possible competitors).
 
 ## PlayStation catalogue (Dec 2026)
 - PlayStation-only games that IGDB doesn't return can't be searched yet: search could add catalogue names as results (they'd need a page: an IGDB lookup by name, or a simple store-only page).
@@ -91,7 +88,6 @@ Suggestions from the cleanup PR that would change behaviour, so they weren't mad
 - Wish-list hearts are still Steam only.
 
 ## Logo (Dec 2026)
-- Badge symbol: the neon trophy was picked (Dec 28): header, share picture and browser-tab icon (app/icon.svg, neon blue; the tab icon can't follow each member's colour).
 - Seasonal "Cred": keep "Nerd" fixed and dress "Cred" for big releases (inspired by the game, never its real logo), with the plain neon version as the default.
 
 ## Wish list (Dec 29 2026)
