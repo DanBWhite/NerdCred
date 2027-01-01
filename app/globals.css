@@ -1835,8 +1835,8 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .gp-gallery { padding: 12px; }
 .gal-strip { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: thin; }
 .gal-thumb { flex: 0 0 auto; scroll-snap-align: start; padding: 0; border: 0; background: none; border-radius: 10px; overflow: hidden; cursor: zoom-in; }
-.gal-thumb img { display: block; height: 180px; width: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; transition: transform .15s; }
-.gal-thumb:hover img { transform: scale(1.03); }
+.gal-thumb img { display: block; height: 180px; width: auto; max-width: none; object-fit: contain; border-radius: 10px; background: #000; transition: transform .15s; }   /* whole picture, its own shape: no crop */
+.gal-thumb:hover img { filter: brightness(1.1); }
 @media (max-width: 720px) { .gal-thumb img { height: 140px; } }
 .gal-dialog { padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 92vh; overflow: visible; }
 .gal-dialog::backdrop { background: rgba(0, 0, 0, .88); }
