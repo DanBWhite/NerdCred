@@ -3,7 +3,7 @@ import { whereToFind } from '@/lib/series'
 
 // Game page for a game we only know from IGDB (consoles, Nintendo, retro…): info and where to find it.
 // No achievements here: those come from linked platforms (Steam, PlayStation, Xbox, RetroAchievements) only.
-export default function IgdbGame({ g, ps = null, xbox = null, signedIn }) {
+export default function IgdbGame({ g, ps = null, xbox = null, signedIn, gallery = null }) {
   // A PlayStation Store match (from the nightly catalogue) replaces the plain PlayStation search link
   const links = whereToFind(g.name).filter(l => !(ps && l.id === 'playstation') && !(xbox && l.id === 'xbox'))
   return (
@@ -30,6 +30,7 @@ export default function IgdbGame({ g, ps = null, xbox = null, signedIn }) {
         </div>
       </section>
       {g.summary && <section className="card igdb-summary"><h3>About</h3><p>{g.summary}</p></section>}
+      {gallery}
       <section className="card igdb-where">
         <h3>Where to find it</h3>
         {(ps || xbox) && (
