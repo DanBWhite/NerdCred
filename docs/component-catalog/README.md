@@ -24,7 +24,7 @@ systemd timer (nightly) ─▶ POST /api/jobs/steam-refresh ─▶ lib/jobs.js
 
 ## Glossary
 - **Cred**: points per unlock. `10 + round((100 − global %) × 0.9)` per achievement (global % defaults to 50 when unknown), plus **100** per game at 100%.
-- **Level**: `floor(sqrt(cred / 40)) + 1`. Titles: Newbie 1–4, Apprentice 5–9, Adept 10–14, Loremaster 15–19, Expert 20–24, Arch-Nerd 25–29, Grand Nerd 30–39, Mythic Nerd 40+.
+- **Level**: `floor(sqrt(cred / 40)) + 1`. Titles (all end in Nerd): Newbie Nerd 1–4, Apprentice Nerd 5–9, Adept Nerd 10–14, Loremaster Nerd 15–19, Expert Nerd 20–24, Arch Nerd 25–29, Grand Nerd 30–39, Mythic Nerd 40+.
 - **Member**: a signed-in user (`users.cognito_sub IS NOT NULL`). Only members appear on boards.
 - **Founding Hunter**: first 100 members (`FOUNDING_LIMIT`).
 - **Global boards** unlock at 50 members (`MEMBERS_FOR_GLOBAL_BOARD`).
