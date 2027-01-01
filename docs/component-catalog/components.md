@@ -72,7 +72,7 @@ Styles for all of these live in `app/globals.css`, grouped by `/* ==== Section =
 | **DevicePicker** (new) | client | Checklist grouped by brand (scrolls when long). Your handhelds as chips (× removes) plus a compact "+ Add a device" drop-down checklist (pick several) | `/api/me/devices` | /retro |
 | **WelcomeHero** | server | Signed-out first screen: headline, one sign-in button, sample `CredCard`, six tiles ("Where do you rank?" links to the leaderboard, "Trending games" to the Trending games row) and an "Achievements from" platform-logo strip | — | / (signed out) |
 | **TopTrophy** (new) | A platform's top trophy (Platinum, Full Steam, Good Old Glory, Epic Legend, Pixel Perfect; none for Xbox): the slim metal `Cup` in that platform's colour, optional name | `lib/topTrophy.js` |
-| **MiniSection** | client | A My cred section: title, optional count, `first` (2 items) always shown, **Show more** / **Show less** (with a 16 px chevron that flips) reveals `rest` (items 3-10), then **See more →** link | — |
+| **MiniSection** | client | A My cred section: title, optional count, `first` (4 items, 2 across on desktop; phones hide items 3-4 until opened, with a phone-only Show more when there is no `rest`, via `firstCount`) always shown, **Show more** / **Show less** (with a 16 px chevron that flips) reveals `rest` (items 5-10), then **See more →** link | — |
 | **UnlockRows** (new) | server | `UnlockRows` (your or friends' recent unlocks), `SaleRows` (wish-list sales), `PickRows` (Next up picks) as game rows | — |
 | **HuntList** (new) | client | Hunters' Easy platinums: Platform / Sort / Show drop-downs that fetch `/api/hunt` and swap the list in place; rows with rank, art, tags, %, your progress or top-trophy badge, platinum outline when finished | `/api/hunt` |
 
@@ -87,3 +87,9 @@ Styles for all of these live in `app/globals.css`, grouped by `/* ==== Section =
 
 ### GameArt: square list thumbnails (`gr-img`)
 - Prefer a tall cover (Steam library capsule); if only a wide banner exists it is shown whole and centred (`.gr-img.shape-landscape { object-fit: contain }`), not cropped to its middle. Used by Hunt, Games, Achievements and other list rows.
+
+### Platforms (desktop)
+- Tiles in one equal-width row (`grid-auto-flow: column`), flex columns with Sync now pinned to the bottom; the name is in `.nm` so it can end in … while the Beta badge stays whole; the detail line clamps at 2 lines.
+
+### SearchBox (desktop)
+- `.desk-search .search-results`: `right: 0; left: auto; width: max(100%, min(50vw, 760px))`.

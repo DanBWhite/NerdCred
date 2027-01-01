@@ -152,6 +152,9 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - Search covers every platform through **IGDB**: PlayStation, Xbox, Nintendo, PC and retro. Results show their platforms and year; a game sold on PlayStation or Xbox also shows its consoles (PS5 / PS4 / XSX / XB1) and "Game Pass" when it's included, and, when there's no Steam price, the **PlayStation Store** or **Xbox Store** price (labelled). Games that are on Steam open the full Steam page (achievements, prices); others open an info page with developer, series, modes, release date and **where to find it** (PlayStation Store, Xbox, Nintendo); when IGDB lists PS5 or PS4 and the game is in the PlayStation catalogue, the PlayStation Store link becomes a row with its consoles, price and View button. Achievements come from linked Steam, PlayStation and Xbox accounts.
 
 ## Look and feel
+- **One page width on desktop:** every app page (My cred, Explore, Games, Achievements, Platforms, Wish list, Friends, Community, Retro Corner, Hunt, Free games, handhelds, game pages, Deals) is at most 1280 px wide with 48 px each side, matching Home. Text pages (About, Privacy, Handhelds guide) keep a narrower reading column. Phones unchanged.
+- **Your platforms on desktop:** one row of equal tiles filling the card, all the same height; long names or messages end in "…"; Sync now sits full-width at the bottom of each tile.
+- **Search on desktop:** the results list keeps its right edge on the search box and opens wider to the left (about half the screen, up to 760 px).
 - Game art everywhere is **square** with small rounded corners and **no borders or boxes**, like the PlayStation Store: Explore and home rows, deals, dashboard picks, challenges and the game page header. Names and prices sit under the art. On phones, rows show two big tiles per screen with 16px gaps. Square crops use Steam's tall cover art (or PlayStation's square icon), so nothing gets squashed.
 
 ## Explore, About, Privacy
@@ -180,7 +183,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - Shown on your cred card ("⚡ Day One Hunter ×N"): the number of games where you unlocked an achievement in the first 7 days after release (Steam release date). Recognition only; it doesn't change cred.
 
 ## My cred: drop-downs (mini pages)
-- The old "Today" box is gone. Below your card and platforms, My cred is a stack of sections; each shows **2 items**, **Show more** opens up to 10 in place, then **See more** goes to its full page: **Next up for you** (count; closest to 100% covers "knock this out tonight") → Hunters, **Latest unlocks** → Achievements (recent unlocks), **On sale from your wish list** → Deals, **Franchise creds** (count) → Hunters, **Friends just earned** (last 14 days) → Friends.
+- The old "Today" box is gone. Below your card and platforms, My cred is a stack of sections; each shows **4 items, 2 across on desktop** (**2 on phones**), **Show more** opens up to 10 in place, then **See more** goes to its full page: **Next up for you** (count; closest to 100% covers "knock this out tonight") → Hunters, **Latest unlocks** → Achievements (recent unlocks), **On sale from your wish list** → Deals, **Franchise creds** (count) → Hunters, **Friends just earned** (last 14 days) → Friends.
 
 ## Achievements page controls
 - One view: your games with achievements (tap one to see **still to get** and **unlocked**, both listed with counts). Filters: a centred row of **platform icons** (All / each linked platform, when you've linked 2+), then **Show** and **Sort** drop-downs centred right below. The Games page uses the same layout (Show adds Platinums with PlayStation picked, Mythics with Xbox; switching platform drops those back to All).

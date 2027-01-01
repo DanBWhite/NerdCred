@@ -56,12 +56,12 @@ export default async function Home({ searchParams }) {
           <div className="stack">
             <ScoreHero profile={data.profile} user={user} card={card} cardUrl={`${siteUrl()}/card/${data.inviteCode}`} />
             <Platforms platforms={data.platforms} lastSynced={data.lastSynced} signedIn />
-            {/* Each section shows 2; "Show more" opens up to 10 in place, then "See more" goes to the full page */}
+            {/* Each section shows 4 on desktop (2 across) and 2 on phones; "Show more" opens up to 10 in place, then "See more" goes to the full page */}
             {(() => {
               const picks = data.recommendations.flatMap(g => g.items)
               const split = (list, Rows, extra = {}) => list.length
-                ? { first: <Rows items={list.slice(0, 2)} {...extra} />, rest: list.length > 2 ? <Rows items={list.slice(2, 10)} {...extra} /> : null }
-                : { first: null, rest: null }
+                ? { first: <Rows items={list.slice(0, 4)} {...extra} />, rest: list.length > 4 ? <Rows items={list.slice(4, 10)} {...extra} /> : null, firstCount: Math.min(list.length, 4) }
+                : { first: null, rest: null, firstCount: 0 }
               const franchise = list => <FranchiseCreds franchises={list} bare />
               return (
                 <>
@@ -72,8 +72,9 @@ export default async function Home({ searchParams }) {
                   <MiniSection title="On sale from your wish list" count={today?.sales?.length} href="/deals" track="sales"
                     {...split(today?.sales || [], SaleRows)} empty="Nothing on your wish list is on sale right now." />
                   <MiniSection title="Franchise creds" subtitle="Finish every game in a series" count={data.franchises.length} href="/hunt#franchises" track="franchises"
-                    first={data.franchises.length ? franchise(data.franchises.slice(0, 2)) : null}
-                    rest={data.franchises.length > 2 ? franchise(data.franchises.slice(2, 10)) : null}
+                    first={data.franchises.length ? franchise(data.franchises.slice(0, 4)) : null}
+                    rest={data.franchises.length > 4 ? franchise(data.franchises.slice(4, 10)) : null}
+                    firstCount={Math.min(data.franchises.length, 4)}
                     empty="Finish every game in a series to earn a franchise cred." />
                   <MiniSection title="Friends just earned" href="/friends" track="friends"
                     {...split(today?.friends || [], UnlockRows, { who: true })} empty="Nothing from friends in the last two weeks." />

@@ -4,7 +4,7 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 
 ## `/` — `app/page.js`
 - **Signed out:** `WelcomeHero` then the landing rows (`Landing hero={false}`) built from `landingData()`.
-- **Signed in:** the dashboard — `ScoreHero`, `Platforms`, then `MiniSection` drop-downs (Next up → /hunt, Latest unlocks → /me/achievements?view=recent, On sale from your wish list → /deals, Franchise creds → /hunt, Friends just earned → /friends; 2 shown, up to 10 with Show more, from `todayFor` (10 each) and `dashboardFor`), `Leaderboard`, `Trending`, `Notice`, `AccentSync`.
+- **Signed in:** the dashboard — `ScoreHero`, `Platforms`, then `MiniSection` drop-downs (Next up → /hunt, Latest unlocks → /me/achievements?view=recent, On sale from your wish list → /deals, Franchise creds → /hunt, Friends just earned → /friends; 4 shown (2 across) on desktop and 2 on phones, up to 10 with Show more, from `todayFor` (10 each) and `dashboardFor`), `Leaderboard`, `Trending`, `Notice`, `AccentSync`.
 - **Queries:** `dashboardFor(user)` and `leaderboard('friends')` from `lib/dashboard.js`; `landingData()` from `lib/landing.js`.
 - **Structure:** reads the session with `currentUser()`, picks one of the two layouts. Search params (`?friend=added`, `?steam=linked`, `?psn=linked`, …) drive the `Notice` banner.
 
