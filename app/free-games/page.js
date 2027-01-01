@@ -2,7 +2,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import { currentUser } from '@/lib/users'
 import { authConfigured } from '@/lib/session'
-import { listFreeGames } from '@/lib/freeGames'
+import { listFreeGames, byStore } from '@/lib/freeGames'
 
 export const dynamic = 'force-dynamic'
 export const metadata = {
@@ -33,11 +33,13 @@ export default async function FreeGames() {
       <main className="free-games">
         <section className="retro-hero">
           <h1>Free games <span>to keep</span></h1>
-          <p className="muted">Claim these while they're free and they stay in your library. Soonest to end first.</p>
+          <p className="muted">Claim these while they're free and they stay in your library. Grouped by store, biggest saving first.</p>
         </section>
-        {games.length ? (
+        {games.length ? byStore(games).map(({ store, games: list }) => (
+          <section key={store} className="free-store-group" aria-label={store}>
+            <h2 className="free-store-head">{store}<i>{list.length}</i></h2>
           <ul className="free-grid">
-            {games.map(g => (
+            {list.map(g => (
               <li key={g.id} className="free-card">
                 {g.image && <img src={g.image} alt="" loading="lazy" className="free-img" />}
                 <div className="free-body">
@@ -50,7 +52,8 @@ export default async function FreeGames() {
               </li>
             ))}
           </ul>
-        ) : <p className="empty">No free games right now. Check back soon: Epic usually adds one every Thursday.</p>}
+          </section>
+        )) : <p className="empty">No free games right now. Check back soon: Epic usually adds one every Thursday.</p>}
         <p className="muted small free-credit">Free games data from <a href="https://www.gamerpower.com" target="_blank" rel="noopener noreferrer">GamerPower.com</a>. Offers are set by each store and can end early.</p>
       </main>
       <Footer signedIn={Boolean(user)} />

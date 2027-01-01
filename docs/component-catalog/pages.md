@@ -140,3 +140,4 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 - `listFreeGames()` cards (store, title, worth, ends, Claim button), GamerPower credit; linked from ProfileMenu and MobileNav; in the sitemap.
 - `app/layout.js` `<head>`: Impact site-verification meta tag (`name="impact-site-verification"`, `value` attribute as Impact requires).
 - /me/profile: builds `ladder` from `LEVEL_TITLES` + `levelFloor`, loads up to 500 icons (`iconChoices(user.id, 500)`).
+- /free-games: store sections from `byStore(listFreeGames())`, each `.free-store-group` with an `h2` and its own `.free-grid`.
