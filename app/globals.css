@@ -1958,3 +1958,6 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .gg-chev .chev { transition: transform .18s ease; }
 .gg-chev.up .chev { transform: rotate(180deg); }
 
+/* Friends page: the friend list is a game-list inside a MiniSection (numbered rows keep their own rank) */
+.friend-list.game-list { list-style: none; padding: 0; margin: 0; }
+
