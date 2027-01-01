@@ -11,8 +11,8 @@ function withSteamBackup(sources) {
   return appid ? [...list, `/api/art/steam/${appid}`] : list
 }
 
-// Tall game tiles (Explore rows, deals): a wide picture there would be cropped badly
-const PORTRAIT = /\b(capsule-img|wide-img|challenge-art)\b/
+// Tall game tiles (Explore rows, deals) and square list thumbnails: a wide picture there would be cropped badly
+const PORTRAIT = /\b(capsule-img|wide-img|challenge-art|gr-img)\b/   // gr-img: square list thumbnails prefer a tall cover too
 
 export const shapeOf = (w, h) => {
   const r = w / h
