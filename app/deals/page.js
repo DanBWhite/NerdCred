@@ -13,7 +13,7 @@ import DealFilters from '@/components/DealFilters'
 export const dynamic = 'force-dynamic'
 export const metadata = {
   title: 'Game Deals Today: Steam, PlayStation & Xbox Sales · NerdCred',
-  description: 'Games on sale right now on Steam, the PlayStation Store and the Xbox Store: biggest discounts, popular games, Game Pass and critics’ picks, with filters by price, discount, score and genre.',
+  description: 'Games on sale right now on Steam, the PlayStation Store, the Xbox Store and the Nintendo eShop: biggest discounts, popular games, Game Pass and critics’ picks, with filters by price, discount, score and genre.',
   alternates: { canonical: '/deals' },
 }
 
@@ -119,7 +119,7 @@ export default async function Deals({ searchParams }) {
           {data.deals.length === 0
             ? <p className="card empty">{filtered ? 'No deals match those filters right now. Try widening them.' : 'Loading today’s deals. Check back in a minute.'}</p>
             : <div className="deal-grid">{data.deals.map(d => <DealCard key={d.key} d={d} track="deal card" extra={heart(d)} />)}</div>}
-          <p className="muted small">Prices from Steam, the PlayStation Store and the Xbox Store (US), refreshed daily. A game on sale in more than one shows once, with every store. Game Pass marks games you can also play with a Game Pass subscription. Nintendo and GOG deals are coming.</p>
+          <p className="muted small">Prices from Steam, the PlayStation Store, the Xbox Store and the Nintendo eShop (US), refreshed daily. A game on sale in more than one shows once, with every store. Game Pass marks games you can also play with a Game Pass subscription. GOG deals are coming.</p>
         </section>
       </main>
       <aside className="rail"><AdSlot kind="rail" /></aside>
