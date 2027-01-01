@@ -165,7 +165,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - Game art everywhere is **square** with small rounded corners and **no borders or boxes**, like the PlayStation Store: Explore and home rows, deals, dashboard picks, challenges and the game page header. Names and prices sit under the art. On phones, rows show two big tiles per screen with 16px gaps. Square crops use Steam's tall cover art (or PlayStation's square icon), so nothing gets squashed.
 
 ## Free games order
-- **Order:** Epic Games Store first, then GOG, then every other store; inside each, the biggest usual price (the most money saved) first, then the soonest to end. Phone-only giveaways (Android/iOS only, "(Mobile)", Epic's mobile store) are left out.
+- **Grouped by store:** one section per store with its own grid and a count: Epic Games Store, GOG, Steam, Prime Gaming, Ubisoft, EA app, Battle.net, Humble, Fanatical, IndieGala, consoles, any other store, then PC, itch.io and Mobile last. Inside each, the biggest usual price (the most money saved) first, then the soonest to end. Phone games are included (labelled Mobile, or under Epic for Epic's mobile store). **No adult content:** giveaways whose title or description use adult/erotic wording are skipped, and games Steam marks "Adult Only Sexual Content" are dropped (matched by name).
 
 ## Explore, About, Privacy
 - **My cred vs Explore:** My cred (`/`) is you: signed out it's the pitch, signed in your dashboard. **Explore** is for finding your next game.

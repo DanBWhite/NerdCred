@@ -1940,3 +1940,8 @@ details[open] > summary .chev { transform: rotate(180deg); }
   .nav .msearch .search-results { position: absolute; top: calc(100% + 6px); left: 0; right: 0; }
 }
 
+/* Free games: one section per store (Epic, GOG, Steam… then PC, itch.io, Mobile), each with its own grid */
+.free-store-group { margin-top: 22px; }
+.free-store-head { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; margin: 0 0 12px; }
+.free-store-head i { font-style: normal; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
+

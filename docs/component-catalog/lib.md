@@ -87,4 +87,5 @@ Genres and prices arrive after a Steam sync (40 most-played owned games) and fro
 ### lib/compat.js — `protonRating(appid)`
 - ProtonDB summary `https://www.protondb.com/api/v1/reports/summaries/<appid>.json` → `{ tier, total, link }` or null; cached 3 days in `compat_cache` (`protondb:<appid>`), 404 remembered as no reports.
 - lib/search.js: `MAX_RESULTS = 20`; own DB LIMIT 10, Steam storesearch 15, RetroAchievements 6, 36 merged before grouping.
-- lib/freeGames.js: `read()` orders Epic → GOG → rest, then `worth` as a number DESC, then `ends_at`; `phoneOnly(title, platforms)` drops phone-only giveaways at refresh and read time.
+- lib/freeGames.js: `read()` orders Epic → GOG → rest, then `worth` as a number DESC, then `ends_at`; `adultText()` (ADULT word list on title/description/instructions) skips adult giveaways at refresh; `read()` also excludes titles matching an adult `steam_store` row. Phone games allowed (store 'Mobile').
+- lib/freeGames.js: `STORE_ORDER` + `byStore(games)` → `[{ store, games }]` for the page's store sections.
