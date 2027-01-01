@@ -1113,7 +1113,7 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .profile-platforms.plat-first .section-head p { font-size: 15px; color: var(--text); }
 
 /* Library rows: PlayStation-app style (no box, just art; trophy icons over counts; % beside a thin bar) */
-.game-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 6px 28px; }
+.game-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); grid-auto-rows: 1fr; gap: 6px 28px; }   /* every box the same height; 100% only changes the outline */
 .game-row { display: flex; gap: 16px; align-items: center; padding: 10px; color: inherit; border-radius: 12px; }
 .game-row { background: none; border: 1px solid transparent; box-shadow: none; }
 /* 100% games get the platinum outline on every platform (each now has its own platinum); the rest is just the art */
@@ -1870,18 +1870,18 @@ details[open] > summary .chev { transform: rotate(180deg); }
 }
 @media (max-width: 900px) { .card.mini:not(.open) .game-list > :nth-child(n+3) { display: none; } }
 
-/* Platforms: one row of equal tiles filling the card; same height; long text ends in "…"; Sync now pinned to the bottom */
+/* Platforms: one row of equal tiles filling the card (scoped to .plats: 100% game rows also carry a .plat class, for the platinum outline); same height; long text ends in "…"; Sync now pinned to the bottom */
 @media (min-width: 901px) {
   .plats { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
-  .plat { display: flex; flex-direction: column; min-width: 0; }
-  .plat .name { min-width: 0; }
-  .plat .name .dot, .plat .name .beta { flex: none; }
-  .plat .name .nm { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .plat .n, .plat .sync-msg { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .plat .t { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 2.6em; line-height: 1.3; }   /* same height on every tile; a 3rd line ends in … */
-  .plat .sync { margin-top: auto; padding-top: 10px; }
-  .plat .sync-btn { align-self: stretch; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .plat.add .connect, .plat.add .soon-label { margin-top: auto; }
+  .plats > .plat { display: flex; flex-direction: column; min-width: 0; }
+  .plats > .plat .name { min-width: 0; }
+  .plats > .plat .name .dot, .plats > .plat .name .beta { flex: none; }
+  .plats > .plat .name .nm { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .plats > .plat .n, .plats > .plat .sync-msg { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .plats > .plat .t { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 2.6em; line-height: 1.3; }   /* same height on every tile; a 3rd line ends in … */
+  .plats > .plat .sync { margin-top: auto; padding-top: 10px; }
+  .plats > .plat .sync-btn { align-self: stretch; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .plats > .plat.add .connect, .plats > .plat.add .soon-label { margin-top: auto; }
 }
 
 /* Search: results keep their right edge on the search box and open wider to the left (about half the screen) */
