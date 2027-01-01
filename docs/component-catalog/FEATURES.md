@@ -194,12 +194,12 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 
 ## Logo
 - The top bar shows the NerdCred hexagon badge (in your theme colour) beside the wordmark. Today the whole site is the games catalog, so every page shows the games badge: a D-pad with arrow tips. Future Books and Movies sections will switch to their own symbol (open book, play button); a tick version is spare.
-- **App icon** (browser tab, bookmarks, phone home screen, sign-in page): "NC" in the header's neon font (Monoton), both letters NerdCred neon blue (#2bd4ff) with the same glow, on near-black; no badge or trophy. Files: `app/icon.png` (tab, 512px, rounded), `app/apple-icon.png` (iPhone, 180px), `public/icon-192.png` and `public/icon-512.png` with `app/manifest.js` (Android). Drawn from the real font in a browser (the font file can't be turned into shapes here), so the icons are PNGs. Same for everyone.
+- **App icon** (browser tab, bookmarks, phone home screen, sign-in page): "NC" in the header's neon font (Monoton), N white and C NerdCred teal (#2bd4ff), each with a soft glow, on near-black; no badge or trophy. Files: `app/icon.png` (tab, 512px, rounded), `app/apple-icon.png` (iPhone, 180px), `public/icon-192.png` and `public/icon-512.png` with `app/manifest.js` (Android). Drawn from the real font in a browser (the font file can't be turned into shapes here), so the icons are PNGs. Same for everyone.
 - Tapping the logo goes to **My cred** when you're signed in, and to **Explore** when you're not.
 
 ## My cred layout
 - Drop-downs on the dashboard (Your platforms, Show more / Show less) use the same larger arrow as game pages.
-- **Your platforms** sits right under your cred card and starts collapsed: a row of platform logos, full colour when connected and a faint outline when not. Tap to open the usual details (sync now, connect). The arrow is always on the right (on phones it stays on the title line, logos wrap below). Open, it shows a centred **Sync all now** button that syncs every linked platform at once and reloads when they've all finished; each platform keeps its own Sync now.
+- **Your platforms** sits right under your cred card and starts collapsed: a row of platform logos, full colour when connected and a faint outline when not. Tap to open the usual details (sync now, connect). The arrow is always on the right (on phones it stays on the title line, logos wrap below). Open, it shows a small centred **Sync all now** button that syncs every linked platform at once and reloads when they've all finished; each platform keeps its own Sync now.
 - **Franchise creds** are list rows like the achievements page: series art on the left (no circle or box), name and progress on the right; unearned ones are greyed.
 - **Today**: wish-list sales, your latest unlocks and friends' unlocks use the same rows as the game list.
 - Game list rows keep square art (96×96), cropped toward the top of tall covers where characters usually are.
@@ -266,3 +266,4 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Footer** links Easiest platinums, Game deals and Handhelds on every page, so crawlers reach them.
 - **Your part:** add nerdcred.app to Google Search Console (verify through Cloudflare DNS) and submit https://nerdcred.app/sitemap.xml.
 - **Admin: You vs everyone else** (last 30 days): your page views (admin and test accounts, plus any browser ever signed in as one, so signed-out QA counts as yours), days you used it and views per active day, next to everyone else's page views, visitor-days and views per visit; a daily table; and a what-if line (100 members using it like you ≈ N views a day ≈ $X a month at ~$3 per 1,000 views).
+- **Header logo:** NERD white and CRED in the member's colour, in the neon font with a soft glow and no outline (the dark outline made CRED look muddy).

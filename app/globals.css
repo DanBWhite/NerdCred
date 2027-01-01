@@ -1453,12 +1453,10 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .logo .brand-badge { color: var(--accent); flex: none; }
 /* Neon-sign header logo: white glass letters and badge glowing in the member's platform colour (--accent) */
 .logo-neon { font-family: var(--font-neon), 'Arial Black', sans-serif; font-weight: 400; font-size: 21px; letter-spacing: 1px; line-height: 1; color: #fff;
-  /* A dark outline drawn under the letters (paint-order keeps the fill on top) plus a tighter glow, so the neon reads
-     sharp instead of blurry */
-  -webkit-text-stroke: 2px rgba(5, 7, 14, .85); paint-order: stroke fill;
-  text-shadow: 0 0 1px rgba(0, 0, 0, .9), 0 0 6px rgba(255, 255, 255, .35); }
+  /* No outline (it filled the gaps between the font's lines and made it look dark) and a soft glow */
+  text-shadow: 0 0 3px rgba(255, 255, 255, .25); }
 /* "NERD" white glass; "CRED" glows in the member's platform colour */
-.logo-neon b { font-weight: 400; color: var(--accent); text-shadow: 0 0 1px rgba(0, 0, 0, .9), 0 0 5px var(--accent), 0 0 12px var(--accent); }
+.logo-neon b { font-weight: 400; color: var(--accent); text-shadow: 0 0 4px var(--accent); }
 .brand-badge.neon { overflow: visible; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px var(--accent)); }
 .brand-badge.neon .neon-trophy { filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 3px rgba(255, 255, 255, .45)); }
 [data-theme="light"] .brand-badge.neon .neon-trophy { stroke: var(--text); filter: none; }
@@ -1783,7 +1781,7 @@ details[open] > summary .chev { transform: rotate(180deg); }
   .plat-box > summary .plat-logos { order: 2; flex-basis: 100%; margin-left: 0; }
 }
 .sync-all { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0 0 14px; }
-.sync-all-btn { padding: 8px 18px; }
+.sync-all .sync-all-btn { padding: 4px 12px; font-size: 13px; min-height: 0; border-radius: 8px; }
 .agl-panel .agl-open-top { display: inline-block; margin: 2px 0 10px; font-weight: 600; }
 
 /* SEO landing pages: platform links, handheld pages */
