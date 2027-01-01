@@ -1,5 +1,7 @@
 import { notFound, redirect } from 'next/navigation'
 import IgdbGame from '@/components/IgdbGame'
+import GameGallery from '@/components/GameGallery'
+import { gameMedia } from '@/lib/gameMedia'
 import { igdbGame, igdbConfigured } from '@/lib/igdb'
 import { steamVersionOf } from '@/lib/series'
 import { query } from '@/lib/db'
@@ -63,7 +65,8 @@ export default async function GamePage({ params }) {
         <div className="with-rail">
           <main className="game-page">
             <nav className="crumbs" aria-label="Breadcrumb"><span><a href="/explore">Explore</a><i>›</i></span><b aria-current="page">{ig.name}</b></nav>
-            <IgdbGame g={ig} ps={ps} xbox={xbox} signedIn={Boolean(user)} />
+            <IgdbGame g={ig} ps={ps} xbox={xbox} signedIn={Boolean(user)}
+              gallery={<GameGallery images={(await gameMedia({ platform: 'igdb', externalId: ig.igdbId, name: ig.name }).catch(() => ({ images: [] }))).images} name={ig.name} />} />
           </main>
           <aside className="rail"><AdSlot kind="rail" /></aside>
         </div>
@@ -79,6 +82,11 @@ export default async function GamePage({ params }) {
   const consoles = await Promise.race([
     releasedOn(g).catch(() => []), new Promise(r => setTimeout(() => r([]), 2500)),
   ])
+  // Summary and screenshots from IGDB (saved 30 days); never holds the page up for long
+  const media = await Promise.race([
+    gameMedia(g).catch(() => ({ summary: null, images: [] })), new Promise(r => setTimeout(() => r({ summary: null, images: [] }), 3000)),
+  ])
+  const summaryShort = media.summary && media.summary.length > 360 ? media.summary.slice(0, media.summary.lastIndexOf(' ', 340)) + '…' : null
   // Retro games: how it runs on each of your handhelds, from the system and the device's chip
   const onDevices = user && g.platform === 'retro' && g.console
     ? (await myDevices(user.id).catch(() => [])).map(d => ({ name: d.name, support: systemSupport(d, g.console) })).filter(d => d.support)
@@ -156,6 +164,16 @@ export default async function GamePage({ params }) {
             )}
           </div>
         </section>
+
+        {media.summary && (
+          <section className="card gp-about">
+            <h3>About the game</h3>
+            {summaryShort ? (
+              <details className="gp-about-more"><summary><p>{summaryShort}</p><span className="gp-more-link">Read more</span></summary><p>{media.summary}</p></details>
+            ) : <p>{media.summary}</p>}
+          </section>
+        )}
+        <GameGallery images={media.images} name={g.name} />
 
         {g.platform === 'retro' ? (
           // Retro games aren't sold in a store: point to the game on RetroAchievements (sets, leaderboards, how to play)

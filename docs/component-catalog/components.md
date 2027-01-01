@@ -35,6 +35,7 @@
 | **DiscoverRows** (new) | server | Explore rows of game capsules (art, % off, price, Metacritic); optional "See the whole series →" link | — |
 | **FranchiseCreds** (updated) | server | Each franchise badge links to `/me/games?series=<key>`. The medal is round and shows a game from the series (a PlayStation icon if any, else the Steam cover of the game you've earned most in), ringed gold when finished; initials show if no art loads | `recommendationsFor().franchises[].art` |
 | **HardcoreMark** (new) | server | Small gold flame ("Hardcore") after a RetroAchievements achievement's name when it was earned in hardcore. Used by GameAchievements and AchGameList, which also show "Unlocked in softcore · earn it in hardcore to count" for softcore-only unlocks | `hardcore`, `softcoreAt` |
+| **GameGallery** (new) | client | Horizontal scroll-snap strip of screenshot thumbnails; a native dialog lightbox with prev/next, swipe, arrow keys, Esc, counter | `images` from gameMedia | game page, IGDB page |
 | **PickRail** (new) | server | Scrolling row of game tiles (moved out of Retro Corner) | items `{name, href, art, appid, label}` | Retro Corner, handheld pages |
 | **SystemTiers** (new) | server | Works great / Should run chips per classic system for a device | `systemsFor` output | Retro Corner, handheld pages |
 | **ThemeToggle** (new) | client | Signed-out sun / moon button for light and dark mode (same storage as the profile menu); Nav shows it before Sign in | — | Nav |
