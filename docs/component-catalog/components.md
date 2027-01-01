@@ -89,7 +89,7 @@ Styles for all of these live in `app/globals.css`, grouped by `/* ==== Section =
 - Prefer a tall cover (Steam library capsule); if only a wide banner exists it is shown whole and centred (`.gr-img.shape-landscape { object-fit: contain }`), not cropped to its middle. Used by Hunt, Games, Achievements and other list rows.
 
 ### Platforms (desktop)
-- Tiles in one equal-width row (`grid-auto-flow: column`), flex columns with Sync now pinned to the bottom; the name is in `.nm` so it can end in … while the Beta badge stays whole; the detail line clamps at 2 lines.
+- Styles are scoped to `.plats > .plat` (100% game rows also use `.plat` for the platinum outline). Tiles in one equal-width row (`grid-auto-flow: column`), flex columns with Sync now pinned to the bottom; the name is in `.nm` so it can end in … while the Beta badge stays whole; the detail line clamps at 2 lines.
 
 ### SearchBox (desktop)
 - Opened from the header's search icon as `.msearch`: right-aligned panel `width: min(50vw, 760px)`, results under it.
