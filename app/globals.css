@@ -1813,3 +1813,9 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .free-ends.soon { color: #f5b335; font-weight: 600; }
 .free-claim { margin-top: auto; align-self: flex-start; padding: 6px 14px; font-size: 14px; }
 .free-credit { margin-top: 18px; }
+
+/* Desktop only: Sign in never shrinks or wraps ("Sign" over "in") when the top bar is crowded */
+@media (min-width: 901px) {
+  .mnav-right { flex: none; }
+  .mnav-right .signin { white-space: nowrap; flex: none; height: 36px; display: inline-flex; align-items: center; }
+}
