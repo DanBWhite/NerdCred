@@ -129,6 +129,9 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - Turn on by saving `/nerdcred/adsense-client` and `/nerdcred/adsense-slot` in Parameter Store and redeploying. /ads/preview shows grey boxes in your browser.
 
 ## Titles & avatars (/me/profile)
+- **Grouped titles:** titles sit in sections that open on tap: Cred levels, Games, Series, Genres, Rarity, each with a count. The section with the title you're wearing starts open. Games has a drop-down to pick one game when you have more than 6.
+- **Level ladder:** the Cred levels section shows every level title, lowest first (Newbie Nerd → Mythic Nerd), with the level and cred each needs; reached ones can be worn, higher ones are greyed out, and yours is marked "You're here".
+- **Profile picture filter:** shows the 60 rarest icons across every game by default; a drop-down picks one game to see all of its icons (up to 500 unlocked icons loaded).
 - **Titles are earned automatically** and you pick one to wear:
   - **Level**: every level title up to yours (Newbie Nerd … Mythic Nerd).
   - **Genre**: 100+ unlocked achievements in games of a Steam genre: RPG → Nerd Wizard, Action → Nerd Knight, Adventure → Nerd Explorer, Strategy → Nerd General, Simulation → Space Nerd, Racing → Racing Nerd, Sports → Sports Nerd, Indie/Casual/MMO → Indie/Casual/Raid Nerd.

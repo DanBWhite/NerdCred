@@ -99,3 +99,6 @@ Styles for all of these live in `app/globals.css`, grouped by `/* ==== Section =
 - Active only in standalone display mode (`navigator.standalone` or `(display-mode: standalone)`). Touch at scrollY 0 → circle follows at half speed (max 110px); release past 70px reloads. Ignores touches in `dialog[open]`, `.drawer` or `[data-no-ptr]`.
 
 - GameArt fallbacks: a wide picture skipped while looking for a tall one is remembered and shown if every later source is broken; a picture that loaded or failed before hydration is checked on mount (`complete` with no `naturalWidth` = broken). Only when nothing loads does the name tile show.
+
+### ProfilePicker
+- Titles in `<details class="t-group">` per kind (`GROUPS`: Level, Game, Series, Genre, Rarity); `ladder` + `myLevel` props draw the level ladder (`.t-ladder`); `gameTitle` select filters Game titles (over 6); `iconGame` select filters icons by game, default the 60 rarest (`ICONS_SHOWN`).
