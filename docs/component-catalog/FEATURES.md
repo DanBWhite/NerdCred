@@ -266,3 +266,4 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Footer** links Easiest platinums, Game deals and Handhelds on every page, so crawlers reach them.
 - **Your part:** add nerdcred.app to Google Search Console (verify through Cloudflare DNS) and submit https://nerdcred.app/sitemap.xml.
 - **Admin: You vs everyone else** (last 30 days): your page views (admin and test accounts, plus any browser ever signed in as one, so signed-out QA counts as yours), days you used it and views per active day, next to everyone else's page views, visitor-days and views per visit; a daily table; and a what-if line (100 members using it like you ≈ N views a day ≈ $X a month at ~$3 per 1,000 views).
+- **Header logo:** NERD white and CRED in the member's colour, in the neon font with a soft glow and no outline (the dark outline made CRED look muddy).
