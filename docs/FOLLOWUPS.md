@@ -4,12 +4,11 @@ Things we've decided to come back to. Newest first within each category.
 
 
 ## Launch: do these first (ranked Dec 31 2026)
-1. **Google Search Console (you, ~10 min):** add nerdcred.app (verify with a DNS record in Cloudflare), then submit https://nerdcred.app/sitemap.xml. Without it Google may take weeks to notice the ~10,200 pages.
-2. **Affiliate applications (you):** Green Man Gaming and Fanatical first (fit the Deals page, no sales quota). Then wire their IDs into the store links. Amazon Associates later, once there's real traffic (three sales in 180 days or the account closes).
-3. **Start promoting (you):** Reddit posts (r/Trophies, r/RetroHandhelds and similar) and the creator messages from the outreach sheet. Lead with the solo-useful parts: Deals, Easiest platinums, handheld pages.
-4. **"Buy the dev a coffee" button:** Ko-fi or a Stripe Payment Link (customer picks the amount), in the footer and About page.
-5. **AdSense:** waiting on Google's review. When approved, create one Display ad unit and save its number as `/nerdcred/adsense-slot`; keep Auto ads off.
-6. **Platinum pages' year:** "(2026)" only changes when the server restarts; make it update by itself.
+1. **Affiliate applications (you):** Green Man Gaming and Fanatical first (fit the Deals page, no sales quota). Then wire their IDs into the store links. Amazon Associates later, once there's real traffic (three sales in 180 days or the account closes).
+2. **Start promoting (you):** Reddit posts (r/Trophies, r/RetroHandhelds and similar) and the creator messages from the outreach sheet. Lead with the solo-useful parts: Deals, Easiest platinums, handheld pages.
+3. **"Buy the dev a coffee" button:** Ko-fi or a Stripe Payment Link (customer picks the amount), in the footer and About page.
+4. **AdSense:** waiting on Google's review. When approved, create one Display ad unit and save its number as `/nerdcred/adsense-slot`; keep Auto ads off.
+5. **Platinum pages' year:** "(2026)" only changes when the server restarts; make it update by itself.
 
 ## Fast follow
 Next up once NerdCred is making money or getting popular. No new spending until then.
