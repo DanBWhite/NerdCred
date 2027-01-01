@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { Chevron } from './Icons'
 
 // "Game guide" on a game page: tap to open the top whole-game (100%) guide video, plus YouTube and web search links
 export default function GameGuide({ name }) {
@@ -18,7 +19,7 @@ export default function GameGuide({ name }) {
     <section className="card game-guide">
       <button type="button" className="gg-head" aria-expanded={open} onClick={toggle} data-track="game guide">
         <h3>Game guide <span>a full 100% walkthrough</span></h3>
-        <span className="gg-chev" aria-hidden="true">{open ? '▴' : '▾'}</span>
+        <span className={`gg-chev${open ? ' up' : ''}`}><Chevron /></span>   {/* same caret as every other drop-down */}
       </button>
       {open && (
         <div className="guide">
