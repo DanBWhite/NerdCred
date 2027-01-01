@@ -3,6 +3,7 @@ import { Monoton } from 'next/font/google'
 import { cookies } from 'next/headers'
 import { adsenseClient } from '@/lib/ads'
 import Tracker from '@/components/Tracker'
+import PullToRefresh from '@/components/PullToRefresh'
 import { siteUrl } from '@/lib/session'
 
 // metadataBase: link previews (og:image and friends) point at the real site, read at request time from SITE_URL
@@ -52,7 +53,7 @@ export default async function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {adsenseClient() && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient()}`} crossOrigin="anonymous" />}
       </head>
-      <body>{children}<Tracker /></body>
+      <body><PullToRefresh />{children}<Tracker /></body>
     </html>
   )
 }
