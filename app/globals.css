@@ -1783,7 +1783,7 @@ details[open] > summary .chev { transform: rotate(180deg); }
   .plat-box > summary .plat-logos { order: 2; flex-basis: 100%; margin-left: 0; }
 }
 .sync-all { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0 0 14px; }
-.sync-all-btn { padding: 8px 18px; }
+.sync-all .sync-all-btn { padding: 4px 12px; font-size: 13px; min-height: 0; border-radius: 8px; }
 .agl-panel .agl-open-top { display: inline-block; margin: 2px 0 10px; font-weight: 600; }
 
 /* SEO landing pages: platform links, handheld pages */
