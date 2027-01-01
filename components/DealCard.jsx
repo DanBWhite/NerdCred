@@ -11,7 +11,8 @@ const STORE_COLORS = { steam: '#66c0f4', playstation: '#3d8bff', xbox: '#3ddc84'
 export default function DealCard({ d, track, extra = null }) {
   return (
     <a className="deal" href={d.href} data-track={track} {...(d.external ? { target: '_blank', rel: 'noopener noreferrer sponsored' } : {})}>
-      <div className="deal-art">
+      {/* Square tile: the picture shown whole (no crop), any space around it filled with a blurred copy of the same art */}
+      <div className="deal-art" style={d.art.capsule || d.art.header ? { '--art-bg': `url("${String(d.art.capsule || d.art.header).replace(/["\\]/g, '')}")` } : undefined}>
         <GameArt sources={[d.art.capsule, d.art.header]} alt={d.name} className="art-img" want="portrait" />
         <span className="disc deal-badge">-{d.discount}%</span>
         {d.gamePass && <span className="deal-pass" title="Also included with Xbox Game Pass">Game Pass</span>}
@@ -23,7 +24,7 @@ export default function DealCard({ d, track, extra = null }) {
           <span className="deal-store-icons">
             {d.stores.map(s => (
               <span key={s.id} className={`deal-store-icon ${s.id}`} title={`On sale at ${STORE_NAMES[s.id] || s.label}: ${s.price}`}>
-            <PlatformLogo id={s.id} color={STORE_COLORS[s.id]} linked size={14} title={STORE_NAMES[s.id] || s.label} />
+            <PlatformLogo id={s.id} color={STORE_COLORS[s.id]} linked plain size={14} title={STORE_NAMES[s.id] || s.label} />
               </span>
             ))}
           </span>

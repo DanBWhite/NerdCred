@@ -1949,3 +1949,12 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .plat-chip.plat-nintendo { color: #e60012; }
 [data-theme="dark"] .plat-chip.plat-nintendo { color: #ff4d5a; }   /* a lighter red so it reads on the dark background */
 
+/* Deal tiles: all square. The picture is shown whole (tall Steam art, wide art, square Nintendo/PlayStation art alike),
+   and the space around it is filled with a soft, darkened blur of the same picture */
+.deal-art { aspect-ratio: 1 / 1; overflow: hidden; isolation: isolate; }
+.deal-art::before { content: ''; position: absolute; inset: -16px; z-index: -1; background: var(--art-bg, none) center / cover no-repeat; filter: blur(16px) brightness(.55) saturate(1.1); }
+.deal-art .art-img, .deal-art .art-img.shape-portrait, .deal-art .art-img.shape-landscape, .deal-art .art-img.shape-square { object-fit: contain; object-position: center; background: transparent; }
+/* Game guide: the caret is the standard one, turned up when open */
+.gg-chev .chev { transition: transform .18s ease; }
+.gg-chev.up .chev { transform: rotate(180deg); }
+
