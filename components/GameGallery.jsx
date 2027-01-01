@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-// Horizontal strip of screenshots; tap one to open it full screen (arrows / swipe / Esc)
+// Horizontal strip of screenshots, each shown whole at its own shape; tap one to open it full screen (arrows / swipe / Esc)
 export default function GameGallery({ images = [], name }) {
   const [open, setOpen] = useState(-1)
   const dlg = useRef(null)
@@ -22,7 +22,7 @@ export default function GameGallery({ images = [], name }) {
       <div className="gal-strip">
         {images.map((im, i) => (
           <button key={im.thumb} type="button" className="gal-thumb" onClick={() => show(i)} aria-label={`Open screenshot ${i + 1} of ${images.length}`}>
-            <img src={im.thumb} alt="" loading="lazy" width={im.w ? 320 : undefined} />
+            <img src={im.thumb} alt="" loading="lazy" height="180" width={im.w && im.h ? Math.round(180 * im.w / im.h) : undefined} />
           </button>
         ))}
       </div>
