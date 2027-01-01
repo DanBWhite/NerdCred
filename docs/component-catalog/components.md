@@ -92,7 +92,7 @@ Styles for all of these live in `app/globals.css`, grouped by `/* ==== Section =
 - Tiles in one equal-width row (`grid-auto-flow: column`), flex columns with Sync now pinned to the bottom; the name is in `.nm` so it can end in … while the Beta badge stays whole; the detail line clamps at 2 lines.
 
 ### SearchBox (desktop)
-- `.desk-search .search-results`: `right: 0; left: auto; width: max(100%, min(50vw, 760px))`.
+- Opened from the header's search icon as `.msearch`: right-aligned panel `width: min(50vw, 760px)`, results under it.
 - DeviceCompat: extra "PC handhelds & Linux" row from ProtonDB (tier pill: platinum/gold = great, silver/bronze = ok, borked = bad), with ProtonDB credit.
 
 ### PullToRefresh (client, in app/layout.js)
@@ -102,3 +102,6 @@ Styles for all of these live in `app/globals.css`, grouped by `/* ==== Section =
 
 ### ProfilePicker
 - Titles in `<details class="t-group">` per kind (`GROUPS`: Level, Game, Series, Genre, Rarity); `ladder` + `myLevel` props draw the level ladder (`.t-ladder`); `gameTitle` select filters Game titles (over 6); `iconGame` select filters icons by game, default the 60 rarest (`ICONS_SHOWN`).
+
+### Nav (header)
+- One layout on every screen: `MenuButton` (drawer) left, logo centre, `SearchButton` + profile right on desktop (`.search-right`); phones keep search next to the menu (`.search-left`). The old desktop nav links, category chips and inline search box are hidden on desktop.
