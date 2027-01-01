@@ -97,3 +97,7 @@ Genres and prices arrive after a Steam sync (40 most-played owned games) and fro
 
 ### lib/adult.js
 - `ADULT` word list and `adultText(...parts)`: shared by Free games (title, description, instructions) and Nintendo deals (title; at refresh and read), which have no store adult flag. Nintendo reads also exclude titles matching an adult `steam_store` row.
+
+### lib/storeGame.js
+- `storeGame(platform, id)` for `nintendo` / `xbox-store` / `ps-store`: store row → IGDB match by name (`topicCached` `storegame:igdb:<name>`, 30 days; `{none:true}` remembered) → `{ kind, store, g, ps, xbox, nintendo }` (prices from every store). Falls back to the store's name/art.
+- lib/nintendoStore.js: `nintendoCard`, `nintendoByNsuid`, `nintendoFor(name)`; sales that end keep the row (price back to regular) so pages keep working. lib/xboxStore.js: `xboxByProduct`.

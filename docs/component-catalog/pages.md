@@ -142,3 +142,4 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 - /me/profile: builds `ladder` from `LEVEL_TITLES` + `levelFloor`, loads up to 500 icons (`iconChoices(user.id, 500)`).
 - /free-games: store sections from `byStore(listFreeGames())`, each `.free-store-group` with an `h2` and its own `.free-grid`.
 - /friends: Your friends and Friends just earned are `MiniSection`s (first 4 / rest); friend rows keep their rank (`friendRows(list, start)`).
+- /game/nintendo/[nsuid], /game/xbox-store/[productId], /game/ps-store/[productId]: store game pages (`storeGame`) rendered with `IgdbGame` (new props `nintendo`, `lead`, `guide`) + `GameGallery` + `GameGuide`; breadcrumb Deals. Sitemap adds up to 15,000 Nintendo pages (capped at 50,000 total).

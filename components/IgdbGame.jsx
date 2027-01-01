@@ -3,14 +3,17 @@ import { whereToFind } from '@/lib/series'
 
 // Game page for a game we only know from IGDB (consoles, Nintendo, retro…): info and where to find it.
 // No achievements here: those come from linked platforms (Steam, PlayStation, Xbox, RetroAchievements) only.
-export default function IgdbGame({ g, ps = null, xbox = null, signedIn, gallery = null }) {
+export default function IgdbGame({ g, ps = null, xbox = null, nintendo = null, signedIn, gallery = null, lead = null, guide = null }) {
   // A PlayStation Store match (from the nightly catalogue) replaces the plain PlayStation search link
-  const links = whereToFind(g.name).filter(l => !(ps && l.id === 'playstation') && !(xbox && l.id === 'xbox'))
+  const links = whereToFind(g.name).filter(l => !(ps && l.id === 'playstation') && !(xbox && l.id === 'xbox') && !(nintendo && l.id === 'nintendo'))
+  // The store the visitor came from (lead) goes first
+  const stores = [nintendo && ['Nintendo eShop', nintendo], ps && ['PlayStation Store', ps], xbox && ['Xbox Store', xbox]].filter(Boolean)
+    .sort((a, b) => (b[0] === lead) - (a[0] === lead))
   return (
     <>
       <section className="gp-hero card">
         <div className="gp-art igdb-cover">
-          <GameArt sources={[g.cover]} alt={g.name} className="art-img" />
+          <GameArt sources={[g.cover, nintendo?.image, xbox?.image].filter(Boolean)} alt={g.name} className="art-img" />
         </div>
         <div className="gp-info">
           <div className="gp-plat">{g.platforms.join(' · ') || 'Game'}{g.released ? ` · ${g.released.slice(0, 4)}` : ''}</div>
@@ -33,9 +36,9 @@ export default function IgdbGame({ g, ps = null, xbox = null, signedIn, gallery 
       {gallery}
       <section className="card igdb-where">
         <h3>Where to find it</h3>
-        {(ps || xbox) && (
+        {stores.length > 0 && (
           <ul className="stores igdb-ps">
-            {[ps && ['PlayStation Store', ps], xbox && ['Xbox Store', xbox]].filter(Boolean).map(([store, o]) => (
+            {stores.map(([store, o]) => (
               <li key={store}>
                 <span className="st-name">{store}<small className="muted"> · {o.consoles.join(' · ')}</small>{o.gamePass ? <em className="st-pass">Game Pass</em> : null}</span>
                 <span className="st-price">{o.discount ? <em className="disc">-{o.discount}%</em> : null} {o.now}{o.discount ? <s className="muted small"> {o.was}</s> : null}</span>
@@ -47,8 +50,9 @@ export default function IgdbGame({ g, ps = null, xbox = null, signedIn, gallery 
         <div className="igdb-links">
           {links.map(l => <a key={l.id} className="btn-ghost" href={l.href} target="_blank" rel="noopener" data-track={`igdb ${l.id}`}>{l.label} ↗</a>)}
         </div>
-        <p className="muted small">{ps || xbox ? 'Prices from the PlayStation Store and the Xbox Store (US), refreshed daily. ' : ''}Game info from <a href={`https://www.igdb.com/games/${g.slug || ''}`} target="_blank" rel="noopener">IGDB.com</a>.</p>
+        <p className="muted small">{stores.length ? 'Prices from the stores (US), refreshed daily. ' : ''}{g.igdbId ? <>Game info from <a href={`https://www.igdb.com/games/${g.slug || ''}`} target="_blank" rel="noopener">IGDB.com</a>.</> : null}</p>
       </section>
+      {guide}
     </>
   )
 }

@@ -107,4 +107,4 @@ Suggestions from the cleanup PR that would change behaviour, so they weren't mad
 
 ## Retro game prices (Dec 31 2026)
 - **eBay prices on retro game pages (chosen):** show "from $X on eBay", the cheapest current Buy It Now listing for the title + system, using eBay's free Browse API (5,000 calls/day; active listings only, no sold prices). Needs: a free eBay Developers Program account, production access for the Buy APIs (eBay approves it), and the app's client ID and secret saved in Parameter Store (SecureString). Cache each game's price in our database for a day. PriceCharting (about $49/month) was passed over for now.
-- **Nintendo on game pages:** show Nintendo eShop prices in a game page's "Where to buy" and in search (like PlayStation/Xbox); Deals already has them.
+- **Nintendo on Steam/PlayStation game pages and search:** show Nintendo eShop prices in those pages' "Where to buy" and in search results (Nintendo deals already have their own pages).
