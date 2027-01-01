@@ -57,3 +57,4 @@ Migrations live in `lib/schema.js` and run automatically on app start (advisory 
 - **user_cred** — per user: cred, achievements, games, completions.
 
 All user data cascades on `DELETE FROM users`.
+- **39 `nintendo_store`**: nsuid (pk), name, norm, platform ('Switch' / 'Switch 2'), base_cents, sale_cents, discount_pct, image_url (square), url, rating (ESRB), store_rank, deal_seen_at.

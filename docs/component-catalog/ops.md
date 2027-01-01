@@ -37,3 +37,4 @@ See the README table: `nerdcred-data` (kept: database disk + snapshots, Cognito,
 
 ## Sign-in page look
 - Managed login branding for the `nerdcred-web` client. To change colours or the logo, edit `scripts/cognito_branding.py` and run it with AWS credentials (`python3 scripts/cognito_branding.py`). It resets to Cognito's defaults and re-applies, so it's safe to re-run. The preview pool isn't branded.
+- `nerdcred-job nintendo-store`: refresh Nintendo eShop sales by hand (also part of the nightly steam-refresh).
