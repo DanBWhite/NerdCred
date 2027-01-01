@@ -267,3 +267,8 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Your part:** add nerdcred.app to Google Search Console (verify through Cloudflare DNS) and submit https://nerdcred.app/sitemap.xml.
 - **Admin: You vs everyone else** (last 30 days): your page views (admin and test accounts, plus any browser ever signed in as one, so signed-out QA counts as yours), days you used it and views per active day, next to everyone else's page views, visitor-days and views per visit; a daily table; and a what-if line (100 members using it like you ≈ N views a day ≈ $X a month at ~$3 per 1,000 views).
 - **Header logo:** NERD white and CRED in the member's colour, in the neon font with a soft glow and no outline (the dark outline made CRED look muddy).
+
+## Free games (Dec 31 2026)
+- **Free games page** (`/free-games`), linked only from the menus (profile menu and phone menu), not the dashboard. Cards for games you can claim free and keep right now on the Epic Games Store, Steam, GOG, Prime Gaming ("with Prime"), Humble, itch.io and other stores: art, store, usual price struck through, "Ends Sat Jan 3, 11:59 AM ET · 3 days left" (gold on the last day), and a **Claim on <store>** button to the giveaway page. Full games only (no DLC, loot or beta keys, no phone games). Soonest to end first; expired ones drop off.
+- **Data:** GamerPower's free API (no key, no cost). Credit line "Free games data from GamerPower.com" is required and shown. Refreshed nightly and whenever the saved list is over 6 hours old (so Thursday's Epic game shows up the same day); kept in the database only. Job `free-games` refreshes by hand.
+- Affiliate links for claim buttons can come later if stores offer them.

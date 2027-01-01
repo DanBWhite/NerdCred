@@ -135,3 +135,6 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 
 ## `robots.txt` and `sitemap.xml` — `app/robots.js`, `app/sitemap.js` (new)
 - See FEATURES → Search engines.
+
+## `/free-games` — `app/free-games/page.js` (new)
+- `listFreeGames()` cards (store, title, worth, ends, Claim button), GamerPower credit; linked from ProfileMenu and MobileNav; in the sitemap.

@@ -12,7 +12,7 @@ export default async function sitemap() {
   const now = new Date()
   const main = [
     ['/', 1, 'daily'], ['/deals', 0.9, 'daily'], ['/hunt', 0.9, 'daily'], ['/explore', 0.7, 'daily'],
-    ['/community', 0.6, 'daily'], ['/about', 0.5, 'monthly'], ['/privacy', 0.2, 'yearly'], ['/handhelds', 0.8, 'weekly'],
+    ['/community', 0.6, 'daily'], ['/about', 0.5, 'monthly'], ['/privacy', 0.2, 'yearly'], ['/handhelds', 0.8, 'weekly'], ['/free-games', 0.8, 'daily'],
     ...['ps5', 'ps4', 'ps3', 'vita', 'steam', 'xbox'].map(p => [`/hunt/${p}`, 0.9, 'daily']),
     ...DEVICES.map(d => [`/handhelds/${d.key}`, 0.8, 'weekly']),
   ].map(([path, priority, changeFrequency]) => ({ url: `${site}${path}`, lastModified: now, changeFrequency, priority }))
