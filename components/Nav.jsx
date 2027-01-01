@@ -10,7 +10,7 @@ export default function Nav({ user, canSignIn, active = 'dashboard' }) {
     <nav className="nav">
       <div className="mnav-left">
         <MenuButton user={user} canSignIn={canSignIn} active={active} />
-        <SearchButton />
+        <span className="search-left"><SearchButton /></span>   {/* phones: search sits next to the menu */}
       </div>
       <a className="logo" href={user ? '/' : '/explore'}><BrandBadge section={SECTION_FOR[active] || DEFAULT_SECTION} neon size={30} /><span className="logo-neon">NERD<b>CRED</b></span></a>
       <div className="nav-links">
@@ -39,6 +39,7 @@ export default function Nav({ user, canSignIn, active = 'dashboard' }) {
       </div>
       <SearchBox className="desk-search" />
       <div className="mnav-right">
+        <span className="search-right"><SearchButton /></span>   {/* desktop: search icon on the right */}
         {/* Signed out: light/dark toggle, then Sign in on the far right. Signed in: the profile menu */}
         {user ? <ProfileMenu user={user} founding={Boolean(user?.founding)} /> : <>
           <ThemeToggle />

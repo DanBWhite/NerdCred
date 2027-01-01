@@ -1923,3 +1923,20 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .t-ladder li.here > button, .t-ladder li.here > div { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
 .t-here { font-style: normal; font-size: 12px; font-weight: 700; color: var(--accent); margin-left: auto; }
 .t-ladder .t-worn { position: static; margin-left: 6px; }
+
+/* ---------- Desktop header, same layout as phones: menu on the left, NerdCred logo in the centre,
+   search icon + profile on the right. The menu opens the side drawer (icons with their names) ---------- */
+.search-left, .search-right { display: contents; }
+@media (max-width: 900px) { .search-right { display: none; } }
+@media (min-width: 901px) {
+  .search-left { display: none; }
+  .nav { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; padding: 0 28px; }
+  .mnav-left { display: flex; gap: 2px; justify-self: start; }
+  .nav > .logo { justify-self: center; }
+  .mnav-right { justify-self: end; }
+  .nav-links, .cats, .nav .desk-search { display: none !important; }
+  /* search opens as a panel under the header, lined up with the right edge, about half the screen wide */
+  .nav .msearch { left: auto; right: 20px; width: min(50vw, 760px); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 14px 14px; }
+  .nav .msearch .search-results { position: absolute; top: calc(100% + 6px); left: 0; right: 0; }
+}
+
