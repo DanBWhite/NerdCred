@@ -16,7 +16,10 @@ function endsText(d) {
   if (!d) return 'No end date given'
   const end = new Date(d), ms = end - Date.now()
   const date = end.toLocaleString('en-US', { timeZone: TZ, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
-  if (ms < 86400_000) return `Ends today, ${end.toLocaleString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' })} ET`
+  const day = x => x.toLocaleDateString('en-CA', { timeZone: TZ })   // calendar day in Eastern time
+  const time = end.toLocaleString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' })
+  if (day(end) === day(new Date())) return `Ends today, ${time} ET`
+  if (day(end) === day(new Date(Date.now() + 86400_000))) return `Ends tomorrow, ${time} ET`
   const days = Math.ceil(ms / 86400_000)
   return `Ends ${date} ET · ${days} day${days === 1 ? '' : 's'} left`
 }
