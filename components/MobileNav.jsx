@@ -40,6 +40,7 @@ export function MenuButton({ user, canSignIn, active }) {
             {link('/explore', CompassIcon, 'Explore', 'explore')}
             {link('/hunt', TrophyIcon, 'Hunters', 'hunt')}
             {link('/deals', TagIcon, 'Deals', 'deals')}
+            {link('/free-games', TagIcon, 'Free games', 'free')}
             {link('/community', ChatIcon, 'Community', 'community')}
             <a href="/retro" data-track="menu: Retro Corner" className={active === 'retro' ? 'on' : ''} onClick={() => setOpen(false)}><GamepadIcon size={18} />Retro Corner <em className="beta-tag">Beta</em></a>
           </>
@@ -48,6 +49,7 @@ export function MenuButton({ user, canSignIn, active }) {
             <div className="drawer-label">Discover</div>
             {link('/', CompassIcon, 'Explore', 'explore')}
             {link('/deals', TagIcon, 'Deals', 'deals')}
+            {link('/free-games', TagIcon, 'Free games', 'free')}
             {link('/community', ChatIcon, 'Community', 'community')}
             <a href="/#how" onClick={() => setOpen(false)}><HomeIcon size={18} />How it works</a>
           </>

@@ -1798,3 +1798,18 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .split-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
 .split-table th, .split-table td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--line); }
 .split-table th:first-child, .split-table td:first-child { text-align: left; }
+
+/* Free games page */
+.free-games { max-width: 1100px; margin: 0 auto; padding: 16px; }
+.free-grid { list-style: none; padding: 0; margin: 14px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.free-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card, transparent); display: flex; flex-direction: column; }
+.free-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.free-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.free-store { font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--accent); font-weight: 700; }
+.free-title { font-size: 16px; }
+.free-meta { font-size: 14px; color: var(--muted); }
+.free-meta em { font-style: normal; color: #3ddc84; font-weight: 700; }
+.free-ends { font-size: 13px; color: var(--muted); }
+.free-ends.soon { color: #f5b335; font-weight: 600; }
+.free-claim { margin-top: auto; align-self: flex-start; padding: 6px 14px; font-size: 14px; }
+.free-credit { margin-top: 18px; }

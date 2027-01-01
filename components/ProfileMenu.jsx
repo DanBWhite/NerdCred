@@ -2,7 +2,7 @@
 
 import UserAvatar from './UserAvatar'
 
-import { StarIcon, HomeIcon, TrophyIcon, GamepadIcon, CompassIcon, HeartIcon, ShieldIcon } from './Icons'
+import { StarIcon, HomeIcon, TrophyIcon, GamepadIcon, CompassIcon, HeartIcon, ShieldIcon, TagIcon } from './Icons'
 
 import { useEffect, useRef, useState } from 'react'
 
@@ -112,6 +112,7 @@ export default function ProfileMenu({ user, founding = false }) {
               <a href="/me/games"><GamepadIcon size={16} />Games</a>
               <a href="/me/wishlist"><HeartIcon size={16} />Wish list</a>
               <a href="/explore"><CompassIcon size={16} />Explore</a>
+              <a href="/free-games"><TagIcon size={16} />Free games</a>
               <a href="/about"><CompassIcon size={16} />About</a>
               {user.is_mod && (
                 <a href={user.is_admin ? '/admin' : '/admin/community'} className="pm-admin">
