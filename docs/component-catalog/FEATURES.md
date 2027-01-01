@@ -68,7 +68,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 ## Cred, levels & leaderboards
 - Each achievement is worth `10 + (100 − % of players who have it) × 0.9` cred; **+300** for finishing a game to 100% (Sony's platinum points; was +100).
 - **Top trophies:** every game finished to 100% earns its platform's top trophy, all the same slim metal cup in their own colour: **Platinum** (PlayStation, ice blue), **Full Steam** (Steam, cobalt), **Good Old Glory** (GOG, amethyst), **Epic Legend** (Epic, ruby), **Pixel Perfect** (RetroAchievements, aqua). Xbox has none on purpose (Microsoft is adding its own); Xbox games still get the +300. Shown on finished game rows (instead of the achievement count) and on About. Names and colours live in `lib/topTrophy.js`.
-- Level = √(cred ÷ 40) + 1. Titles: Newbie, Apprentice, Adept, Loremaster, Expert, Arch-Nerd, Grand Nerd, Mythic Nerd.
+- Level = √(cred ÷ 40) + 1. Titles (all end in Nerd): Newbie Nerd, Apprentice Nerd, Adept Nerd, Loremaster Nerd, Expert Nerd, Arch Nerd, Grand Nerd, Mythic Nerd.
 - Leaderboards: friends (via invite links); global and Steam boards unlock at 50 members.
 - **Admins are hidden from public rankings:** global and platform boards, the landing page's top hunters, profile rank and "Rank #N worldwide" (an admin sees "Admins are hidden from the rankings"). Friends boards still include them.
 - **Test friend accounts:** a member with `mirror_of` set gets a copy of that member's games and achievements (verified platforms only), refreshed after every sync of the source and nightly, so any platform the source adds later shows up too. Their platforms strip shows the source's linked accounts. Set up by hand in the database; used for the admin's test friend "Rayden".
@@ -128,7 +128,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 
 ## Titles & avatars (/me/profile)
 - **Titles are earned automatically** and you pick one to wear:
-  - **Level**: every level title up to yours (Newbie … Mythic Nerd).
+  - **Level**: every level title up to yours (Newbie Nerd … Mythic Nerd).
   - **Genre**: 100+ unlocked achievements in games of a Steam genre: RPG → Nerd Wizard, Action → Nerd Knight, Adventure → Nerd Explorer, Strategy → Nerd General, Simulation → Space Nerd, Racing → Racing Nerd, Sports → Sports Nerd, Indie/Casual/MMO → Indie/Casual/Raid Nerd.
   - **Series**: every game you own in a series (2+) at 100% → "<Series> Completionist".
   - **Game**: a game at 100% → "<Game> Master".
@@ -254,7 +254,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Community posting** is open to any member with a verified Steam, PlayStation, Xbox or RetroAchievements account.
 - **Sign-in page** (Cognito managed login, Essentials plan we're already on, no extra cost): dark NerdCred colours, neon-blue buttons and links, the NC icon as logo and tab icon. Styled by `scripts/cognito_branding.py` (re-runnable); `templates/data.yaml` keeps `ManagedLoginVersion: 2`.
 - **Platinums to chase, Platform drop-down:** after the platforms, a divider and your Retro Corner handhelds (only when you've added one). Picking one shows Steam games on the list that run great on it: EmuReady player reports for its chip, or Valve's Deck Verified / Playable for the Steam Deck.
-- **Levels (MMO-style curve):** each level needs about 22% more cred than the one before. Level 2 ≈ 905 cred (~14 achievements), Apprentice (5) ≈ 5,000, Adept (10) ≈ 20,500, Loremaster (15) ≈ 62,500, Expert (20) ≈ 176,000, Arch-Nerd (25) ≈ 482,000, Grand Nerd (30) ≈ 1.31M, Mythic Nerd (40) ≈ 9.6M. Scaled to real hunters (Dec 2026: the RetroAchievements #1 ≈ 4.8M cred, PlayStation's #1 ≈ 31M, the cross-platform #1 ≈ 116M ≈ level 52); levels keep going past 40.
+- **Levels (MMO-style curve):** each level needs about 22% more cred than the one before. Level 2 ≈ 905 cred (~14 achievements), Apprentice Nerd (5) ≈ 5,000, Adept Nerd (10) ≈ 20,500, Loremaster Nerd (15) ≈ 62,500, Expert Nerd (20) ≈ 176,000, Arch Nerd (25) ≈ 482,000, Grand Nerd (30) ≈ 1.31M, Mythic Nerd (40) ≈ 9.6M. Scaled to real hunters (Dec 2026: the RetroAchievements #1 ≈ 4.8M cred, PlayStation's #1 ≈ 31M, the cross-platform #1 ≈ 116M ≈ level 52); levels keep going past 40.
 
 ## Search engines (SEO, Dec 31 2026)
 - **robots.txt** (`app/robots.js`): crawl the public site; not `/api/`, `/me/`, `/admin`, `/link/`, `/ads/preview`. Points to the sitemap.

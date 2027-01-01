@@ -63,7 +63,7 @@ export default async function About() {
           <section className="about-card">
             <h2>Show it off</h2>
             <ul>
-              <li>Level up from <i>Newbie</i> to <i>Mythic Nerd</i> and wear titles you've earned.</li>
+              <li>Level up from <i>Newbie Nerd</i> to <i>Mythic Nerd</i> and wear titles you've earned.</li>
               <li>Climb the leaderboard with friends.</li>
               <li>Share your cred card anywhere.</li>
             </ul>
