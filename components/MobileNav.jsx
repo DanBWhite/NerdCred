@@ -3,7 +3,7 @@
 import BrandBadge from './BrandBadge'
 import { useEffect, useState } from 'react'
 import SearchBox from './SearchBox'
-import { MenuIcon, SearchIcon, CloseIcon, HomeIcon, CompassIcon, TrophyIcon, GamepadIcon, ShieldIcon, HeartIcon, TagIcon, ChatIcon, UsersIcon } from './Icons'
+import { MenuIcon, SearchIcon, CloseIcon, HomeIcon, CompassIcon, TrophyIcon, GamepadIcon, ShieldIcon, HeartIcon, TagIcon, UsersIcon } from './Icons'
 
 // Phone/tablet nav pieces (Humble-style): ☰ menu drawer + search icon on the left. Hidden on desktop by CSS.
 export function MenuButton({ user, canSignIn, active }) {
@@ -36,21 +36,21 @@ export function MenuButton({ user, canSignIn, active }) {
             {link('/me/games', GamepadIcon, 'Games', 'library')}
             {link('/me/wishlist', HeartIcon, 'Wish list', 'wishlist')}
             {link('/friends', UsersIcon, 'Friends', 'friends')}
+            {/* Most-used first. Community is hidden from the menu until the site has more members (the page still works) */}
             <div className="drawer-label">Discover</div>
-            {link('/explore', CompassIcon, 'Explore', 'explore')}
-            {link('/hunt', TrophyIcon, 'Hunters', 'hunt')}
             {link('/deals', TagIcon, 'Deals', 'deals')}
             {link('/free-games', TagIcon, 'Free games', 'free')}
-            {link('/community', ChatIcon, 'Community', 'community')}
+            {link('/hunt', TrophyIcon, 'Hunters', 'hunt')}
+            {link('/explore', CompassIcon, 'Explore', 'explore')}
             <a href="/retro" data-track="menu: Retro Corner" className={active === 'retro' ? 'on' : ''} onClick={() => setOpen(false)}><GamepadIcon size={18} />Retro Corner <em className="beta-tag">Beta</em></a>
           </>
         ) : (
           <>
             <div className="drawer-label">Discover</div>
-            {link('/', CompassIcon, 'Explore', 'explore')}
             {link('/deals', TagIcon, 'Deals', 'deals')}
             {link('/free-games', TagIcon, 'Free games', 'free')}
-            {link('/community', ChatIcon, 'Community', 'community')}
+            {link('/hunt', TrophyIcon, 'Hunters', 'hunt')}
+            {link('/', CompassIcon, 'Explore', 'explore')}
             <a href="/#how" onClick={() => setOpen(false)}><HomeIcon size={18} />How it works</a>
           </>
         )}
