@@ -79,3 +79,6 @@ Styles for all of these live in `app/globals.css`, grouped by `/* ==== Section =
 | **DealFilters** (new) | client | Deals **Filters** button (with a count) + a native `<dialog>` pop-up: Console, Price (toggle chips, stack), Difficulty, Game Pass, Discount, Critic score, Genre, Sort. Edits a draft; closing it (Done / × / Esc / backdrop) applies by reloading `/deals` (`dealsHref`); Reset clears. The page renders the picks as removable pills beside the button. | — | /deals |
 
 | **RetroLinkFlow** (new) | client | Connect RetroAchievements: 1) username → `/api/link/retro/start` (finds the account, hands back a NERD- code); 2) paste the code in your profile motto → Check → `/api/link/retro/verify` (links and starts a sync) | — | /link/retro |
+
+- Viewer controls: previous/next arrows and the close button are drawn SVG icons, centred in their round buttons (grid place-items).
+- Game page: the "Where to get it" heading (`.gp-buy > h3`) has a 10px gap below it.

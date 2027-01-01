@@ -32,9 +32,9 @@ export default function GameGallery({ images = [], name }) {
         {open >= 0 && (
           <>
             <img src={images[open].full} alt={`${name} screenshot ${open + 1}`} className="gal-full" />
-            <button type="button" className="gal-nav prev" onClick={() => step(-1)} aria-label="Previous">‹</button>
-            <button type="button" className="gal-nav next" onClick={() => step(1)} aria-label="Next">›</button>
-            <button type="button" className="gal-close" onClick={close} aria-label="Close">✕</button>
+            <button type="button" className="gal-nav prev" onClick={() => step(-1)} aria-label="Previous"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
+            <button type="button" className="gal-nav next" onClick={() => step(1)} aria-label="Next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
+            <button type="button" className="gal-close" onClick={close} aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
             <span className="gal-count">{open + 1} / {images.length}</span>
           </>
         )}
