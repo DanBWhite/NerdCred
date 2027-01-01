@@ -1502,6 +1502,8 @@ details[open] > summary .chev { transform: rotate(180deg); }
 
 /* Square game-row art: crop toward the top of tall covers, where characters and faces usually are */
 .gr-img { object-position: 50% 22%; }
+/* Square list thumbnails: a portrait cover fills the square; a wide store banner is shown whole and centred, never cropped to its middle */
+.gr-img.shape-landscape { object-fit: contain; object-position: center; }
 .agl-ach { flex-wrap: wrap; }
 .agl-guide { flex: 1 0 100%; margin-top: 8px; }
 
