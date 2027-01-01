@@ -84,7 +84,7 @@ export default async function Deals({ searchParams }) {
               if (!p.live) return <span key={p.id} className="chip soon plat-chip" title="Coming soon"><PlatformLogo id={p.id} color={p.color} size={16} title={p.label} />{p.label} <i>soon</i></span>
               const on = f.store.includes(p.id)
               const next = on ? f.store.filter(s => s !== p.id) : PLATFORMS.map(x => x.id).filter(id => id === p.id || f.store.includes(id))
-              return <a key={p.id} className={`chip plat-chip${on ? ' on' : ''}`} aria-pressed={on}
+              return <a key={p.id} className={`chip plat-chip plat-${p.id}${on ? ' on' : ''}`} aria-pressed={on}
                   href={href({ store: next, console: [], pass: !next.length || next.includes('xbox') ? f.pass : '' })}
                   aria-label={`${on ? 'Remove' : 'Add'} ${p.label} deals`}>
                   <PlatformLogo id={p.id} color={p.color} linked size={16} title={p.label} />{p.label}

@@ -5,8 +5,8 @@ import { mcTone } from '@/lib/format'
 // One deal tile (art, -% badge, name, Metacritic + genres, was/now price). Used on Deals and Explore;
 // `extra` goes over the art (Deals puts the wish-list heart there).
 // A round icon per store the sale is at sits above the title (no per-store % chips); a Game Pass flag on the art; 
-const STORE_NAMES = { steam: 'Steam', playstation: 'PlayStation Store', xbox: 'Xbox Store' }
-const STORE_COLORS = { steam: '#66c0f4', playstation: '#3d8bff', xbox: '#3ddc84' }
+const STORE_NAMES = { steam: 'Steam', playstation: 'PlayStation Store', xbox: 'Xbox Store', nintendo: 'Nintendo eShop' }
+const STORE_COLORS = { steam: '#66c0f4', playstation: '#3d8bff', xbox: '#3ddc84', nintendo: '#e60012' }
 
 export default function DealCard({ d, track, extra = null }) {
   return (

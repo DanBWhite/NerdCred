@@ -106,3 +106,4 @@ Styles for all of these live in `app/globals.css`, grouped by `/* ==== Section =
 ### Nav (header)
 - One layout on every screen: `MenuButton` (drawer) left, logo centre, `SearchButton` + profile right on desktop (`.search-right`); phones keep search next to the menu (`.search-left`). The old desktop nav links, category chips and inline search box are hidden on desktop.
 - MobileNav drawer (every screen): Discover = Deals, Free games, Hunters, Explore, Retro Corner; Community link removed for now.
+- PlatformLogo `nintendo`: a red rounded square with a white "N" (our own badge, not Nintendo's logo). DealCard knows `nintendo` (name 'Nintendo eShop', colour #e60012); the Deals chip gets `.plat-nintendo` (red text).
