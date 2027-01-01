@@ -86,3 +86,4 @@ Genres and prices arrive after a Steam sync (40 most-played owned games) and fro
 
 ### lib/compat.js — `protonRating(appid)`
 - ProtonDB summary `https://www.protondb.com/api/v1/reports/summaries/<appid>.json` → `{ tier, total, link }` or null; cached 3 days in `compat_cache` (`protondb:<appid>`), 404 remembered as no reports.
+- lib/search.js: `MAX_RESULTS = 20`; own DB LIMIT 10, Steam storesearch 15, RetroAchievements 6, 36 merged before grouping.
