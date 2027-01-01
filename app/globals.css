@@ -567,7 +567,8 @@ a.logo { color: var(--text); }
 .pm-nav a { display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--text); }
 .pm-nav a svg { color: var(--accent); flex: none; }
 .pm-nav a:hover { background: var(--panel2); }
-@media (max-width: 1180px) {
+/* Icons only until there's room for every label, the search box and the profile button (signed in has 7 links) */
+@media (max-width: 1500px) {
   .nav-links { display: flex !important; gap: 6px; }
   .nav-links a span { display: none; }
   .nav-links a { width: 38px; height: 38px; justify-content: center; border-radius: 10px; }
@@ -901,7 +902,7 @@ details[open] > summary .chev { transform: rotate(180deg); }
 @media (max-width: 900px) { input.search, .msearch .search, .psn-input { font-size: 16px; } }
 .deal-row h3 span { margin-left: 10px; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: none; letter-spacing: 0; }
 .nav-links a { white-space: nowrap; }
-@media (max-width: 1360px) { .nav .cats { display: none; } }
+@media (max-width: 1760px) { .nav .cats { display: none; } }
 
 /* ============ Ad slots (grey boxes until AdSense is live) ============ */
 .ad-slot { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 8px auto; }
@@ -1813,3 +1814,10 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .free-ends.soon { color: #f5b335; font-weight: 600; }
 .free-claim { margin-top: auto; align-self: flex-start; padding: 6px 14px; font-size: 14px; }
 .free-credit { margin-top: 18px; }
+
+/* Desktop only: Sign in never shrinks or wraps ("Sign" over "in") when the top bar is crowded */
+@media (min-width: 901px) {
+  .mnav-right { flex: none; }
+  .nav .searchbox.desk-search { flex: 0 1 320px; min-width: 180px; }
+  .mnav-right .signin { white-space: nowrap; flex: none; height: 36px; display: inline-flex; align-items: center; }
+}
