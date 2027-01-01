@@ -83,3 +83,6 @@ Genres and prices arrive after a Steam sync (40 most-played owned games) and fro
 | **hunt.js** (new) | `huntList({ platform, sort, difficulty, userId, hideDone, limit })` (difficulty score 1-10 per game in SQL, members owning it for Most popular): PlayStation platinum earned rate / Steam rarest-achievement rate per game, your progress if signed in; `HUNT_PLATFORMS`, `HUNT_SORTS`, `HUNT_DIFFICULTY` | `games` (console), `achievements`, `steam_store` (adult), `user_game_progress` |
 | **today.js** (addition) | `friendsActivity(userId, { limit, days })` (friends' recent unlocks), `friendsOf(userId)` (friends with cred, invite code, avatar) | `friendships`, `users`, `user_cred`, `user_achievements` |
 | **huntSeed.js** (new) | `seedHuntGames({ limit })`: nightly, adds/refreshes popular Steam games nobody owns (games row + achievements with global %, via `refreshGameSchema`) for Hunters | `steam_store`, `games`, `achievements`, Steam Web API |
+
+### lib/compat.js — `protonRating(appid)`
+- ProtonDB summary `https://www.protondb.com/api/v1/reports/summaries/<appid>.json` → `{ tier, total, link }` or null; cached 3 days in `compat_cache` (`protondb:<appid>`), 404 remembered as no reports.

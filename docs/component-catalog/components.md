@@ -93,3 +93,4 @@ Styles for all of these live in `app/globals.css`, grouped by `/* ==== Section =
 
 ### SearchBox (desktop)
 - `.desk-search .search-results`: `right: 0; left: auto; width: max(100%, min(50vw, 760px))`.
+- DeviceCompat: extra "PC handhelds & Linux" row from ProtonDB (tier pill: platinum/gold = great, silver/bronze = ok, borked = bad), with ProtonDB credit.

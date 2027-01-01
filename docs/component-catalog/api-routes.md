@@ -41,3 +41,4 @@
 | `/api/me/devices` (new) | GET/POST/DELETE `{device}` | signed in | Your Retro Corner devices | `setDevice`, `myDevices` |
 | `/api/compat` (new) | GET `?name=&appid=` | signed in | How a game runs on each of your devices | `gameOnDevice`, `deckRating` |
 | `/api/hunt` (new) | GET `?platform=&sort=&difficulty=&hide=done` | anyone | Easy platinums list for Hunters (`{ games }`), with your progress when signed in | `huntList` |
+- `GET /api/compat` also returns `protondb: { tier, total, link } | null` for Steam games (only when the user has a device).
