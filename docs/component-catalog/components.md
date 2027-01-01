@@ -108,3 +108,4 @@ Styles for all of these live in `app/globals.css`, grouped by `/* ==== Section =
 - MobileNav drawer (every screen): Discover = Deals, Free games, Hunters, Explore, Retro Corner; Community link removed for now.
 - PlatformLogo `nintendo`: our own red "N" (not Nintendo's logo): a red badge with a white N by default (Deals platform button); `plain` = just the red letter, no background (DealCard store icons). DealCard knows `nintendo` (name 'Nintendo eShop', colour #e60012); the Deals chip gets `.plat-nintendo` (red text).
 - DealCard: square `.deal-art` with `--art-bg` (the tile's art URL) drawn blurred behind the contained picture. GameGuide uses the standard `Chevron`.
+- IgdbGame: `nintendo` price row, `lead` (store listed first), `guide` slot; IGDB credit only when the game came from IGDB.

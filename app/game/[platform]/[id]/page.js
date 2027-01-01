@@ -28,6 +28,7 @@ import { releasedOn } from '@/lib/releasedOn'
 import { myDevices } from '@/lib/retro'
 import { systemSupport, SUPPORT_LABEL } from '@/lib/emuTiers'
 import { xboxFor } from '@/lib/xboxStore'
+import { storeGame } from '@/lib/storeGame'
 import { gameMetadata, gameJsonLd } from '@/lib/seo'
 import { siteUrl } from '@/lib/session'
 
@@ -38,6 +39,14 @@ export async function generateMetadata({ params }) {
   const g = platform === 'igdb'
     ? (igdbConfigured() ? await igdbGame(id).catch(() => null) : null)
     : await gamePage(platform, decodeURIComponent(id), null).catch(() => null)
+  if (!g && ['nintendo', 'xbox-store', 'ps-store'].includes(platform)) {
+    const s = await storeGame(platform, decodeURIComponent(id)).catch(() => null)
+    if (!s) return { title: 'Game · NerdCred' }
+    const sale = s.store.discount ? ` ${s.store.discount}% off` : ''
+    return { title: `${s.g.name}${sale ? ` —${sale} on ${{ nintendo: 'Nintendo Switch', xbox: 'Xbox', ps: 'PlayStation' }[s.kind]}` : ''} · NerdCred`,
+      description: `${s.g.name} on ${s.store.consoles.join(' and ') || ({ nintendo: 'Nintendo Switch', xbox: 'Xbox', ps: 'PlayStation' }[s.kind])}: ${s.store.now}${sale ? ` (${s.store.discount}% off ${s.store.was})` : ''}. About the game, screenshots and where to buy it on NerdCred.`,
+      alternates: { canonical: `/game/${platform}/${id}` } }
+  }
   if (!g) return { title: 'Game · NerdCred' }
   if (platform === 'igdb') {
     // Games known only from IGDB: their own page, but a short description from IGDB's data
@@ -51,6 +60,27 @@ export async function generateMetadata({ params }) {
 export default async function GamePage({ params }) {
   const { platform, id } = await params
   const user = await currentUser()
+  // Games we know from a store's sale list: Nintendo eShop and Xbox Store listings (details from IGDB when it knows them)
+  if (['nintendo', 'xbox-store', 'ps-store'].includes(platform)) {
+    const s = await storeGame(platform, decodeURIComponent(id)).catch(err => { console.error('[store game] failed', platform, id, err.message); return null })
+    if (!s) notFound()
+    const media = await gameMedia({ platform: s.g.igdbId ? 'igdb' : platform, externalId: s.g.igdbId || id, name: s.g.name }).catch(() => ({ images: [], summary: null }))
+    const g = s.g.summary || !media.summary ? s.g : { ...s.g, summary: media.summary }
+    return (
+      <>
+        <Nav user={user} canSignIn={authConfigured()} active="deals" />
+        <div className="with-rail">
+          <main className="game-page">
+            <nav className="crumbs" aria-label="Breadcrumb"><span><a href="/deals">Deals</a><i>›</i></span><b aria-current="page">{g.name}</b></nav>
+            <IgdbGame g={g} ps={s.ps} xbox={s.xbox} nintendo={s.nintendo} lead={{ nintendo: 'Nintendo eShop', xbox: 'Xbox Store', ps: 'PlayStation Store' }[s.kind]} signedIn={Boolean(user)}
+              gallery={<GameGallery images={media.images} name={g.name} />} guide={<GameGuide name={g.name} />} />
+          </main>
+          <aside className="rail"><AdSlot kind="rail" /></aside>
+        </div>
+        <Footer signedIn={Boolean(user)} />
+      </>
+    )
+  }
   // Games found through IGDB (any platform). If IGDB knows the Steam version, the full Steam page is better.
   if (platform === 'igdb') {
     const ig = igdbConfigured() ? await igdbGame(id).catch(err => { console.error('[igdb] game failed', id, err.message); return null }) : null
