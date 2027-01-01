@@ -94,3 +94,6 @@ Genres and prices arrive after a Steam sync (40 most-played owned games) and fro
 - `refreshNintendoStore()`: Nintendo's public store search (Algolia app U3B6GR4UA3, index store_game_en_us, filter Deals + Games). 1,000 results per query, so `collect()` splits percentOff then finalPrice ranges until each is under 1,000, 500 per page, 250 ms apart. Saves to `nintendo_store`; the first 1,000 in the store's own order become `store_rank`. Refuses to save if under 100 sales come back; deletes sales not seen for 36 h.
 - `nintendoDeals()`, `rowOf(hit)`, `nintendoProductUrl(path)`, `NINTENDO_CONSOLES`.
 - lib/deals.js: `nintendoTile`, consoles `ns2` (Switch 2) / `ns` (Switch), store `nintendo` live.
+
+### lib/adult.js
+- `ADULT` word list and `adultText(...parts)`: shared by Free games (title, description, instructions) and Nintendo deals (title; at refresh and read), which have no store adult flag. Nintendo reads also exclude titles matching an adult `steam_store` row.
