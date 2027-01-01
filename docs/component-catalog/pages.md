@@ -138,3 +138,4 @@ All pages are server components with `dynamic = 'force-dynamic'` (rendered per r
 
 ## `/free-games` — `app/free-games/page.js` (new)
 - `listFreeGames()` cards (store, title, worth, ends, Claim button), GamerPower credit; linked from ProfileMenu and MobileNav; in the sitemap.
+- `app/layout.js` `<head>`: Impact site-verification meta tag (`name="impact-site-verification"`, `value` attribute as Impact requires).

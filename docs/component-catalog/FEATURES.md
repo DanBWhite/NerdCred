@@ -124,6 +124,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Rules:** analytics are first-party (no Google Analytics, no tracking cookies); bots ignored; events kept 120 days, errors 90 days.
 
 ## Ads (built, off until AdSense approves)
+- **Affiliate site verification:** `app/layout.js` carries Impact's `impact-site-verification` meta tag (Green Man Gaming's affiliate network) so Impact can confirm we own nerdcred.app. Public value, not a secret.
 - Desktop: right rail 300×600 + footer 728×90. Phones: one 300×250 after "Where to buy" / Deals rows + footer 320×100.
 - Turn on by saving `/nerdcred/adsense-client` and `/nerdcred/adsense-slot` in Parameter Store and redeploying. /ads/preview shows grey boxes in your browser.
 

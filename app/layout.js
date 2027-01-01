@@ -51,6 +51,8 @@ export default async function RootLayout({ children }) {
     <html lang="en" className={neon.variable} data-theme={theme} data-accent={accent} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Impact (Green Man Gaming affiliate network) site-ownership check: public by design, exactly as Impact gave it */}
+        <meta name="impact-site-verification" value="ff458990-038b-42fc-bf40-40147e78a228" />
         {adsenseClient() && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient()}`} crossOrigin="anonymous" />}
       </head>
       <body><PullToRefresh />{children}<Tracker /></body>
