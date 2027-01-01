@@ -99,7 +99,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .avatar { width: 36px; height: 36px; border-radius: 50%; flex: none; background: linear-gradient(135deg, #2f6bff, #2bd4ff); }
 
 /* ============ Layout ============ */
-.grid { display: grid; grid-template-columns: 1fr 360px; gap: 24px; padding: 28px 40px; max-width: 1440px; margin: 0 auto; }
+.grid { display: grid; grid-template-columns: 1fr 360px; gap: 24px; padding: 28px 48px; max-width: 1280px; margin: 0 auto; box-sizing: border-box; }
 .stack { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; box-shadow: var(--shadow); }
 .card h3 {
@@ -220,7 +220,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .account { display: flex; align-items: center; gap: 10px; }
 .account .avatar { display: grid; place-items: center; font-weight: 800; color: #0b0d12; }
 .notice {
-  max-width: 1440px; margin: 20px auto 0; padding: 12px 18px; width: calc(100% - 80px);
+  max-width: 1184px; margin: 20px auto 0; padding: 12px 18px; width: calc(100% - 96px);
   border-radius: 12px; border: 1px solid var(--accent-line); background: var(--accent-dim); color: var(--text); font-size: 13px;
 }
 .notice.warn { border-color: rgba(255, 170, 60, .45); background: rgba(255, 170, 60, .12); }
@@ -258,7 +258,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .feed .ic.art-fallback span { display: none; }
 
 /* ============ Landing (signed out) ============ */
-.landing { max-width: 1440px; margin: 0 auto; padding: 0 40px 24px; display: flex; flex-direction: column; gap: 40px; }
+.landing { max-width: 1280px; margin: 0 auto; padding: 0 48px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px; }
 
 .hero-x {
   position: relative; overflow: hidden; border-radius: 24px; margin-top: 28px;
@@ -919,7 +919,7 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .with-rail > .rail { display: none; }
 .ad-inline { display: none; }
 @media (min-width: 1280px) {
-  .with-rail { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; max-width: 1560px; margin: 0 auto; padding-right: 28px; }
+  .with-rail { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; max-width: 1480px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; }
   .with-rail > main { margin: 0; max-width: none; width: 100%; }
   .with-rail > .rail { display: block; padding-top: 24px; }
   .with-rail > .rail .ad-slot { position: sticky; top: 84px; margin: 0; }
@@ -1062,8 +1062,11 @@ details[open] > summary .chev { transform: rotate(180deg); }
 
 /* No ad in the rail (ads off): give the page the full width with equal margins on both sides */
 @media (min-width: 1280px) {
-  .with-rail:has(> .rail:empty) { display: block; padding-right: 0; max-width: none; }
-  .with-rail:has(> .rail:empty) > main { max-width: 1560px; margin: 0 auto; padding-left: 28px; padding-right: 28px; }
+  /* No ad in the column: the page keeps its own width (game page 1180px, Deals 1240px), centred */
+  .with-rail:has(> .rail:empty) { display: block; padding: 0; max-width: none; }
+  .with-rail:has(> .rail:empty) > main { margin: 0 auto; }
+  .with-rail:has(> .rail:empty) > main.game-page { max-width: 1180px; }
+  .with-rail:has(> .rail:empty) > main.deals-page { max-width: 1240px; }
 }
 
 /* PlayStation: optional About me verification */
@@ -1843,3 +1846,9 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .gal-nav.prev { left: 8px; } .gal-nav.next { right: 8px; }
 .gal-close { top: 8px; right: 8px; width: 36px; height: 36px; font-size: 16px; }
 .gal-count { position: absolute; bottom: -26px; left: 50%; transform: translateX(-50%); color: #ddd; font-size: 13px; }
+
+/* Desktop: content stays centred with room on both sides */
+@media (min-width: 1100px) {
+  .game-page, .deals-page { padding-left: 40px; padding-right: 40px; }
+  .me { padding-left: 48px; padding-right: 48px; }
+}
