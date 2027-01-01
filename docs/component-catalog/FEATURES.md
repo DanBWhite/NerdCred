@@ -161,6 +161,9 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Search on desktop:** the results list keeps its right edge on the search box and opens wider to the left (about half the screen, up to 760 px).
 - Game art everywhere is **square** with small rounded corners and **no borders or boxes**, like the PlayStation Store: Explore and home rows, deals, dashboard picks, challenges and the game page header. Names and prices sit under the art. On phones, rows show two big tiles per screen with 16px gaps. Square crops use Steam's tall cover art (or PlayStation's square icon), so nothing gets squashed.
 
+## Free games order
+- **Order:** Epic Games Store first, then GOG, then every other store; inside each, the biggest usual price (the most money saved) first, then the soonest to end. Phone-only giveaways (Android/iOS only, "(Mobile)", Epic's mobile store) are left out.
+
 ## Explore, About, Privacy
 - **My cred vs Explore:** My cred (`/`) is you: signed out it's the pitch, signed in your dashboard. **Explore** is for finding your next game.
 - **For you** (signed in): *Because you play* your top franchise, *More from* the studio you play most, and *More* of your favourite style (e.g. Stealth). Built from **IGDB** game info for everything you own, PlayStation included; Steam store data fills a row IGDB can't.
