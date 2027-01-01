@@ -10,6 +10,14 @@ const LOGOS = {
 
 // Linked: the full logo in the platform's colour. Not linked: just a faint outline.
 export default function PlatformLogo({ id, color, linked, size = 26, title }) {
+  // Nintendo: not its logo, just our own red letter badge ("N") so it sits in line with the other stores
+  if (id === 'nintendo') return (
+    <svg className={`plat-logo${linked ? ' on' : ''}`} width={size} height={size} viewBox="0 0 24 24" role="img" aria-label={title}>
+      <title>{title}</title>
+      <rect x="1.5" y="1.5" width="21" height="21" rx="6" fill={linked ? (color || '#e60012') : 'none'} stroke={linked ? 'none' : 'currentColor'} strokeWidth="1.4" />
+      <text x="12" y="17.2" textAnchor="middle" fontSize="15" fontWeight="800" fontFamily="system-ui, -apple-system, Segoe UI, Arial, sans-serif" fill={linked ? '#fff' : 'currentColor'}>N</text>
+    </svg>
+  )
   const l = LOGOS[id]
   if (!l) return null
   return (

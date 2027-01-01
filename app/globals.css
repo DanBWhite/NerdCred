@@ -1945,3 +1945,7 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .free-store-head { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; margin: 0 0 12px; }
 .free-store-head i { font-style: normal; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
 
+/* Deals: the Nintendo button's name in Nintendo red (its badge is our own red "N", not Nintendo's logo) */
+.plat-chip.plat-nintendo { color: #e60012; }
+[data-theme="dark"] .plat-chip.plat-nintendo { color: #ff4d5a; }   /* a lighter red so it reads on the dark background */
+
