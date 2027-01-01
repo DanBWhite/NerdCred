@@ -1843,7 +1843,7 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .gal-full { display: block; max-width: 96vw; max-height: 88vh; border-radius: 10px; }
 .gal-nav, .gal-close { position: absolute; background: rgba(0, 0, 0, .55); color: #fff; border: 0; border-radius: 999px; cursor: pointer; }
 .gal-nav { top: 50%; transform: translateY(-50%); width: 44px; height: 44px; font-size: 28px; line-height: 1; }
-.gal-nav.prev { left: 8px; } .gal-nav.next { right: 8px; }
+.gal-prev { left: 8px; } .gal-next { right: 8px; }   /* own names: the plain .next class is the "Play next" tile row */
 .gal-close { top: 8px; right: 8px; width: 36px; height: 36px; font-size: 16px; }
 .gal-count { position: absolute; bottom: -26px; left: 50%; transform: translateX(-50%); color: #ddd; font-size: 13px; }
 

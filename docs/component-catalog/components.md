@@ -82,3 +82,4 @@ Styles for all of these live in `app/globals.css`, grouped by `/* ==== Section =
 
 - Viewer controls: previous/next arrows and the close button are drawn SVG icons, centred in their round buttons (grid place-items).
 - Game page: the "Where to get it" heading (`.gp-buy > h3`) has a 10px gap below it.
+- Viewer arrow classes are `gal-prev` / `gal-next` (not `prev`/`next`, which clash with the "Play next" row's `.next` grid).
