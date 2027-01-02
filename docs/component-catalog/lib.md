@@ -101,3 +101,7 @@ Genres and prices arrive after a Steam sync (40 most-played owned games) and fro
 ### lib/storeGame.js
 - `storeGame(platform, id)` for `nintendo` / `xbox-store` / `ps-store`: store row → IGDB match by name (`topicCached` `storegame:igdb:<name>`, 30 days; `{none:true}` remembered) → `{ kind, store, g, ps, xbox, nintendo }` (prices from every store). Falls back to the store's name/art.
 - lib/nintendoStore.js: `nintendoCard`, `nintendoByNsuid`, `nintendoFor(name)`; sales that end keep the row (price back to regular) so pages keep working. lib/xboxStore.js: `xboxByProduct`.
+
+### lib/criticScores.js
+- `refreshCriticScores({ limit })`: names of PS/Xbox/Nintendo deals not scored in 30 days → IGDB `where name = (...) & aggregated_rating_count >= 3`, 50 per request → `critic_scores` (NULL = no score, not re-asked for 30 days). Nightly (3,000) and `nerdcred-job critic-scores` (20,000).
+- `criticScoresFor(names)` → Map norm → score; used by dealsPage for tiles without Metacritic (`scoreSource: 'critics'`).

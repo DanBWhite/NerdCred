@@ -32,7 +32,7 @@ export default function DealCard({ d, track, extra = null }) {
         <b className="deal-name">{d.name}</b>
         {(d.metacritic || d.genres.length > 0) && (
           <div className="deal-meta">
-            {d.metacritic ? <span className={`mc ${mcTone(d.metacritic)}`} title="Metacritic">{d.metacritic}</span> : null}
+            {d.metacritic ? <span className={`mc ${mcTone(d.metacritic)}`} title={d.scoreSource === 'critics' ? 'Critic score (IGDB)' : 'Metacritic'}>{d.metacritic}</span> : null}
             {d.genres.map(g => <em key={g}>{g}</em>)}
           </div>
         )}
