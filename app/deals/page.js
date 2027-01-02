@@ -119,7 +119,7 @@ export default async function Deals({ searchParams }) {
           {data.deals.length === 0
             ? <p className="card empty">{filtered ? 'No deals match those filters right now. Try widening them.' : 'Loading today’s deals. Check back in a minute.'}</p>
             : <div className="deal-grid">{data.deals.map(d => <DealCard key={d.key} d={d} track="deal card" extra={heart(d)} />)}</div>}
-          <p className="muted small">Prices from Steam, the PlayStation Store, the Xbox Store and the Nintendo eShop (US), refreshed daily. A game on sale in more than one shows once, with every store. Game Pass marks games you can also play with a Game Pass subscription. GOG deals are coming.</p>
+          <p className="muted small">Prices from Steam, the PlayStation Store, the Xbox Store and the Nintendo eShop (US), refreshed daily. A game on sale in more than one shows once, with every store. Game Pass marks games you can also play with a Game Pass subscription. Scores: Metacritic for Steam games, IGDB's critic score for the rest. GOG deals are coming.</p>
         </section>
       </main>
       <aside className="rail"><AdSlot kind="rail" /></aside>
