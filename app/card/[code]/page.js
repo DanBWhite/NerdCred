@@ -1,3 +1,4 @@
+import { query } from '@/lib/db'
 import { notFound } from 'next/navigation'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
@@ -49,11 +50,13 @@ export default async function CardPage({ params }) {
   if (!card) notFound()
   const own = viewer && viewer.invite_code === code
   const open = own || !card.private
-  const [rank, hidden, games0, mine] = await Promise.all([
+  const [rank, hidden, games0, mine, friends] = await Promise.all([
     open ? rankFor(card.userId) : null,
     open ? unverifiedPlatforms(card.userId) : [],
     open ? myGames(card.userId, { sort: 'unlocked_recent' }) : [],
     viewer && !own ? cardFor({ userId: viewer.id }) : null,
+    // Already friends? Then no Add friend button
+    viewer && !own ? query('SELECT 1 FROM friendships WHERE user_id = $1 AND friend_id = $2', [viewer.id, card.userId]).then(r => r.rows.length > 0).catch(() => false) : false,
   ])
   const games = games0.filter(g => g.total > 0 && g.unlocked > 0 && !hidden.includes(g.platform))
   const myRank = mine ? await rankFor(viewer.id) : null
@@ -66,6 +69,15 @@ export default async function CardPage({ params }) {
         <div className="card-cta">
           {own ? (
             <><p>This is your card. {card.private ? 'Your profile is private: people with the link only see this card.' : 'Anyone with the link sees it, plus your games and achievements below.'}</p><a className="btn-ghost" href="/me/card">Customize it</a></>
+          ) : friends ? (
+            <>
+              <h2>You and {card.name} are friends</h2>
+              <p>You’re on each other’s friends leaderboard.</p>
+              <div className="cta-row">
+                {mine && open && <a className="btn-primary" href="#compare">Compare with me</a>}
+                <a className="btn-ghost" href="/friends">Your friends</a>
+              </div>
+            </>
           ) : (
             <>
               <h2>{viewer ? `Add ${card.name} as a friend` : `Join ${card.name} on NerdCred`}</h2>

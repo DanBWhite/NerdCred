@@ -148,6 +148,7 @@ Every feature in plain words: what it does, the rules and limits built into it, 
 - **Nothing linked yet:** Platforms moves up to sit right under your profile card as a highlighted "Link your first platform" block (bigger heading in the accent colour, a line saying nothing counts until you link), with Steam, PlayStation and Xbox ahead of the coming-soon platforms. Each row's button just says **Connect** (the platform's name is on the row). Once anything is linked it goes back to the bottom of the page.
 
 ## Cred card (sharing)
+- A friend's card shows "You and <name> are friends" with Compare and Your friends buttons instead of Add friend.
 - Your **cred card** shows your avatar, name, title, level, Total Nerd Cred, Founding Hunter badge, achievements, games, 100% completions and platinums, plus up to **3 favourite achievements** you pin: search your games (platinums and 100% at the top), tap one to open its achievements, and star the ones you want.
 - **My cred** now opens with your card (in your chosen background), plus your rank and progress to the next level, and equal-width **Share my card** / **Customize my card** buttons.
 - Pick one of 6 backgrounds (Midnight, Neon, Sunset, Forest, Gold, Retro grid) at **My cred card** (avatar menu, or "Customize my card" on My cred).
